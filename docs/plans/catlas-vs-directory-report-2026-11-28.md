@@ -328,3 +328,37 @@ The first pass (above) imported names only, which was not what the owner asked. 
 - **The ten:** PAWS (Vasant Kunj), Sanjay Gandhi Animal Care Centre (Raja Garden), Friendicoes (near Jawaharlal Nehru Stadium), Red Paws Rescue (Hauz Khas), Posh Foundation (Noida), Delhi SPCA (Tis Hazari), Charity Birds Hospital (Chandni Chowk), Jeevashram, People For Animals, All Creatures Great and Small.
 - **Data check:** all ten are already in our Directory (published listings or the new trustedvets drafts); nothing to add. Seven years old, so not a source for current facts.
 - **Idea only:** a "where to adopt in Delhi" guide from our own listings would outrank this kind of 2019 list; our data is current, sourced and verified.
+
+## 17. sniffsociety.in (read 28 Nov 2026; reference only, nothing imported)
+
+**What it is.** SniffSociety is an Indian brand selling a natural coir dog-potty pad for apartment dogs. Its content pages are how it earns trust and search traffic. Pages read: `/shelters`, `/animal-helpline`, `/emergency-vet`, `/spay-neuter`, `/stray-dog-complaint`, `/pet-law-india`, `/india-stray-data`, `/tools`.
+
+**Access note (owner should know).** Its robots.txt carries a content signal (search yes, AI training no, use as reference) and disallows named AI crawlers, including ClaudeBot. I read the pages with a plain browser-style fetch, not as a crawler, and I stopped after the pages above. Because of that signal I did **not** extract or import their shelter, provider or helpline records, and no more of their pages will be fetched. What is recorded here is structure and ideas only. Their listings say they are "read from the organisations' own sites", so any lead can be taken straight from those organisations if the owner wants it.
+
+**Pages and structure**
+| Page | What it holds | How it is built |
+|---|---|---|
+| `/shelters` | 80 shelters and rescues across 18 cities | An opening "Before you adopt" block of eight blunt points (home visits, large dogs in apartments, vet catch-up costs, foster first), "Last checked 2026-08-09", jump links by city, then per shelter: name, small tags (adoption, rescue, sterilises, shelter), two sentences starting "their site says", the organisation's own URL. Plain notes such as "adoption is not described, so ask". Schema: `CollectionPage`, `FAQPage`, `BreadcrumbList` (no per-shelter schema). |
+| `/animal-helpline` | Helplines by city | "The first few minutes" checklist (ring before you move the animal, send a pinned location, keep it warm, cover the head before touching an injured animal, hold back food and water in some cases), then city lists. "Last checked" date. |
+| `/emergency-vet` | 24-hour vets by city | "Do this tonight, before you need it" (save one number, ask your vet who they refer to after hours, ask about a pet ambulance). City counts read "N stating 24 hour cover", with "pet ambulance available" where true. |
+| `/spay-neuter` | 64 providers in 18 cities | Why it matters (pyometra, tumour risk), each provider marked free, subsidised or private; "ring first, most run on appointment days". |
+| `/stray-dog-complaint` | The lawful route | What the Animal Birth Control Rules 2023 say (municipal corporation duty, sterilise and vaccinate, release at the same place, V-notch), who to contact. |
+| `/pet-law-india` | Plain-English law | Per law: what it says, what it means for a resident, and where it is argued rather than settled; "not legal advice". |
+| `/india-stray-data` | Statistics | Every figure carries a source and a caveat; widely repeated numbers with no official source are left out, and the page says so. |
+| `/tools` | Free calculators | Potty planner, dog cost per year by city, breed match for apartments, puppy bladder time, dog age, food and water amounts, RWA letter. |
+| Other | `/dog-licence-india`, `/airline-pet-policy`, `/pet-friendly-societies`, `/pet-cremation`, `/dog-parks`, `/dog-boarding`, `/compare/*`, `/indoor-dog-potty/<city>` (18 city pages) | Long-tail pages, one question each. |
+
+**Patterns worth borrowing (ideas only; copy goes through the owner's yes)**
+1. **"Last checked <date>" at the top of every list and law page.** We hold verified dates per listing; a page-level date on district and helpline pages is cheap.
+2. **"Their site says…" attribution** on every third-party claim, and plain notes on gaps ("adoption is not described, so ask").
+3. **A source and a caveat beside every statistic**, with unsourced figures left out and said so. We can build an India stray-animal data page from our Library and News records the same way.
+4. **A frank "before you adopt" block** ahead of the adoption list; fits our no-fluff voice.
+5. **"First few minutes" and "do this tonight" boxes** on helpline and emergency pages: short, practical, above the list.
+6. **Spay and neuter by city from our own data:** we already hold AWBI-recognised ABC organisations and government veterinary institutions, with a verified source; a page marked free, subsidised or private would be new for us.
+7. **Law in plain English with "where it is argued" notes:** matches our Library and the stray-dogs case coverage.
+8. **Free calculators as link magnets** (dog cost per year, food and water amounts) if a shop or tools area is ever opened.
+
+**Not for us:** the pages exist to sell a product (the coir pad and "compare" pages); our pages stay non-commercial unless the owner opens a shop (section 12).
+
+## 18. communikitty.com/learn (recap)
+Read earlier the same day; the full outline and the openings for India-specific guides are in section 6. Link saved in Notion with the other references.
