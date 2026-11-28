@@ -1,6 +1,6 @@
 # Source merge list (28 Nov 2026)
 
-`kits_source` holds 537 terms after the first fill. Most are real publishers. This list is the near-duplicates found by comparing names and the saved website. Nothing is merged yet; each row says what stays and what folds into it. Item counts are in brackets.
+`kits_source` holds 537 terms after the first fill. Most are real publishers. This list is the near-duplicates found by comparing names and the saved website. **Status (28 Nov, evening):** the 22 rows below are merged on live (129 items moved, none failed), plus Lokmat into Lokmat Times and The Business Standard into Business Standard (owner's call). The emptied terms are kept at 0 items until the owner says delete (52 empty source terms now). Still open: CCSEA and the Gazette of India term, and the "… on MSN" terms. Each row says what stays and what folded in. Item counts are in brackets.
 
 ## Fold into one (clear)
 

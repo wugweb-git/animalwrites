@@ -23,7 +23,7 @@ Pending tasks are strictly partitioned by domain:
 
 ## Open
 
-- **Four taxonomies live (28 Nov, PRs 183 and 184 shipped at f274764):** `kits_content_type` (23 terms, 2,557 items), `kits_source` (537 terms, 2,417 items), `kits_animal` (14 terms, 1,295 of the listings and content), `kits_place` (36 states, 784 districts added; no item has a place yet, editors tick them). Fill now and Add places were run from Tools. Open: merge near-duplicate sources (e.g. "Animal Welfare Board of India" / "– Circulars"); old kind tags and `aw_source_name` stay until checked; `kits_species` is not a taxonomy (one animal list).
+- **Four taxonomies live (28 Nov, PRs 183 and 184 shipped at f274764):** `kits_content_type` (23 terms, 2,557 items), `kits_source` (537 terms, 2,417 items), `kits_animal` (14 terms, 1,295 of the listings and content), `kits_place` (36 states, 784 districts added; no item has a place yet, editors tick them). Fill now and Add places were run from Tools. Source near-duplicates merged (22 groups + Lokmat + Business Standard; emptied terms kept until the owner says delete); open: CCSEA/Gazette and the "… on MSN" terms (docs/plans/source-merge-list-2026-11-28.md); old kind tags and `aw_source_name` stay until checked; `kits_species` is not a taxonomy (one animal list).
 
 ### Campaigns & Theme (26 Nov 2026)
 - **Rabies awareness campaign (`tools/content/rabies-campaign-page.php`, 26 Nov 2026):**
