@@ -4,7 +4,7 @@ Tags: forms, spam protection, share, analytics, admin
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,6 +37,9 @@ Each of these loads only when you turn it on; none runs by default.
 The ALTCHA spam guard runs locally (proof of work) and contacts no third-party service.
 
 == Changelog ==
+
+= 1.1.0 =
+* New Content types, Sources and Animals taxonomies for news, legal, opportunities, press, posts and (Animals) Directory listings, with Tools → Content taxonomies to fill them from what the items already hold. No public pages; tags and source names are not changed.
 
 = 1.0.0 =
 * Current release.

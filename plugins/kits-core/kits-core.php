@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Kits Core
  * Description: Shared layer for Kits by Wugweb sites: form engine with spam guard (ALTCHA), share bar, consent-mode analytics, attribution and Kits admin.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Requires at least: 7.1
  * Requires PHP: 8.0
  * Author: Wugweb
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( defined( 'KITS_CORE_LOADED' ) ) {
 	return;
 }
-define( 'KITS_CORE_LOADED', '1.0.0' );
+define( 'KITS_CORE_LOADED', '1.1.0' );
 define( 'KITS_CORE_DIR', __DIR__ . '/' );
 
 // When a site plugin loads Kits Core, WordPress does not know Kits Core's folder. If that folder is a symlink in
