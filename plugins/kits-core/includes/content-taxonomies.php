@@ -172,7 +172,7 @@ function kits_animal_terms() {
 		'camels'    => array( 'Camels', array( 'camel', 'camels' ) ),
 		'reptiles'  => array( 'Reptiles', array( 'snake', 'snakes', 'reptile', 'reptiles', 'turtle', 'turtles', 'tortoise', 'tortoises' ) ),
 		'wildlife'  => array( 'Wildlife', array( 'wildlife', 'wild animals', 'wild', 'leopard', 'leopards', 'tiger', 'tigers', 'deer' ) ),
-		'all'       => array( 'All animals', array( 'all animals', 'all', 'any animal' ) ),
+		'all'       => array( 'All animals', array( 'all animals', 'all species', 'any animal' ) ),
 		'other'     => array( 'Other animals', array( 'other animals', 'exotic', 'rabbit', 'rabbits' ) ),
 	);
 }
@@ -243,58 +243,82 @@ function kits_content_type_ensure() {
 }
 
 /**
- * Fill both taxonomies from what the items hold. Adds only; skips an item that already has a term; stops after $seconds
- * and says so, so a second click carries on.
+ * Fill the taxonomies from what the items hold. Adds only; skips an item that already has a term. It works through
+ * items in ID order and saves where it stopped, so after the time budget a second click carries on from there
+ * instead of starting again; when it reaches the end the position is cleared.
  *
  * @param int $seconds Time budget.
  * @return array<string, int|bool> Counts and whether it finished.
  */
 function kits_content_taxonomies_fill( $seconds = 20 ) {
+	global $wpdb;
 	$start = microtime( true );
 	$ids   = kits_content_type_ensure();
+	if ( isset( $ids['Event'] ) ) {
+		$ids['event'] = $ids['Event']; // the tag "event" means the Event content type (it has no child terms)
+	}
 	$defs  = kits_content_type_defaults();
-	$kinds = array();
+	$kinds = array( 'event' );
 	foreach ( kits_content_type_tree() as $children ) {
 		$kinds = array_merge( $kinds, array_keys( $children ) );
 	}
 	$res  = array(
-		'content_type' => 0,
-		'source'       => 0,
-		'new_sources'  => 0,
-		'finished'     => true,
+		'content_type'  => 0,
+		'source'        => 0,
+		'new_sources'   => 0,
+		'animal'        => 0,
+		'animal_failed' => 0,
+		'finished'      => true,
 	);
 	$aids = array();
 	foreach ( kits_animal_terms() as $slug => $def ) {
 		$t = get_term_by( 'slug', $slug, KITS_ANIMAL );
 		if ( ! $t ) {
 			$t = wp_insert_term( $def[0], KITS_ANIMAL, array( 'slug' => $slug ) );
-			$aids[ $slug ] = is_wp_error( $t ) ? 0 : (int) $t['term_id'];
+			if ( is_wp_error( $t ) ) {
+				$existing      = (int) $t->get_error_data( 'term_exists' ); // a term with this name exists under another slug: use it
+				$aids[ $slug ] = $existing;
+				if ( ! $existing ) {
+					++$res['animal_failed'];
+				}
+			} else {
+				$aids[ $slug ] = (int) $t['term_id'];
+			}
 		} else {
 			$aids[ $slug ] = (int) $t->term_id;
 		}
 	}
-	$res['animal'] = 0;
-	$page          = 1;
-	do {
+	$cursor = (int) get_option( 'kits_content_taxonomies_cursor', 0 );
+	$where  = function ( $sql ) use ( &$cursor, $wpdb ) {
+		return $sql . $wpdb->prepare( " AND {$wpdb->posts}.ID > %d", $cursor );
+	};
+	add_filter( 'posts_where', $where );
+	while ( true ) {
 		$q = new WP_Query(
 			array(
 				'post_type'              => array_merge( array( 'aw_listing' ), KITS_CONTENT_TAX_TYPES ),
 				'post_status'            => 'any',
 				'posts_per_page'         => 100,
-				'paged'                  => $page,
 				'fields'                 => 'ids',
 				'orderby'                => 'ID',
 				'order'                  => 'ASC',
-				'no_found_rows'          => false,
+				'no_found_rows'          => true,
 				'update_post_term_cache' => false,
+				'suppress_filters'       => false,
 			)
 		);
+		if ( ! $q->posts ) {
+			break;
+		}
 		foreach ( $q->posts as $pid ) {
 			if ( microtime( true ) - $start > $seconds ) {
+				remove_filter( 'posts_where', $where );
+				update_option( 'kits_content_taxonomies_cursor', $cursor, false );
 				$res['finished'] = false;
 				return $res;
 			}
-			$type = get_post_type( $pid );
+			$cursor = (int) $pid;
+			$type   = get_post_type( $pid );
 			if ( 'aw_listing' === $type ) {
 				if ( ! has_term( '', KITS_ANIMAL, $pid ) ) {
 					$set = array();
@@ -348,22 +372,23 @@ function kits_content_taxonomies_fill( $seconds = 20 ) {
 				}
 			}
 		}
-		++$page;
-	} while ( $page <= $q->max_num_pages );
+	}
+	remove_filter( 'posts_where', $where );
+	delete_option( 'kits_content_taxonomies_cursor' );
 	return $res;
 }
 
-/** Counts for the screen: items still without a content type or a source name that has no term. */
+/** Counts for the screen: items Fill reads (published, draft, pending, scheduled, private) and the terms that exist now. */
 function kits_content_taxonomies_counts() {
 	$out = array();
-	foreach ( KITS_CONTENT_TAX_TYPES as $pt ) {
-		$c = wp_count_posts( $pt );
-		if ( $c ) {
-			$out[ $pt ] = (int) array_sum( array_map( 'intval', (array) $c ) );
+	foreach ( array_merge( array( 'aw_listing' ), KITS_CONTENT_TAX_TYPES ) as $pt ) {
+		$c = (array) wp_count_posts( $pt );
+		foreach ( array( 'publish', 'draft', 'pending', 'future', 'private' ) as $st ) {
+			$out[ $pt ] = ( $out[ $pt ] ?? 0 ) + (int) ( $c[ $st ] ?? 0 );
 		}
 	}
 	return array(
-		'Items (content post types)' => array_sum( $out ),
+		'Items Fill reads (listings and content)' => array_sum( $out ),
 		'Content types now'         => (int) wp_count_terms( array( 'taxonomy' => KITS_CONTENT_TYPE, 'hide_empty' => false ) ),
 		'Sources now'               => (int) wp_count_terms( array( 'taxonomy' => KITS_SOURCE, 'hide_empty' => false ) ),
 		'Animals now'               => (int) wp_count_terms( array( 'taxonomy' => KITS_ANIMAL, 'hide_empty' => false ) ),
@@ -406,8 +431,8 @@ function kits_content_taxonomies_body(): void {
 					(int) ( $last['source'] ?? 0 ),
 					(int) ( $last['new_sources'] ?? 0 ),
 					(int) ( $last['animal'] ?? 0 ),
-					! empty( $last['finished'] ) ? 'Finished.' : 'Time ran out: click again to carry on.'
-				)
+					! empty( $last['finished'] ) ? 'Finished.' : 'Time ran out: click again to carry on from where it stopped.'
+				) . ( ! empty( $last['animal_failed'] ) ? sprintf( ' %d animal terms could not be created.', (int) $last['animal_failed'] ) : '' )
 			)
 		);
 	}
