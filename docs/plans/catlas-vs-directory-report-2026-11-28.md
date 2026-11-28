@@ -308,3 +308,12 @@ Owner: "import it. If we have them in our DB we will enrich them." Done as **dra
 - **Enrichment:** the SourceWeb queue only takes published, unchecked listings, so these drafts are not queued yet. Queuing named IDs, drafts included, is a small code change (own branch, owner's two-route rule); not started. Until then they stay as a lead list.
 - **Undo:** they are all drafts in a known ID range; trash by ID if the owner says delete.
 - **Merging veterinary types:** see section 14. The drafts sit under `veterinary-clinic` and would be re-tagged if the types are merged.
+
+### 15.1 Correction and full import, 28 Nov 2026 (owner: "import all, everything, minus rating and recommendation")
+The first pass (above) imported names only, which was not what the owner asked. Redone in full:
+- **Records:** all 1,614 clinics (from /search/ and /emergency/, the same set) and all 55 shelters, rescues and NGOs (/rescue-orgs/) are now draft listings: **1,669 drafts**, none published; 7,565 published listings unchanged. The 113 clinics that name-matched an existing listing and the 32 orgs skipped earlier were created too (possible duplicates of listings we hold; to merge during enrichment).
+- **Written to each draft, through the plugin's own results route** (`aw/v1/enrich/results`, source "trustedvets.in" with the record URL and date): address (1,559), latitude and longitude (1,557), phone numbers (1,348), opening hours (1,479 weekly schedules), animals treated (1,063), services (324 mapped to our service slugs; 746 not mappable and dropped by the plugin), website (the clinic's or org's own, 530 at creation and 73 more), and the picture (1,448 images copied to the media library as the listing gallery).
+- **Not imported, by the owner's word:** ratings, review counts and review excerpts. Also not copied: their written descriptions (their own wording) and "last verified" dates.
+- **Review queue:** 2 hours rows and 1 coordinate pair were queued for review by the plugin instead of applied; 10 phones, 7 hours and 9 coordinates were skipped as already held.
+- **Status:** every draft carries a note that it is an unverified lead. Clinic drafts are tagged `veterinary-clinic`. Source rows are recorded in the enrichment log.
+- **Next (owner's word needed):** verify against each organisation's own site, claim or another source before any publish; queue the drafts for enrichment (the queue takes published listings only, so that needs a small code change); merge the 113 possible duplicates; decide the veterinary type merge (section 14).
