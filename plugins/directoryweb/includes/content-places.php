@@ -15,7 +15,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const KITS_PLACE = 'kits_place';
+if ( ! defined( 'KITS_PLACE' ) ) {
+	define( 'KITS_PLACE', 'kits_place' );
+}
 
 add_action(
 	'init',
@@ -63,6 +65,7 @@ function directoryweb_content_places_fill( $seconds = 20 ) {
 	$res   = array(
 		'states'    => 0,
 		'districts' => 0,
+		'failed'    => 0,
 		'finished'  => true,
 	);
 	foreach ( aw_place_states() as $s ) {
@@ -70,10 +73,15 @@ function directoryweb_content_places_fill( $seconds = 20 ) {
 		if ( ! $t ) {
 			$t = wp_insert_term( $s->name, KITS_PLACE, array( 'slug' => $s->slug ) );
 			if ( is_wp_error( $t ) ) {
-				continue;
+				$pid = (int) $t->get_error_data( 'term_exists' ); // a term with this name exists under another slug: use it
+				if ( ! $pid ) {
+					++$res['failed'];
+					continue;
+				}
+			} else {
+				++$res['states'];
+				$pid = (int) $t['term_id'];
 			}
-			++$res['states'];
-			$pid = (int) $t['term_id'];
 		} else {
 			$pid = (int) $t->term_id;
 		}
@@ -93,7 +101,9 @@ function directoryweb_content_places_fill( $seconds = 20 ) {
 					'parent' => $pid,
 				)
 			);
-			if ( ! is_wp_error( $r ) ) {
+			if ( is_wp_error( $r ) ) {
+				++$res['failed'];
+			} else {
 				++$res['districts'];
 			}
 		}
@@ -136,7 +146,7 @@ function directoryweb_content_places_body(): void {
 					(int) ( $last['states'] ?? 0 ),
 					(int) ( $last['districts'] ?? 0 ),
 					! empty( $last['finished'] ) ? 'Finished.' : 'Time ran out: click again to carry on.'
-				)
+				) . ( ! empty( $last['failed'] ) ? sprintf( ' %d places could not be created.', (int) $last['failed'] ) : '' )
 			)
 		);
 	}
