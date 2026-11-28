@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Kits Core
  * Description: Shared layer for Kits by Wugweb sites: form engine with spam guard (ALTCHA), share bar, consent-mode analytics, attribution and Kits admin.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Requires at least: 7.1
  * Requires PHP: 8.0
  * Author: Wugweb
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( defined( 'KITS_CORE_LOADED' ) ) {
 	return;
 }
-define( 'KITS_CORE_LOADED', '1.0.0' );
+define( 'KITS_CORE_LOADED', '1.1.0' );
 define( 'KITS_CORE_DIR', __DIR__ . '/' );
 
 // When a site plugin loads Kits Core, WordPress does not know Kits Core's folder. If that folder is a symlink in
@@ -70,6 +70,7 @@ require_once KITS_CORE_DIR . 'includes/frontend-scripts.php'; // share, forms (A
 require_once KITS_CORE_DIR . 'includes/image-context.php';
 require_once KITS_CORE_DIR . 'includes/taxonomy-rename.php'; // aw_campaign_link / aw_media_group → kits_ names (moved from Animal Writes Core, 19 Nov 2026): KITS_CAMPAIGN_LINK, KITS_MEDIA_GROUP, kits_taxonomy_current(), Tools → Taxonomy rename
 require_once KITS_CORE_DIR . 'includes/media-groups.php'; // Media group label for every attachment: core taxonomy, column, REST (moved from Animal Writes Core, 18 Nov 2026)
+require_once KITS_CORE_DIR . 'includes/content-taxonomies.php'; // Content type and Source taxonomies for News, Legal, Opportunities, Press, posts; Tools → Content taxonomies fills them (28 Nov 2026)
 require_once KITS_CORE_DIR . 'includes/category-images.php'; // category and tag photos (term meta aw_category_image) and the category banner
 require_once KITS_CORE_DIR . 'includes/thumbs.php'; // card pictures never repeat: option aw_thumb_map, GET /aw/v1/thumb-dupes (the deploy gate)
 require_once KITS_CORE_DIR . 'includes/card-images.php'; // card images: the item's own picture, the category photo, the placard fallback

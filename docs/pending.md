@@ -23,6 +23,8 @@ Pending tasks are strictly partitioned by domain:
 
 ## Open
 
+- **Content type + Source + Animal taxonomies (owner, 28 Nov):** `kits_content_type` (News, Press, Legal > act/rule/order/circular/notification/judgment/advisory/official release, Guidance, Opportunity, Event) and `kits_source` (one term per publisher, site as term meta) with `kits_animal` (one animal list for listings and content, filled from the Animals helped text) built in kits-core on branch `taxonomies-content-type-source` (PR open, nothing live). After merge and ship: Tools → Content taxonomies → Fill now (adds only; 426 distinct source names today, near-duplicates such as "Animal Welfare Board of India" / "– Circulars" to be merged by the owner). Old kind tags and `aw_source_name` stay until checked.
+
 ### Campaigns & Theme (26 Nov 2026)
 - **Rabies awareness campaign (`tools/content/rabies-campaign-page.php`, 26 Nov 2026):**
   - Run `wp eval-file tools/content/rabies-campaign-page.php` on WordPress to create the draft `rabies-awareness-india` campaign, map existing rabies `post` / `aw_news` / `aw_legal` / `aw_press` items into `campaign-rabies-india`, and register `campaign-rabies-india` in `aw_sources['topic_tags']`.
