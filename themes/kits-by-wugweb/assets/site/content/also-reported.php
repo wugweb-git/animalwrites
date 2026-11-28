@@ -19,6 +19,7 @@ const AW_SAME_STORY_TYPES = array( 'aw_news', 'aw_legal' );
  * @param int $id Post ID.
  * @return string
  */
+if ( ! function_exists( 'aw_also_logos_html' ) ) {
 function aw_also_logos_html( $id ) {
 	$out  = '';
 	$seen = array();
@@ -39,6 +40,8 @@ function aw_also_logos_html( $id ) {
 	}
 	return $out ? '<ul class="aw-src-also" aria-label="Also reported by">' . $out . '</ul>' : '';
 }
+}
+
 
 // The item page's source row ([aw_source_row link="1"]): the logos go inside the row, after the main publisher.
 add_filter(

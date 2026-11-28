@@ -46,29 +46,42 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** Whether a campaign is the Lab rules one (lab-animals-rules-2026), whose page is kept as it was on the morning of 2 Nov 2026 (owner). */
+if ( ! function_exists( 'aw_camp_is_lab_page' ) ) {
 function aw_camp_is_lab_page( $id ) {
 	return $id && 'lab-animals-rules-2026' === get_post_field( 'post_name', $id );
 }
+}
+
 
 /** The campaign whose page is being shown (or the one given), or 0. */
+if ( ! function_exists( 'aw_camp_id' ) ) {
 function aw_camp_id( $id = 0 ) {
 	$id = $id ? (int) $id : (int) get_the_ID();
 	return $id && 'aw_campaign' === get_post_type( $id ) ? $id : 0;
 }
+}
+
 
 /** Unix time when the campaign closes (00:00 IST the day after its last day), or 0 when it has no date. */
+if ( ! function_exists( 'aw_camp_close_ts' ) ) {
 function aw_camp_close_ts( $id ) {
 	$day = (string) get_post_meta( $id, 'aw_campaign_close', true );
 	return preg_match( '/^\d{4}-\d{2}-\d{2}$/', $day ) ? strtotime( $day . ' 00:00:00 Asia/Kolkata' ) + DAY_IN_SECONDS : 0;
 }
+}
+
 
 /** Unix time when the campaign opens (00:00 IST on its first day), or 0 when it has no open date. */
+if ( ! function_exists( 'aw_camp_open_ts' ) ) {
 function aw_camp_open_ts( $id ) {
 	$day = (string) get_post_meta( $id, 'aw_campaign_open', true );
 	return preg_match( '/^\d{4}-\d{2}-\d{2}$/', $day ) ? strtotime( $day . ' 00:00:00 Asia/Kolkata' ) : 0;
 }
+}
+
 
 /** Lifecycle state: pre before the open date, then active until the owner sets the override to post. Not filtered. */
+if ( ! function_exists( 'aw_camp_state' ) ) {
 function aw_camp_state( $id ) {
 	$over = (string) get_post_meta( $id, 'aw_campaign_state_override', true );
 	if ( in_array( $over, array( 'pre', 'active', 'post' ), true ) && '' !== trim( (string) get_post_meta( $id, 'aw_campaign_override_note', true ) ) ) {
@@ -77,21 +90,30 @@ function aw_camp_state( $id ) {
 	$open = aw_camp_open_ts( $id );
 	return $open && time() < $open ? 'pre' : 'active'; // the close date never closes it (owner, 2 Nov 2026)
 }
+}
+
 
 /** Whether the campaign is open (Active; no dates counts as open). Filterable for checking the closed state. */
+if ( ! function_exists( 'aw_camp_is_open' ) ) {
 function aw_camp_is_open( $id ) {
 	return (bool) apply_filters( 'aw_camp_is_open', 'active' === aw_camp_state( $id ), $id );
 }
+}
+
 
 /** The state the page shows: active, pre or post (the preview filter included). */
+if ( ! function_exists( 'aw_camp_shown_state' ) ) {
 function aw_camp_shown_state( $id ) {
 	if ( aw_camp_is_open( $id ) ) {
 		return 'active';
 	}
 	return 'pre' === aw_camp_state( $id ) ? 'pre' : 'post';
 }
+}
+
 
 /** Action window: upcoming, open, last-day (the close date itself, IST) or closed. */
+if ( ! function_exists( 'aw_camp_window' ) ) {
 function aw_camp_window( $id ) {
 	$state = aw_camp_shown_state( $id );
 	if ( 'active' !== $state ) {
@@ -100,8 +122,11 @@ function aw_camp_window( $id ) {
 	$day = (string) get_post_meta( $id, 'aw_campaign_close', true );
 	return $day && wp_date( 'Y-m-d', null, new DateTimeZone( 'Asia/Kolkata' ) ) === $day ? 'last-day' : 'open';
 }
+}
+
 
 /** Outcome (Post): [key, label, as-of Y-m-d]. Pending until the owner classifies it; as of the closing day by default. */
+if ( ! function_exists( 'aw_camp_outcome' ) ) {
 function aw_camp_outcome( $id ) {
 	$labels = array( 'pending' => 'Pending', 'achieved' => 'Achieved', 'partial' => 'Partially achieved', 'not' => 'Not achieved', 'inconclusive' => 'Inconclusive' );
 	$key    = (string) get_post_meta( $id, 'aw_campaign_outcome', true );
@@ -112,12 +137,17 @@ function aw_camp_outcome( $id ) {
 	}
 	return array( $key, $labels[ $key ], $asof );
 }
+}
+
 
 /** Days to go, counted as [aw_countdown] counts them (to the start of the last day), so both say the same number. */
+if ( ! function_exists( 'aw_camp_days_left' ) ) {
 function aw_camp_days_left( $id ) {
 	$ts = aw_camp_close_ts( $id );
 	return $ts ? max( 0, (int) ceil( ( $ts - DAY_IN_SECONDS - time() ) / DAY_IN_SECONDS ) ) : 0;
 }
+}
+
 
 /*
  * Preview the other state (admins and editors only): ?aw_camp_preview=closed or =open on a campaign page or the home
@@ -137,6 +167,7 @@ add_filter(
  * only until its close date (LiteSpeed TTL). The
  * TTL is also capped at the next midnight in India, so the countdown's day count never stays a day behind in the cache.
  */
+if ( ! function_exists( 'aw_camp_cache_until' ) ) {
 function aw_camp_cache_until( $id ) {
 	$ts = aw_camp_open_ts( $id ) > time() ? aw_camp_open_ts( $id ) : aw_camp_close_ts( $id );
 	if ( $ts && time() < $ts ) {
@@ -144,6 +175,8 @@ function aw_camp_cache_until( $id ) {
 		do_action( 'litespeed_control_set_ttl', max( 60, min( $ts, $midnight ) - time() ) );
 	}
 }
+}
+
 // No closing job: a campaign closes only when the owner sets it to Post (owner, 2 Nov 2026). Jobs scheduled before
 // that are removed once, so none fires at a close date.
 add_action(
@@ -213,6 +246,7 @@ add_filter(
 /* ---------- Rule chips ---------- */
 
 /** Collects chip dialogs (with $html) or returns them all (without). */
+if ( ! function_exists( 'aw_camp_dialogs' ) ) {
 function aw_camp_dialogs( $html = null ) {
 	static $all = array();
 	if ( null !== $html ) {
@@ -220,6 +254,8 @@ function aw_camp_dialogs( $html = null ) {
 	}
 	return $all;
 }
+}
+
 add_action( 'wp_footer', fn() => print( implode( '', aw_camp_dialogs() ) ) ); // phpcs:ignore -- built from escaped parts above
 
 /**
@@ -230,6 +266,7 @@ add_action( 'wp_footer', fn() => print( implode( '', aw_camp_dialogs() ) ) ); //
  * @param string $anchor Anchor id, e.g. rule-11-3.
  * @return string
  */
+if ( ! function_exists( 'aw_camp_clause' ) ) {
 function aw_camp_clause( $doc, $anchor ) {
 	$key  = 'aw_clause_' . $doc . '_' . md5( $anchor . get_post_modified_time( 'U', true, $doc ) );
 	$hit  = wp_cache_get( $key, 'aw' );
@@ -259,6 +296,8 @@ function aw_camp_clause( $doc, $anchor ) {
 	wp_cache_set( $key, $out, 'aw', HOUR_IN_SECONDS );
 	return $out;
 }
+}
+
 
 add_shortcode(
 	'aw_rule_chip',
@@ -733,6 +772,7 @@ add_action(
  * @param int $weight Font weight, e.g. 800.
  * @return string
  */
+if ( ! function_exists( 'aw_camp_inter_file' ) ) {
 function aw_camp_inter_file( $weight ) {
 	if ( ! class_exists( 'WP_Font_Face_Resolver' ) ) {
 		return '';
@@ -764,6 +804,8 @@ function aw_camp_inter_file( $weight ) {
 	}
 	return $theme ? $theme : $lib;
 }
+}
+
 
 /* ---------- WP Admin: the campaign boxes and list columns ---------- */
 /*
@@ -819,6 +861,7 @@ add_action(
  * screen: a group switched off in SCF would otherwise save its fields as empty or default. Without SCF the five plain
  * meta boxes above are always on.
  */
+if ( ! function_exists( 'aw_camp_boxes_all_on' ) ) {
 function aw_camp_boxes_all_on() {
 	if ( ! function_exists( 'acf_get_field_group' ) ) {
 		return true;
@@ -831,8 +874,11 @@ function aw_camp_boxes_all_on() {
 	}
 	return true;
 }
+}
+
 
 /** Dates and state: now, opens on, closes on, the override and its reason. Holds the nonce of the save below. */
+if ( ! function_exists( 'aw_camp_dates_box' ) ) {
 function aw_camp_dates_box( $post ) {
 	if ( aw_camp_boxes_all_on() ) { // without the nonce nothing is saved, so no field is emptied
 		wp_nonce_field( 'aw_camp_details', 'aw_camp_details_nonce' );
@@ -850,22 +896,31 @@ function aw_camp_dates_box( $post ) {
 	}
 	echo '</select><br><label for="aw-camp-override-note">Reason (required for an override)</label><input type="text" id="aw-camp-override-note" name="aw_campaign_override_note" value="' . esc_attr( $m( 'aw_campaign_override_note' ) ) . '" class="widefat"></p>';
 }
+}
+
 
 /** Document: the campaign document (Library item ID) and its edit link. */
+if ( ! function_exists( 'aw_camp_document_box' ) ) {
 function aw_camp_document_box( $post ) {
 	$doc = (string) get_post_meta( $post->ID, 'aw_campaign_doc', true );
 	echo '<p><label for="aw-camp-doc"><strong>Campaign document</strong> (Library item ID)</label><br><input type="number" id="aw-camp-doc" name="aw_campaign_doc" value="' . esc_attr( $doc ) . '" class="small-text">' . ( $doc ? ' <a href="' . esc_url( get_edit_post_link( (int) $doc ) ) . '">' . esc_html( get_the_title( (int) $doc ) ) . '</a>' : '' ) . '</p>';
 }
+}
+
 
 /** Organisations: partners and supporters. */
+if ( ! function_exists( 'aw_camp_orgs_box' ) ) {
 function aw_camp_orgs_box( $post ) {
 	$parts = (string) get_post_meta( $post->ID, 'aw_campaign_partners', true );
 	$sups  = (string) get_post_meta( $post->ID, 'aw_campaign_supporters', true );
 	echo '<p><label for="aw-camp-partners"><strong>Partners</strong> (Directory listing IDs, comma-separated)</label><br><input type="text" id="aw-camp-partners" name="aw_campaign_partners" value="' . esc_attr( $parts ) . '" class="widefat"></p>';
 	echo '<p><label for="aw-camp-supporters"><strong>Supporters</strong> (Directory listing IDs, comma-separated; "Supported by" on the page)</label><br><input type="text" id="aw-camp-supporters" name="aw_campaign_supporters" value="' . esc_attr( $sups ) . '" class="widefat"></p>';
 }
+}
+
 
 /** Outcome: the outcome and its date, then the real-world impact (campaign-record.php). */
+if ( ! function_exists( 'aw_camp_outcome_box' ) ) {
 function aw_camp_outcome_box( $post ) {
 	$m = fn( $k ) => (string) get_post_meta( $post->ID, $k, true );
 	echo '<p><label for="aw-camp-outcome"><strong>Outcome</strong> (after closing)</label><br><select id="aw-camp-outcome" name="aw_campaign_outcome">';
@@ -875,8 +930,11 @@ function aw_camp_outcome_box( $post ) {
 	echo '</select> <label class="screen-reader-text" for="aw-camp-asof">As of</label><input type="date" id="aw-camp-asof" name="aw_campaign_outcome_asof" value="' . esc_attr( $m( 'aw_campaign_outcome_asof' ) ) . '"><br><span class="description">As of: the day the outcome was last reviewed. Don\'t infer success from activity.</span></p>';
 	aw_camp_record_box( $post );
 }
+}
+
 
 /** Letters and share: when the count shows, the share line and images, letters sent (read-only) and how the tools work. */
+if ( ! function_exists( 'aw_camp_share_box' ) ) {
 function aw_camp_share_box( $post ) {
 	$m    = fn( $k ) => (string) get_post_meta( $post->ID, $k, true );
 	$sent = (int) get_post_meta( $post->ID, 'aw_campaign_sent', true );
@@ -896,6 +954,8 @@ function aw_camp_share_box( $post ) {
 		. '<li>Preview the other state (logged in): add <code>?aw_camp_preview=closed</code> or <code>=open</code> to the page URL.</li>'
 		. '</ul></details>';
 }
+}
+
 add_action(
 	'save_post_aw_campaign',
 	function ( $id ) {
@@ -949,6 +1009,7 @@ add_action(
 /* ---------- animal-writes/current-campaign: the sidebar's campaign card (owner, 20 Oct 2026) ---------- */
 
 /** The open campaign closing soonest (0 when none is open). */
+if ( ! function_exists( 'aw_current_campaign_id' ) ) {
 function aw_current_campaign_id() {
 	$best = 0;
 	$at   = PHP_INT_MAX;
@@ -964,12 +1025,15 @@ function aw_current_campaign_id() {
 	}
 	return $best;
 }
+}
+
 
 /**
  * A card for the current campaign: its picture, title, one or two lines, days left and Take part. Nothing when none is open.
  * After the close date (the campaign still open, waiting for a decision) it says "Decision awaited" and links to what
  * happens next and to the newsletter sign-up on the page (owner, 13 Nov 2026).
  */
+if ( ! function_exists( 'aw_block_current_campaign' ) ) {
 function aw_block_current_campaign( $a = array(), $id = 0 ) {
 	// sm, the campaign's small card (owner, 13 Nov 2026: every campaign in four sizes, lg, md, sm and share). The block's
 	// "campaign" attribute (a campaign's slug, e.g. diwali) shows that campaign; without it, the open campaign closing soonest.
@@ -1014,11 +1078,14 @@ function aw_block_current_campaign( $a = array(), $id = 0 ) {
 		. ( has_excerpt( $c ) ? '<p class="aw-side-camp-line">' . esc_html( wp_strip_all_tags( get_the_excerpt( $c ) ) ) . '</p>' : '' )
 		. $btns . '</div></section>';
 }
+}
+
 
 /**
  * The default banner's small card (sm), shown in the sidebar when no campaign is open (owner, 13 Nov 2026: the default
  * banner in lg, md, sm and share). The words and picture are the Animal Writes card's (pattern aw-default-card).
  */
+if ( ! function_exists( 'aw_side_default_card' ) ) {
 function aw_side_default_card() {
 	aw_use_component_style( 'aw-single' );
 	wp_enqueue_style( 'aw-camp-tokens', kits_site_uri( 'campaign/css/aw-camp-tokens.css' ), array(), (string) filemtime( kits_site_path( 'campaign/css/aw-camp-tokens.css' ) ) );
@@ -1030,6 +1097,8 @@ function aw_side_default_card() {
 		. '<p class="aw-side-camp-line">' . esc_html__( 'Helplines, vets and rescue groups near you, and the law in plain words.', 'kits-by-wugweb' ) . '</p>'
 		. '<a class="kit-btn aw-side-camp-btn" href="' . esc_url( $url ) . '">' . esc_html__( 'Find help', 'kits-by-wugweb' ) . '</a></div></section>';
 }
+}
+
 
 /*
  * The lab rules page's Media & PR list ("On social media") shows people's own social media posts only (owner, 21 Oct 2026):
@@ -1142,6 +1211,7 @@ add_filter(
  * Media & PR articles that are the same story as a News item of the campaign (same link or same title): left out of
  * "In the news" so a story is listed once, as News.
  */
+if ( ! function_exists( 'aw_camp_press_dupes' ) ) {
 function aw_camp_press_dupes( $tax_query ) {
 	$base  = array( 'post_status' => 'publish', 'numberposts' => 300, 'fields' => 'ids', 'tax_query' => $tax_query, 'suppress_filters' => true ); // phpcs:ignore WordPress.DB.SlowDBQuery, WordPressVIPMinimum.Performance.WPQueryParams.SuppressFilters_suppress_filters
 	$norm  = fn( $t ) => trim( preg_replace( '/[^a-z0-9]+/', ' ', strtolower( html_entity_decode( (string) $t, ENT_QUOTES ) ) ) );
@@ -1160,6 +1230,8 @@ function aw_camp_press_dupes( $tax_query ) {
 	}
 	return $out ? $out : array();
 }
+}
+
 
 /** A press card's title and image link to the coverage, in a new tab (the item has no page of its own). */
 foreach ( array( 'core/post-title', 'core/post-featured-image' ) as $aw_blk ) {
@@ -1203,10 +1275,13 @@ add_filter(
  * @param mixed $raw Stored or posted value.
  * @return string
  */
+if ( ! function_exists( 'aw_camp_x_hashtags' ) ) {
 function aw_camp_x_hashtags( $raw ) {
 	$tags = array_filter( array_map( fn( $t ) => preg_replace( '/[^A-Za-z0-9_]/', '', (string) $t ), explode( ',', (string) $raw ) ), 'strlen' );
 	return implode( ',', array_values( array_unique( $tags ) ) );
 }
+}
+
 
 // One share payload per page (owner, 13 Nov 2026; kits_share_payload): every share carries #AnimalWrites first (brand
 // hashtag first, 4 Nov); a campaign adds its own share line, its hashtags (CamelCase, as stored) and hands out its short
@@ -1243,6 +1318,7 @@ add_filter(
  * @param string $attrs The li's attributes as HTML.
  * @return array Milestone fields: class, key, state, current, end, attrs.
  */
+if ( ! function_exists( 'aw_timeline_li_fields' ) ) {
 function aw_timeline_li_fields( $attrs ) {
 	$attrs = (string) $attrs;
 	$class = preg_match( '#\bclass="([^"]*)"#', $attrs, $c ) ? $c[1] : '';
@@ -1257,6 +1333,8 @@ function aw_timeline_li_fields( $attrs ) {
 	$m['attrs'] = trim( (string) preg_replace( '#\s*\b(?:class|data-state|data-end|aria-current)="[^"]*"#', '', $attrs ) );
 	return $m;
 }
+}
+
 
 /**
  * The "What's happening" timelines (ol.aw-camp-dates, any page: the Supreme Court page, Community dogs) as the one
@@ -1268,6 +1346,7 @@ function aw_timeline_li_fields( $attrs ) {
  * @param string $html The rendered content.
  * @return string
  */
+if ( ! function_exists( 'aw_camp_dates_timeline' ) ) {
 function aw_camp_dates_timeline( $html ) {
 	if ( ! function_exists( 'kits_timeline' ) || false === strpos( (string) $html, 'aw-camp-dates' ) ) {
 		return (string) $html;
@@ -1312,6 +1391,8 @@ function aw_camp_dates_timeline( $html ) {
 		$html
 	);
 }
+}
+
 add_filter( 'the_content', 'aw_camp_dates_timeline', 99 );
 
 /**
@@ -1325,6 +1406,7 @@ add_filter( 'the_content', 'aw_camp_dates_timeline', 99 );
  * @param string $variant Kept for older callers (one size everywhere).
  * @return string
  */
+if ( ! function_exists( 'aw_steps_dateline' ) ) {
 function aw_steps_dateline( $html, $list, $variant = '' ) {
 	unset( $variant );
 	if ( ! function_exists( 'kits_timeline' ) || false === strpos( (string) $html, $list ) ) {
@@ -1355,6 +1437,8 @@ function aw_steps_dateline( $html, $list, $variant = '' ) {
 		(string) $html
 	);
 }
+}
+
 // The Lab page's "where things stand" (in its content).
 add_filter( 'the_content', fn( $html ) => is_singular( 'aw_campaign' ) ? aw_steps_dateline( $html, 'aw-camp-wait-steps' ) : $html, 99 );
 
@@ -1383,6 +1467,7 @@ add_filter(
  *
  * @return array<int,array{0:string,1:string,2:string}> [label, url, icon]
  */
+if ( ! function_exists( 'aw_follow_accounts' ) ) {
 function aw_follow_accounts() {
 	$rows = array(
 		array( 'Instagram', 'https://www.instagram.com/animal_writes_/', 'instagram' ),
@@ -1399,6 +1484,8 @@ function aw_follow_accounts() {
 	}
 	return (array) apply_filters( 'aw_follow_accounts', $rows );
 }
+}
+
 
 /**
  * The page's share kit (owner, 13 Nov 2026: one simple section): one button, "Share this page" (the phone's share
@@ -1409,6 +1496,7 @@ function aw_follow_accounts() {
  *
  * @return string
  */
+if ( ! function_exists( 'aw_page_share_kit' ) ) {
 function aw_page_share_kit() {
 	if ( ! function_exists( 'kits_share_html' ) ) {
 		return '';
@@ -1428,6 +1516,8 @@ function aw_page_share_kit() {
 		)
 	);
 }
+}
+
 
 /**
  * The Share section, one version on every campaign and Home (owner, 13 Nov 2026: "one version one size one content"):
@@ -1440,6 +1530,7 @@ function aw_page_share_kit() {
  * @param string $line    The line under it ('' for none).
  * @return string
  */
+if ( ! function_exists( 'aw_share_section' ) ) {
 function aw_share_section( $heading, $line ) {
 	$home = is_front_page();
 	$slug = $home ? 'home' : sanitize_html_class( (string) get_post_field( 'post_name', get_queried_object_id() ) );
@@ -1450,16 +1541,21 @@ function aw_share_section( $heading, $line ) {
 	}
 	return $out . '<div class="aw-camp-share-kit aw-share-block" data-aw-share>' . aw_page_share_kit() . '</div></section>';
 }
+}
+
 /**
  * The block animal-writes/share (registered in aw_hub_blocks, hub-blocks.php): nothing without a heading.
  *
  * @param array $a Attributes: heading, line.
  * @return string
  */
+if ( ! function_exists( 'aw_block_share' ) ) {
 function aw_block_share( $a ) {
 	$heading = trim( (string) ( $a['heading'] ?? '' ) );
 	return '' === $heading ? '' : aw_share_section( $heading, trim( (string) ( $a['line'] ?? '' ) ) );
 }
+}
+
 
 /**
  * Older Share sections written into the page (before the animal-writes/share block): their empty holder (div.aw-camp-share-kit
@@ -1468,6 +1564,7 @@ function aw_block_share( $a ) {
  * @param string $html Rendered HTML that may hold the empty holder.
  * @return string
  */
+if ( ! function_exists( 'aw_page_share_fill' ) ) {
 function aw_page_share_fill( $html ) {
 	if ( false === strpos( (string) $html, 'data-aw-share' ) ) {
 		return $html;
@@ -1479,6 +1576,8 @@ function aw_page_share_fill( $html ) {
 		1
 	);
 }
+}
+
 // Campaign pages whose Share section is still written into the content.
 add_filter( 'the_content', fn( $html ) => is_singular( 'aw_campaign' ) ? aw_page_share_fill( $html ) : $html, 99 );
 
@@ -1491,6 +1590,7 @@ add_filter( 'the_content', fn( $html ) => is_singular( 'aw_campaign' ) ? aw_page
  * @param string $html The rendered content.
  * @return string
  */
+if ( ! function_exists( 'aw_sc_rows_a11y' ) ) {
 function aw_sc_rows_a11y( $html ) {
 	if ( false === strpos( $html, 'aw-camp--sc-stray-dogs' ) || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
 		return $html;
@@ -1526,6 +1626,8 @@ function aw_sc_rows_a11y( $html ) {
 	}
 	return $p->get_updated_html();
 }
+}
+
 
 /**
  * The state tracker's cells marked for the card and table styles (campaign.css, "Where your state stands"); nothing is
@@ -1536,6 +1638,7 @@ function aw_sc_rows_a11y( $html ) {
  * @param string $html The rendered content.
  * @return string
  */
+if ( ! function_exists( 'aw_sc_tracker_marks' ) ) {
 function aw_sc_tracker_marks( $html ) {
 	// One class added to an opening tag, with or without a class attribute.
 	$add  = function ( $tag, $name ) {
@@ -1569,6 +1672,8 @@ function aw_sc_tracker_marks( $html ) {
 		$html
 	);
 }
+}
+
 
 add_filter(
 	'the_content',
@@ -1591,6 +1696,7 @@ add_filter(
  * @param bool   $single   Single value.
  * @return mixed
  */
+if ( ! function_exists( 'aw_camp_share_meta' ) ) {
 function aw_camp_share_meta( $value, $id, $key, $single ) {
 	static $keys = array( 'rank_math_facebook_image_id', 'rank_math_facebook_image', 'rank_math_twitter_use_facebook' );
 	if ( null !== $value || is_admin() || wp_is_serving_rest_request() || ! in_array( $key, $keys, true ) || 'aw_campaign' !== get_post_type( $id ) ) {
@@ -1611,4 +1717,6 @@ function aw_camp_share_meta( $value, $id, $key, $single ) {
 	)[ $key ];
 	return $single ? $out : array( $out );
 }
+}
+
 add_filter( 'get_post_metadata', 'aw_camp_share_meta', 10, 4 );

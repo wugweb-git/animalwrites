@@ -21,9 +21,12 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param string $class Optional extra classes, e.g. 'kit-ico--type' (aw_type_icon()).
  * @return string
  */
+if ( ! function_exists( 'aw_i' ) ) {
 function aw_i( $name, $class = '' ) {
 	return kits_icon( $name, $class ); // Remove with aw_date(): the last callers (faq-data.php, DirectoryWeb listing files) switch to kits_icon() once their open PRs merge.
 }
+}
+
 
 /**
  * The one date component (owner, 14 Oct 2026): the calendar icon directly before the date, nothing between them.
@@ -42,9 +45,12 @@ if ( ! defined( 'AW_DATE_FORMAT' ) ) {
 }
 // The pre_option_date_format filter that forces this format moved to the theme's site layer (assets/site/site.php, 19 Nov 2026).
 
+if ( ! function_exists( 'aw_date' ) ) {
 function aw_date( $when, $fmt = AW_DATE_FORMAT ) {
 	return kits_date( $when, $fmt, 'aw-date' ); // Remove with aw_i(): last callers as above. The aw-date class is used by the site's CSS (aw.css, aw-meta.css).
 }
+}
+
 
 /**
  * Date of the original publication when known, else the post date.
@@ -53,10 +59,13 @@ function aw_date( $when, $fmt = AW_DATE_FORMAT ) {
  * @param string $format Date format.
  * @return string
  */
+if ( ! function_exists( 'aw_src_date' ) ) {
 function aw_src_date( $id, $format = 'j M Y' ) {
 	$d = (string) get_post_meta( $id, 'aw_source_date', true );
 	return $d ? wp_date( $format, strtotime( $d . ' 12:00:00' ) ) : get_the_date( $format, $id );
 }
+}
+
 
 /**
  * First term name of a taxonomy.
@@ -65,10 +74,13 @@ function aw_src_date( $id, $format = 'j M Y' ) {
  * @param string $tax Taxonomy.
  * @return WP_Term|null
  */
+if ( ! function_exists( 'aw_first_term' ) ) {
 function aw_first_term( $id, $tax ) {
 	$t = get_the_terms( $id, $tax );
 	return ( $t && ! is_wp_error( $t ) ) ? $t[0] : null;
 }
+}
+
 
 /**
  * Plain-text excerpt.
@@ -77,9 +89,12 @@ function aw_first_term( $id, $tax ) {
  * @param int $words Word limit.
  * @return string
  */
+if ( ! function_exists( 'aw_text' ) ) {
 function aw_text( $id, $words = 28 ) {
 	return wp_trim_words( wp_strip_all_tags( get_the_excerpt( $id ) ), $words );
 }
+}
+
 
 /**
  * List filters: post type => list of [query parameter, source, label]. The source is a taxonomy, "place" (the state,
@@ -109,6 +124,7 @@ const AW_LIST_SORTS = array(
 );
 
 /** Active filters on this request: param => list of value slugs (tag=a,b or tag[]=a&tag[]=b; WordPress's own query vars tag and category_name). */
+if ( ! function_exists( 'aw_active_filters' ) ) {
 function aw_active_filters( $type ) {
 	$out = array();
 	foreach ( AW_LIST_FILTERS[ $type ] ?? array() as $f ) {
@@ -120,26 +136,38 @@ function aw_active_filters( $type ) {
 	}
 	return $out;
 }
+}
+
 
 /** The sort order on this request (a key of AW_LIST_SORTS), the list's default when none or unknown. */
+if ( ! function_exists( 'aw_active_sort' ) ) {
 function aw_active_sort( $type ) {
 	$sorts = AW_LIST_SORTS[ $type ] ?? array();
 	$s     = sanitize_key( wp_unslash( $_GET['sort'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification
 	return isset( $sorts[ $s ] ) ? $s : (string) array_key_first( $sorts );
 }
+}
+
 
 /** URL parameters for a set of filters (lists joined with commas). */
+if ( ! function_exists( 'aw_filter_args' ) ) {
 function aw_filter_args( $active ) {
 	return array_map( fn( $v ) => implode( ',', (array) $v ), $active );
 }
+}
+
 
 /** Publisher key of a news item: its site (no www.), as a URL value. Stored as aw_publisher when the source is saved. */
+if ( ! function_exists( 'aw_publisher_key' ) ) {
 function aw_publisher_key( $id ) {
 	$host = function_exists( 'aw_host' ) ? aw_host( (string) get_post_meta( $id, 'aw_source_url', true ) ) : '';
 	return sanitize_title( $host );
 }
+}
+
 
 /** Query clauses for active filters: [tax_query, meta_query, post__in or null]. */
+if ( ! function_exists( 'aw_filter_clauses' ) ) {
 function aw_filter_clauses( $type, $active ) {
 	$tq = array( 'relation' => 'AND' );
 	$mq = array();
@@ -179,6 +207,8 @@ function aw_filter_clauses( $type, $active ) {
 	}
 	return array( count( $tq ) > 1 ? $tq : array(), $mq, $in );
 }
+}
+
 
 /**
  * Values of one filter among some items, with how many items have each: slug => [name, count].
@@ -187,6 +217,7 @@ function aw_filter_clauses( $type, $active ) {
  * @param string $source Taxonomy, "place" or "publisher".
  * @return array
  */
+if ( ! function_exists( 'aw_filter_values' ) ) {
 function aw_filter_values( $ids, $source ) {
 	$seen = array();
 	$name = array();
@@ -246,6 +277,8 @@ function aw_filter_values( $ids, $source ) {
 	uasort( $out, fn( $a, $b ) => strcasecmp( $a[0], $b[0] ) );
 	return $out;
 }
+}
+
 
 /**
  * Published items of a type matching a set of filters (IDs), for the filter counts. Cached in a transient per type and
@@ -257,6 +290,7 @@ function aw_filter_values( $ids, $source ) {
  * @param array  $active Filters: param => value slugs.
  * @return int[]
  */
+if ( ! function_exists( 'aw_filter_ids' ) ) {
 function aw_filter_ids( $type, $active ) {
 	$cache = count( $active, COUNT_RECURSIVE ) - count( $active ) <= 1;
 	if ( $cache ) {
@@ -274,12 +308,15 @@ function aw_filter_ids( $type, $active ) {
 	}
 	return $ids;
 }
+}
+
 
 /**
  * Starts a new filter-ID generation for a post's type (old transients are never read again and expire). Once when the
  * first change of a request happens and once more at its end, so a list built while the item's terms were still being
  * set is not kept.
  */
+if ( ! function_exists( 'aw_filter_ids_flush' ) ) {
 function aw_filter_ids_flush( $post_id ) {
 	static $done = array();
 	$type = get_post_type( $post_id );
@@ -291,6 +328,8 @@ function aw_filter_ids_flush( $post_id ) {
 	$bump();
 	add_action( 'shutdown', $bump );
 }
+}
+
 foreach ( array( 'save_post', 'wp_after_insert_post', 'trashed_post', 'untrashed_post', 'delete_post', 'set_object_terms' ) as $aw_hook ) {
 	add_action( $aw_hook, 'aw_filter_ids_flush' ); // set_object_terms: the post ID is the first argument too
 }
@@ -312,6 +351,7 @@ foreach ( array( 'added_post_meta', 'updated_post_meta', 'deleted_post_meta' ) a
  * The filter bar for a list: one dropdown per filter (several choices; counts respect the other active filters; values
  * with no items hidden; a filter with one value hidden), Sort on the right, and the active filters as removable chips.
  */
+if ( ! function_exists( 'aw_list_filters' ) ) {
 function aw_list_filters( $type ) {
 	static $shown = array();
 	if ( isset( $shown[ $type ] ) ) {
@@ -362,14 +402,20 @@ function aw_list_filters( $type ) {
 	$bar = function_exists( 'kits_filter_bar' ) ? kits_filter_bar( $groups, array(), $all, '', $keep ) : '';
 	return $bar . ( $chips && '' !== $bar ? '<a class="kit-filter-clear" href="' . esc_url( $all ) . '">Clear all</a>' : '' );
 }
+}
+
 
 /** The sorts a list offers: key => label, none when it has one order or fewer than 2 items. */
+if ( ! function_exists( 'aw_list_sorts' ) ) {
 function aw_list_sorts( $type ) {
 	$sorts = AW_LIST_SORTS[ $type ] ?? array();
 	return count( $sorts ) < 2 || ( 'term' !== $type && (int) ( wp_count_posts( $type )->publish ?? 0 ) < 2 ) ? array() : $sorts;
 }
+}
+
 
 /** Sort as a group of the Filters sheet (radio choices; the default sends nothing). Shown on phones only (aw.css). */
+if ( ! function_exists( 'aw_sort_group' ) ) {
 function aw_sort_group( $type ) {
 	// the sort of a category or tag page keeps to its address (aw_head_below)
 	$sorts = aw_list_sorts( $type );
@@ -385,11 +431,14 @@ function aw_sort_group( $type ) {
 	}
 	return kits_dd_render( $html . '</ul></fieldset></div>' );
 }
+}
+
 
 /**
  * A list's sort as a segmented control for the toolbar: its section's orders (AW_LIST_SORTS), the filters kept.
  * Empty when the list has one order or fewer than 2 items (nothing to order).
  */
+if ( ! function_exists( 'aw_sort_segment' ) ) {
 function aw_sort_segment( $type, $base = '' ) {
 	$sorts = aw_list_sorts( $type );
 	if ( ! $sorts ) {
@@ -405,14 +454,19 @@ function aw_sort_segment( $type, $base = '' ) {
 	aw_use_component_style( 'aw-hubs' ); // aw-sort-seg in the toolbar
 	return '<nav class="kit-segment aw-sort-seg" aria-label="Sort">' . $html . '</nav>';
 }
+}
+
 
 /** Keep the publisher key current when a news item's source changes. */
+if ( ! function_exists( 'aw_publisher_sync' ) ) {
 function aw_publisher_sync( $mid, $id, $key ) {
 	if ( 'aw_source_url' === $key && 'aw_news' === get_post_type( $id ) ) {
 		$k = aw_publisher_key( $id );
 		'' === $k ? delete_post_meta( $id, 'aw_publisher' ) : update_post_meta( $id, 'aw_publisher', $k );
 	}
 }
+}
+
 add_action( 'updated_post_meta', 'aw_publisher_sync', 10, 3 );
 add_action( 'added_post_meta', 'aw_publisher_sync', 10, 3 );
 // The one-time fill of every news item's publisher key ran and was removed (audit item 16, flag confirmed on live 25 Oct 2026; see git history).

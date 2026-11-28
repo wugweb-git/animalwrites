@@ -87,33 +87,49 @@ add_action(
 /* ---------- Sections: which categories and tags each one uses (Sourcing) ---------- */
 
 /** Every section's lists: type => [ 'categories' => slugs, 'tags' => slugs ]. */
+if ( ! function_exists( 'aw_section_lists' ) ) {
 function aw_section_lists() {
 	$c = function_exists( 'aw_sources_config' ) ? aw_sources_config() : array();
 	return (array) ( $c['sections'] ?? array() );
 }
+}
+
 
 /** Tag slugs a section uses. */
+if ( ! function_exists( 'aw_section_tags' ) ) {
 function aw_section_tags( $type ) {
 	return array_values( (array) ( aw_section_lists()[ $type ]['tags'] ?? array() ) );
 }
+}
+
 
 /** Category slugs a section uses (every category when the list is empty). */
+if ( ! function_exists( 'aw_section_categories' ) ) {
 function aw_section_categories( $type ) {
 	$cats = array_values( (array) ( aw_section_lists()[ $type ]['categories'] ?? array() ) );
 	return $cats ? $cats : get_terms( array( 'taxonomy' => 'category', 'hide_empty' => false, 'fields' => 'slugs' ) );
 }
+}
+
 
 /** Service slugs (the fixed list; "wildlife-rescue" and "emergency-rescue" are also listing types, and count as types). */
+if ( ! function_exists( 'aw_service_slugs' ) ) {
 function aw_service_slugs() {
 	return array_values( array_diff( array_keys( AW_SERVICES ), array( 'wildlife-rescue', 'emergency-rescue' ) ) );
 }
+}
+
 
 /** Listing-type slugs: the Directory's tags that are not services. */
+if ( ! function_exists( 'aw_listing_type_slugs' ) ) {
 function aw_listing_type_slugs() {
 	return array_values( array_diff( aw_section_tags( 'aw_listing' ), aw_service_slugs() ) );
 }
+}
+
 
 /** The section a tag belongs to (the first that uses it), or ''. */
+if ( ! function_exists( 'aw_tag_section' ) ) {
 function aw_tag_section( $slug ) {
 	foreach ( aw_section_lists() as $type => $l ) {
 		if ( in_array( $slug, (array) ( $l['tags'] ?? array() ), true ) ) {
@@ -122,6 +138,8 @@ function aw_tag_section( $slug ) {
 	}
 	return '';
 }
+}
+
 
 /**
  * An item's tags from one list.
@@ -130,6 +148,7 @@ function aw_tag_section( $slug ) {
  * @param string[] $slugs Allowed slugs ('' = the item's section).
  * @return WP_Term[]
  */
+if ( ! function_exists( 'aw_item_tags' ) ) {
 function aw_item_tags( $id, $slugs = null ) {
 	$slugs = null === $slugs ? aw_section_tags( (string) get_post_type( $id ) ) : $slugs;
 	$terms = get_the_terms( $id, 'post_tag' );
@@ -138,34 +157,52 @@ function aw_item_tags( $id, $slugs = null ) {
 	}
 	return array_values( array_filter( $terms, fn( $t ) => in_array( $t->slug, $slugs, true ) ) );
 }
+}
+
 
 /** A Library item's type tags, from the fixed list (AW_LEGAL_KINDS). Other Library labels, such as a campaign tag, are not types. */
+if ( ! function_exists( 'aw_legal_kinds' ) ) {
 function aw_legal_kinds( $id ) {
 	return aw_item_tags( $id, array_keys( AW_LEGAL_KINDS ) );
 }
+}
+
 
 /** A listing's types (tags that are listing types). */
+if ( ! function_exists( 'aw_listing_types' ) ) {
 function aw_listing_types( $id ) {
 	return aw_item_tags( $id, aw_listing_type_slugs() );
 }
+}
+
 
 /** A listing's services (names). */
+if ( ! function_exists( 'aw_listing_service_names' ) ) {
 function aw_listing_service_names( $id ) {
 	return wp_list_pluck( aw_item_tags( $id, aw_service_slugs() ), 'name' );
 }
+}
+
 
 /** Replace an item's tags from one list, keeping its other tags. */
+if ( ! function_exists( 'aw_set_item_tags' ) ) {
 function aw_set_item_tags( $id, array $new, array $list ) {
 	$keep = array_diff( wp_get_object_terms( $id, 'post_tag', array( 'fields' => 'slugs' ) ), $list );
 	wp_set_object_terms( $id, array_values( array_unique( array_merge( $keep, array_intersect( $new, $list ) ) ) ), 'post_tag' );
 }
+}
+
 
 /** True when a tag has its own icon (not the default). */
+if ( ! function_exists( 'aw_tag_has_icon' ) ) {
 function aw_tag_has_icon( $slug ) {
 	return ( defined( 'AW_LEGAL_KINDS' ) && isset( AW_LEGAL_KINDS[ $slug ] ) ) || in_array( $slug, AW_TAG_ICONS, true );
 }
+}
+
 
 /** A tag's icon: its own, else the default (a tag added later never shows without one). */
+if ( ! function_exists( 'aw_tag_icon' ) ) {
 function aw_tag_icon( $slug ) {
 	if ( ! function_exists( 'aw_type_icon' ) ) {
 		return '';
@@ -175,6 +212,8 @@ function aw_tag_icon( $slug ) {
 	}
 	return aw_type_icon( in_array( $slug, AW_TAG_ICONS, true ) ? $slug : 'default' );
 }
+}
+
 
 /**
  * A service and the organisation type that does it (owner, 20 Oct 2026: "See all <type>" on the service's tag page).
@@ -190,6 +229,7 @@ const AW_SERVICE_TYPE = array( 'rescue' => 'rescue-group', 'treatment' => 'veter
  * @param WP_Term $q The tag.
  * @return string
  */
+if ( ! function_exists( 'aw_service_type_note' ) ) {
 function aw_service_type_note( $q ) {
 	if ( ! ( $q instanceof WP_Term ) || ! isset( AW_SERVICE_TYPE[ $q->slug ] ) ) {
 		return '';
@@ -200,6 +240,8 @@ function aw_service_type_note( $q ) {
 	}
 	return '<p class="kit-note"><a href="' . esc_url( kits_term_url( $type ) ) . '">' . aw_tag_icon( $type->slug ) . esc_html( 'See all ' . html_entity_decode( $type->name, ENT_QUOTES ) ) . '</a> (' . esc_html( number_format_i18n( (int) $type->count ) ) . ')</p>';
 }
+}
+
 
 // Settings: the Tags screen lists the tags still on the default icon.
 add_action(

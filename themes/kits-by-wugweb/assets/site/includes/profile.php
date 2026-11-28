@@ -28,9 +28,12 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param int $id Post ID.
  * @return bool
  */
+if ( ! function_exists( 'kits_is_profile' ) ) {
 function kits_is_profile( $id ) {
 	return 'post' === get_post_type( $id ) && has_term( 'profile', 'post_tag', $id );
 }
+}
+
 
 /**
  * A profile's person fields.
@@ -38,6 +41,7 @@ function kits_is_profile( $id ) {
  * @param int $id Post ID.
  * @return array{links:array<string,string>,prefix:string,name:string,role:string,place:string,org:int,campaign:int,credit:string,approval:string,approved_on:string}
  */
+if ( ! function_exists( 'kits_profile_fields' ) ) {
 function kits_profile_fields( $id ) {
 	return array(
 		'prefix'      => (string) get_post_meta( $id, 'kits_profile_prefix', true ),
@@ -61,6 +65,8 @@ function kits_profile_fields( $id ) {
 		),
 	);
 }
+}
+
 
 /**
  * A profile's evidence rows, from the repeater's stored meta (kits_profile_evidence = the row count, then
@@ -69,6 +75,7 @@ function kits_profile_fields( $id ) {
  * @param int $id Post ID.
  * @return array<int,array{i:int,highlight:string,claim:string,source:string,label:string,url:string,archive:string,date:string}>
  */
+if ( ! function_exists( 'kits_profile_evidence' ) ) {
 function kits_profile_evidence( $id ) {
 	$n    = min( 30, max( 0, (int) get_post_meta( $id, 'kits_profile_evidence', true ) ) );
 	$rows = array();
@@ -92,6 +99,8 @@ function kits_profile_evidence( $id ) {
 	}
 	return $rows;
 }
+}
+
 
 /**
  * The Directory page for "City, State" (e.g. /directory/uttar-pradesh/lucknow/), or '' when the place is not both.
@@ -99,6 +108,7 @@ function kits_profile_evidence( $id ) {
  * @param string $place City and state.
  * @return string
  */
+if ( ! function_exists( 'kits_profile_help_url' ) ) {
 function kits_profile_help_url( $place ) {
 	$parts = array_map( 'trim', explode( ',', $place ) );
 	if ( count( $parts ) < 2 || '' === $parts[0] || '' === $parts[1] ) {
@@ -119,19 +129,28 @@ function kits_profile_help_url( $place ) {
 	}
 	return $seen[ $place ] ? home_url( '/directory/' . sanitize_title( $parts[1] ) . '/' . sanitize_title( $parts[0] ) . '/' ) : '';
 }
+}
+
 
 /** First name, for headings that speak about the person ("Vishakha's organisation"). */
+if ( ! function_exists( 'kits_profile_first' ) ) {
 function kits_profile_first( $f ) {
 	$w = preg_split( '/\s+/', trim( $f['name'] ) );
 	return $w[0] ?? '';
 }
+}
+
 
 /** An external link that opens in a new tab, with the words for a screen reader. */
+if ( ! function_exists( 'kits_profile_ext_link' ) ) {
 function kits_profile_ext_link( $url, $text, $class = '' ) {
 	return '<a' . ( '' !== $class ? ' class="' . esc_attr( $class ) . '"' : '' ) . ' href="' . esc_url( $url ) . '" target="_blank" rel="noopener nofollow">' . esc_html( $text ) . ' <span aria-hidden="true">↗</span><span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'kits-by-wugweb' ) . '</span></a>';
 }
+}
+
 
 /** Two capital letters from a name, for the plain tile used until there is a permitted photo. */
+if ( ! function_exists( 'kits_profile_initials' ) ) {
 function kits_profile_initials( $name ) {
 	$out = '';
 	foreach ( array_slice( preg_split( '/\s+/', trim( $name ) ), 0, 2 ) as $word ) {
@@ -139,6 +158,8 @@ function kits_profile_initials( $name ) {
 	}
 	return $out;
 }
+}
+
 
 /**
  * Sources grouped by page: one group per link (or per outlet when there is no link), newest first, each with every claim
@@ -147,6 +168,7 @@ function kits_profile_initials( $name ) {
  * @param int $id Post ID.
  * @return array<int,array{id:string,source:string,url:string,archive:string,date:string,label:string,claims:string[]}>
  */
+if ( ! function_exists( 'kits_profile_sources' ) ) {
 function kits_profile_sources( $id ) {
 	$groups = array();
 	foreach ( kits_profile_evidence( $id ) as $r ) {
@@ -179,6 +201,8 @@ function kits_profile_sources( $id ) {
 	);
 	return $groups;
 }
+}
+
 
 /**
  * The organisation's public contact for the hero (owner, 28 Nov 2026: phone and email as icons on top instead of the four
@@ -189,6 +213,7 @@ function kits_profile_sources( $id ) {
  * @param int   $org The organisation's listing ID (0 if none).
  * @return string
  */
+if ( ! function_exists( 'kits_profile_follow_html' ) ) {
 function kits_profile_follow_html( $f, $org = 0 ) {
 	$items = array();
 	if ( $org ) {
@@ -231,6 +256,8 @@ function kits_profile_follow_html( $f, $org = 0 ) {
 	}
 	return $out . '</ul></nav>';
 }
+}
+
 
 /**
  * The hero banner: a dark block with a ghost monogram behind a plain initials tile (no photo until they send one and allow it),
@@ -241,6 +268,7 @@ function kits_profile_follow_html( $f, $org = 0 ) {
  * @param array $f  Fields from kits_profile_fields().
  * @return string
  */
+if ( ! function_exists( 'kits_profile_hero_html' ) ) {
 function kits_profile_hero_html( $id, $f ) {
 	if ( '' === $f['role'] && '' === $f['place'] ) {
 		return '';
@@ -278,8 +306,11 @@ function kits_profile_hero_html( $id, $f ) {
 	$out .= kits_profile_follow_html( $f, (int) $f['org'] );
 	return $out . '</div></section>';
 }
+}
+
 
 /** Their organisation as a card: the Directory listing, with what the listing says about it. */
+if ( ! function_exists( 'kits_profile_org_card' ) ) {
 function kits_profile_org_card( $org, $f ) {
 	$first = kits_profile_first( $f );
 	$name  = get_the_title( $org );
@@ -309,6 +340,8 @@ function kits_profile_org_card( $org, $f ) {
 		. '</div></article></section>';
 	return $out;
 }
+}
+
 
 /**
  * The hero banner, the action row and the organisation card, printed before the person's text.
@@ -316,6 +349,7 @@ function kits_profile_org_card( $org, $f ) {
  * @param int $id Post ID.
  * @return string
  */
+if ( ! function_exists( 'kits_profile_head_html' ) ) {
 function kits_profile_head_html( $id ) {
 	$f   = kits_profile_fields( $id );
 	$org = $f['org'] && 'publish' === get_post_status( $f['org'] ) ? $f['org'] : 0;
@@ -324,11 +358,16 @@ function kits_profile_head_html( $id ) {
 	// No organisation card here (owner, 28 Nov 2026): the organisation is linked by the tile in the links grid below.
 	return $out;
 }
+}
+
 
 /** One mosaic tile: an icon, an arrow, a title and one short line; the whole tile is the link. */
+if ( ! function_exists( 'kits_profile_mosaic_tile' ) ) {
 function kits_profile_mosaic_tile( $shade, $icon, $title, $line, $href, $ext = true, $wide = false, $img = '' ) {
 	return '<li class="kit-profile-mt is-' . esc_attr( $shade ) . ( $wide ? ' is-wide' : '' ) . '"' . ( '' !== $img ? ' style="--kit-pmt-img:url(\'' . esc_url( $img ) . '\')"' : '' ) . '><a href="' . esc_url( $href ) . '"' . ( $ext ? ' target="_blank" rel="noopener nofollow me"' : '' ) . '><span class="kit-profile-mt-top"><span class="kit-profile-mt-ico" aria-hidden="true"><span class="kit-ico kit-ico--' . esc_attr( $icon ) . '"></span></span><span class="kit-profile-mt-go" aria-hidden="true">' . '↗' . '</span></span><strong class="kit-profile-mt-title">' . esc_html( $title ) . '</strong><span class="kit-profile-mt-line">' . esc_html( $line ) . '</span>' . ( $ext ? '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'kits-by-wugweb' ) . '</span>' : '' ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every part is escaped above.
 }
+}
+
 
 /**
  * Their own links in one mosaic: their organisation, their own pages and website, help in their city and the related
@@ -337,6 +376,7 @@ function kits_profile_mosaic_tile( $shade, $icon, $title, $line, $href, $ext = t
  * @param int $id Post ID.
  * @return string
  */
+if ( ! function_exists( 'kits_profile_tail_html' ) ) {
 function kits_profile_tail_html( $id ) {
 	$f     = kits_profile_fields( $id );
 	$org   = $f['org'] && 'publish' === get_post_status( $f['org'] ) ? $f['org'] : 0;
@@ -368,6 +408,8 @@ function kits_profile_tail_html( $id ) {
 	}
 	return '<section class="kit-profile-mosaic" aria-labelledby="kit-profile-mosaic-h"><h2 id="kit-profile-mosaic-h">' . esc_html( $h ) . '</h2><ul class="kit-profile-mt-grid">' . implode( '', $t ) . $social . '</ul></section>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every tile is escaped above.
 }
+}
+
 
 /**
  * An outlet's mark for a source row. In order: the site's publisher icon (the News publishers list, which also matches a
@@ -379,6 +421,7 @@ function kits_profile_tail_html( $id ) {
  * @param int    $org  The person's organisation listing (0 if none).
  * @return string
  */
+if ( ! function_exists( 'kits_profile_source_mark' ) ) {
 function kits_profile_source_mark( $url, $name, $org = 0 ) {
 	$host = preg_replace( '/^www\./', '', (string) wp_parse_url( $url, PHP_URL_HOST ) );
 	$img  = static function ( $aid ) {
@@ -406,6 +449,8 @@ function kits_profile_source_mark( $url, $name, $org = 0 ) {
 	$first = '' !== $name ? mb_strtoupper( mb_substr( $name, 0, 1 ) ) : '';
 	return '' !== $first ? '<span class="aw-sources-mark" aria-hidden="true">' . esc_html( $first ) . '</span>' : '';
 }
+}
+
 
 /**
  * The profile's sources as the list inside the site's Sources block (item-head.php): the page, its date, the link and the
@@ -414,6 +459,7 @@ function kits_profile_source_mark( $url, $name, $org = 0 ) {
  * @param int $id Post ID.
  * @return string
  */
+if ( ! function_exists( 'kits_profile_sources_html' ) ) {
 function kits_profile_sources_html( $id ) {
 	$items = '';
 	$org   = (int) kits_profile_fields( $id )['org'];
@@ -426,8 +472,11 @@ function kits_profile_sources_html( $id ) {
 	}
 	return '' !== $items ? '<ol>' . $items . '</ol>' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every part is escaped above; kits_date() returns escaped markup.
 }
+}
+
 
 /** The approval line for the Sources block: who checked it, or that it rests on public reporting. */
+if ( ! function_exists( 'kits_profile_approval_line' ) ) {
 function kits_profile_approval_line( $id ) {
 	$f    = kits_profile_fields( $id );
 	$when = preg_match( '/^\d{4}-\d{2}-\d{2}$/', $f['approved_on'] ) ? kits_date( $f['approved_on'] ) : '';
@@ -442,6 +491,8 @@ function kits_profile_approval_line( $id ) {
 	}
 	return '';
 }
+}
+
 
 // Around the person's own text, on the profile's own page only (the Site Editor and cards in lists are untouched).
 add_filter(
@@ -585,6 +636,7 @@ add_filter(
  *
  * @return bool
  */
+if ( ! function_exists( 'kits_profiles_exist' ) ) {
 function kits_profiles_exist() {
 	static $has = null;
 	if ( null === $has ) {
@@ -602,6 +654,8 @@ function kits_profiles_exist() {
 	}
 	return $has;
 }
+}
+
 
 // The profile query blocks (queryId 45 and 46, namespace animal-writes/profiles) list Resources tagged "profile", newest first. The tag is
 // found by its slug, so no tag ID is written into a pattern.
@@ -624,6 +678,7 @@ add_filter(
  *
  * @return int
  */
+if ( ! function_exists( 'kits_profile_newest_id' ) ) {
 function kits_profile_newest_id() {
 	static $id = null;
 	if ( null === $id ) {
@@ -632,6 +687,8 @@ function kits_profile_newest_id() {
 	}
 	return $id;
 }
+}
+
 
 /**
  * The Home bento (owner, 28 Nov 2026): one block. Left, the newest profile as a grey tile, empty where her photo will go (name, role,
@@ -639,6 +696,7 @@ function kits_profile_newest_id() {
  *
  * @return string HTML ('' when no profile is published).
  */
+if ( ! function_exists( 'kits_people_bento_html' ) ) {
 function kits_people_bento_html() {
 	$id = kits_profile_newest_id();
 	if ( ! $id ) {
@@ -667,6 +725,8 @@ function kits_people_bento_html() {
 	}
 	return $out . '</div></section>';
 }
+}
+
 
 /**
  * The profile section: heading, one line, the newest profile as a card, and a link to all profiles.
@@ -677,6 +737,7 @@ function kits_people_bento_html() {
  * @param int    $qid      Query ID (unique per pattern).
  * @return string Block markup.
  */
+if ( ! function_exists( 'kits_people_profile_block' ) ) {
 function kits_people_profile_block( $heading, $lead, $per_page, $qid ) {
 	if ( ! function_exists( 'aw_card_item' ) ) {
 		return '';
@@ -707,6 +768,8 @@ function kits_people_profile_block( $heading, $lead, $per_page, $qid ) {
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->';
 }
+}
+
 
 /**
  * The About band (owner, 28 Nov 2026): a heading, then four profile slots. Published profiles come first (newest first);
@@ -716,6 +779,7 @@ function kits_people_profile_block( $heading, $lead, $per_page, $qid ) {
  * @param string $lead    One line under it.
  * @return string Block markup ('' when no profile is published).
  */
+if ( ! function_exists( 'kits_people_about_block' ) ) {
 function kits_people_about_block( $heading, $lead ) {
 	$ids = get_posts( array( 'post_type' => 'post', 'post_status' => 'publish', 'tag' => 'profile', 'posts_per_page' => 4, 'fields' => 'ids', 'no_found_rows' => true ) ); // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.SuppressFilters_suppress_filters
 	if ( ! $ids ) {
@@ -745,3 +809,5 @@ function kits_people_about_block( $heading, $lead ) {
 		. '</section>';
 	return '<!-- wp:html -->' . "\n" . $html . "\n" . '<!-- /wp:html -->';
 }
+}
+

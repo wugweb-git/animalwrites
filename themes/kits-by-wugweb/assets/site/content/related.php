@@ -31,6 +31,7 @@ const AW_RELATED_COUNT = array( 'aw_news' => 3, 'aw_legal' => 3, 'post' => 3, 'a
 const AW_RELATED_QUERY_ID = 151;
 
 /** Items never shown as related: preview-only ones (the sample listing). */
+if ( ! function_exists( 'aw_related_skip_ids' ) ) {
 function aw_related_skip_ids() {
 	static $ids = null;
 	if ( null === $ids ) {
@@ -38,6 +39,8 @@ function aw_related_skip_ids() {
 	}
 	return $ids;
 }
+}
+
 
 /**
  * Pick related items of one type for an item.
@@ -50,6 +53,7 @@ function aw_related_skip_ids() {
  * @param bool   $place_only Pick from the same place only (categories and tags still order them).
  * @return int[]
  */
+if ( ! function_exists( 'aw_related_pick' ) ) {
 function aw_related_pick( $id, $type, $n, $first = array(), $extra = array(), $place_only = false ) {
 	$cats = wp_get_object_terms( $id, 'category', array( 'fields' => 'ids' ) );
 	$tags = wp_get_object_terms( $id, 'post_tag', array( 'fields' => 'ids' ) );
@@ -128,11 +132,14 @@ function aw_related_pick( $id, $type, $n, $first = array(), $extra = array(), $p
 	$first = array_values( array_filter( array_map( 'intval', $first ), fn( $p ) => $p !== (int) $id && 'publish' === get_post_status( $p ) && get_post_type( $p ) === $type && ! in_array( $p, $skip, true ) ) );
 	return array_slice( array_values( array_unique( array_merge( $first, $pool ) ) ), 0, $n );
 }
+}
+
 
 /** Within this distance (km) of a listing's district, another district counts as nearby for the state fill. */
 const AW_RELATED_NEAR_KM = 150;
 
 /** District centres [lat, lng] by LGD district code (DirectoryWeb's data/district-centroids.json, OpenStreetMap Nominatim, 20 Oct 2026). */
+if ( ! function_exists( 'aw_district_centroid' ) ) {
 function aw_district_centroid( $code ) {
 	static $c = null;
 	if ( null === $c ) {
@@ -141,8 +148,11 @@ function aw_district_centroid( $code ) {
 	}
 	return $c[ (string) (int) $code ] ?? null;
 }
+}
+
 
 /** Distance in km between two districts' centres; null when either is not known. */
+if ( ! function_exists( 'aw_district_km' ) ) {
 function aw_district_km( $a, $b ) {
 	$p = aw_district_centroid( $a );
 	$q = aw_district_centroid( $b );
@@ -153,6 +163,8 @@ function aw_district_km( $a, $b ) {
 	$h = sin( ( $q[0] - $p[0] ) * $r / 2 ) ** 2 + cos( $p[0] * $r ) * cos( $q[0] * $r ) * sin( ( $q[1] - $p[1] ) * $r / 2 ) ** 2;
 	return 12742 * asin( min( 1, sqrt( $h ) ) );
 }
+}
+
 
 /**
  * A state's published listings: [ID, district code, title, type slugs], cached for 12 hours per state.
@@ -160,6 +172,7 @@ function aw_district_km( $a, $b ) {
  * @param int $state State code.
  * @return array
  */
+if ( ! function_exists( 'aw_related_state_pool' ) ) {
 function aw_related_state_pool( $state ) {
 	$key  = 'aw_related_state_' . (int) $state;
 	$pool = get_transient( $key );
@@ -176,6 +189,8 @@ function aw_related_state_pool( $state ) {
 	set_transient( $key, $pool, 12 * HOUR_IN_SECONDS );
 	return $pool;
 }
+}
+
 
 /**
  * Organisations elsewhere in a listing's state, to fill its related list when its district has too few (owner, 20 Oct 2026):
@@ -188,6 +203,7 @@ function aw_related_state_pool( $state ) {
  * @param int[] $skip  IDs already shown.
  * @return int[]
  */
+if ( ! function_exists( 'aw_related_state_fill' ) ) {
 function aw_related_state_fill( $id, $place, $n, $skip ) {
 	if ( $n < 1 || ! $place || 'district' !== $place->kind ) {
 		return array();
@@ -208,16 +224,24 @@ function aw_related_state_fill( $id, $place, $n, $skip ) {
 	usort( $rows, fn( $a, $b ) => array( $a[0], $a[1], $a[2], $a[3] ) <=> array( $b[0], $b[1], $b[2], $b[3] ) );
 	return array_slice( array_column( $rows, 3 ), 0, $n );
 }
+}
+
 
 /** Items that link to this one by hand (the other side of a relation): IDs. */
+if ( ! function_exists( 'aw_related_back' ) ) {
 function aw_related_back( $id, $key, $type ) {
 	return get_posts( array( 'post_type' => $type, 'post_status' => 'publish', 'numberposts' => 10, 'fields' => 'ids', 'meta_key' => $key, 'meta_value' => (string) $id ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
 }
+}
+
 
 /** Links set by hand on this item (aw_rel_*): IDs. */
+if ( ! function_exists( 'aw_related_set' ) ) {
 function aw_related_set( $id, $key ) {
 	return array_map( 'intval', (array) get_post_meta( $id, $key ) );
 }
+}
+
 
 /**
  * The related groups of an item: list of [heading, post type, IDs]. Cached for 12 hours.
@@ -225,6 +249,7 @@ function aw_related_set( $id, $key ) {
  * @param int $id Item.
  * @return array
  */
+if ( ! function_exists( 'aw_related_groups' ) ) {
 function aw_related_groups( $id ) {
 	$key    = 'aw_related_' . (int) $id;
 	$groups = get_transient( $key );
@@ -269,11 +294,14 @@ function aw_related_groups( $id ) {
 	set_transient( $key, $groups, 12 * HOUR_IN_SECONDS );
 	return $groups;
 }
+}
+
 
 // An item's own related list is worked out again when it is saved.
 add_action( 'save_post', fn( $id ) => delete_transient( 'aw_related_' . (int) $id ) );
 
 /** The IDs each related Query Loop shows (queryId => IDs), for this request. */
+if ( ! function_exists( 'aw_related_queries' ) ) {
 function aw_related_queries( $qid = null, $ids = null ) {
 	static $q = array();
 	if ( null !== $ids ) {
@@ -281,6 +309,8 @@ function aw_related_queries( $qid = null, $ids = null ) {
 	}
 	return null === $qid ? $q : ( $q[ $qid ] ?? null );
 }
+}
+
 
 // A related Query Loop shows exactly its picked items, in order.
 add_filter(
@@ -312,6 +342,7 @@ add_filter(
  * @param int[]  $ids  Items.
  * @return string
  */
+if ( ! function_exists( 'aw_related_group_html' ) ) {
 function aw_related_group_html( $head, $type, $ids ) {
 	static $n = 0;
 	if ( ! $ids || ! function_exists( 'aw_hub_item' ) ) {
@@ -338,6 +369,8 @@ function aw_related_group_html( $head, $type, $ids ) {
 	$hid = 'aw-related-' . $qid;
 	return '<section class="aw-related alignwide" aria-labelledby="' . esc_attr( $hid ) . '"><h2 class="aw-related-head" id="' . esc_attr( $hid ) . '">' . esc_html( $head ) . '</h2>' . $html . '</section>';
 }
+}
+
 
 /** [aw_related]: the related groups of the item page. */
 add_shortcode(

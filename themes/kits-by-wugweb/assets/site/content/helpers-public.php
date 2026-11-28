@@ -42,6 +42,7 @@ const AW_HELPERS_CAN_DO = array(
  * @param array  $map   value => label.
  * @return string[]
  */
+if ( ! function_exists( 'aw_helpers_labels' ) ) {
 function aw_helpers_labels( $saved, array $map ) {
 	$out = array();
 	foreach ( array_filter( array_map( 'trim', explode( ',', (string) $saved ) ) ) as $v ) {
@@ -51,12 +52,15 @@ function aw_helpers_labels( $saved, array $map ) {
 	}
 	return $out;
 }
+}
+
 
 /**
  * The helpers to show: approved, both boxes ticked.
  *
  * @return array[] each array{name, place, offers}
  */
+if ( ! function_exists( 'aw_helpers_people' ) ) {
 function aw_helpers_people() {
 	static $cache = null;
 	if ( null !== $cache ) {
@@ -93,12 +97,15 @@ function aw_helpers_people() {
 	usort( $cache, fn( $a, $b ) => strcasecmp( $a['place'] . $a['name'], $b['place'] . $b['name'] ) );
 	return $cache;
 }
+}
+
 
 /**
  * The "Helpers" block.
  *
  * @return string HTML, '' when there is no one to show.
  */
+if ( ! function_exists( 'aw_helpers_html' ) ) {
 function aw_helpers_html() {
 	$people = aw_helpers_people();
 	if ( ! $people ) {
@@ -113,6 +120,8 @@ function aw_helpers_html() {
 	}
 	return '<div class="aw-org-links"><section class="aw-org-links-group aw-org-people"><h2>Helpers</h2><ul>' . $items . '</ul></section></div>';
 }
+}
+
 
 add_shortcode(
 	'aw_helpers',

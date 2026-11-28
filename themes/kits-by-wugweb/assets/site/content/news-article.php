@@ -19,6 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** The slot's wrapper, or '' when nothing is hooked in. $pos: 'after-p3' or 'after-sources'. */
+if ( ! function_exists( 'aw_news_ad_slot' ) ) {
 function aw_news_ad_slot( string $pos ): string {
 	/** Filters the ad markup for a News position; return '' for none. */
 	$ad = (string) apply_filters( 'aw_news_ad_slot', '', $pos );
@@ -29,6 +30,8 @@ function aw_news_ad_slot( string $pos ): string {
 	$label = '' !== $label ? $label : __( 'Advertisement', 'kits-by-wugweb' );
 	return '<aside class="aw-ad-slot aw-ad-slot--' . esc_attr( $pos ) . '" aria-label="' . esc_attr( $label ) . '"><p class="aw-ad-label">' . esc_html( $label ) . '</p><div class="aw-ad-box">' . $ad . '</div></aside>';
 }
+}
+
 
 add_filter(
 	'render_block_core/post-content',
@@ -62,6 +65,7 @@ add_filter(
 );
 
 /** The key-facts card for a News item, or '' when none of the three fields is filled. */
+if ( ! function_exists( 'aw_news_key_facts' ) ) {
 function aw_news_key_facts( int $post_id ): string {
 	$rows = array(
 		__( 'What happened', 'kits-by-wugweb' ) => (string) get_post_meta( $post_id, 'aw_news_happened', true ),
@@ -77,6 +81,8 @@ function aw_news_key_facts( int $post_id ): string {
 	}
 	return '' === $html ? '' : '<aside class="aw-keyfacts" aria-label="' . esc_attr__( 'Key facts', 'kits-by-wugweb' ) . '"><ul>' . $html . '</ul></aside>';
 }
+}
+
 
 add_filter(
 	'render_block_core/post-excerpt',

@@ -53,6 +53,7 @@ const AW_HOME_CAMPAIGN = 13848;
  * Whether the home hero is the campaign's: whenever it is published, open or closed (no automatic
  * switch when it closes). Its own state is read, never changed.
  */
+if ( ! function_exists( 'aw_home_hero_is_campaign' ) ) {
 function aw_home_hero_is_campaign() {
 	static $on = null;
 	if ( null === $on ) {
@@ -60,6 +61,8 @@ function aw_home_hero_is_campaign() {
 	}
 	return $on;
 }
+}
+
 
 /**
  * The artwork and colours the earlier home band used ([aw_campaign_band] in the front page's content, which is kept but
@@ -67,6 +70,7 @@ function aw_home_hero_is_campaign() {
  *
  * @return array
  */
+if ( ! function_exists( 'aw_home_band_atts' ) ) {
 function aw_home_band_atts() {
 	$content = (string) get_post_field( 'post_content', (int) get_option( 'page_on_front' ) );
 	if ( ! preg_match( '/\[aw_campaign_band(\s[^\]]*)\]/', $content, $m ) ) {
@@ -75,6 +79,8 @@ function aw_home_band_atts() {
 	$a = shortcode_parse_atts( trim( $m[1] ) );
 	return is_array( $a ) ? $a : array();
 }
+}
+
 
 /**
  * Home: hero block. While campaign 13848 is published (open or closed): its hero (the campaign band's design and
@@ -84,6 +90,7 @@ function aw_home_band_atts() {
  *
  * @return string
  */
+if ( ! function_exists( 'aw_block_home_hero' ) ) {
 function aw_block_home_hero() {
 	if ( ! aw_home_hero_is_campaign() ) {
 		return do_blocks( '<!-- wp:pattern {"slug":"animal-writes/hero"} /-->' );
@@ -143,6 +150,8 @@ function aw_block_home_hero() {
 	// The artwork after the text, as in the band: placed first it moved down after the first paint (layout shift).
 	return $out . '</div></div>' . $pic . '</section>';
 }
+}
+
 
 add_filter(
 	'aw_hub_blocks',
@@ -160,6 +169,7 @@ add_filter(
  *
  * @return string
  */
+if ( ! function_exists( 'aw_block_home_lab' ) ) {
 function aw_block_home_lab() {
 	$id = AW_HOME_CAMPAIGN;
 	if ( 'publish' !== get_post_status( $id ) ) {
@@ -177,6 +187,8 @@ function aw_block_home_lab() {
 	$out  .= '<p class="aw-content-actions"><a class="kit-btn kit-btn--brand" href="' . esc_url( $url . '#context' ) . '">What happens next</a><a class="kit-btn kit-btn--secondary" href="' . esc_url( $url . '#newsletter' ) . '">Get the decision first</a></p>';
 	return $out . '</div></section>';
 }
+}
+
 
 add_filter(
 	'aw_hub_blocks',
@@ -198,6 +210,7 @@ const AW_CONTENT_PHOTO = 19;
  *
  * @return string
  */
+if ( ! function_exists( 'aw_block_home_content' ) ) {
 function aw_block_home_content() {
 	aw_use_component_style( 'aw-home' ); // The block can sit on any page.
 	$n    = function_exists( 'aw_listing_public_count' ) ? aw_listing_public_count() : 0;
@@ -212,6 +225,8 @@ function aw_block_home_content() {
 	$out .= '<p class="aw-content-trust">' . ( $n ? esc_html( $n ) . ' organisations · ' : '' ) . 'Free to search and claim · Source-linked</p>';
 	return $out . '</div></section>';
 }
+}
+
 
 add_filter(
 	'aw_hub_blocks',
@@ -233,6 +248,7 @@ const AW_HOME_SC_CAMPAIGN = 23225;
  *
  * @return string
  */
+if ( ! function_exists( 'aw_block_home_sc' ) ) {
 function aw_block_home_sc() {
 	$id = AW_HOME_SC_CAMPAIGN;
 	if ( 'publish' !== get_post_status( $id ) ) {
@@ -260,6 +276,8 @@ function aw_block_home_sc() {
 	$out .= $pre ? '' : '<p class="aw-content-actions"><a class="kit-btn kit-btn--brand" href="' . esc_url( $url . '#tracker' ) . '">Check your state</a></p>'; // one button (owner, 2 Nov 2026)
 	return $out . '</div></section>';
 }
+}
+
 
 add_filter(
 	'aw_hub_blocks',
@@ -285,6 +303,7 @@ const AW_HOME_LIBRARY_LEAD = array( 'act', 'rule', 'order', 'judgment' );
  * @param int $id Post ID.
  * @return bool
  */
+if ( ! function_exists( 'aw_home_is_state_guide' ) ) {
 function aw_home_is_state_guide( $id ) {
 	static $re = null;
 	if ( null === $re ) {
@@ -298,6 +317,8 @@ function aw_home_is_state_guide( $id ) {
 	}
 	return $re && preg_match( $re, (string) get_post_field( 'post_name', $id ) );
 }
+}
+
 
 /**
  * Guides on Home: the newest guides, as many as the Query Loop asks for (four: two rows of two from 1200; three show
@@ -307,6 +328,7 @@ function aw_home_is_state_guide( $id ) {
  * @param array $q The Query Loop's query vars.
  * @return int[]
  */
+if ( ! function_exists( 'aw_home_guide_ids' ) ) {
 function aw_home_guide_ids( $q ) {
 	$out   = array();
 	$state = false;
@@ -334,6 +356,8 @@ function aw_home_guide_ids( $q ) {
 	}
 	return $out;
 }
+}
+
 
 /**
  * From the Library on Home: the newest Act, rule, order or judgment leads, then the newest other items (the list's
@@ -342,6 +366,7 @@ function aw_home_guide_ids( $q ) {
  * @param array $q The Query Loop's query vars.
  * @return int[]
  */
+if ( ! function_exists( 'aw_home_library_ids' ) ) {
 function aw_home_library_ids( $q ) {
 	$ids = array_map( 'intval', get_posts( array_merge( $q, array( 'posts_per_page' => 20, 'paged' => 1, 'offset' => 0, 'fields' => 'ids', 'no_found_rows' => true ) ) ) );
 	if ( ! $ids ) {
@@ -366,6 +391,8 @@ function aw_home_library_ids( $q ) {
 	sort( $keyed );
 	return array_merge( array( $lead ), array_column( $keyed, 2 ) );
 }
+}
+
 
 add_filter(
 	'query_loop_block_query_vars',

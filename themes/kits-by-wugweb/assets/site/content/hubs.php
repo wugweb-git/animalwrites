@@ -32,11 +32,15 @@ const AW_HUBS = array(
 );
 
 /** URL of a hub. */
+if ( ! function_exists( 'aw_hub_url' ) ) {
 function aw_hub_url( $type ) {
 	return isset( AW_HUBS[ $type ] ) ? home_url( '/' . AW_HUBS[ $type ][0] . '/' ) : home_url( '/' );
 }
+}
+
 
 /** The hub the current page is (post type), or ''. */
+if ( ! function_exists( 'aw_hub_type' ) ) {
 function aw_hub_type() {
 	static $type = null;
 	if ( null !== $type ) {
@@ -45,12 +49,15 @@ function aw_hub_type() {
 	$type = is_page() ? aw_hub_type_of( get_queried_object_id() ) : '';
 	return $type;
 }
+}
+
 
 /**
  * The hub a Page is (post type), or ''.
  *
  * @param int|WP_Post|null $post The Page.
  */
+if ( ! function_exists( 'aw_hub_type_of' ) ) {
 function aw_hub_type_of( $post ) {
 	$post = get_post( $post );
 	$type = '';
@@ -63,8 +70,11 @@ function aw_hub_type_of( $post ) {
 	}
 	return $type;
 }
+}
+
 
 /** The hub of a Query Loop block (by its queryId), or ''. */
+if ( ! function_exists( 'aw_hub_of_query' ) ) {
 function aw_hub_of_query( $query_id ) {
 	foreach ( AW_HUBS as $t => $h ) {
 		if ( (int) $query_id === $h[1] ) {
@@ -73,6 +83,8 @@ function aw_hub_of_query( $query_id ) {
 	}
 	return '';
 }
+}
+
 
 /* ---------- No archives; Pages take the URLs ---------- */
 
@@ -123,9 +135,12 @@ add_filter(
 );
 
 /** Page number of a hub Page (from /page/N/). */
+if ( ! function_exists( 'aw_hub_page' ) ) {
 function aw_hub_page() {
 	return max( 1, (int) get_query_var( 'paged' ) );
 }
+}
+
 
 add_action(
 	'template_redirect',
@@ -158,11 +173,14 @@ add_action(
 );
 
 /** The hub URL for this request without /page/N/: the Page, or a Directory place. */
+if ( ! function_exists( 'aw_hub_base_url' ) ) {
 function aw_hub_base_url() {
 	$path = (string) wp_parse_url( (string) wp_unslash( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_PATH ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 	$path = preg_replace( '#/page/\d+/?$#', '/', $path );
 	return home_url( user_trailingslashit( $path ) );
 }
+}
+
 
 /* ---------- The hub query ---------- */
 
@@ -173,6 +191,7 @@ function aw_hub_base_url() {
  * @param int    $page Page number.
  * @return array
  */
+if ( ! function_exists( 'aw_hub_query_vars' ) ) {
 function aw_hub_query_vars( $type, $page = 1 ) {
 	$h = AW_HUBS[ $type ];
 	$v = array(
@@ -238,16 +257,22 @@ function aw_hub_query_vars( $type, $page = 1 ) {
 	}
 	return $v;
 }
+}
+
 
 /** Number of items in a hub list with the current filters (cached per request). */
+if ( ! function_exists( 'aw_hub_total' ) ) {
 function aw_hub_total( $type ) {
 	return max( 0, (int) aw_hub_query( $type )->found_posts - aw_hub_preview_only_count( $type ) );
 }
+}
+
 
 /**
  * How many preview-only items (kits_preview_only_ids, e.g. the sample listing) the current list holds: their cards stay
  * in the HTML but are hidden for visitors, so counts leave them out. Administrators count them.
  */
+if ( ! function_exists( 'aw_hub_preview_only_count' ) ) {
 function aw_hub_preview_only_count( $type ) {
 	static $n = array();
 	$ids = function_exists( 'kits_preview_only_ids' ) ? kits_preview_only_ids() : array();
@@ -265,13 +290,19 @@ function aw_hub_preview_only_count( $type ) {
 	}
 	return $n[ $type ];
 }
+}
+
 
 /** The items on the current page of a hub list (for schema). */
+if ( ! function_exists( 'aw_hub_posts' ) ) {
 function aw_hub_posts( $type ) {
 	return aw_hub_query( $type )->posts;
 }
+}
+
 
 /** One query per request for the count line and the schema (the list itself is core's Query Loop). */
+if ( ! function_exists( 'aw_hub_query' ) ) {
 function aw_hub_query( $type ) {
 	static $q = array();
 	if ( ! isset( $q[ $type ] ) ) {
@@ -279,6 +310,8 @@ function aw_hub_query( $type ) {
 	}
 	return $q[ $type ];
 }
+}
+
 
 // Each hub Query Loop gets its items from the hub query.
 add_filter(
@@ -361,19 +394,25 @@ add_filter(
 /* ---------- The Pages and their list patterns (created once; the owner edits them after) ---------- */
 
 /** Intro of each hub (moved verbatim from the old section header). */
+if ( ! function_exists( 'aw_hub_intro' ) ) {
 function aw_hub_intro( $type ) {
 	if ( 'aw_press' === $type ) {
 		return 'Press coverage of Animal Writes and its citizen letter campaign for community animals across India.';
 	}
 	return AW_SECTION_DESC[ $type ] ?? '';
 }
+}
+
 
 /** The section band of a hub Page: breadcrumb, H1, intro, count and pictures, then the filters or search. */
+if ( ! function_exists( 'aw_hub_band' ) ) {
 function aw_hub_band( $type ) {
 	return '<!-- wp:animal-writes/section-head {"postType":"' . $type . '"} /-->
 
 <!-- wp:pattern {"slug":"kits-by-wugweb/banner"} /-->';
 }
+}
+
 
 /** The card state each hub list uses (kit-card--{state}; hub-blocks.php "Card parts"). */
 const AW_HUB_CARD_STATE = array( 'aw_news' => 'block-md', 'aw_legal' => 'stacked-lg', 'post' => 'block-md', 'aw_opportunity' => 'block-md', 'aw_press' => 'block-md' );
@@ -387,6 +426,7 @@ const AW_HUB_CARD_STATE = array( 'aw_news' => 'block-md', 'aw_legal' => 'stacked
  * @param int    $level Title heading level.
  * @return string Block markup.
  */
+if ( ! function_exists( 'aw_card_item' ) ) {
 function aw_card_item( $type, $state = '', $level = 2 ) {
 	$state   = '' !== $state ? $state : ( AW_HUB_CARD_STATE[ $type ] ?? 'block-md' );
 	$ref     = 'stacked-sm' === $state; // the reference list: icon + title (+ type chip), no picture, no meta row
@@ -409,6 +449,8 @@ function aw_card_item( $type, $state = '', $level = 2 ) {
 <!-- /wp:group --></article>
 <!-- /wp:group -->';
 }
+}
+
 
 /**
  * A guide whose card in the Home Guides row (pattern learn.php, query 44) opens a campaign page instead of the guide
@@ -426,6 +468,7 @@ const AW_HOME_GUIDE_LINKS = array( 'rabies-after-a-bite-india' => '/campaigns/ra
  * @param WP_Block $instance Block instance (query context).
  * @return string The list, with the listed guides linking to their campaign page.
  */
+if ( ! function_exists( 'aw_home_guide_link' ) ) {
 function aw_home_guide_link( $html, $block, $instance ) {
 	unset( $block );
 	if ( 44 !== (int) ( $instance->context['queryId'] ?? 0 ) ) {
@@ -439,9 +482,12 @@ function aw_home_guide_link( $html, $block, $instance ) {
 	}
 	return $html;
 }
+}
+
 add_filter( 'render_block_core/post-template', 'aw_home_guide_link', 20, 3 );
 
 /** One Post Template item per hub. */
+if ( ! function_exists( 'aw_hub_item' ) ) {
 function aw_hub_item( $type ) {
 	switch ( $type ) {
 		case 'aw_news':
@@ -481,8 +527,11 @@ function aw_hub_item( $type ) {
 	}
 	return '';
 }
+}
+
 
 /** Empty state of each hub list (existing wording). */
+if ( ! function_exists( 'aw_hub_empty' ) ) {
 function aw_hub_empty( $type ) {
 	$t = array(
 		'aw_news'        => '<p>No stories in this category yet.</p>',
@@ -499,8 +548,11 @@ function aw_hub_empty( $type ) {
 <!-- /wp:html -->
 <!-- /wp:query-no-results -->' : '';
 }
+}
+
 
 /** The list section (saved as a synced pattern). */
+if ( ! function_exists( 'aw_hub_list' ) ) {
 function aw_hub_list( $type ) {
 	$h     = AW_HUBS[ $type ];
 	$lists = array( 'aw_news' => 'aw-news-list', 'aw_legal' => 'aw-cases', 'post' => 'kit-tasks aw-tasks', 'aw_opportunity' => 'aw-opps', 'aw_campaign' => 'aw-news-grid', 'aw_listing' => 'aw-orgs', 'aw_press' => 'aw-news-grid' );
@@ -533,8 +585,11 @@ function aw_hub_list( $type ) {
 ' . aw_hub_empty( $type ) . '</div>
 <!-- /wp:query -->';
 }
+}
+
 
 /** Body after the list (static content the owner can edit). */
+if ( ! function_exists( 'aw_hub_after' ) ) {
 function aw_hub_after( $type ) {
 	if ( 'post' === $type ) {
 		return '<!-- wp:html -->
@@ -551,8 +606,11 @@ function aw_hub_after( $type ) {
 	}
 	return '';
 }
+}
+
 
 /** A hub Page's content. */
+if ( ! function_exists( 'aw_hub_page_content' ) ) {
 function aw_hub_page_content( $type, $pattern_id ) {
 	$before = ''; // the Campaigns hub has no story band above its list: every campaign is a card of the same size (owner, 3 Nov 2026)
 	return aw_hub_band( $type ) . '
@@ -563,6 +621,8 @@ function aw_hub_page_content( $type, $pattern_id ) {
 ' . aw_hub_after( $type ) . '</div>
 <!-- /wp:group -->';
 }
+}
+
 
 /**
  * Create the hub Pages and list patterns (once per version). A Page or pattern the owner has edited since it was
@@ -620,9 +680,12 @@ add_action(
  * go H1 > H2 list > H3 items. A card title inside any Query Loop at H2 is printed as an H3; a section page's list or a
  * tag or category page's list without an H2 of its own gets one for screen readers.
  */
+if ( ! function_exists( 'aw_card_lists_live' ) ) {
 function aw_card_lists_live() {
 	return ! is_admin() && ! ( defined( 'REST_REQUEST' ) && REST_REQUEST );
 }
+}
+
 add_filter(
 	'pre_render_block',
 	function ( $pre, $parsed ) {

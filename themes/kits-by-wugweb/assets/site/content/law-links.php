@@ -44,15 +44,19 @@ const AW_LAW_NAMES = array(
 );
 
 /** Heading of the list (owner's words in the 12 Nov 2026 brief). */
+if ( ! function_exists( 'aw_law_index_head' ) ) {
 function aw_law_index_head() {
 	return __( 'Acts and Rules', 'kits-by-wugweb' );
 }
+}
+
 
 /**
  * Every published Act and Rule, A–Z by title without a leading "The" (cached per request).
  *
  * @return WP_Post[]
  */
+if ( ! function_exists( 'aw_law_items' ) ) {
 function aw_law_items() {
 	static $items = null;
 	if ( null !== $items ) {
@@ -73,6 +77,8 @@ function aw_law_items() {
 	usort( $items, fn( $a, $b ) => strcmp( $key( $a ), $key( $b ) ) );
 	return $items;
 }
+}
+
 
 /**
  * Guides and the Acts and Rules they name: guide ID => Library IDs. Cached for 12 hours.
@@ -80,6 +86,7 @@ function aw_law_items() {
  * @param bool $fresh Work it out again within this request (after a save).
  * @return array<int,int[]>
  */
+if ( ! function_exists( 'aw_law_mentions' ) ) {
 function aw_law_mentions( $fresh = false ) {
 	static $map = null;
 	if ( null !== $map && ! $fresh ) {
@@ -111,6 +118,8 @@ function aw_law_mentions( $fresh = false ) {
 	set_transient( 'aw_law_mentions', $map, 12 * HOUR_IN_SECONDS );
 	return $map;
 }
+}
+
 
 // A guide or a Library item saved: the guide map is worked out again, and the More groups ("From the Library",
 // "Guides on this") of every guide and Act or Rule in the old or the new map are cleared, so a new mention links at once.
@@ -144,9 +153,12 @@ add_action(
  * @param int $id Guide.
  * @return int[]
  */
+if ( ! function_exists( 'aw_law_named_in' ) ) {
 function aw_law_named_in( $id ) {
 	return array_map( 'intval', aw_law_mentions()[ (int) $id ] ?? array() );
 }
+}
+
 
 /**
  * The guides that name an Act or Rule, newest first.
@@ -154,6 +166,7 @@ function aw_law_named_in( $id ) {
  * @param int $id Library item.
  * @return int[]
  */
+if ( ! function_exists( 'aw_law_guides_naming' ) ) {
 function aw_law_guides_naming( $id ) {
 	$ids = array();
 	foreach ( aw_law_mentions() as $gid => $laws ) {
@@ -166,6 +179,8 @@ function aw_law_guides_naming( $id ) {
 	}
 	return array_map( 'intval', get_posts( array( 'post_type' => 'post', 'post_status' => 'publish', 'post__in' => $ids, 'orderby' => 'date', 'order' => 'DESC', 'numberposts' => count( $ids ), 'fields' => 'ids', 'suppress_filters' => true ) ) ); // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.SuppressFilters_suppress_filters -- our own fixed list: no query filter may reorder or add to it.
 }
+}
+
 
 /**
  * The "Acts and Rules" section: a link list, A–Z.
@@ -173,6 +188,7 @@ function aw_law_guides_naming( $id ) {
  * @param int $cat Only the Acts and Rules in this category (0 = all).
  * @return string HTML ('' when there are none).
  */
+if ( ! function_exists( 'aw_law_index_html' ) ) {
 function aw_law_index_html( $cat = 0 ) {
 	$items = aw_law_items();
 	if ( $cat ) {
@@ -188,6 +204,8 @@ function aw_law_index_html( $cat = 0 ) {
 	aw_use_component_style( 'aw-single' ); // aw-more-group, aw-more-head
 	return '<section class="aw-more-group aw-law-index" aria-labelledby="aw-law-index-h"><h2 class="aw-more-head has-x-large-font-size" id="aw-law-index-h">' . esc_html( aw_law_index_head() ) . '</h2><ul class="wp-block-list kit-links">' . $li . '</ul></section>';
 }
+}
+
 
 // The Library hub: "Acts and Rules" after its list, on every page of /library/ (the list is its Query Loop, hubs.php).
 add_filter(

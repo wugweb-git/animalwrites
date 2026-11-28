@@ -38,6 +38,7 @@ const AW_PRESS_FORMATS = array(
 const AW_PRESS_GROUPS = array( 'articles' => 'Articles', 'videos' => 'Videos', 'social' => 'Social posts' );
 
 /** Filter group of a format: articles, videos or social. */
+if ( ! function_exists( 'aw_press_group' ) ) {
 function aw_press_group( $format ) {
 	if ( in_array( $format, array( 'video', 'tv', 'instagram-reel', 'facebook-video', 'youtube-video' ), true ) ) {
 		return 'videos';
@@ -47,15 +48,20 @@ function aw_press_group( $format ) {
 	}
 	return 'articles';
 }
+}
+
 
 // Keep the group with the format, and fill it once for existing items.
 add_action( 'updated_post_meta', 'aw_press_group_sync', 10, 4 );
 add_action( 'added_post_meta', 'aw_press_group_sync', 10, 4 );
+if ( ! function_exists( 'aw_press_group_sync' ) ) {
 function aw_press_group_sync( $mid, $id, $key, $value ) {
 	if ( 'aw_press_format' === $key ) {
 		update_post_meta( $id, 'aw_press_group', aw_press_group( (string) $value ) );
 	}
 }
+}
+
 // The one-time fill of every press item's format group ran and was removed (audit item 16, flag confirmed on live 25 Oct 2026; see git history).
 const AW_PRESS_UA      = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36';
 // Instagram, Facebook and Threads give a browser a login wall (og:image = the platform logo); their link-preview crawlers
@@ -63,9 +69,12 @@ const AW_PRESS_UA      = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleW
 const AW_PRESS_SOCIAL_UA = array( 'facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)', 'Twitterbot/1.0' );
 
 /** A platform's own logo or generic share picture, never a post's thumbnail. */
+if ( ! function_exists( 'aw_press_is_platform_image' ) ) {
 function aw_press_is_platform_image( $img ) {
 	return (bool) preg_match( '#static\.cdninstagram\.com|static\.xx\.fbcdn\.net|/rsrc\.php/|(instagram|facebook|threads|meta)[^/]*logo|/logo[^/]*\.(png|svg|webp|jpe?g)|-logo\.(png|webp|jpe?g)#i', (string) $img );
 }
+}
+
 
 /**
  * Download a picture into the Media Library (CDN addresses of social posts are signed and expire, so never hotlink).
@@ -73,6 +82,7 @@ function aw_press_is_platform_image( $img ) {
  *
  * @return int Attachment ID, or 0.
  */
+if ( ! function_exists( 'aw_press_sideload' ) ) {
 function aw_press_sideload( $image, $id ) {
 	require_once ABSPATH . 'wp-admin/includes/media.php';
 	require_once ABSPATH . 'wp-admin/includes/file.php';
@@ -99,6 +109,8 @@ function aw_press_sideload( $image, $id ) {
 	update_post_meta( $att, '_wp_attachment_image_alt', ( '' !== $who ? $who . ': ' : '' ) . wp_strip_all_tags( get_the_title( $id ) ) );
 	return (int) $att;
 }
+}
+
 
 add_action(
 	'init',
@@ -119,6 +131,7 @@ add_action(
 );
 
 /** Meta fields: key => label. */
+if ( ! function_exists( 'aw_press_fields' ) ) {
 function aw_press_fields() {
 	return array(
 		'aw_press_url'        => 'Link to the coverage (required)',
@@ -133,6 +146,8 @@ function aw_press_fields() {
 		'aw_press_notes'      => 'Notes (not shown)',
 	);
 }
+}
+
 
 add_action(
 	'add_meta_boxes_aw_press',
@@ -207,6 +222,7 @@ add_action(
  * @param int $id Press item.
  * @return array What was found (for the report).
  */
+if ( ! function_exists( 'aw_press_fetch' ) ) {
 function aw_press_fetch( $id ) {
 	$url = (string) get_post_meta( $id, 'aw_press_url', true );
 	if ( ! $url ) {
@@ -287,6 +303,8 @@ function aw_press_fetch( $id ) {
 	update_post_meta( $id, 'aw_press_fetch', $status );
 	return $found;
 }
+}
+
 
 /**
  * The publisher's logo (apple-touch-icon, else favicon), fetched once per site into the Media Library.
@@ -294,6 +312,7 @@ function aw_press_fetch( $id ) {
  * @param string $url Any page on the site.
  * @return int Attachment ID or 0.
  */
+if ( ! function_exists( 'aw_press_site_logo' ) ) {
 function aw_press_site_logo( $url ) {
 	$host  = preg_replace( '/^www\./', '', (string) wp_parse_url( $url, PHP_URL_HOST ) );
 	// A social platform's icon is not a publisher logo (owner, 20 Oct 2026: the 22 Instagram reels kept the Instagram
@@ -337,8 +356,11 @@ function aw_press_site_logo( $url ) {
 	update_option( 'aw_press_logos', $cache, false );
 	return $id;
 }
+}
+
 
 /** Press items for the page: newest first, undated last. */
+if ( ! function_exists( 'aw_press_list' ) ) {
 function aw_press_list() {
 	$items = get_posts( array( 'post_type' => 'aw_press', 'post_status' => 'publish', 'numberposts' => -1 ) );
 	usort(
@@ -354,6 +376,8 @@ function aw_press_list() {
 	);
 	return $items;
 }
+}
+
 
 // The Media & PR list is the hub Query Loop on the Media & PR Page (hubs.php, hub-blocks.php).
 
@@ -372,6 +396,7 @@ const AW_PRESS_PLATFORMS = array( 'web' => 'Article', 'youtube' => 'YouTube', 'i
  * @param WP_REST_Request $req Request: url, title, publisher, account, platform, format, date, thumbnail, query.
  * @return WP_REST_Response
  */
+if ( ! function_exists( 'aw_press_ingest' ) ) {
 function aw_press_ingest( WP_REST_Request $req ) {
 	$url = esc_url_raw( (string) $req->get_param( 'source_url' ) );
 	if ( ! $url ) {
@@ -420,16 +445,21 @@ function aw_press_ingest( WP_REST_Request $req ) {
 	}
 	return new WP_REST_Response( array( 'status' => 'created', 'id' => $id ), 201 );
 }
+}
+
 
 /**
  * A press item's campaign: the workers send the topic slugs they matched (campaign-lab-animals-2026 ...); each existing
  * one becomes a campaign link (campaign-links.php; a campaign is not a tag, owner, 20 Oct 2026). Others are ignored.
  */
+if ( ! function_exists( 'aw_press_campaign_tags' ) ) {
 function aw_press_campaign_tags( $id, $tags ) {
 	if ( function_exists( 'aw_set_campaign_links' ) ) {
 		aw_set_campaign_links( $id, $tags );
 	}
 }
+}
+
 
 // Pending press items are reviewed in Sourcing → To review (review-queue.php): publish = approve, Move to Trash = reject.
 add_filter( 'manage_aw_press_posts_columns', fn( $c ) => array( 'cb' => $c['cb'], 'aw_thumb' => '', 'title' => 'Headline', 'aw_platform' => 'Platform', 'aw_account' => 'Publisher / account', 'aw_date' => 'Date', 'aw_query' => 'Found by', 'aw_link' => 'Link' ) );

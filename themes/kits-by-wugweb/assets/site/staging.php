@@ -11,9 +11,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** Is this the staging site? */
+if ( ! function_exists( 'kits_site_is_staging' ) ) {
 function kits_site_is_staging() {
 	return 0 === strpos( (string) wp_parse_url( home_url(), PHP_URL_HOST ), 'staging.' );
 }
+}
+
 
 if ( kits_site_is_staging() ) {
 	// Never indexed.

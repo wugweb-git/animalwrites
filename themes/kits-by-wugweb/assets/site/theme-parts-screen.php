@@ -24,9 +24,12 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param string $label Link text.
  * @param string $path  Path under wp-admin.
  */
+if ( ! function_exists( 'kits_site_theme_parts_link' ) ) {
 function kits_site_theme_parts_link( string $label, string $path ): string {
 	return '<a href="' . esc_url( admin_url( $path ) ) . '">' . esc_html( $label ) . '</a>';
 }
+}
+
 
 /**
  * Status cell: core dashicon and a word.
@@ -34,13 +37,17 @@ function kits_site_theme_parts_link( string $label, string $path ): string {
  * @param bool   $on  Runs on this site.
  * @param string $off Text when it does not.
  */
+if ( ! function_exists( 'kits_site_theme_parts_state' ) ) {
 function kits_site_theme_parts_state( bool $on, string $off = 'Off: the active theme is not Kits by Wugweb alone' ): string {
 	return $on
 		? '<span class="dashicons dashicons-yes" aria-hidden="true"></span> Runs'
 		: '<span class="dashicons dashicons-minus" aria-hidden="true"></span> ' . esc_html( $off );
 }
+}
+
 
 /** Rows for the child theme's functions: function, what it does, now in, change it in, status. */
+if ( ! function_exists( 'kits_site_theme_parts_function_rows' ) ) {
 function kits_site_theme_parts_function_rows(): array {
 	$parts = ( function_exists( 'kits_site_on' ) && kits_site_on() );
 	$fonts = function_exists( 'kits_inter_hooks_on' ) && kits_inter_hooks_on();
@@ -71,10 +78,13 @@ function kits_site_theme_parts_function_rows(): array {
 	}
 	return $rows;
 }
+}
+
 
 /**
  * Titles of the custom templates in the site folder's theme.json, by name.
  */
+if ( ! function_exists( 'kits_site_theme_parts_template_titles' ) ) {
 function kits_site_theme_parts_template_titles(): array {
 	$file = function_exists( 'kits_site_path' ) ? kits_site_path( 'theme.json' ) : '';
 	$data = is_readable( $file ) ? wp_json_file_decode( $file, array( 'associative' => true ) ) : null;
@@ -86,6 +96,8 @@ function kits_site_theme_parts_template_titles(): array {
 	}
 	return $out;
 }
+}
+
 
 /**
  * A template's or part's name when theme.json gives none: WordPress's own name for the standard templates (Pages,
@@ -94,6 +106,7 @@ function kits_site_theme_parts_template_titles(): array {
  * @param string $slug     File name without .html.
  * @param bool   $template True for a template, false for a template part.
  */
+if ( ! function_exists( 'kits_site_theme_parts_template_name' ) ) {
 function kits_site_theme_parts_template_name( string $slug, bool $template ): string {
 	$words = ucfirst( str_replace( array( '-', '_' ), ' ', $slug ) );
 	if ( ! $template ) {
@@ -112,8 +125,11 @@ function kits_site_theme_parts_template_name( string $slug, bool $template ): st
 	}
 	return $words;
 }
+}
+
 
 /** Rows for the files in the theme's site folder: file, kind, change it in, status. */
+if ( ! function_exists( 'kits_site_theme_parts_file_rows' ) ) {
 function kits_site_theme_parts_file_rows(): array {
 	$parts  = ( function_exists( 'kits_site_on' ) && kits_site_on() );
 	$theme  = get_stylesheet();
@@ -146,8 +162,11 @@ function kits_site_theme_parts_file_rows(): array {
 	}
 	return $rows;
 }
+}
+
 
 /** The screen. */
+if ( ! function_exists( 'kits_site_theme_parts_screen' ) ) {
 function kits_site_theme_parts_screen() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		wp_die( esc_html__( 'Sorry, you are not allowed to access this page.', 'kits-by-wugweb' ), 403 );
@@ -187,3 +206,5 @@ function kits_site_theme_parts_screen() {
 	);
 	echo '</div>';
 }
+}
+

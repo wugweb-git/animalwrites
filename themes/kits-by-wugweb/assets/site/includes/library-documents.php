@@ -64,6 +64,7 @@ add_filter(
  * @param int $post_id Post ID.
  * @return string
  */
+if ( ! function_exists( 'kits_doc_preview_html' ) ) {
 function kits_doc_preview_html( $post_id ) {
 	$preview = (int) get_post_meta( $post_id, 'aw_doc_preview', true );
 	$source  = (string) get_post_meta( $post_id, 'aw_source_url', true );
@@ -78,6 +79,8 @@ function kits_doc_preview_html( $post_id ) {
 		. '<div class="aw-doc-preview-text"><p>' . esc_html( sprintf( 'We don\'t have permission from the %s to host this document yet, so it isn\'t shown here.', $who ) ) . '</p>'
 		. '<p><a class="wp-element-button" href="' . esc_url( $source ) . '" rel="noopener">' . esc_html( 'Read it on ' . $host ) . '</a></p></div></div>';
 }
+}
+
 
 /**
  * Letter templates: a print button and a clean printed page.

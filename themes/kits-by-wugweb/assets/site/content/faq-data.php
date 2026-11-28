@@ -29,12 +29,15 @@ add_action(
  *
  * @param WP_Post $post Library item.
  */
+if ( ! function_exists( 'aw_legal_item_fields' ) ) {
 function aw_legal_item_fields( $post ) {
 	wp_nonce_field( 'aw_faq_legal', 'aw_faq_legal_nonce' );
 	echo '<p><label for="aw-short-name">Short name, as people search it (e.g. PCA Act 1960, ABC Rules 2023). Empty = the focus keyphrase</label><br><input type="text" class="large-text" id="aw-short-name" name="aw_short_name" value="' . esc_attr( get_post_meta( $post->ID, 'aw_short_name', true ) ) . '"></p>';
 	echo '<p><label for="aw-legal-act">Issued under (the parent Act, as the document states it)</label><br><input type="text" class="large-text" id="aw-legal-act" name="aw_legal_act" value="' . esc_attr( get_post_meta( $post->ID, 'aw_legal_act', true ) ) . '"></p>';
 	echo '<p><label for="aw-key-sections">Key sections (Acts and Rules only): one per line, "number | one-line plain summary | link"</label><br><textarea class="large-text" rows="4" id="aw-key-sections" name="aw_key_sections" placeholder="11 | punishment for treating animals cruelly | https://…">' . esc_textarea( get_post_meta( $post->ID, 'aw_key_sections', true ) ) . '</textarea></p>';
 }
+}
+
 
 // SCF "Document" box (acf-json/group_aw_legal_document.json): the Library item fields and the issuer, each in its message field.
 add_action(

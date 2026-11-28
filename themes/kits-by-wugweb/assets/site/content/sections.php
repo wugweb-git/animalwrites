@@ -29,6 +29,7 @@ const AW_TAG_MAIN_PAGES = array(
 );
 
 /** The button from a tag page to its topic's own page, or ''. */
+if ( ! function_exists( 'aw_tag_main_page_button' ) ) {
 function aw_tag_main_page_button( $slug ) {
 	$page = isset( AW_TAG_MAIN_PAGES[ $slug ] ) ? get_page_by_path( AW_TAG_MAIN_PAGES[ $slug ], OBJECT, 'post' ) : null;
 	if ( ! $page instanceof WP_Post || 'publish' !== $page->post_status ) {
@@ -36,6 +37,8 @@ function aw_tag_main_page_button( $slug ) {
 	}
 	return '<p class="aw-tag-main-page"><a class="kit-btn kit-btn--secondary" href="' . esc_url( get_permalink( $page ) ) . '">' . esc_html( get_the_title( $page ) ) . '</a></p>';
 }
+}
+
 
 /**
  * One visual tile for a post: remote image, featured image, or a placard.
@@ -43,6 +46,7 @@ function aw_tag_main_page_button( $slug ) {
  * @param WP_Post $p Post.
  * @return string
  */
+if ( ! function_exists( 'aw_section_tile' ) ) {
 function aw_section_tile( $p ) {
 	$img = function_exists( 'kits_item_image' ) ? kits_item_image( $p->ID, 'medium_large' ) : '';
 	if ( ! $img && ( $fid = (int) get_post_meta( $p->ID, 'aw_file_id', true ) ) ) {
@@ -57,6 +61,8 @@ function aw_section_tile( $p ) {
 	}
 	return function_exists( 'kits_placard_html' ) ? kits_placard_html( $p->ID ) : '';
 }
+}
+
 
 /**
  * The head band: breadcrumb, H1, intro, count, pictures, then the page's filters or search. One renderer for every
@@ -65,6 +71,7 @@ function aw_section_tile( $p ) {
  * @param array $a crumbs (HTML), title (text), title_class, icon (HTML, before the title), desc (text), note (HTML, after the description), count (text), visual (HTML), filters (HTML), compact (bool), below (bool: filters and count go under the band, above the list; owner 20 Oct 2026).
  * @return string
  */
+if ( ! function_exists( 'aw_head_band' ) ) {
 function aw_head_band( $a ) {
 	$a     = wp_parse_args( $a, array( 'crumbs' => '', 'title' => '', 'title_class' => 'wp-block-query-title', 'icon' => '', 'desc' => '', 'note' => '', 'count' => '', 'visual' => '', 'filters' => '', 'compact' => false, 'below' => false, 'type' => '' ) );
 	$count = '' !== $a['count'] ? '<p class="kit-section-count" role="status">' . esc_html( $a['count'] ) . '</p>' : '';
@@ -95,8 +102,11 @@ function aw_head_band( $a ) {
 	$GLOBALS['aw_head_below'] = $below;
 	return $html;
 }
+}
+
 
 /** Head band of an archive, category, tag or Directory place page (was the [aw_section_head] shortcode's own markup). */
+if ( ! function_exists( 'aw_section_head_archive' ) ) {
 function aw_section_head_archive() {
 		global $wp_query;
 		$term_page = is_tax() || is_category() || is_tag();
@@ -187,6 +197,8 @@ function aw_section_head_archive() {
 			)
 		);
 }
+}
+
 add_shortcode( 'aw_section_head', 'aw_section_head_archive' ); // saved content keeps working; templates use the animal-writes/section-head block
 
 /**
@@ -197,6 +209,7 @@ add_shortcode( 'aw_section_head', 'aw_section_head_archive' ); // saved content 
  * @param array $a Block attributes (postType).
  * @return string
  */
+if ( ! function_exists( 'aw_block_section_head' ) ) {
 function aw_block_section_head( $a ) {
 	if ( ! is_singular() ) {
 		return do_shortcode( '[aw_section_head]' ); // the archive band (it places the breadcrumb itself; a category's banner is added to it)
@@ -229,6 +242,8 @@ function aw_block_section_head( $a ) {
 		)
 	);
 }
+}
+
 
 /**
  * The toolbar of a list page, under its head band (existing .kit-section-filters, placed below): the count on the left,
@@ -239,6 +254,7 @@ function aw_block_section_head( $a ) {
  * @param string $type    Post type whose sorts are offered ('' for none: tag and category pages).
  * @return string
  */
+if ( ! function_exists( 'aw_head_below' ) ) {
 function aw_head_below( $filters, $count, $type = '' ) {
 	$base = '';
 	if ( 'term' === $type ) { // a category or tag page: Sort in a sheet of its own on phones, kept to the page's address
@@ -250,6 +266,8 @@ function aw_head_below( $filters, $count, $type = '' ) {
 	$bar  = '' !== $count || '' !== $sort ? aw_toolbar( $count, $filters . $sort ) : $filters;
 	return '' !== $bar ? '<div class="kit-section-filters kit-section-filters--below alignwide">' . $bar . '</div>' : '';
 }
+}
+
 
 // Section Pages keep their band as saved blocks: list-filters (hub-blocks.php) holds the filters and count, and the
 // band group prints them under itself.
@@ -276,6 +294,7 @@ add_filter(
  * @param bool   $term_page A tag or category page.
  * @return bool
  */
+if ( ! function_exists( 'aw_list_page' ) ) {
 function aw_list_page( $type, $term_page ) {
 	if ( $term_page ) {
 		return true;
@@ -285,6 +304,8 @@ function aw_list_page( $type, $term_page ) {
 	}
 	return '' !== $type;
 }
+}
+
 
 /**
  * The organisation types with the most published listings, most first: [ [ slug, name ], … ]. One query, counted on
@@ -293,6 +314,7 @@ function aw_list_page( $type, $term_page ) {
  * @param int $n How many.
  * @return array
  */
+if ( ! function_exists( 'aw_find_help_top_types' ) ) {
 function aw_find_help_top_types( $n = 6 ) {
 	$slugs = function_exists( 'aw_listing_type_slugs' ) ? array_values( array_filter( (array) aw_listing_type_slugs() ) ) : array();
 	if ( ! $slugs ) {
@@ -321,6 +343,8 @@ function aw_find_help_top_types( $n = 6 ) {
 	set_transient( 'aw_find_help_types', $out, DAY_IN_SECONDS ); // a day at most, so a change to the type list shows too
 	return array_slice( $out, 0, $n );
 }
+}
+
 add_action( 'save_post_aw_listing', fn() => delete_transient( 'aw_find_help_types' ) );
 
 /**

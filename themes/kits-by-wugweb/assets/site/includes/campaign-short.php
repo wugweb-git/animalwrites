@@ -27,10 +27,13 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param mixed $value Raw value.
  * @return string
  */
+if ( ! function_exists( 'aw_camp_short_clean' ) ) {
 function aw_camp_short_clean( $value ) {
 	$s = substr( trim( sanitize_title( (string) $value ), '-' ), 0, 40 );
 	return preg_match( '/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $s ) ? $s : '';
 }
+}
+
 
 /**
  * The published campaign that owns this short link, or 0.
@@ -39,6 +42,7 @@ function aw_camp_short_clean( $value ) {
  * @param int    $not   A campaign to leave out (the one being saved).
  * @return int
  */
+if ( ! function_exists( 'aw_camp_by_short' ) ) {
 function aw_camp_by_short( $short, $not = 0 ) {
 	$ids = get_posts(
 		array(
@@ -55,6 +59,8 @@ function aw_camp_by_short( $short, $not = 0 ) {
 	);
 	return $ids ? (int) $ids[0] : 0;
 }
+}
+
 
 /**
  * The campaign's short link (https://animalwrites.in/lab), or '' when it has none or is not published.
@@ -62,10 +68,13 @@ function aw_camp_by_short( $short, $not = 0 ) {
  * @param int $id Campaign ID.
  * @return string
  */
+if ( ! function_exists( 'aw_camp_short_url' ) ) {
 function aw_camp_short_url( $id ) {
 	$s = aw_camp_short_clean( get_post_meta( $id, 'aw_campaign_short', true ) );
 	return $s && 'publish' === get_post_status( $id ) ? home_url( '/' . $s ) : '';
 }
+}
+
 
 /**
  * Why this short link can't be used ('' when it can): a page at that address, the first part of a rewrite base
@@ -75,6 +84,7 @@ function aw_camp_short_url( $id ) {
  * @param int    $id    The campaign being saved.
  * @return string
  */
+if ( ! function_exists( 'aw_camp_short_clash' ) ) {
 function aw_camp_short_clash( $short, $id ) {
 	$reserved = array( 'wp-admin', 'wp-content', 'wp-includes', 'wp-json', 'wp-login', 'feed', 'page', 'search', 'embed', 'comments', 'trackback', 'author', 'category', 'tag', 'sitemap', 'sitemap_index' );
 	foreach ( array_merge( get_post_types( array( 'public' => true ), 'objects' ), get_taxonomies( array( 'public' => true ), 'objects' ) ) as $obj ) {
@@ -97,6 +107,8 @@ function aw_camp_short_clash( $short, $id ) {
 	}
 	return '';
 }
+}
+
 
 // /{short} or /{short}/ to the campaign, keeping utm tags but not click ids; never cached (302, no-cache). GET and HEAD only; before WordPress's own
 // canonical redirect (10) and the 410 for removed items (not-found.php, 99).

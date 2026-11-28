@@ -92,9 +92,12 @@ add_action(
 );
 
 /** [aw_contact_form]: the Fluent Forms form. */
+if ( ! function_exists( 'aw_contact_form' ) ) {
 function aw_contact_form() {
 	return aw_ff_form( 'contact' );
 }
+}
+
 add_shortcode( 'aw_contact_form', 'aw_contact_form' );
 
 // Contact messages list (owner, 9 Oct 2026): Name · Email · Organisation · Tag · Sent to · Sent from · Received.
@@ -172,6 +175,7 @@ add_action(
 );
 
 /** Escape text, then mark the searched words in it. */
+if ( ! function_exists( 'aw_search_mark' ) ) {
 function aw_search_mark( $text, $words ) {
 	$html = esc_html( $text );
 	if ( $words ) {
@@ -179,6 +183,8 @@ function aw_search_mark( $text, $words ) {
 	}
 	return $html;
 }
+}
+
 
 add_shortcode(
 	'aw_search',
@@ -287,14 +293,20 @@ add_filter(
 /* ---------- Resources: Sponsored (a label, not a Resource type) ---------- */
 
 /** Whether a Resource is sponsored. */
+if ( ! function_exists( 'aw_is_sponsored' ) ) {
 function aw_is_sponsored( $id ) {
 	return 'post' === get_post_type( $id ) && (bool) get_post_meta( $id, 'aw_sponsored', true );
 }
+}
+
 
 /** The "Sponsored" badge on a Resource card ('' when not sponsored). */
+if ( ! function_exists( 'aw_sponsored_badge' ) ) {
 function aw_sponsored_badge( $id ) {
 	return aw_is_sponsored( $id ) && function_exists( 'kits_badge' ) ? kits_badge( 'Sponsored', 'sponsored' ) : '';
 }
+}
+
 
 // Item page: "Sponsored by {name}" is a label in the meta row (item-head.php).
 
@@ -331,11 +343,14 @@ add_action(
 	}
 );
 
+if ( ! function_exists( 'aw_sponsored_box' ) ) {
 function aw_sponsored_box( $post ) {
 	wp_nonce_field( 'aw_sponsored_save', 'aw_sponsored_nonce' );
 	echo '<p><label><input type="checkbox" name="aw_sponsored" value="1"' . checked( (bool) get_post_meta( $post->ID, 'aw_sponsored', true ), true, false ) . '> Sponsored</label></p>';
 	echo '<p><label for="aw-sponsor-name">Sponsor name</label><br><input type="text" id="aw-sponsor-name" name="aw_sponsor_name" value="' . esc_attr( (string) get_post_meta( $post->ID, 'aw_sponsor_name', true ) ) . '" style="width:100%"></p>';
 }
+}
+
 
 add_action(
 	'save_post_post',
@@ -359,6 +374,7 @@ add_action(
  * The icon for a social platform, from a link or a bare host ("instagram.com"): instagram, facebook, x-brand, linkedin
  * or youtube; '' for any other site. Used by the "Elsewhere" links and the form boxes for social links.
  */
+if ( ! function_exists( 'aw_social_icon' ) ) {
 function aw_social_icon( $host_or_url ) {
 	$v    = (string) $host_or_url;
 	$host = (string) wp_parse_url( false === strpos( $v, '//' ) ? 'https://' . $v : $v, PHP_URL_HOST );
@@ -369,11 +385,16 @@ function aw_social_icon( $host_or_url ) {
 	}
 	return '';
 }
+}
+
 
 /** Links the owner adds in Kits → Theme Options → Socials → Contact links: list of [label, url]. Hidden while empty. */
+if ( ! function_exists( 'aw_elsewhere_links' ) ) {
 function aw_elsewhere_links() {
 	return array_values( array_filter( (array) get_option( 'aw_elsewhere', array() ), fn( $r ) => ! empty( $r['label'] ) && ! empty( $r['url'] ) ) );
 }
+}
+
 add_shortcode(
 	'aw_elsewhere',
 	function () {
@@ -401,6 +422,7 @@ add_action(
 	kits_site_menu_priority( 'aw-elsewhere' ) // order: kits_site_screens() (admin-home.php)
 );
 /** Contact links: Kits → Theme Options → Socials (its own screen without Kits). The form posts to the screen it is on. */
+if ( ! function_exists( 'aw_elsewhere_screen' ) ) {
 function aw_elsewhere_screen() {
 	if ( ! current_user_can( kits_site_screen_cap( 'aw-elsewhere' ) ) ) {
 		return;
@@ -433,6 +455,8 @@ function aw_elsewhere_screen() {
 	submit_button();
 	echo '</form></div>';
 }
+}
+
 
 // Remove my data is a Contact reason (owner, 31 Oct 2026: one Contact form; the Report and Remove pages are Rank Math
 // redirects here). Older links to the removal reason, ?about=remove-data, open ?about=remove. Report a mistake is no
@@ -504,6 +528,7 @@ add_filter(
  * a date already inside <time>; the stored text is not changed. A card's summary (.kit-card-sum) stays plain text (hub-blocks.php):
  * it is skipped here too, since a page whose content holds a query loop (Library) runs this over its cards through the_content.
  */
+if ( ! function_exists( 'aw_inline_dates' ) ) {
 function aw_inline_dates( $html ) {
 	static $re = '/(?<![\w-])(?:(?<from>\d{1,2})(?:st|nd|rd|th)?\s*[–—-]\s*(?=\d))?(?:(?<d1>\d{1,2})(?:st|nd|rd|th)?\s+)?(?<mon>January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\.?(?:\s+(?<d2>\d{1,2})(?:st|nd|rd|th)?,)?\s+(?<yr>(?:19|20)\d{2})(?![\w-])/u'; // a range "20–27 Jan 2025" is one date
 	if ( ! preg_match( $re, (string) preg_replace( '/<[^>]+>/', ' ', $html ) ) ) { // a tag counts as a space ("2025<br>Animal")
@@ -549,6 +574,8 @@ function aw_inline_dates( $html ) {
 	}
 	return implode( '', $parts );
 }
+}
+
 add_filter(
 	'render_block',
 	function ( $html, $block ) {
@@ -566,6 +593,7 @@ add_filter( 'the_content', fn( $c ) => ( is_admin() || is_feed() ) ? $c : aw_inl
  * (owner, 16 Oct 2026: one format sitewide): the 1.0 timeline "November 1, 2025 — Campaign Launch" -> "1 Nov 2025 — …".
  * Text nodes only; the stored text is not changed. Post titles are not touched.
  */
+if ( ! function_exists( 'aw_heading_dates' ) ) {
 function aw_heading_dates( $html ) {
 	static $re = '/(?<![\w-])(?:(\d{1,2})(?:st|nd|rd|th)?\s+)?(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\.?(?:\s+(\d{1,2})(?:st|nd|rd|th)?,)?\s+((?:19|20)\d{2})(?![\w-])/';
 	$parts = preg_split( '/(<[^>]+>)/', (string) $html, -1, PREG_SPLIT_DELIM_CAPTURE );
@@ -585,6 +613,8 @@ function aw_heading_dates( $html ) {
 	}
 	return implode( '', $parts );
 }
+}
+
 add_filter( 'render_block_core/heading', fn( $html ) => is_admin() ? $html : aw_heading_dates( $html ), 20 ); // content shown outside the block filters (guide sections)
 
 /*
@@ -613,6 +643,7 @@ add_filter(
  * @param string $s Text.
  * @return string
  */
+if ( ! function_exists( 'aw_plain_letters' ) ) {
 function aw_plain_letters( $s ) {
 	static $small = array( 'ᴀ' => 'a', 'ʙ' => 'b', 'ᴄ' => 'c', 'ᴅ' => 'd', 'ᴇ' => 'e', 'ꜰ' => 'f', 'ɢ' => 'g', 'ʜ' => 'h', 'ɪ' => 'i', 'ᴊ' => 'j', 'ᴋ' => 'k', 'ʟ' => 'l', 'ᴍ' => 'm', 'ɴ' => 'n', 'ᴏ' => 'o', 'ᴘ' => 'p', 'ʀ' => 'r', 'ꜱ' => 's', 'ᴛ' => 't', 'ᴜ' => 'u', 'ᴠ' => 'v', 'ᴡ' => 'w', 'ʏ' => 'y', 'ᴢ' => 'z' );
 	$s = strtr( (string) $s, $small );
@@ -622,6 +653,8 @@ function aw_plain_letters( $s ) {
 		$s
 	);
 }
+}
+
 
 /**
  * Letters and digits worked out from their code points: the whole job without the intl extension, and the negative
@@ -630,6 +663,7 @@ function aw_plain_letters( $s ) {
  * @param string $s A run of decorative characters.
  * @return string
  */
+if ( ! function_exists( 'aw_plain_letters_fallback' ) ) {
 function aw_plain_letters_fallback( $s ) {
 	$out = '';
 	foreach ( preg_split( '//u', $s, -1, PREG_SPLIT_NO_EMPTY ) as $ch ) {
@@ -651,6 +685,8 @@ function aw_plain_letters_fallback( $s ) {
 	}
 	return $out;
 }
+}
+
 
 /*
  * Every save (imports, ingest from the workers, editors) keeps titles in plain letters; a slug made from the decorative

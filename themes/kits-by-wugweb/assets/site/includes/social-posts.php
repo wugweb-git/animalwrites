@@ -54,14 +54,20 @@ const AW_SOCIAL_FORMATS = array( 'video' => 'Video', 'picture' => 'Picture', 'te
 const AW_SOCIAL_MAX_ITEMS = 200;
 
 /** Whether the Social posts module is on (Kits → Modules). */
+if ( ! function_exists( 'aw_social_on' ) ) {
 function aw_social_on(): bool {
 	return '1' === (string) get_option( 'aw_social_on', '' );
 }
+}
+
 
 /** Whether approved social posts show on linked pages (needs the module on too). */
+if ( ! function_exists( 'aw_social_show' ) ) {
 function aw_social_show(): bool {
 	return aw_social_on() && '1' === (string) get_option( 'aw_social_show', '' );
 }
+}
+
 
 /* ---------- Kits → Modules ---------- */
 
@@ -90,15 +96,19 @@ add_action(
 );
 
 /** Section text. */
+if ( ! function_exists( 'aw_social_settings_intro' ) ) {
 function aw_social_settings_intro() {
 	echo '<p>' . esc_html( 'Other people\'s public posts about a campaign or an item. Every record waits in SourceWeb → To review; nothing is published on its own.' ) . '</p>';
 }
+}
+
 
 /**
  * One on/off box.
  *
  * @param array $args label_for (the option), note.
  */
+if ( ! function_exists( 'aw_social_settings_field' ) ) {
 function aw_social_settings_field( $args ) {
 	$id = (string) $args['label_for'];
 	printf(
@@ -108,6 +118,8 @@ function aw_social_settings_field( $args ) {
 		esc_html( (string) $args['note'] )
 	);
 }
+}
+
 
 add_filter(
 	'kits_frame_extra_screens',
@@ -118,14 +130,18 @@ add_filter(
 );
 
 /** The Modules screen, in the Kits frame (admin-kits-frame.php). */
+if ( ! function_exists( 'aw_modules_screen' ) ) {
 function aw_modules_screen() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		wp_die( esc_html__( 'Sorry, you are not allowed to access this page.', 'kits-core' ), 403 );
 	}
 	kits_frame_screen( 'aw-modules', 'Modules', 'aw_modules_body' );
 }
+}
+
 
 /** What the Modules screen prints inside the frame (Settings API, core markup). */
+if ( ! function_exists( 'aw_modules_body' ) ) {
 function aw_modules_body(): void {
 	echo '<form method="post" action="' . esc_url( admin_url( 'options.php' ) ) . '">';
 	settings_fields( 'aw_modules' );
@@ -134,6 +150,8 @@ function aw_modules_body(): void {
 	echo '</form>';
 	kits_modules_reset_forms();
 }
+}
+
 
 /* ---------- Type, campaign links, meta ---------- */
 
@@ -184,6 +202,7 @@ add_action(
 /**
  * Stored keys of a social post: key => [label, kind]. Kinds: url, text, key, date, int, id, ids, longtext.
  */
+if ( ! function_exists( 'aw_social_keys' ) ) {
 function aw_social_keys(): array {
 	return array(
 		'aw_social_url'        => array( 'Post link', 'url' ),
@@ -207,6 +226,8 @@ function aw_social_keys(): array {
 		'aw_social_source'     => array( 'Came in from (link, csv, workers)', 'key' ),
 	);
 }
+}
+
 
 /**
  * Sanitise a stored value by its kind.
@@ -214,6 +235,7 @@ function aw_social_keys(): array {
  * @param mixed  $v    Value.
  * @param string $kind Kind from aw_social_keys().
  */
+if ( ! function_exists( 'aw_social_clean' ) ) {
 function aw_social_clean( $v, string $kind ): string {
 	$v = is_scalar( $v ) ? trim( (string) $v ) : '';
 	// The edit screen's save can arrive still slashed, which stored India\'s for India's (10 Nov 2026): drop a backslash
@@ -239,8 +261,11 @@ function aw_social_clean( $v, string $kind ): string {
 	}
 	return sanitize_text_field( $v );
 }
+}
+
 
 /** A campaign's hashtags and search strings: one per line, each a plain string, at most 50 of up to 100 characters. */
+if ( ! function_exists( 'aw_social_terms_clean' ) ) {
 function aw_social_terms_clean( $v ): string {
 	$lines = preg_split( '/\r\n|\r|\n/', is_scalar( $v ) ? (string) $v : '' );
 	$out   = array();
@@ -252,6 +277,8 @@ function aw_social_terms_clean( $v ): string {
 	}
 	return implode( "\n", array_slice( $out, 0, 50 ) );
 }
+}
+
 
 add_action(
 	'init',
@@ -292,10 +319,13 @@ add_action(
  * @param int $id Campaign ID.
  * @return string[]
  */
+if ( ! function_exists( 'aw_social_campaign_terms' ) ) {
 function aw_social_campaign_terms( int $id ): array {
 	$v = aw_social_terms_clean( (string) get_post_meta( $id, 'aw_social_terms', true ) );
 	return '' === $v ? array() : explode( "\n", $v );
 }
+}
+
 
 /**
  * A campaign's own campaign-link terms: the ones on the campaign itself and the ones whose campaign page it is.
@@ -303,6 +333,7 @@ function aw_social_campaign_terms( int $id ): array {
  * @param int $id Campaign ID.
  * @return WP_Term[] Its own term first.
  */
+if ( ! function_exists( 'aw_social_campaign_link_terms' ) ) {
 function aw_social_campaign_link_terms( int $id ): array {
 	if ( ! defined( 'KITS_CAMPAIGN_LINK' ) ) {
 		return array();
@@ -314,6 +345,8 @@ function aw_social_campaign_link_terms( int $id ): array {
 	}
 	return array_values( $out );
 }
+}
+
 
 // The campaign's hashtag box only while the module is on.
 add_action(
@@ -336,6 +369,7 @@ add_action(
  * @param string $url A post's link.
  * @return array{url:string,key:string,platform:string,video:string,handle:string} Empty url when it is not a link.
  */
+if ( ! function_exists( 'aw_social_parse_url' ) ) {
 function aw_social_parse_url( string $url ): array {
 	$out = array( 'url' => '', 'key' => '', 'platform' => 'other', 'video' => '', 'handle' => '' );
 	$url = esc_url_raw( trim( $url ), array( 'http', 'https' ) );
@@ -379,6 +413,8 @@ function aw_social_parse_url( string $url ): array {
 	$clean = 'https://' . ( 'other' === $platform ? (string) $p['host'] : $host ) . $path . ( $keep ? '?' . http_build_query( $keep ) : '' );
 	return array( 'url' => esc_url_raw( $clean ), 'key' => 'url:' . $host . $path . ( $keep ? '?' . http_build_query( $keep ) : '' ), 'platform' => $platform, 'video' => '', 'handle' => '' );
 }
+}
+
 
 /**
  * The record that already has this key (any status, Trash included, so a rejected post never comes back).
@@ -386,6 +422,7 @@ function aw_social_parse_url( string $url ): array {
  * @param string $key     aw_social_key.
  * @param int    $exclude A record to leave out (the one being edited).
  */
+if ( ! function_exists( 'aw_social_find' ) ) {
 function aw_social_find( string $key, int $exclude = 0 ): int {
 	if ( '' === $key ) {
 		return 0;
@@ -404,13 +441,18 @@ function aw_social_find( string $key, int $exclude = 0 ): int {
 	);
 	return $ids ? (int) $ids[0] : 0;
 }
+}
+
 
 /** An admin title for a record (never shown on the site): "Person (@handle), Platform, 1 Nov 2026". */
+if ( ! function_exists( 'aw_social_title' ) ) {
 function aw_social_title( string $person, string $handle, string $platform, string $date ): string {
 	$who  = trim( $person . ( '' !== $handle && $handle !== $person ? ' (' . $handle . ')' : '' ) );
 	$bits = array_filter( array( '' !== $who ? $who : 'Unknown', AW_SOCIAL_PLATFORMS[ $platform ] ?? 'Other', $date ? wp_date( 'j M Y', (int) strtotime( $date . ' 12:00:00' ) ) : '' ) );
 	return mb_substr( implode( ', ', $bits ), 0, 120 );
 }
+}
+
 
 /* ---------- Auto-fill from the platforms' free embed data (no key) ---------- */
 
@@ -420,6 +462,7 @@ function aw_social_title( string $person, string $handle, string $platform, stri
  * @param string $url Address.
  * @return array Decoded body, or [] on any failure.
  */
+if ( ! function_exists( 'aw_social_get_json' ) ) {
 function aw_social_get_json( string $url ): array {
 	$res = wp_remote_get( $url, array( 'timeout' => 10, 'redirection' => 3, 'headers' => array( 'Accept' => 'application/json' ), 'user-agent' => 'AnimalWrites/2.0 (+' . home_url( '/' ) . ')' ) );
 	if ( is_wp_error( $res ) || 200 !== (int) wp_remote_retrieve_response_code( $res ) ) {
@@ -428,6 +471,8 @@ function aw_social_get_json( string $url ): array {
 	$d = json_decode( (string) wp_remote_retrieve_body( $res ), true );
 	return is_array( $d ) ? $d : array();
 }
+}
+
 
 /**
  * What a post's platform says about it, from free sources with no key: X and YouTube oEmbed, Bluesky's public API.
@@ -436,6 +481,7 @@ function aw_social_get_json( string $url ): array {
  * @param array $link aw_social_parse_url() result.
  * @return array{person?:string,handle?:string,date?:string,format?:string,poster_src?:string,ok:bool}
  */
+if ( ! function_exists( 'aw_social_lookup' ) ) {
 function aw_social_lookup( array $link ): array {
 	$out = array( 'ok' => false );
 	if ( 'x' === $link['platform'] ) {
@@ -482,10 +528,13 @@ function aw_social_lookup( array $link ): array {
 	}
 	return $out;
 }
+}
+
 
 /* ---------- Creating records (every intake) ---------- */
 
 /** Platform / format words from imports and workers → our keys. */
+if ( ! function_exists( 'aw_social_format_key' ) ) {
 function aw_social_format_key( string $v ): string {
 	$v = strtolower( trim( $v ) );
 	if ( '' === $v ) {
@@ -499,6 +548,8 @@ function aw_social_format_key( string $v ): string {
 	}
 	return 'text';
 }
+}
+
 
 /**
  * Create one pending social post, or say why not. Duplicates (by key, any status) are refused.
@@ -510,6 +561,7 @@ function aw_social_format_key( string $v ): string {
  * @param array  $seen   Keys already met in this batch (duplicates inside one import).
  * @return array{status:string,id:int,url:string,message?:string} status created | would_create | duplicate | invalid.
  */
+if ( ! function_exists( 'aw_social_create' ) ) {
 function aw_social_create( array $item, string $source, bool $dry = false, array &$seen = array() ): array {
 	$link = aw_social_parse_url( (string) ( $item['url'] ?? '' ) );
 	if ( '' === $link['url'] ) {
@@ -595,6 +647,8 @@ function aw_social_create( array $item, string $source, bool $dry = false, array
 	$seen[ $link['key'] ] = (int) $id;
 	return array( 'status' => 'created', 'id' => (int) $id, 'url' => $link['url'] );
 }
+}
+
 
 /* ---------- Edit screen: duplicates refused, key and title kept ---------- */
 
@@ -823,9 +877,12 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 /* ---------- Intake (c): the workers' routes ---------- */
 
 /** The workers' user (aw_worker) or an administrator, as aw/v1/search-insights. */
+if ( ! function_exists( 'aw_social_api_allowed' ) ) {
 function aw_social_api_allowed(): bool {
 	return current_user_can( 'manage_options' ) || current_user_can( 'aw_worker' );
 }
+}
+
 
 add_action(
 	'rest_api_init',
@@ -852,9 +909,12 @@ add_action(
 );
 
 /** The routes answer 409 while the module is off. */
+if ( ! function_exists( 'aw_social_rest_off' ) ) {
 function aw_social_rest_off() {
 	return new WP_Error( 'aw_social_off', 'Social posts are switched off on the site.', array( 'status' => 409 ) );
 }
+}
+
 
 /**
  * POST aw/v1/social/intake {"items":[{url, platform, author, handle, date, format, campaign, metrics}], "dry_run": bool}.
@@ -863,6 +923,7 @@ function aw_social_rest_off() {
  * @param WP_REST_Request $req Request.
  * @return WP_REST_Response|WP_Error
  */
+if ( ! function_exists( 'aw_social_rest_intake' ) ) {
 function aw_social_rest_intake( WP_REST_Request $req ) {
 	if ( ! aw_social_on() ) {
 		return aw_social_rest_off();
@@ -903,6 +964,8 @@ function aw_social_rest_intake( WP_REST_Request $req ) {
 	}
 	return new WP_REST_Response( array_merge( array( 'dry_run' => $dry, 'received' => count( $items ) ), $count, array( 'items' => $out ) ), $dry ? 200 : ( $count['created'] ? 201 : 200 ) );
 }
+}
+
 
 /**
  * GET aw/v1/social/campaigns: [{slug, title, terms}] for each published campaign with hashtags or search strings.
@@ -910,6 +973,7 @@ function aw_social_rest_intake( WP_REST_Request $req ) {
  *
  * @return WP_REST_Response|WP_Error
  */
+if ( ! function_exists( 'aw_social_rest_campaigns' ) ) {
 function aw_social_rest_campaigns() {
 	if ( ! aw_social_on() ) {
 		return aw_social_rest_off();
@@ -938,6 +1002,8 @@ function aw_social_rest_campaigns() {
 	}
 	return new WP_REST_Response( $out, 200 );
 }
+}
+
 
 /* ---------- Display: "What people are saying" ---------- */
 
@@ -956,6 +1022,7 @@ add_filter(
  * @param int $id Item.
  * @return WP_Post[]
  */
+if ( ! function_exists( 'aw_social_for_item' ) ) {
 function aw_social_for_item( int $id ): array {
 	$type = get_post_type( $id );
 	$args = array( 'post_type' => AW_SOCIAL_TYPE, 'post_status' => 'publish', 'numberposts' => 50, 'no_found_rows' => true );
@@ -987,6 +1054,8 @@ function aw_social_for_item( int $id ): array {
 	}
 	return array_slice( $out, 0, 6 );
 }
+}
+
 
 /**
  * One card, drawn like a post on its platform (owner, 14 Nov 2026: "it should look like x and insta"), from our own
@@ -1005,6 +1074,7 @@ function aw_social_for_item( int $id ): array {
  *
  * @param WP_Post $p Social post.
  */
+if ( ! function_exists( 'aw_social_card' ) ) {
 function aw_social_card( WP_Post $p ): string {
 	return aw_social_card_html(
 		array(
@@ -1020,6 +1090,8 @@ function aw_social_card( WP_Post $p ): string {
 		)
 	);
 }
+}
+
 
 /**
  * A social post kept as a Media & PR item (aw_press, group social or videos), drawn as the same card: the publisher
@@ -1028,6 +1100,7 @@ function aw_social_card( WP_Post $p ): string {
  *
  * @param WP_Post $p Media & PR item.
  */
+if ( ! function_exists( 'aw_social_press_card' ) ) {
 function aw_social_press_card( WP_Post $p ): string {
 	$fmt  = (string) get_post_meta( $p->ID, 'aw_press_format', true );
 	$date = (string) get_post_meta( $p->ID, 'aw_press_date', true );
@@ -1046,12 +1119,15 @@ function aw_social_press_card( WP_Post $p ): string {
 		)
 	);
 }
+}
+
 
 /**
  * The card's markup from its fields (id, url, platform, person, handle, summary, date Y-m-d, format, poster).
  *
  * @param array $d Fields.
  */
+if ( ! function_exists( 'aw_social_card_html' ) ) {
 function aw_social_card_html( array $d ): string {
 	$url      = (string) $d['url'];
 	$link     = aw_social_parse_url( $url );
@@ -1100,6 +1176,8 @@ function aw_social_card_html( array $d ): string {
 	}
 	return '<li><article class="kit-social-card kit-social-card--' . ( $insta ? 'insta' : 'text' ) . '">' . $body . $media . $when . '</article></li>';
 }
+}
+
 
 /**
  * The block: approved social posts of the item on its own page; nothing when the display switch is off or none are
@@ -1108,6 +1186,7 @@ function aw_social_card_html( array $d ): string {
  * @param array $a  Attributes (none).
  * @param int   $id Item (block context or the current post).
  */
+if ( ! function_exists( 'aw_block_social_posts' ) ) {
 function aw_block_social_posts( $a = array(), $id = 0 ) {
 	static $done = array();
 	if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
@@ -1127,6 +1206,8 @@ function aw_block_social_posts( $a = array(), $id = 0 ) {
 	return '<section class="aw-more-group" aria-labelledby="' . $hid . '"><h2 class="aw-more-head has-x-large-font-size" id="' . $hid . '">' . esc_html( 'What people are saying' ) . '</h2>'
 		. '<ul class="kit-minicard-list aw-more-list">' . implode( '', array_map( 'aw_social_card', $posts ) ) . '</ul></section>';
 }
+}
+
 
 // News, Library and Directory pages: the block before the share row, inside the main column (item-head.php's rows).
 // A campaign page places the block itself (animal-writes/social-posts in its content), once its design is approved.
@@ -1146,6 +1227,7 @@ add_filter(
  * card comes within 400px of the screen (all at once where IntersectionObserver is missing): the privacy-enhanced
  * player (youtube-nocookie.com) in core's 16:9 embed frame. X posts load nothing from X (aw_social_card).
  */
+if ( ! function_exists( 'aw_social_embed_script' ) ) {
 function aw_social_embed_script() {
 	static $on = false;
 	if ( $on ) {
@@ -1162,6 +1244,8 @@ function aw_social_embed_script() {
 		. "var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);build(e.target);}});},{rootMargin:'400px 0px'});Array.prototype.forEach.call(boxes,function(b){io.observe(b);});})();"
 	);
 }
+}
+
 
 /* ---------- Kits → Edit screens map ---------- */
 

@@ -22,6 +22,7 @@ const AW_NEAR_OPPS_COUNT    = 2;
  * @param object $state State place (aw_place_by_slug).
  * @return array{0: int[], 1: int} IDs and how many are in the state.
  */
+if ( ! function_exists( 'aw_near_opps_ids' ) ) {
 function aw_near_opps_ids( $state ) {
 	$base  = array( 'post_type' => 'aw_opportunity', 'post_status' => 'publish', 'fields' => 'ids', 'no_found_rows' => true, 'orderby' => 'date', 'order' => 'DESC' );
 	$local = get_posts( $base + array( 'numberposts' => AW_NEAR_OPPS_COUNT, 'meta_query' => array( array( 'key' => 'aw_state_code', 'value' => (string) $state->code ) ) ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
@@ -32,6 +33,8 @@ function aw_near_opps_ids( $state ) {
 	}
 	return array( $ids, count( $local ) );
 }
+}
+
 
 add_action(
 	'rest_api_init',

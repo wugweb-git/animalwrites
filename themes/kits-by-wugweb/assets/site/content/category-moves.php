@@ -18,10 +18,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 const AW_OLD_TOPIC_SLUGS = array( 'stray-animals' => 'community-dogs' );
 
 /** The current request's path and query string. */
+if ( ! function_exists( 'aw_moves_request' ) ) {
 function aw_moves_request() {
 	$uri = (string) wp_unslash( $_SERVER['REQUEST_URI'] ?? '/' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 	return array( (string) wp_parse_url( $uri, PHP_URL_PATH ), (string) wp_parse_url( $uri, PHP_URL_QUERY ) );
 }
+}
+
 
 add_action(
 	'parse_request',

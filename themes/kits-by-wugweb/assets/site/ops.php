@@ -18,6 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * The pages Check site loads: one of each kind this site has (label => path), from what exists now.
  *
  */
+if ( ! function_exists( 'kits_site_check_pages' ) ) {
 function kits_site_check_pages() {
 	$urls = array(
 		'Home'                => '/',
@@ -47,6 +48,8 @@ function kits_site_check_pages() {
 	}
 	return $urls;
 }
+}
+
 add_filter( 'kits_site_check_urls', 'kits_site_check_pages' );
 
 /* ---------- CDN cache ---------- */
@@ -109,6 +112,7 @@ add_filter( 'kits_dispatch_repo', fn() => 'wugweb-git/animal-writes-workers' );
  * LiteSpeed cache warmer: only between 02:00 and 05:00 India time (owner, 17 Oct 2026). Outside that window its
  * scheduled run does nothing; the full sitemap is still warmed each week.
  */
+if ( ! function_exists( 'kits_site_litespeed_crawler_night_only' ) ) {
 function kits_site_litespeed_crawler_night_only() {
 	if ( ! wp_doing_cron() ) {
 		return;
@@ -118,6 +122,8 @@ function kits_site_litespeed_crawler_night_only() {
 		remove_all_actions( 'litespeed_task_crawler' );
 	}
 }
+}
+
 add_action( 'init', 'kits_site_litespeed_crawler_night_only', PHP_INT_MAX );
 
 /* ---------- Dashboard ---------- */

@@ -16,10 +16,13 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param array $q WP_Query arguments.
  * @return int
  */
+if ( ! function_exists( 'aw_state_item' ) ) {
 function aw_state_item( $q ) {
 	$ids = get_posts( array_merge( array( 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids', 'no_found_rows' => true ), $q ) );
 	return $ids ? (int) $ids[0] : 0;
 }
+}
+
 
 add_filter(
 	'kits_demo_sections',

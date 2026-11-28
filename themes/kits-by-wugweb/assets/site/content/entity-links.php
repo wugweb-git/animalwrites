@@ -27,6 +27,7 @@ const AW_ENTITY_LINKS_MAX = 4;
  * @param int $id Item.
  * @return array
  */
+if ( ! function_exists( 'aw_entity_targets' ) ) {
 function aw_entity_targets( $id ) {
 	$e    = json_decode( (string) get_post_meta( $id, 'aw_entities', true ), true );
 	$self = untrailingslashit( (string) get_permalink( $id ) );
@@ -50,6 +51,8 @@ function aw_entity_targets( $id ) {
 	}
 	return array_values( array_filter( $out, fn( $t ) => '' !== trim( $t[0] ) && untrailingslashit( $t[1] ) !== $self ) );
 }
+}
+
 
 /**
  * Link the first mention of each target in a summary's text (escaped HTML without tags), in reading order, at most
@@ -59,6 +62,7 @@ function aw_entity_targets( $id ) {
  * @param array  $targets [name, URL, kind] (kind: law, organisation or place; data-entity, for analytics).
  * @return string
  */
+if ( ! function_exists( 'aw_entity_link_text' ) ) {
 function aw_entity_link_text( $text, $targets ) {
 	$hits = array();
 	foreach ( $targets as $t ) {
@@ -87,6 +91,8 @@ function aw_entity_link_text( $text, $targets ) {
 	}
 	return $text;
 }
+}
+
 
 // The item's own summary (the page's post-excerpt block, not a card's): its named entities linked.
 add_filter(

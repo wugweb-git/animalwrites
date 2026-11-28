@@ -21,9 +21,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** True when SCF (or ACF) is active. Use kits_scf_active(); this one goes once DirectoryWeb (listing-profile.php) has switched. */
+if ( ! function_exists( 'aw_scf_active' ) ) {
 function aw_scf_active() {
 	return kits_scf_active();
 }
+}
+
 
 /** SCF's plugin file (plugins screen and WP-CLI name it so). */
 const AW_SCF_PLUGIN = 'secure-custom-fields/secure-custom-fields.php';
@@ -75,30 +78,43 @@ add_filter( 'kits_scf_groups', fn( $groups ) => array_merge( AW_SCF_GROUPS, (arr
  *
  * @return string[]
  */
+if ( ! function_exists( 'aw_scf_group_keys' ) ) {
 function aw_scf_group_keys(): array {
 	return kits_scf_groups();
 }
+}
+
 
 /** Is this one of our fields (top level or inside one of our repeaters)? */
+if ( ! function_exists( 'aw_scf_ours' ) ) {
 function aw_scf_ours( $field ) {
 	return is_array( $field ) && 0 === strpos( (string) ( $field['key'] ?? '' ), 'field_aw_' );
 }
+}
+
 
 /** A top-level field on an existing key (not a repeater, not a row inside one). */
+if ( ! function_exists( 'aw_scf_top' ) ) {
 function aw_scf_top( $field ) {
 	return aw_scf_ours( $field ) && 0 !== strpos( (string) ( $field['parent'] ?? '' ), 'field_' ) && empty( $field['parent_repeater'] ) && ! in_array( $field['type'], array( 'repeater', 'tab', 'message' ), true );
 }
+}
+
 
 /** SCF's date picker posts Ymd; the site stores Y-m-d. */
+if ( ! function_exists( 'aw_scf_ymd' ) ) {
 function aw_scf_ymd( $v ) {
 	$v = (string) $v;
 	return preg_match( '/^(\d{4})(\d{2})(\d{2})$/', $v, $m ) ? $m[1] . '-' . $m[2] . '-' . $m[3] : $v;
 }
+}
+
 
 /**
  * Save one of our top-level fields the way the former boxes did, in the key's own format.
  * Returns true (handled) so SCF writes nothing itself: no field-key reference rows either.
  */
+if ( ! function_exists( 'aw_value_guard' ) ) {
 function aw_value_guard( $check, $value, $post_id, $field ) {
 	if ( ! aw_scf_top( $field ) || ! is_numeric( $post_id ) ) {
 		return $check;
@@ -155,6 +171,8 @@ function aw_value_guard( $check, $value, $post_id, $field ) {
 	}
 	return true;
 }
+}
+
 add_filter( 'acf/pre_update_value', 'aw_value_guard', 5, 4 );
 
 // Photos are stored "1,2,3"; SCF's gallery reads a list.

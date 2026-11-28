@@ -62,6 +62,7 @@ add_action(
 );
 
 /** A date as the site shows dates (calendar icon), through the theme's helper when it is there. */
+if ( ! function_exists( 'aw_camp_record_date' ) ) {
 function aw_camp_record_date( $day ) {
 	if ( function_exists( 'kits_date' ) ) {
 		return kits_date( $day );
@@ -69,8 +70,11 @@ function aw_camp_record_date( $day ) {
 	$ts = strtotime( $day . ' 12:00:00 Asia/Kolkata' );
 	return $ts ? '<span class="kit-date aw-date"><span class="kit-ico kit-ico--calendar" aria-hidden="true"></span><time datetime="' . esc_attr( $day ) . '">' . esc_html( wp_date( 'j M Y', $ts ) ) . '</time></span>' : '';
 }
+}
+
 
 /** The metric records of a campaign, by key. */
+if ( ! function_exists( 'aw_camp_metrics' ) ) {
 function aw_camp_metrics( $id ) {
 	$list = json_decode( (string) get_post_meta( $id, 'aw_campaign_metrics', true ), true );
 	$out  = array();
@@ -81,6 +85,8 @@ function aw_camp_metrics( $id ) {
 	}
 	return $out;
 }
+}
+
 
 add_shortcode(
 	'aw_campaign_metric',
@@ -150,6 +156,7 @@ add_shortcode(
 const AW_CAMP_RECORD_SHOWN = 4;
 
 /** The section's HTML with every list item after the first AW_CAMP_RECORD_SHOWN in one closed fold, or unchanged. */
+if ( ! function_exists( 'aw_camp_record_fold' ) ) {
 function aw_camp_record_fold( $html ) {
 	$at = 0;
 	for ( $i = 0; $i <= AW_CAMP_RECORD_SHOWN; $i++ ) {
@@ -172,6 +179,8 @@ function aw_camp_record_fold( $html ) {
 	$open   = '</ul></div><details open class="wp-block-details aw-more aw-camp-record-more"><summary><span class="aw-more-show">Show more</span><span class="aw-more-less">Show less</span></summary>' . $q_tag . $ul_tag;
 	return substr( $html, 0, $at ) . $open . substr( $html, $at, $end - $at ) . '</details>' . substr( $html, $end );
 }
+}
+
 
 add_filter(
 	'render_block_core/group',
@@ -260,6 +269,7 @@ add_filter(
 /* ---------- Editor-only blocks ---------- */
 
 /** Whether a parsed block, or any block inside it, has the class. */
+if ( ! function_exists( 'aw_camp_block_has_class' ) ) {
 function aw_camp_block_has_class( $block, $cls ) {
 	if ( preg_match( '/(^|\s)' . preg_quote( $cls, '/' ) . '(\s|$)/', (string) ( $block['attrs']['className'] ?? '' ) ) ) {
 		return true;
@@ -271,6 +281,8 @@ function aw_camp_block_has_class( $block, $cls ) {
 	}
 	return false;
 }
+}
+
 
 add_filter(
 	'render_block', // runs for nested blocks too (pre_render_block only sees top-level ones)
@@ -336,6 +348,7 @@ add_action(
 );
 
 /* ---------- WP Admin: Real-world impact (in the Outcome box, campaign-tools.php) ---------- */
+if ( ! function_exists( 'aw_camp_record_box' ) ) {
 function aw_camp_record_box( $post ) {
 	wp_nonce_field( 'aw_camp_record', 'aw_camp_record_nonce' );
 	$cur = (string) get_post_meta( $post->ID, 'aw_campaign_impact_state', true );
@@ -350,6 +363,8 @@ function aw_camp_record_box( $post ) {
 		kits_edit_fields_metrics_box( $post ); // Metrics (edit-fields.php)
 	}
 }
+}
+
 
 add_action(
 	'save_post_aw_campaign',

@@ -36,6 +36,7 @@ const AW_ITEM_TYPES = array( 'aw_news', 'aw_legal', 'post', 'aw_opportunity' );
  * @param int $id Post ID.
  * @return WP_Term|null
  */
+if ( ! function_exists( 'aw_primary_category' ) ) {
 function aw_primary_category( $id ) {
 	$pid = (int) get_post_meta( $id, 'rank_math_primary_category', true );
 	$t   = $pid ? get_term( $pid, 'category' ) : null;
@@ -44,17 +45,25 @@ function aw_primary_category( $id ) {
 	}
 	return aw_first_term( $id, 'category' );
 }
+}
+
 
 /** Whether $id is the page's own item (not a card in a list). */
+if ( ! function_exists( 'aw_item_here' ) ) {
 function aw_item_here( $id = 0 ) {
 	$q = get_queried_object_id();
 	return $q && is_singular( array_merge( AW_ITEM_TYPES, array( 'aw_listing' ) ) ) && ( ! $id || (int) $id === $q );
 }
+}
+
 
 /** In the block editor (a preview): blocks say what they are instead of showing nothing. */
+if ( ! function_exists( 'aw_item_editor_preview' ) ) {
 function aw_item_editor_preview( $label ) {
 	return defined( 'REST_REQUEST' ) && REST_REQUEST ? '<p class="aw-block-preview">' . esc_html( $label ) . '</p>' : '';
 }
+}
+
 
 /**
  * What an item is: news | library | own-document | research | guide | profile | opportunity | listing.
@@ -62,6 +71,7 @@ function aw_item_editor_preview( $label ) {
  * @param int $id Post ID.
  * @return string
  */
+if ( ! function_exists( 'aw_item_kind' ) ) {
 function aw_item_kind( $id ) {
 	switch ( get_post_type( $id ) ) {
 		case 'aw_news':
@@ -80,8 +90,11 @@ function aw_item_kind( $id ) {
 	}
 	return '';
 }
+}
+
 
 /** The tags that say what an item is (Library type, Resource type, Opportunity type, organisation type). */
+if ( ! function_exists( 'aw_item_type_terms' ) ) {
 function aw_item_type_terms( $id ) {
 	switch ( get_post_type( $id ) ) {
 		case 'aw_legal':
@@ -94,14 +107,20 @@ function aw_item_type_terms( $id ) {
 	}
 	return array();
 }
+}
+
 
 /** One chip for a term: its icon (if it has one), then its name, linked to its page. */
+if ( ! function_exists( 'aw_item_chip' ) ) {
 function aw_item_chip( $t ) {
 	$icon = 'post_tag' === $t->taxonomy && function_exists( 'aw_tag_icon' ) ? aw_tag_icon( $t->slug ) : '';
 	return '<a class="kit-chip" href="' . esc_url( kits_term_url( $t ) ) . '" rel="tag">' . $icon . esc_html( $t->name ) . '</a>';
 }
+}
+
 
 /** The item's date: the original's for sourced items, the day posted for opportunities, else the post date (0 for none). */
+if ( ! function_exists( 'aw_item_date_ts' ) ) {
 function aw_item_date_ts( $id ) {
 	if ( 'aw_opportunity' === get_post_type( $id ) ) {
 		return (int) get_post_time( 'U', true, $id );
@@ -112,6 +131,8 @@ function aw_item_date_ts( $id ) {
 	}
 	return $d ? 0 : (int) get_post_time( 'U', true, $id ); // 0001-01-01: a template with no date of its own
 }
+}
+
 
 /** "Dated" date of a Library item, shown after its publication date in the meta row (Y-m-d; empty for none). */
 add_action(
@@ -121,6 +142,7 @@ add_action(
 
 /* ---------- 3. Meta row ---------- */
 
+if ( ! function_exists( 'aw_block_item_meta' ) ) {
 function aw_block_item_meta( $a, $id ) {
 	if ( ! aw_item_here( $id ) ) {
 		return aw_item_editor_preview( 'Meta row: date, type, place, deadline, status, categories' );
@@ -186,13 +208,18 @@ function aw_block_item_meta( $a, $id ) {
 	}
 	return '' !== $row ? '<div class="aw-item-meta">' . $row . '</div>' : '';
 }
+}
+
 
 /* ---------- 5. Content: summary, body, FAQ last, Ad 1 ---------- */
 
 /** Whether the item shows its summary (guides and opportunities are their own text). */
+if ( ! function_exists( 'aw_item_shows_summary' ) ) {
 function aw_item_shows_summary( $id ) {
 	return in_array( aw_item_kind( $id ), array( 'news', 'library', 'own-document', 'research', 'profile' ), true ) && '' !== trim( (string) get_post_field( 'post_excerpt', $id ) );
 }
+}
+
 
 // Guides and opportunities: no summary above the text (their excerpt is for search results and cards).
 add_filter(
@@ -209,6 +236,7 @@ add_filter(
 );
 
 /** Request state: the guide's reference list (moved to Sources) and where Ad 1 went ('' | inline | after). */
+if ( ! function_exists( 'aw_item_state' ) ) {
 function aw_item_state( $key, $value = null ) {
 	static $s = array( 'refs' => '', 'in_content' => 0 );
 	if ( null !== $value ) {
@@ -216,6 +244,8 @@ function aw_item_state( $key, $value = null ) {
 	}
 	return $s[ $key ];
 }
+}
+
 
 // Only the item's own Content block is rearranged (not the_content run by search descriptions, feeds or excerpts).
 add_filter(
@@ -290,6 +320,7 @@ add_filter(
 
 /* ---------- 6. Sources ---------- */
 
+if ( ! function_exists( 'aw_block_item_sources' ) ) {
 function aw_block_item_sources( $a, $id ) {
 	if ( ! aw_item_here( $id ) ) {
 		return aw_item_editor_preview( 'Sources: publisher, issuer or study, the original, notes, Editorial policy, Report a mistake' );
@@ -380,9 +411,12 @@ function aw_block_item_sources( $a, $id ) {
 	$out .= $links;
 	return $out . '</section>';
 }
+}
+
 
 /* ---------- 7. Tags ---------- */
 
+if ( ! function_exists( 'aw_block_item_tags' ) ) {
 function aw_block_item_tags( $a, $id ) {
 	if ( ! aw_item_here( $id ) ) {
 		return aw_item_editor_preview( 'Tags: labels other than the type (no categories)' );
@@ -396,9 +430,12 @@ function aw_block_item_tags( $a, $id ) {
 	}
 	return '' !== $out ? '<div class="kit-tags aw-item-tags">' . $out . '</div>' : '';
 }
+}
+
 
 /* ---------- 8. Share ---------- */
 
+if ( ! function_exists( 'aw_block_item_share' ) ) {
 function aw_block_item_share( $a, $id ) {
 	if ( ! aw_item_here( $id ) ) {
 		return aw_item_editor_preview( 'Share: X, Facebook, LinkedIn, WhatsApp, Email, Copy link' );
@@ -407,6 +444,8 @@ function aw_block_item_share( $a, $id ) {
 	$bar = function_exists( 'kits_post_share_html' ) ? kits_post_share_html( $id ) : '';
 	return '' !== $bar ? '<div class="kit-share-inline aw-item-share">' . $bar . '</div>' : '';
 }
+}
+
 
 /* ---------- 10. More ---------- */
 
@@ -416,9 +455,12 @@ function aw_block_item_share( $a, $id ) {
  * @param int $id Item.
  * @return int[]
  */
+if ( ! function_exists( 'aw_item_guides' ) ) {
 function aw_item_guides( $id ) {
 	return array_slice( array_values( array_filter( aw_related_set( $id, 'aw_rel_guide' ), fn( $g ) => 'publish' === get_post_status( $g ) ) ), 0, 3 );
 }
+}
+
 
 /**
  * At most two groups of three: [heading, IDs] (owner, 20 Oct 2026). Cached for 12 hours, like the related lists.
@@ -426,6 +468,7 @@ function aw_item_guides( $id ) {
  * @param int $id Item.
  * @return array
  */
+if ( ! function_exists( 'aw_item_more_groups' ) ) {
 function aw_item_more_groups( $id ) {
 	$key    = 'aw_more_' . (int) $id;
 	$groups = get_transient( $key );
@@ -475,12 +518,15 @@ function aw_item_more_groups( $id ) {
 	set_transient( $key, $groups, 12 * HOUR_IN_SECONDS );
 	return $groups;
 }
+}
+
 add_action( 'save_post', fn( $id ) => delete_transient( 'aw_more_' . (int) $id ) );
 
 /**
  * A card's 4:3 picture through core's Post Featured Image block, so it gets the cards' own handling (the item's
  * picture, else its primary category's fallback; never an unrelated stock photo).
  */
+if ( ! function_exists( 'aw_item_card_media' ) ) {
 function aw_item_card_media( $pid ) {
 	aw_use_component_style( 'aw-lists' ); // kit-story-media
 	$b = new WP_Block(
@@ -489,8 +535,11 @@ function aw_item_card_media( $pid ) {
 	);
 	return (string) $b->render();
 }
+}
+
 
 /** A small card: 4:3 picture, type and date, title, one line (no category chips). */
+if ( ! function_exists( 'aw_item_more_card' ) ) {
 function aw_item_more_card( $pid ) {
 	aw_use_component_style( 'aw-single' ); // aw-more-card
 	$type = aw_item_type_terms( $pid );
@@ -511,7 +560,10 @@ function aw_item_more_card( $pid ) {
 		. '<h3 class="kit-card-title kit-minicard-title aw-more-title"><a href="' . esc_url( get_permalink( $pid ) ) . '">' . esc_html( get_the_title( $pid ) ) . '</a></h3>'
 		. ( '' !== $line ? '<p class="kit-card-sum kit-minicard-line aw-more-line">' . esc_html( $line ) . '</p>' : '' ) . '</div></article></li>';
 }
+}
 
+
+if ( ! function_exists( 'aw_block_item_more' ) ) {
 function aw_block_item_more( $a, $id ) {
 	if ( ! aw_item_here( $id ) || 'publish' !== get_post_status( $id ) ) {
 		return aw_item_editor_preview( 'More: up to two groups of three items (Library, Resources and News: a third, "Guides on this", for hand-linked guides; listings: one group of up to six organisations)' );
@@ -524,6 +576,8 @@ function aw_block_item_more( $a, $id ) {
 	}
 	return '' !== $out ? '<div class="aw-more">' . $out . '</div>' : '';
 }
+}
+
 
 /* ---------- Library: contents list ---------- */
 

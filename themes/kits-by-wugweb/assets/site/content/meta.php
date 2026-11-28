@@ -14,6 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @return array
  */
+if ( ! function_exists( 'aw_meta_schema' ) ) {
 function aw_meta_schema() {
 	$cards = array( 'aw_news', 'aw_legal', 'aw_listing', 'aw_opportunity' ); // listings and opportunities: where a record came from
 	$all   = array_keys( aw_post_types() );
@@ -110,6 +111,8 @@ function aw_meta_schema() {
 	}
 	return $schema;
 }
+}
+
 
 /**
  * Sanitize a meta value by key.
@@ -118,6 +121,7 @@ function aw_meta_schema() {
  * @param string $key   Meta key.
  * @return mixed
  */
+if ( ! function_exists( 'aw_sanitize_meta' ) ) {
 function aw_sanitize_meta( $value, $key ) {
 	if ( function_exists( 'directoryweb_meta_schema' ) && isset( directoryweb_meta_schema()[ $key ] ) ) {
 		return directoryweb_sanitize_meta( $value, $key ); // the Directory's fields: DirectoryWeb's rules
@@ -154,10 +158,13 @@ function aw_sanitize_meta( $value, $key ) {
 	}
 	return sanitize_text_field( (string) $value );
 }
+}
+
 
 /**
  * Register meta.
  */
+if ( ! function_exists( 'aw_register_meta' ) ) {
 function aw_register_meta() {
 	$dw = function_exists( 'directoryweb_meta_schema' ) ? directoryweb_meta_schema() : array(); // registered by DirectoryWeb
 	foreach ( aw_meta_schema() as $key => $def ) {
@@ -184,6 +191,8 @@ function aw_register_meta() {
 		}
 	}
 }
+}
+
 add_action( 'init', 'aw_register_meta' );
 
 // The featured-flag backfill and the clean-up of its option ran and were removed (audit item 16; the option is gone on live, 25 Oct 2026).

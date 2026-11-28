@@ -72,6 +72,7 @@ if ( defined( 'KITS_CORE_LOADED' ) ) { // these files call Kits Core's functions
  *
  * @return array<string,array>
  */
+if ( ! function_exists( 'kits_site_component_files' ) ) {
 function kits_site_component_files(): array {
 	return array(
 		// Campaign blocks and campaign pages: first, so they print right after aw.css, where their rules were.
@@ -160,15 +161,20 @@ function kits_site_component_files(): array {
 		),
 	);
 }
+}
+
 
 /**
  * The Directory views (hub, place, place × type) are pages, but load the Directory files: their own kind of joined file.
  *
  * @param string $kind Kind from Kits.
  */
+if ( ! function_exists( 'kits_site_page_kind' ) ) {
 function kits_site_page_kind( $kind ) {
 	return function_exists( 'aw_is_directory_view' ) && aw_is_directory_view() ? 'directory' : $kind;
 }
+}
+
 add_filter( 'kits_parts_page_kind', 'kits_site_page_kind' );
 
 /**
@@ -177,6 +183,7 @@ add_filter( 'kits_parts_page_kind', 'kits_site_page_kind' );
  * @param array $styles kits_component_styles entries.
  * @return array
  */
+if ( ! function_exists( 'kits_site_component_styles' ) ) {
 function kits_site_component_styles( $styles ) {
 	if ( ! is_array( $styles ) ) {
 		return $styles;
@@ -196,9 +203,12 @@ function kits_site_component_styles( $styles ) {
 	}
 	return $styles;
 }
+}
+
 add_filter( 'kits_component_styles', 'kits_site_component_styles' );
 
 /** Design tokens and interactions, over the Kits ones (the component files come through the Kits registry, above). */
+if ( ! function_exists( 'kits_site_enqueue' ) ) {
 function kits_site_enqueue() {
 	$v = fn( $f ) => (string) filemtime( kits_site_path( $f ) );
 	wp_enqueue_style( 'aw-tokens', kits_site_uri( 'css/tokens.css' ), array( 'kits-tokens' ), $v( 'css/tokens.css' ) ); // Brand values over the Kits defaults.
@@ -213,15 +223,21 @@ function kits_site_enqueue() {
 		)
 	);
 }
+}
+
 add_action( 'wp_enqueue_scripts', 'kits_site_enqueue', 20 );
 
 /** Reusable sections (patterns) appear under their own category in the block inserter. */
+if ( ! function_exists( 'kits_site_pattern_category' ) ) {
 function kits_site_pattern_category() {
 	register_block_pattern_category( 'animal-writes', array( 'label' => __( 'Animal Writes', 'kits-by-wugweb' ) ) );
 }
+}
+
 add_action( 'init', 'kits_site_pattern_category' );
 
 /** Home page: the hero photograph (hero pattern) is the largest thing on screen; the browser starts on it at once. */
+if ( ! function_exists( 'kits_site_hero_preload' ) ) {
 function kits_site_hero_preload() {
 	if ( ! is_front_page() || ( function_exists( 'aw_home_hero_is_campaign' ) && aw_home_hero_is_campaign() ) ) { // The campaign hero has its own artwork.
 		return;
@@ -233,6 +249,8 @@ function kits_site_hero_preload() {
 	$media = function_exists( 'od_get_breakpoint_max_widths' ) ? ' media="screen and (480px &lt; width) and (width &lt;= 600px)"' : '';
 	echo '<link rel="preload" as="image" href="' . esc_url( home_url( $base . '1536x866.jpeg' ) ) . '" imagesrcset="' . esc_attr( $set ) . '" imagesizes="100vw" fetchpriority="high"' . $media . '>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
 }
+}
+
 add_action( 'wp_head', 'kits_site_hero_preload', 1 );
 
 /**
@@ -241,6 +259,7 @@ add_action( 'wp_head', 'kits_site_hero_preload', 1 );
  * @param string $tag    The link tag.
  * @param string $handle Style handle.
  */
+if ( ! function_exists( 'kits_site_tokens_inline' ) ) {
 function kits_site_tokens_inline( $tag, $handle ) {
 	if ( 'aw-tokens' !== $handle ) {
 		return $tag;
@@ -248,17 +267,22 @@ function kits_site_tokens_inline( $tag, $handle ) {
 	$file = kits_site_path( 'css/tokens.css' );
 	return ! is_admin() && is_readable( $file ) ? '<style id="aw-tokens-css">' . file_get_contents( $file ) . "</style>\n" : $tag; // phpcs:ignore WordPress.WP.AlternativeFunctions
 }
+}
+
 add_filter( 'style_loader_tag', 'kits_site_tokens_inline', 10, 2 );
 
 /**
  * The editors (post editor, Site Editor, classic editor) show content with the site's tokens and every component
  * file (sources, not minified), after the Kits styles.
  */
+if ( ! function_exists( 'kits_site_editor_styles' ) ) {
 function kits_site_editor_styles() {
 	foreach ( array_merge( array( 'css/tokens.css' ), array_column( kits_site_component_files(), 'file' ) ) as $f ) {
 		add_editor_style( 'assets/site/' . $f );
 	}
 }
+}
+
 add_action( 'after_setup_theme', 'kits_site_editor_styles', 11 );
 
 /**
@@ -267,12 +291,15 @@ add_action( 'after_setup_theme', 'kits_site_editor_styles', 11 );
  *
  * @param string $html Block HTML.
  */
+if ( ! function_exists( 'kits_site_post_date_style' ) ) {
 function kits_site_post_date_style( $html ) {
 	if ( false !== strpos( (string) $html, 'aw-rel-time' ) ) {
 		kits_use_component_style( 'aw-lists' );
 	}
 	return $html;
 }
+}
+
 add_filter( 'render_block_core/post-date', 'kits_site_post_date_style', 21 );
 
 /**
@@ -281,12 +308,15 @@ add_filter( 'render_block_core/post-date', 'kits_site_post_date_style', 21 );
  *
  * @param array $block Parsed block.
  */
+if ( ! function_exists( 'kits_site_part_block_theme' ) ) {
 function kits_site_part_block_theme( $block ) {
 	if ( 'core/template-part' === ( $block['blockName'] ?? '' ) && 'animal-writes' === ( $block['attrs']['theme'] ?? '' ) ) {
 		$block['attrs']['theme'] = get_stylesheet();
 	}
 	return $block;
 }
+}
+
 add_filter( 'render_block_data', 'kits_site_part_block_theme', 1 );
 
 

@@ -135,6 +135,7 @@ add_filter(
  * Library sort date (aw_doc_sort, Y-m-d): the document's own date, else the year in its title (Acts, Rules: "…, 1960"
  * sorts as 1960-01-01). Kept up to date on save; templates and undated items get 0001-01-01 and sort last.
  */
+if ( ! function_exists( 'aw_doc_sort_sync' ) ) {
 function aw_doc_sort_sync( $id ) {
 	if ( 'aw_legal' !== get_post_type( $id ) ) {
 		return;
@@ -146,6 +147,8 @@ function aw_doc_sort_sync( $id ) {
 	// Every item gets a value (undated ones and templates sort last): rows without the key would sort unpredictably.
 	update_post_meta( $id, 'aw_doc_sort', preg_match( '/^\d{4}-\d{2}-\d{2}$/', $d ) ? $d : '0001-01-01' );
 }
+}
+
 add_action( 'save_post_aw_legal', 'aw_doc_sort_sync', 20 );
 
 /**
@@ -153,6 +156,7 @@ add_action( 'save_post_aw_legal', 'aw_doc_sort_sync', 20 );
  * clause (audit item 2, owner 25 Oct 2026). Ingest sets it; an item saved without one (written by hand, or a source
  * that gave no date) gets its own publish day, which is the date its card already shows.
  */
+if ( ! function_exists( 'aw_news_sort_sync' ) ) {
 function aw_news_sort_sync( $id ) {
 	if ( 'aw_news' !== get_post_type( $id ) || ! in_array( get_post_status( $id ), array( 'publish', 'future', 'private' ), true ) ) {
 		return;
@@ -162,6 +166,8 @@ function aw_news_sort_sync( $id ) {
 	}
 	update_post_meta( $id, 'aw_source_date', get_the_date( 'Y-m-d', $id ) );
 }
+}
+
 add_action( 'save_post_aw_news', 'aw_news_sort_sync', 20 );
 
 /**
@@ -170,6 +176,7 @@ add_action( 'save_post_aw_news', 'aw_news_sort_sync', 20 );
  *
  * @return array{news: int[], legal: int[]} Post IDs.
  */
+if ( ! function_exists( 'aw_sort_dates_missing' ) ) {
 function aw_sort_dates_missing() {
 	global $wpdb;
 	$news  = $wpdb->get_col(
@@ -188,6 +195,8 @@ function aw_sort_dates_missing() {
 		'legal' => array_map( 'intval', $legal ),
 	);
 }
+}
+
 
 /**
  * A Library item published from the review queue gets its sort key then, and any item still without one (ingested before
@@ -282,6 +291,9 @@ add_filter(
 // DOI in the Sources block (item-head.php), so their body stays empty (owner, 20 Oct 2026).
 
 /** Plain text of a title or name: tags removed, entities decoded, spaces collapsed. */
+if ( ! function_exists( 'aw_seo_plain' ) ) {
 function aw_seo_plain( $text ) {
 	return trim( preg_replace( '/\s+/u', ' ', html_entity_decode( wp_strip_all_tags( (string) $text ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) );
 }
+}
+

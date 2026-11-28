@@ -18,11 +18,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** The "Sponsored" label line: badge, and "Sponsored by {name}" when a name is given. */
+if ( ! function_exists( 'aw_sponsored_label' ) ) {
 function aw_sponsored_label( $name ) {
 	$name = trim( (string) $name );
 	return '<p class="aw-sponsored-label">' . kits_badge( 'Sponsored', 'sponsored' ) . ( '' !== $name ? ' <span>' . esc_html( 'Sponsored by ' . $name ) . '</span>' : '' ) . '</p>';
 }
+}
 
+
+if ( ! function_exists( 'aw_block_sponsored_item' ) ) {
 function aw_block_sponsored_item( $a ) {
 	$id = (int) ( $a['postId'] ?? 0 );
 	if ( ! $id || 'publish' !== get_post_status( $id ) || ! aw_is_sponsored( $id ) ) {
@@ -42,7 +46,10 @@ function aw_block_sponsored_item( $a ) {
 		. '<h3 class="aw-sponsored-item-title"><a href="' . esc_url( $url ) . '" rel="sponsored noopener">' . esc_html( get_the_title( $id ) ) . '</a></h3>'
 		. ( $text ? '<p>' . esc_html( $text ) . '</p>' : '' ) . '</aside>';
 }
+}
 
+
+if ( ! function_exists( 'aw_block_sponsored_banner' ) ) {
 function aw_block_sponsored_banner( $a ) {
 	$url     = esc_url( (string) ( $a['url'] ?? '' ) );
 	$heading = trim( (string) ( $a['heading'] ?? '' ) );
@@ -63,6 +70,8 @@ function aw_block_sponsored_banner( $a ) {
 		. ( $url && '' !== $link ? '<p><a class="kit-btn" href="' . $url . '" rel="sponsored noopener">' . esc_html( $link ) . '</a></p>' : '' )
 		. '</div></aside>';
 }
+}
+
 
 add_action(
 	'init',

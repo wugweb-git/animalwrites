@@ -20,6 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param string $space Top margin preset ('' for none).
  * @return string Block markup.
  */
+if ( ! function_exists( 'kits_law_tiles_block' ) ) {
 function kits_law_tiles_block( $class = '', $space = 'var:preset|spacing|50' ) {
 	$tiles = <<<'TILES'
 <!-- wp:group {"className":"kit-stack","style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}},"layout":{"type":"grid","columnCount":2,"minimumColumnWidth":"16rem"}} -->
@@ -70,3 +71,5 @@ TILES;
 	}
 	return '' !== $class ? str_replace( '"className":"kit-stack"', '"className":"kit-stack ' . $class . '"', str_replace( 'class="wp-block-group kit-stack"', 'class="wp-block-group kit-stack ' . $class . '"', $tiles ) ) : $tiles;
 }
+}
+

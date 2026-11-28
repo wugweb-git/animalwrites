@@ -20,6 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @return array slug => [ singular, plural, rewrite slug, supports ]
  */
+if ( ! function_exists( 'aw_post_types' ) ) {
 function aw_post_types() {
 	return array(
 		'aw_news'        => array( 'News item', 'News', 'news', array( 'title', 'excerpt', 'thumbnail', 'custom-fields', 'revisions' ) ),
@@ -30,6 +31,8 @@ function aw_post_types() {
 		'aw_listing'     => array( 'Listing', 'Directory', 'directory', array( 'title', 'editor', 'excerpt', 'thumbnail', 'custom-fields', 'revisions' ) ),
 	);
 }
+}
+
 
 /**
  * The full label set for a content type, so wp-admin says "No news items found", not "No posts found".
@@ -38,6 +41,7 @@ function aw_post_types() {
  * @param string $plural   Plural name.
  * @return array<string,string>
  */
+if ( ! function_exists( 'aw_content_type_labels' ) ) {
 function aw_content_type_labels( string $singular, string $plural ): array {
 	$one = strtolower( $singular );
 	$all = strtolower( $plural );
@@ -67,6 +71,8 @@ function aw_content_type_labels( string $singular, string $plural ): array {
 		'item_updated'          => sprintf( '%s updated.', $singular ),
 	);
 }
+}
+
 
 /**
  * The arguments of one pillar post type (never 'post': WordPress's own). One function builds them, so a type registered
@@ -75,6 +81,7 @@ function aw_content_type_labels( string $singular, string $plural ): array {
  * @param string $type A key of aw_post_types().
  * @return array
  */
+if ( ! function_exists( 'aw_content_type_args' ) ) {
 function aw_content_type_args( string $type ): array {
 	$def = aw_post_types()[ $type ];
 	list( $singular, $plural, $slug, $supports ) = $def;
@@ -95,10 +102,13 @@ function aw_content_type_args( string $type ): array {
 		'menu_icon'    => array( 'aw_listing' => 'dashicons-location', 'aw_news' => 'dashicons-media-text', 'post' => 'dashicons-book', 'aw_legal' => 'dashicons-bank', 'aw_opportunity' => 'dashicons-businessperson', 'aw_campaign' => 'dashicons-flag' )[ $type ] ?? 'dashicons-pets', // one icon each
 	);
 }
+}
+
 
 /**
  * Register post types and taxonomies.
  */
+if ( ! function_exists( 'aw_register_content_types' ) ) {
 function aw_register_content_types() {
 	foreach ( aw_post_types() as $type => $def ) {
 		if ( 'post' === $type ) {
@@ -124,6 +134,8 @@ function aw_register_content_types() {
 	// Places are not a WordPress list: states and districts come from the LGD file (places.php).
 	// Issuer is a label on Library items (meta aw_issuer, issuers.php), not a list.
 }
+}
+
 add_action( 'init', 'aw_register_content_types' );
 
 /* ---------- Resources = Posts ---------- */
@@ -139,6 +151,7 @@ if ( isset( $GLOBALS['wp_rewrite'] ) && $GLOBALS['wp_rewrite'] instanceof WP_Rew
 }
 
 /** Posts relabelled as Resources in WP Admin; same supports and icon the Resources type had. */
+if ( ! function_exists( 'aw_resources_post_args' ) ) {
 function aw_resources_post_args( $args, $type ) {
 	if ( 'post' !== $type ) {
 		return $args;
@@ -174,6 +187,8 @@ function aw_resources_post_args( $args, $type ) {
 	$args['supports']  = $supports;
 	return $args;
 }
+}
+
 add_filter( 'register_post_type_args', 'aw_resources_post_args', 10, 2 );
 
 /**

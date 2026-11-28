@@ -30,6 +30,7 @@ const AW_SERVICES = array( 'rescue' => 'Rescue Work', 'treatment' => 'Treatment 
  * labels per from type ( type => [ label, label on the other side ] ), and true for an older key that is only read:
  * the Related box no longer offers it and saving leaves its rows as they are; "Linked from" still lists them.
  */
+if ( ! function_exists( 'aw_relations' ) ) {
 function aw_relations() {
 	return array(
 		'aw_rel_legal'    => array( array( 'aw_news' ), 'aw_legal', 'Legal Watch items in this story', 'News about this', 0 ),
@@ -41,6 +42,8 @@ function aw_relations() {
 		'aw_rel_guide'    => array( array( 'post', 'aw_news' ), 'post', 'Guides on this (shown at the end of the page)', 'Linked from (research)', 0, array( 'aw_news' => array( 'Guides on this (shown at the end of the page)', 'Linked from (news)' ) ) ), // e.g. dog-bite studies → the dog-bite guide (owner, 22 Oct 2026); News items too (owner, 10 Nov 2026)
 	);
 }
+}
+
 
 /* ---------- Labels: WordPress's own Tags (tags.php) ---------- */
 
@@ -86,6 +89,7 @@ add_action(
 /* ---------- Internal organisation ---------- */
 
 /** ID of the private "Animal Writes" listing, created on first use. */
+if ( ! function_exists( 'aw_internal_org_id' ) ) {
 function aw_internal_org_id() {
 	$ids = get_posts( array( 'post_type' => 'aw_listing', 'post_status' => 'any', 'meta_key' => 'aw_internal', 'meta_value' => '1', 'fields' => 'ids', 'numberposts' => 1 ) ); // phpcs:ignore
 	if ( $ids ) {
@@ -98,6 +102,8 @@ function aw_internal_org_id() {
 	}
 	return 0;
 }
+}
+
 
 // Belt and braces: even if someone publishes it, keep it out of every front-end listing query and search.
 add_action(
@@ -134,16 +140,23 @@ add_action(
 
 /* ---------- Admin: relations ---------- */
 
+if ( ! function_exists( 'aw_rel_ids' ) ) {
 function aw_rel_ids( $post_id, $key ) {
 	return array_values( array_filter( array_map( 'intval', (array) get_post_meta( $post_id, $key, false ) ) ) );
 }
+}
+
 
 /** A relation's label for a from type: 2 = this side, 3 = the other side. */
+if ( ! function_exists( 'aw_rel_label' ) ) {
 function aw_rel_label( $r, $type, $side = 2 ) {
 	return (string) ( $r[5][ $type ][ 2 === $side ? 0 : 1 ] ?? $r[ $side ] );
 }
+}
+
 
 /** A campaign's organiser (listing ID, 0 for none): aw_organisation, else the older aw_organiser. */
+if ( ! function_exists( 'aw_campaign_organiser' ) ) {
 function aw_campaign_organiser( $id ) {
 	$org = aw_rel_ids( $id, 'aw_organisation' );
 	if ( ! $org ) {
@@ -151,18 +164,27 @@ function aw_campaign_organiser( $id ) {
 	}
 	return $org ? $org[0] : 0;
 }
+}
+
 
 /** A campaign's partners (listing IDs, in order, no repeats): the Partners list (aw_campaign_partners), then any older aw_participant rows. */
+if ( ! function_exists( 'aw_campaign_partner_ids' ) ) {
 function aw_campaign_partner_ids( $id ) {
 	$csv = array_map( 'intval', explode( ',', (string) get_post_meta( $id, 'aw_campaign_partners', true ) ) );
 	return array_values( array_unique( array_filter( array_merge( $csv, aw_rel_ids( $id, 'aw_participant' ) ) ) ) );
 }
+}
+
 
 /** IDs of items that link to $post_id through $key. */
+if ( ! function_exists( 'aw_rel_back' ) ) {
 function aw_rel_back( $post_id, $key, $types ) {
 	return get_posts( array( 'post_type' => $types, 'post_status' => 'any', 'numberposts' => 100, 'fields' => 'ids', 'meta_key' => $key, 'meta_value' => (string) $post_id ) ); // phpcs:ignore
 }
+}
 
+
+if ( ! function_exists( 'aw_related_box' ) ) {
 function aw_related_box( $post ) {
 	wp_nonce_field( 'aw_model_' . $post->ID, '_aw_model' );
 	echo '<table class="form-table">';
@@ -191,7 +213,10 @@ function aw_related_box( $post ) {
 	}
 	echo '</table>';
 }
+}
 
+
+if ( ! function_exists( 'aw_linked_from_box' ) ) {
 function aw_linked_from_box( $post ) {
 	$lines = array(); // label on this side => linking IDs (an older key and its newer one share a line)
 	foreach ( aw_relations() as $key => $r ) {
@@ -217,6 +242,8 @@ function aw_linked_from_box( $post ) {
 		echo '<p class="description">Nothing links here yet.</p>';
 	}
 }
+}
+
 
 add_action(
 	'save_post',
@@ -276,6 +303,7 @@ JS;
 
 /* ---------- Admin: category → listing types ("Find help" on category pages) ---------- */
 
+if ( ! function_exists( 'aw_category_help_field' ) ) {
 function aw_category_help_field( $term ) {
 	$cur = $term ? array_map( 'intval', (array) get_term_meta( $term->term_id, 'aw_help_types', true ) ) : array();
 	foreach ( get_terms( array( 'taxonomy' => 'post_tag', 'slug' => aw_listing_type_slugs(), 'hide_empty' => false, 'orderby' => 'name' ) ) as $t ) {
@@ -283,6 +311,8 @@ function aw_category_help_field( $term ) {
 	}
 	echo '<p class="description">Directory listing types shown under "Find help" on this category\'s page.</p>';
 }
+}
+
 
 add_action(
 	'category_edit_form_fields',
@@ -314,9 +344,12 @@ foreach ( array( 'created_category', 'edited_category' ) as $aw_hook ) {
 }
 
 /** Listing types a category's "Find help" should show. */
+if ( ! function_exists( 'aw_category_help_types' ) ) {
 function aw_category_help_types( $term_id ) {
 	return array_map( 'intval', (array) get_term_meta( $term_id, 'aw_help_types', true ) );
 }
+}
+
 
 // Listing-type screen: guides that link to this type (the other side of Guide → listing types).
 add_action(

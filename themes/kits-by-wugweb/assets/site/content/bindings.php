@@ -23,6 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param string $ymd Date.
  * @return string
  */
+if ( ! function_exists( 'aw_format_date' ) ) {
 function aw_format_date( $ymd ) {
 	if ( ! $ymd ) {
 		return '';
@@ -30,6 +31,8 @@ function aw_format_date( $ymd ) {
 	$ts = strtotime( $ymd );
 	return $ts ? date_i18n( AW_DATE_FORMAT, $ts ) : '';
 }
+}
+
 
 /**
  * Digits-only phone, Indian numbers normalised to 91XXXXXXXXXX.
@@ -37,6 +40,7 @@ function aw_format_date( $ymd ) {
  * @param string $raw Raw number.
  * @return string
  */
+if ( ! function_exists( 'aw_normalise_phone' ) ) {
 function aw_normalise_phone( $raw ) {
 	$digits = preg_replace( '/\D+/', '', (string) $raw );
 	if ( '' === $digits ) {
@@ -51,6 +55,8 @@ function aw_normalise_phone( $raw ) {
 	}
 	return $digits;
 }
+}
+
 
 /**
  * tel: link for a phone number (short codes stay local, others get +91).
@@ -58,6 +64,7 @@ function aw_normalise_phone( $raw ) {
  * @param string $raw Raw number.
  * @return string
  */
+if ( ! function_exists( 'aw_tel_url' ) ) {
 function aw_tel_url( $raw ) {
 	$d = aw_normalise_phone( $raw );
 	if ( '' === $d ) {
@@ -65,6 +72,8 @@ function aw_tel_url( $raw ) {
 	}
 	return 'tel:' . ( strlen( $d ) <= 5 ? '' : '+' ) . $d;
 }
+}
+
 
 /**
  * Resolve a binding key to a display value.
@@ -73,6 +82,7 @@ function aw_tel_url( $raw ) {
  * @param int    $post_id Post ID.
  * @return string
  */
+if ( ! function_exists( 'aw_binding_value' ) ) {
 function aw_binding_value( $key, $post_id ) {
 	$m = function ( $k ) use ( $post_id ) {
 		return (string) get_post_meta( $post_id, $k, true );
@@ -161,6 +171,8 @@ function aw_binding_value( $key, $post_id ) {
 	}
 	return '';
 }
+}
+
 
 /*
  * The keys above, registered on Kits Core's binding registry (kits-core/includes/bindings.php), so templates can bind
@@ -277,6 +289,7 @@ add_filter(
  * @param string $content Rendered core/buttons block.
  * @return string
  */
+if ( ! function_exists( 'aw_profile_actions_note' ) ) {
 function aw_profile_actions_note( $content ) {
 	if ( false === strpos( $content, 'aw-profile-actions' ) || ! is_singular( 'aw_listing' ) || ! preg_match_all( '#aria-disabled="true"[^>]*data-act="([a-z]+)"#', $content, $m ) ) {
 		return $content;
@@ -287,4 +300,6 @@ function aw_profile_actions_note( $content ) {
 	return $content . '<p class="aw-profile-actions-na"><span>' . esc_html( 'Not available yet: ' . $list ) . '</span>'
 		. ( function_exists( 'aw_report_url' ) ? ' <a href="' . esc_url( aw_report_url( $id, $field ) ) . '" rel="nofollow">Suggest an update</a>' : '' ) . '</p>';
 }
+}
+
 add_filter( 'render_block_core/buttons', 'aw_profile_actions_note', 15 );
