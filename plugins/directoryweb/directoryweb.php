@@ -92,6 +92,7 @@ $directoryweb_includes = array(
 	'map-picker',
 	'local-cards',
 	'district-helplines',
+	'content-places',
 	'find-help',
 	'plugin-info',
 	'bootstrap',

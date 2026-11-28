@@ -23,6 +23,8 @@ Pending tasks are strictly partitioned by domain:
 
 ## Open
 
+- **Place for content, `kits_place` (owner, 28 Nov):** hierarchical state > district taxonomy for news, legal, opportunities, press, posts, built in directoryweb from the LGD file (branch `taxonomy-kits-place`, PR open, nothing live). After ship: Tools → Content places → Add places; editors tick places (nothing guessed from text). `kits_animal` is the one shared animal vocabulary (listings and content); `kits_species` is dropped as a name.
+
 ### Campaigns & Theme (26 Nov 2026)
 - **Rabies awareness campaign (`tools/content/rabies-campaign-page.php`, 26 Nov 2026):**
   - Run `wp eval-file tools/content/rabies-campaign-page.php` on WordPress to create the draft `rabies-awareness-india` campaign, map existing rabies `post` / `aw_news` / `aw_legal` / `aw_press` items into `campaign-rabies-india`, and register `campaign-rabies-india` in `aw_sources['topic_tags']`.
