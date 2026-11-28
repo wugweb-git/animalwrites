@@ -7,7 +7,9 @@
  *   grant, volunteer), Event. Until now the specific kinds were loose tags in the same list as the Directory types.
  * - kits_source (flat): the publisher or organisation an item came from, one term each, with its website as term meta
  *   (kits_source_site). Until now it was free text on each item (aw_source_name), spelled differently from item to item.
- * - Neither has public addresses. aw_source_url stays on each item: it is the link to the specific article.
+ * - kits_animal (flat): which animals an item is about, one list for Directory listings and content (owner, 28 Nov 2026:
+ *   one vocabulary, no separate species taxonomy). Listings are filled from their comma-separated aw_animals text.
+ * - None has public addresses. aw_source_url stays on each item: it is the link to the specific article.
  * - Tools → Content taxonomies fills them from what the items already hold, on an administrator's click. It only adds:
  *   an item that already has a term in the taxonomy is skipped, and no tag or meta value is changed or removed.
  *
@@ -20,6 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 const KITS_CONTENT_TYPE       = 'kits_content_type';
 const KITS_SOURCE             = 'kits_source';
+const KITS_ANIMAL             = 'kits_animal';
 const KITS_CONTENT_TAX_TYPES  = array( 'aw_news', 'aw_legal', 'aw_opportunity', 'aw_press', 'post' );
 
 add_action(
@@ -79,6 +82,27 @@ add_action(
 				)
 			)
 		);
+		register_taxonomy(
+			KITS_ANIMAL,
+			array_merge( array( 'aw_listing' ), KITS_CONTENT_TAX_TYPES ),
+			array_merge(
+				$common,
+				array(
+					'labels'       => array(
+						'name'          => 'Animals',
+						'singular_name' => 'Animal',
+						'menu_name'     => 'Animals',
+						'all_items'     => 'All animals',
+						'edit_item'     => 'Edit animal',
+						'add_new_item'  => 'Add animal',
+						'search_items'  => 'Search animals',
+						'not_found'     => 'No animals',
+					),
+					'description'  => 'Which animals an item is about. One list for the Directory and content.',
+					'hierarchical' => false,
+				)
+			)
+		);
 		register_term_meta(
 			KITS_SOURCE,
 			'kits_source_site',
@@ -127,6 +151,45 @@ function kits_content_type_tree() {
 		),
 		'Event'       => array(),
 	);
+}
+
+/**
+ * Animal terms: slug => array( name, words that mean it in aw_animals text ).
+ *
+ * @return array<string, array{0: string, 1: string[]}>
+ */
+function kits_animal_terms() {
+	return array(
+		'dogs'      => array( 'Dogs', array( 'dog', 'dogs', 'puppy', 'puppies', 'canine', 'stray dogs' ) ),
+		'cats'      => array( 'Cats', array( 'cat', 'cats', 'kitten', 'kittens', 'feline' ) ),
+		'cattle'    => array( 'Cattle', array( 'cattle', 'cow', 'cows', 'bull', 'bulls', 'bullock', 'buffalo', 'buffaloes', 'calf', 'calves', 'gau' ) ),
+		'birds'     => array( 'Birds', array( 'bird', 'birds', 'pigeon', 'pigeons', 'parrot', 'parrots', 'kite', 'kites', 'poultry' ) ),
+		'horses'    => array( 'Horses and donkeys', array( 'horse', 'horses', 'donkey', 'donkeys', 'equine', 'equines', 'pony', 'ponies', 'mule', 'mules' ) ),
+		'goats'     => array( 'Goats and sheep', array( 'goat', 'goats', 'sheep' ) ),
+		'pigs'      => array( 'Pigs', array( 'pig', 'pigs' ) ),
+		'monkeys'   => array( 'Monkeys', array( 'monkey', 'monkeys', 'langur', 'langurs', 'macaque', 'macaques', 'primate', 'primates' ) ),
+		'elephants' => array( 'Elephants', array( 'elephant', 'elephants' ) ),
+		'camels'    => array( 'Camels', array( 'camel', 'camels' ) ),
+		'reptiles'  => array( 'Reptiles', array( 'snake', 'snakes', 'reptile', 'reptiles', 'turtle', 'turtles', 'tortoise', 'tortoises' ) ),
+		'wildlife'  => array( 'Wildlife', array( 'wildlife', 'wild animals', 'wild', 'leopard', 'leopards', 'tiger', 'tigers', 'deer' ) ),
+		'all'       => array( 'All animals', array( 'all animals', 'all', 'any animal' ) ),
+		'other'     => array( 'Other animals', array( 'other animals', 'exotic', 'rabbit', 'rabbits' ) ),
+	);
+}
+
+/** Animal terms an aw_animals text names: list of slugs. */
+function kits_animal_from_text( $text ) {
+	$text = strtolower( (string) $text );
+	$out  = array();
+	foreach ( kits_animal_terms() as $slug => $def ) {
+		foreach ( $def[1] as $w ) {
+			if ( preg_match( '/(^|[^a-z])' . preg_quote( $w, '/' ) . '([^a-z]|$)/', $text ) ) {
+				$out[] = $slug;
+				break;
+			}
+		}
+	}
+	return $out;
 }
 
 /** Post type => the content type an item gets when no specific tag applies. */
@@ -200,11 +263,22 @@ function kits_content_taxonomies_fill( $seconds = 20 ) {
 		'new_sources'  => 0,
 		'finished'     => true,
 	);
-	$page = 1;
+	$aids = array();
+	foreach ( kits_animal_terms() as $slug => $def ) {
+		$t = get_term_by( 'slug', $slug, KITS_ANIMAL );
+		if ( ! $t ) {
+			$t = wp_insert_term( $def[0], KITS_ANIMAL, array( 'slug' => $slug ) );
+			$aids[ $slug ] = is_wp_error( $t ) ? 0 : (int) $t['term_id'];
+		} else {
+			$aids[ $slug ] = (int) $t->term_id;
+		}
+	}
+	$res['animal'] = 0;
+	$page          = 1;
 	do {
 		$q = new WP_Query(
 			array(
-				'post_type'              => KITS_CONTENT_TAX_TYPES,
+				'post_type'              => array_merge( array( 'aw_listing' ), KITS_CONTENT_TAX_TYPES ),
 				'post_status'            => 'any',
 				'posts_per_page'         => 100,
 				'paged'                  => $page,
@@ -221,6 +295,21 @@ function kits_content_taxonomies_fill( $seconds = 20 ) {
 				return $res;
 			}
 			$type = get_post_type( $pid );
+			if ( 'aw_listing' === $type ) {
+				if ( ! has_term( '', KITS_ANIMAL, $pid ) ) {
+					$set = array();
+					foreach ( kits_animal_from_text( get_post_meta( $pid, 'aw_animals', true ) ) as $slug ) {
+						if ( ! empty( $aids[ $slug ] ) ) {
+							$set[] = $aids[ $slug ];
+						}
+					}
+					if ( $set ) {
+						wp_set_object_terms( $pid, $set, KITS_ANIMAL );
+						++$res['animal'];
+					}
+				}
+				continue;
+			}
 			if ( ! has_term( '', KITS_CONTENT_TYPE, $pid ) ) {
 				$slugs = wp_get_post_terms( $pid, 'post_tag', array( 'fields' => 'slugs' ) );
 				$hit   = is_wp_error( $slugs ) ? array() : array_values( array_intersect( $kinds, $slugs ) );
@@ -274,9 +363,10 @@ function kits_content_taxonomies_counts() {
 		}
 	}
 	return array(
-		'Items on these post types' => array_sum( $out ),
+		'Items (content post types)' => array_sum( $out ),
 		'Content types now'         => (int) wp_count_terms( array( 'taxonomy' => KITS_CONTENT_TYPE, 'hide_empty' => false ) ),
 		'Sources now'               => (int) wp_count_terms( array( 'taxonomy' => KITS_SOURCE, 'hide_empty' => false ) ),
+		'Animals now'               => (int) wp_count_terms( array( 'taxonomy' => KITS_ANIMAL, 'hide_empty' => false ) ),
 	);
 }
 
@@ -311,16 +401,17 @@ function kits_content_taxonomies_body(): void {
 			'<div class="notice notice-success"><p>%s</p></div>',
 			esc_html(
 				sprintf(
-					'Last run: %d items got a content type, %d got a source, %d new sources. %s',
+					'Last run: %d items got a content type, %d got a source, %d new sources, %d listings got animals. %s',
 					(int) ( $last['content_type'] ?? 0 ),
 					(int) ( $last['source'] ?? 0 ),
 					(int) ( $last['new_sources'] ?? 0 ),
+					(int) ( $last['animal'] ?? 0 ),
 					! empty( $last['finished'] ) ? 'Finished.' : 'Time ran out: click again to carry on.'
 				)
 			)
 		);
 	}
-	echo '<p>' . esc_html( 'Fill adds a content type (from the item\'s kind tag, else its post type) and a source (from its source name) to every item that has none. Tags and source names are not changed or removed.' ) . '</p>';
+	echo '<p>' . esc_html( 'Fill adds a content type (from the item\'s kind tag, else its post type) and a source (from its source name) to every news, legal, opportunity, press and post item that has none, and animals (from the Animals helped text) to every listing that has none. Tags and source names are not changed or removed.' ) . '</p>';
 	echo '<table class="widefat striped"><tbody>';
 	foreach ( kits_content_taxonomies_counts() as $label => $n ) {
 		printf( '<tr><td>%s</td><td>%s</td></tr>', esc_html( $label ), esc_html( number_format_i18n( $n ) ) );
