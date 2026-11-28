@@ -23,8 +23,7 @@ Pending tasks are strictly partitioned by domain:
 
 ## Open
 
-- **Place for content, `kits_place` (owner, 28 Nov):** hierarchical state > district taxonomy for news, legal, opportunities, press, posts, built in directoryweb from the LGD file (branch `taxonomy-kits-place`, PR open, nothing live). After ship: Tools → Content places → Add places; editors tick places (nothing guessed from text). `kits_animal` is the one shared animal vocabulary (listings and content); `kits_species` is dropped as a name.
-- **Content type + Source + Animal taxonomies (owner, 28 Nov):** `kits_content_type` (News, Press, Legal > act/rule/order/circular/notification/judgment/advisory/official release, Guidance, Opportunity, Event) and `kits_source` (one term per publisher, site as term meta) with `kits_animal` (one animal list for listings and content, filled from the Animals helped text) built in kits-core on branch `taxonomies-content-type-source` (PR open, nothing live). After merge and ship: Tools → Content taxonomies → Fill now (adds only; 426 distinct source names today, near-duplicates such as "Animal Welfare Board of India" / "– Circulars" to be merged by the owner). Old kind tags and `aw_source_name` stay until checked.
+- **Four taxonomies live (28 Nov, PRs 183 and 184 shipped at f274764):** `kits_content_type` (23 terms, 2,557 items), `kits_source` (537 terms, 2,417 items), `kits_animal` (14 terms, 1,295 of the listings and content), `kits_place` (36 states, 784 districts added; no item has a place yet, editors tick them). Fill now and Add places were run from Tools. Open: merge near-duplicate sources (e.g. "Animal Welfare Board of India" / "– Circulars"); old kind tags and `aw_source_name` stay until checked; `kits_species` is not a taxonomy (one animal list).
 
 ### Campaigns & Theme (26 Nov 2026)
 - **Rabies awareness campaign (`tools/content/rabies-campaign-page.php`, 26 Nov 2026):**
