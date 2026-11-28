@@ -114,7 +114,7 @@ function directoryweb_content_places_fill( $seconds = 20 ) {
 add_action(
 	'admin_menu',
 	function () {
-		add_management_page( 'Content places', 'Content places', 'manage_options', 'directoryweb-content-places', 'directoryweb_content_places_screen' );
+		add_management_page( __( 'Content places', 'directoryweb' ), __( 'Content places', 'directoryweb' ), 'manage_options', 'directoryweb-content-places', 'directoryweb_content_places_screen' );
 	}
 );
 
@@ -129,37 +129,40 @@ add_filter(
 /** The screen, in the Kits frame. */
 function directoryweb_content_places_screen() {
 	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_die( esc_html( 'Sorry, you are not allowed to do this.' ) );
+		wp_die( esc_html__( 'Sorry, you are not allowed to do this.', 'directoryweb' ) );
 	}
-	kits_frame_screen( 'directoryweb-content-places', 'Content places', 'directoryweb_content_places_body' );
+	kits_frame_screen( 'directoryweb-content-places', __( 'Content places', 'directoryweb' ), 'directoryweb_content_places_body' );
 }
 
 /** Counts, the last result, one button. */
 function directoryweb_content_places_body(): void {
 	$last = get_option( 'directoryweb_content_places_last', array() );
 	if ( is_array( $last ) && $last ) {
-		printf(
-			'<div class="notice notice-success"><p>%s</p></div>',
-			esc_html(
-				sprintf(
-					'Last run: %d states and %d districts added. %s',
-					(int) ( $last['states'] ?? 0 ),
-					(int) ( $last['districts'] ?? 0 ),
-					! empty( $last['finished'] ) ? 'Finished.' : 'Time ran out: click again to carry on.'
-				) . ( ! empty( $last['failed'] ) ? sprintf( ' %d places could not be created.', (int) $last['failed'] ) : '' )
-			)
+		/* translators: 1: number of states added, 2: number of districts added, 3: "Finished." or a request to click again. */
+		$msg = sprintf(
+			__( 'Last run: %1$d states and %2$d districts added. %3$s', 'directoryweb' ),
+			(int) ( $last['states'] ?? 0 ),
+			(int) ( $last['districts'] ?? 0 ),
+			! empty( $last['finished'] ) ? __( 'Finished.', 'directoryweb' ) : __( 'Time ran out: click again to carry on.', 'directoryweb' )
 		);
+		if ( ! empty( $last['failed'] ) ) {
+			/* translators: %d: number of places that could not be created. */
+			$msg .= ' ' . sprintf( __( '%d places could not be created.', 'directoryweb' ), (int) $last['failed'] );
+		}
+		printf( '<div class="notice notice-success"><p>%s</p></div>', esc_html( $msg ) );
 	}
-	echo '<p>' . esc_html( 'Add creates one term for each state and district in the Directory\'s LGD file. Terms that exist are left as they are. Items are not given places; an editor ticks them.' ) . '</p>';
+	echo '<p>' . esc_html__( 'Add creates one term for each state and district in the Directory\'s LGD file. Terms that exist are left as they are. Items are not given places; an editor ticks them.', 'directoryweb' ) . '</p>';
 	printf(
-		'<table class="widefat striped"><tbody><tr><td>Places in the LGD file</td><td>%s</td></tr><tr><td>Place terms now</td><td>%s</td></tr></tbody></table>',
+		'<table class="widefat striped"><tbody><tr><td>%1$s</td><td>%2$s</td></tr><tr><td>%3$s</td><td>%4$s</td></tr></tbody></table>',
+		esc_html__( 'Places in the LGD file', 'directoryweb' ),
 		esc_html( number_format_i18n( count( aw_lgd()['states'] ) + count( aw_lgd()['districts'] ) ) ),
+		esc_html__( 'Place terms now', 'directoryweb' ),
 		esc_html( number_format_i18n( (int) wp_count_terms( array( 'taxonomy' => KITS_PLACE, 'hide_empty' => false ) ) ) )
 	);
 	echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 	wp_nonce_field( 'directoryweb_content_places' );
 	echo '<input type="hidden" name="action" value="directoryweb_content_places">';
-	submit_button( 'Add places' );
+	submit_button( __( 'Add places', 'directoryweb' ) );
 	echo '</form>';
 }
 
@@ -167,7 +170,7 @@ add_action(
 	'admin_post_directoryweb_content_places',
 	function () {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html( 'Sorry, you are not allowed to do this.' ) );
+			wp_die( esc_html__( 'Sorry, you are not allowed to do this.', 'directoryweb' ) );
 		}
 		check_admin_referer( 'directoryweb_content_places' );
 		update_option( 'directoryweb_content_places_last', directoryweb_content_places_fill(), false );
