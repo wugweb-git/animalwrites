@@ -138,8 +138,8 @@ function directoryweb_content_places_screen() {
 function directoryweb_content_places_body(): void {
 	$last = get_option( 'directoryweb_content_places_last', array() );
 	if ( is_array( $last ) && $last ) {
-		/* translators: 1: number of states added, 2: number of districts added, 3: "Finished." or a request to click again. */
 		$msg = sprintf(
+			/* translators: 1: number of states added, 2: number of districts added, 3: "Finished." or a request to click again. */
 			__( 'Last run: %1$d states and %2$d districts added. %3$s', 'directoryweb' ),
 			(int) ( $last['states'] ?? 0 ),
 			(int) ( $last['districts'] ?? 0 ),
