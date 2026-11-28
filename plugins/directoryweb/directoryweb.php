@@ -11,7 +11,7 @@
  * Plugin Name:       DirectoryWeb
  * Plugin URI:        https://wugweb.com/plugins/directoryweb/
  * Description:       The Directory in WordPress: listings with their places and types, a map and Near me, claims from the organisations, Claimed and Verified marks, and "Find help near you". Needs Kits Core.
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 7.1
  * Requires PHP:      8.0
  * Author:            Wugweb
@@ -56,8 +56,8 @@ if ( ! defined( 'KITS_CORE_LOADED' ) ) {
 	return;
 }
 
-define( 'DIRECTORYWEB_LOADED', '1.1.0' );
-define( 'DIRECTORYWEB_VERSION', '1.1.0' );
+define( 'DIRECTORYWEB_LOADED', '1.2.0' );
+define( 'DIRECTORYWEB_VERSION', '1.2.0' );
 define( 'DIRECTORYWEB_FILE', __FILE__ );
 define( 'DIRECTORYWEB_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DIRECTORYWEB_URL', plugin_dir_url( __FILE__ ) );
@@ -92,6 +92,7 @@ $directoryweb_includes = array(
 	'map-picker',
 	'local-cards',
 	'district-helplines',
+	'content-places',
 	'find-help',
 	'plugin-info',
 	'bootstrap',
