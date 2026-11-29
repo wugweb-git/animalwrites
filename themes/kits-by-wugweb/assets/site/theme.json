@@ -150,7 +150,31 @@
 				}
 			},
 			"core/button": {
-				"css": "&:hover, &:focus-visible { transform: translateY(-1px); box-shadow: var(--kit-elevation-2); transition: transform var(--kit-motion-fast) var(--kit-motion-ease), box-shadow var(--kit-motion-fast) var(--kit-motion-ease); } &:active { transform: translateY(0); }"
+				"css": "&:hover, &:focus-visible { transform: translateY(-1px); box-shadow: var(--kit-elevation-2); transition: transform var(--kit-motion-fast) var(--kit-motion-ease), box-shadow var(--kit-motion-fast) var(--kit-motion-ease); } &:active { transform: translateY(0); }",
+				"color": {
+					"background": "var(--wp--preset--color--secondary)",
+					"text": "var(--wp--preset--color--on-ink)"
+				},
+				"border": {
+					"width": "1px",
+					"style": "solid",
+					"color": "transparent",
+					"radius": "var(--wp--preset--border-radius--pill)"
+				},
+				"spacing": {
+					"padding": {
+						"top": "0",
+						"right": "var(--wp--preset--spacing--50)",
+						"bottom": "0",
+						"left": "var(--wp--preset--spacing--50)"
+					}
+				},
+				"typography": {
+					"fontFamily": "inherit",
+					"fontSize": "inherit",
+					"fontWeight": "500",
+					"lineHeight": "inherit"
+				}
 			},
 			"core/post-template": {
 				"css": "& > li { transition: transform var(--kit-motion-base) var(--kit-motion-ease), box-shadow var(--kit-motion-base) var(--kit-motion-ease); } & > li:hover { transform: translateY(var(--kit-motion-lift, -2px)); box-shadow: var(--kit-elevation-2); }"
@@ -163,6 +187,11 @@
 			},
 			"core/cover": {
 				"css": "& { transition: transform var(--kit-motion-base) var(--kit-motion-ease), box-shadow var(--kit-motion-base) var(--kit-motion-ease); } &:hover { transform: translateY(var(--kit-motion-lift, -2px)); box-shadow: var(--kit-elevation-2); }"
+			},
+			"core/buttons": {
+				"spacing": {
+					"blockGap": "var(--wp--preset--spacing--30)"
+				}
 			}
 		}
 	}
