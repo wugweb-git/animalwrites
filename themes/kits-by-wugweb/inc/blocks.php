@@ -19,6 +19,19 @@ function kits_pattern_categories() {
 add_action( 'init', 'kits_pattern_categories' );
 
 /**
+ * Register theme blocks (kits/hero).
+ */
+function kits_theme_blocks() {
+	if ( function_exists( 'register_block_type_from_metadata' ) ) {
+		$hero_dir = get_template_directory() . '/blocks/hero';
+		if ( file_exists( $hero_dir . '/block.json' ) && ! WP_Block_Type_Registry::get_instance()->is_registered( 'kits/hero' ) ) {
+			register_block_type_from_metadata( $hero_dir );
+		}
+	}
+}
+add_action( 'init', 'kits_theme_blocks' );
+
+/**
  * Block styles (Appearance > Editor > Styles > Blocks lists them under each block). Their colours, borders, padding and
  * sizes are in theme.json (styles.blocks.*.variations), so they are edited there; kit.css adds height and hover.
  */

@@ -18,11 +18,53 @@
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
-<!-- wp:html -->
-<div class="kit-ed-acts">
-<a class="kit-ed-act" href="#"><span class="kit-ico kit-ico--alert" aria-hidden="true"></span><strong><?php esc_html_e( '[Action one]', 'kits-by-wugweb' ); ?></strong><span><?php esc_html_e( '[One line about action one]', 'kits-by-wugweb' ); ?></span><span class="kit-ico kit-ico--arrow-right" aria-hidden="true"></span></a>
-<a class="kit-ed-act" href="#"><span class="kit-ico kit-ico--search" aria-hidden="true"></span><strong><?php esc_html_e( '[Action two]', 'kits-by-wugweb' ); ?></strong><span><?php esc_html_e( '[One line about action two]', 'kits-by-wugweb' ); ?></span><span class="kit-ico kit-ico--arrow-right" aria-hidden="true"></span></a>
-<a class="kit-ed-act" href="#"><span class="kit-ico kit-ico--phone" aria-hidden="true"></span><strong><?php esc_html_e( '[Action three]', 'kits-by-wugweb' ); ?></strong><span><?php esc_html_e( '[One line about action three]', 'kits-by-wugweb' ); ?></span><span class="kit-ico kit-ico--arrow-right" aria-hidden="true"></span></a>
-</div>
-<!-- /wp:html --></div>
+<!-- wp:columns {"className":"kit-ed-acts","style":{"spacing":{"blockGap":"var:preset|spacing|30"}}} -->
+<div class="wp-block-columns kit-ed-acts"><!-- wp:column {"className":"kit-ed-act is-style-kits-card"} -->
+<div class="wp-block-column kit-ed-act is-style-kits-card"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><strong><?php esc_html_e( '[Action one]', 'kits-by-wugweb' ); ?></strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><?php esc_html_e( '[One line about action one]', 'kits-by-wugweb' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-kits-brand"} -->
+<div class="wp-block-button is-style-kits-brand"><a class="wp-block-button__link wp-element-button" href="#"><?php esc_html_e( 'Learn more', 'kits-by-wugweb' ); ?></a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"className":"kit-ed-act is-style-kits-card"} -->
+<div class="wp-block-column kit-ed-act is-style-kits-card"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><strong><?php esc_html_e( '[Action two]', 'kits-by-wugweb' ); ?></strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><?php esc_html_e( '[One line about action two]', 'kits-by-wugweb' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-kits-ghost"} -->
+<div class="wp-block-button is-style-kits-ghost"><a class="wp-block-button__link wp-element-button" href="#"><?php esc_html_e( 'Learn more', 'kits-by-wugweb' ); ?></a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"className":"kit-ed-act is-style-kits-card"} -->
+<div class="wp-block-column kit-ed-act is-style-kits-card"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><strong><?php esc_html_e( '[Action three]', 'kits-by-wugweb' ); ?></strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><?php esc_html_e( '[One line about action three]', 'kits-by-wugweb' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-kits-ghost"} -->
+<div class="wp-block-button is-style-kits-ghost"><a class="wp-block-button__link wp-element-button" href="#"><?php esc_html_e( 'Learn more', 'kits-by-wugweb' ); ?></a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
 <!-- /wp:group -->

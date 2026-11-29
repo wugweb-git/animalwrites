@@ -530,7 +530,8 @@
 							"color": "var(--kit-btn-brand-bg)"
 						}
 					}
-				}
+				},
+				"css": "&:hover, &:focus-visible { transform: translateY(-1px); box-shadow: var(--kit-elevation-2); transition: transform var(--kit-motion-fast) var(--kit-motion-ease), box-shadow var(--kit-motion-fast) var(--kit-motion-ease); } &:active { transform: translateY(0); }"
 			},
 			"core/group": {
 				"variations": {
@@ -551,7 +552,8 @@
 								"bottom": "var(--wp--custom--kits--card--padding, var(--wp--preset--spacing--40))",
 								"left": "var(--wp--custom--kits--card--padding, var(--wp--preset--spacing--40))"
 							}
-						}
+						},
+						"css": "& { transition: transform var(--kit-motion-base) var(--kit-motion-ease), box-shadow var(--kit-motion-base) var(--kit-motion-ease); } &:hover { transform: translateY(var(--kit-motion-lift, -2px)); box-shadow: var(--kit-elevation-2) !important; }"
 					},
 					"kits-surface": {
 						"color": {
@@ -567,7 +569,8 @@
 								"bottom": "var(--wp--preset--spacing--50)",
 								"left": "var(--wp--preset--spacing--50)"
 							}
-						}
+						},
+						"css": "& { transition: background-color var(--kit-motion-fast) var(--kit-motion-ease); }"
 					},
 					"kits-section": {
 						"color": {
@@ -599,13 +602,15 @@
 			"core/image": {
 				"border": {
 					"radius": "var(--wp--preset--border-radius--media)"
-				}
+				},
+				"css": "& img { transition: transform var(--kit-motion-base) var(--kit-motion-ease); } &:hover img { transform: scale(1.02); }"
 			},
 			"core/navigation": {
 				"typography": {
 					"fontSize": "var(--wp--preset--font-size--small)",
 					"fontWeight": "500"
-				}
+				},
+				"css": "& a { transition: color var(--kit-motion-fast) var(--kit-motion-ease); } & a:hover { color: var(--kit-color-accent); }"
 			},
 			"core/post-date": {
 				"color": {
@@ -660,8 +665,65 @@
 						"top": "var(--wp--preset--spacing--section)",
 						"bottom": "var(--wp--preset--spacing--section)"
 					}
+				},
+				"css": "& { transition: min-height var(--kit-motion-base) var(--kit-motion-ease); }"
+			},
+			"core/paragraph": {
+				"variations": {
+					"kits-label": {
+						"typography": {
+							"fontSize": "var(--wp--preset--font-size--label)",
+							"fontWeight": "600",
+							"textTransform": "uppercase",
+							"letterSpacing": "0.05em"
+						},
+						"color": {
+							"text": "var(--wp--preset--color--text-muted)"
+						}
+					},
+					"kits-note": {
+						"typography": {
+							"fontSize": "var(--wp--preset--font-size--small)"
+						},
+						"color": {
+							"text": "var(--wp--preset--color--text-muted)"
+						}
+					}
 				}
+			},
+			"core/list": {
+				"variations": {
+					"kits-sources": {
+						"typography": {
+							"fontSize": "var(--wp--preset--font-size--small)"
+						},
+						"spacing": {
+							"blockGap": "var(--wp--preset--spacing--20)"
+						}
+					}
+				}
+			},
+			"core/post-template": {
+				"css": "& > li { transition: transform var(--kit-motion-base) var(--kit-motion-ease), box-shadow var(--kit-motion-base) var(--kit-motion-ease); } & > li:hover { transform: translateY(var(--kit-motion-lift, -2px)); box-shadow: var(--kit-elevation-2); }"
+			},
+			"core/post-title": {
+				"css": "& a { text-decoration: none; transition: color var(--kit-motion-fast) var(--kit-motion-ease); } & a:hover { color: var(--kit-color-link); text-decoration: underline; text-underline-offset: 0.18em; }"
+			},
+			"core/cover": {
+				"css": "& { transition: transform var(--kit-motion-base) var(--kit-motion-ease), box-shadow var(--kit-motion-base) var(--kit-motion-ease); } &:hover { transform: translateY(var(--kit-motion-lift, -2px)); box-shadow: var(--kit-elevation-2); }"
+			},
+			"core/details": {
+				"css": "& summary { cursor: pointer; transition: color var(--kit-motion-fast) var(--kit-motion-ease); } & summary:hover { color: var(--kit-color-ink); }"
+			},
+			"core/search": {
+				"css": "& input[type=\"search\"]:focus { outline: var(--kit-focus-width) solid var(--kit-color-focus); outline-offset: var(--kit-focus-offset); }"
+			},
+			"core/columns": {
+				"css": "& { transition: gap var(--kit-motion-base) var(--kit-motion-ease); }"
 			}
+		},
+		"dimensions": {
+			"minHeight": "0"
 		}
 	},
 	"templateParts": [
