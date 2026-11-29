@@ -124,5 +124,46 @@
 				"aw_campaign"
 			]
 		}
-	]
+	],
+	"styles": {
+		"blocks": {
+			"core/group": {
+				"variations": {
+					"kits-card": {
+						"border": {
+							"color": "var(--wp--preset--color--border)",
+							"radius": "var(--wp--preset--border-radius--card)",
+							"style": "solid",
+							"width": "1px"
+						},
+						"color": {
+							"background": "var(--wp--preset--color--background)"
+						},
+						"css": "& { transition: transform var(--kit-motion-base) var(--kit-motion-ease), box-shadow var(--kit-motion-base) var(--kit-motion-ease); } &:hover { transform: translateY(var(--kit-motion-lift, -2px)); box-shadow: var(--kit-elevation-2) !important; }"
+					},
+					"kits-surface": {
+						"color": {
+							"background": "var(--wp--preset--color--surface)"
+						},
+						"css": "& { transition: background-color var(--kit-motion-fast) var(--kit-motion-ease); }"
+					}
+				}
+			},
+			"core/button": {
+				"css": "&:hover, &:focus-visible { transform: translateY(-1px); box-shadow: var(--kit-elevation-2); transition: transform var(--kit-motion-fast) var(--kit-motion-ease), box-shadow var(--kit-motion-fast) var(--kit-motion-ease); } &:active { transform: translateY(0); }"
+			},
+			"core/post-template": {
+				"css": "& > li { transition: transform var(--kit-motion-base) var(--kit-motion-ease), box-shadow var(--kit-motion-base) var(--kit-motion-ease); } & > li:hover { transform: translateY(var(--kit-motion-lift, -2px)); box-shadow: var(--kit-elevation-2); }"
+			},
+			"core/post-title": {
+				"css": "& a { text-decoration: none; transition: color var(--kit-motion-fast) var(--kit-motion-ease); } & a:hover { color: var(--kit-color-link); text-decoration: underline; text-underline-offset: 0.18em; }"
+			},
+			"core/image": {
+				"css": "& img { transition: transform var(--kit-motion-base) var(--kit-motion-ease); } &:hover img { transform: scale(1.02); }"
+			},
+			"core/cover": {
+				"css": "& { transition: transform var(--kit-motion-base) var(--kit-motion-ease), box-shadow var(--kit-motion-base) var(--kit-motion-ease); } &:hover { transform: translateY(var(--kit-motion-lift, -2px)); box-shadow: var(--kit-elevation-2); }"
+			}
+		}
+	}
 }
