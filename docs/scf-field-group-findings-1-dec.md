@@ -1,0 +1,15 @@
+# Field groups: findings for the owner's decision (1 Dec 2026). Nothing was imported, synced or trashed by this step.
+
+Dumps: `docs/scf-dumps/staging-2026-12-01-after-step4.json` (types, taxonomies, rewrite rules, REST routes, field groups with status, Local JSON files) was taken with `tools/scf/dump-schema.php` on staging after the work on it by hand and in git; it is not a copy of live (Kits build `d073f5e`, Kits Core inactive).
+
+## The numbers
+- Staging SCF: 24 published field groups, 8 in the trash (the seven drafts and the older Photos group, trashed by the owner's yes on 1 Dec). 32 Local JSON files are loaded.
+- **Duplicate Photos group (35373, 35400):** identical (same key `group_directoryweb_listing_photos`, same location, same six fields and settings). 35373 is trashed, 35400 kept.
+- **The seven draft groups:** empty shells from interrupted imports. Every field in each draft also exists in its published twin, so nothing was lost by trashing them.
+- **Profile details, 20 versus 28:** the repo JSON `group_aw_profile.json` has 20 top-level fields and 8 sub-fields in the evidence repeater = 28 in all. Staging's 20 is the top-level count only. Both are right.
+- **Listing groups differ between staging and git:** git has `group_aw_listing_*` (Contact 2 top-level / 5 in all, About 9, Address 7, Claimed 9 / 12, Hours 1 / 5, Online 15, Photos and support **8**, Registrations 14); staging (the Kits build) has `group_directoryweb_listing_*` with Photos and support at **6** fields, Registrations split into three groups, and different keys. Staging's listing groups are therefore not a copy of the repo ones. The repo ones are what live uses.
+- Kits preset groups in git (not on live): Cards 3, Case studies 4, Events 4, Infographics 4, People 3, Portfolio 4, Testimonials 5.
+
+## Purpose of each group (one line, for the decision rule)
+Contact, About and services, Address and place, Opening hours, Registrations, Photos and support: public facts about an organisation (editors and the claim flow). Claimed and sources: trust (verified, where each detail came from; mostly code and reviewers). Online (Google rating and reviews, Instagram numbers) and the lat/lng/place id in Address: cached from other sites, import code only. Campaign Event, Dates and state, Document, Organisations, Outcome, Letters and share, Social posts (7 groups, 10 fields): editors. Library Source and Document: where a legal item came from and its file (editors). News Source: link, name, date, publisher (editors and import). Opportunity details: organisation, deadline, apply link, type, source. Resource details: last reviewed, source. Profile details (only on posts tagged `profile`): the person, approval and evidence. Social post: URL, platform, person, handle, text, date (editors and tools).
+Rule proposed earlier (not agreed): keep and show what a person edits and the site displays; keep read-only or hidden what only code writes; drop fields labelled "Not used on the site" once their data is checked; investigate the five one-field campaign groups first.

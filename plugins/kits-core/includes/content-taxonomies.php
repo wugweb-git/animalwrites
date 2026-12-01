@@ -2,9 +2,9 @@
 /**
  * Content type and Source: two taxonomies for News, Legal, Opportunities, Press and posts (owner, 28 Nov 2026).
  *
- * - kits_content_type (hierarchical): what kind of item it is. News, Press, Legal (act, rule, order, circular, notification,
+ * - kits_content_type (hierarchical): what kind of item it is. News, Press, Legal (act, rule, order, circular,
  *   judgment, advisory, official release), Guidance (guide, template, faq, research), Opportunity (job, internship, fellowship,
- *   grant, volunteer), Event. Until now the specific kinds were loose tags in the same list as the Directory types.
+ *   grant), Event, Page, Profile, Form, Survey, Timeline. Until now the specific kinds were loose tags in the same list as the Directory types.
  * - kits_source (flat): the publisher or organisation an item came from, one term each, with its website as term meta
  *   (kits_source_site). Until now it was free text on each item (aw_source_name), spelled differently from item to item.
  * - kits_animal (flat): which animals an item is about, one list for Directory listings and content (owner, 28 Nov 2026:
@@ -25,6 +25,20 @@ const KITS_SOURCE             = 'kits_source';
 const KITS_ANIMAL             = 'kits_animal';
 const KITS_CONTENT_TAX_TYPES  = array( 'aw_news', 'aw_legal', 'aw_opportunity', 'aw_press', 'post' );
 
+/**
+ * Register a taxonomy only when it does not exist yet: SCF's Local JSON (acf-json/taxonomy_*.json, init 5) registers
+ * it first when SCF is active; with SCF off this code registers it, so nothing breaks.
+ *
+ * @param string          $tax   Taxonomy key.
+ * @param string|string[] $types Post types.
+ * @param array           $args  register_taxonomy() arguments.
+ */
+function kits_register_taxonomy_once( $tax, $types, $args ) {
+	if ( ! taxonomy_exists( $tax ) ) {
+		register_taxonomy( $tax, $types, $args );
+	}
+}
+
 add_action(
 	'init',
 	function () {
@@ -40,9 +54,9 @@ add_action(
 			'rewrite'            => false,
 			'query_var'          => false,
 		);
-		register_taxonomy(
+		kits_register_taxonomy_once(
 			KITS_CONTENT_TYPE,
-			KITS_CONTENT_TAX_TYPES,
+			array_merge( KITS_CONTENT_TAX_TYPES, array( 'page' ) ), // pages too (owner, 1 Dec 2026)
 			array_merge(
 				$common,
 				array(
@@ -61,7 +75,7 @@ add_action(
 				)
 			)
 		);
-		register_taxonomy(
+		kits_register_taxonomy_once(
 			KITS_SOURCE,
 			KITS_CONTENT_TAX_TYPES,
 			array_merge(
@@ -82,7 +96,7 @@ add_action(
 				)
 			)
 		);
-		register_taxonomy(
+		kits_register_taxonomy_once(
 			KITS_ANIMAL,
 			array_merge( array( 'aw_listing' ), KITS_CONTENT_TAX_TYPES ),
 			array_merge(
@@ -114,11 +128,19 @@ add_action(
 			)
 		);
 	},
-	5
+	6
 );
 
 /**
  * Content type tree: parent name => child slug => child name.
+ *
+ * What a content type is (owner, 1 Dec 2026): a published item with its own page, a card block and a page pattern; it
+ * may take input (forms, surveys). A modal, popup, drawer or banner is a block, not a type. A layout (mosaic, grid,
+ * masonry, ajax library) is a pattern and is not a taxonomy. A term is added only when its card and pattern exist;
+ * Survey and Timeline stay empty until then. No Gallery (a gallery is a pattern) and no Media file (a media file has
+ * no page of its own, so `attachment` is not attached to this taxonomy).
+ * Profile: a Resource tagged "profile" (kits_is_profile() reads this term), so it is a term here and not data only.
+ * Removed 1 Dec 2026: Notification (under Legal) and Volunteer (under Opportunity). Template stays under Guidance.
  *
  * @return array<string, array<string, string>>
  */
@@ -131,7 +153,6 @@ function kits_content_type_tree() {
 			'rule'             => 'Rule',
 			'order'            => 'Order',
 			'circular'         => 'Circular',
-			'notification'     => 'Notification',
 			'judgment'         => 'Judgment',
 			'advisory'         => 'Advisory',
 			'official-release' => 'Official release',
@@ -147,9 +168,13 @@ function kits_content_type_tree() {
 			'internship' => 'Internship',
 			'fellowship' => 'Fellowship',
 			'grant'      => 'Grant',
-			'volunteer'  => 'Volunteer',
 		),
 		'Event'       => array(),
+		'Page'        => array(),
+		'Profile'     => array(),
+		'Form'        => array(),
+		'Survey'      => array(),
+		'Timeline'    => array(),
 	);
 }
 
@@ -199,6 +224,7 @@ function kits_content_type_defaults() {
 		'aw_press'       => 'Press',
 		'aw_legal'       => 'Legal',
 		'aw_opportunity' => 'Opportunity',
+		'page'           => 'Page',
 	);
 }
 

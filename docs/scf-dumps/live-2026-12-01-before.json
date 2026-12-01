@@ -1,0 +1,10923 @@
+{
+ "taxonomies": {
+  "category": {
+   "_links": {
+    "collection": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/taxonomies"
+     }
+    ],
+    "curies": [
+     {
+      "href": "https://api.w.org/{rel}",
+      "name": "wp",
+      "templated": true
+     }
+    ],
+    "wp:items": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/categories"
+     }
+    ]
+   },
+   "description": "",
+   "hierarchical": true,
+   "name": "Categories",
+   "rest_base": "categories",
+   "rest_namespace": "wp/v2",
+   "slug": "category",
+   "types": [
+    "post",
+    "aw_listing",
+    "aw_news",
+    "aw_legal",
+    "aw_campaign",
+    "aw_opportunity"
+   ]
+  },
+  "kits_animal": {
+   "_links": {
+    "collection": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/taxonomies"
+     }
+    ],
+    "curies": [
+     {
+      "href": "https://api.w.org/{rel}",
+      "name": "wp",
+      "templated": true
+     }
+    ],
+    "wp:items": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/kits_animal"
+     }
+    ]
+   },
+   "description": "Which animals an item is about. One list for the Directory and content.",
+   "hierarchical": false,
+   "name": "Animals",
+   "rest_base": "kits_animal",
+   "rest_namespace": "wp/v2",
+   "slug": "kits_animal",
+   "types": [
+    "aw_listing",
+    "aw_news",
+    "aw_legal",
+    "aw_opportunity",
+    "aw_press",
+    "post"
+   ]
+  },
+  "kits_campaign_link": {
+   "_links": {
+    "collection": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/taxonomies"
+     }
+    ],
+    "curies": [
+     {
+      "href": "https://api.w.org/{rel}",
+      "name": "wp",
+      "templated": true
+     }
+    ],
+    "wp:items": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/kits_campaign_link"
+     }
+    ]
+   },
+   "description": "Which campaign an item belongs to. Not a tag: no public page.",
+   "hierarchical": false,
+   "name": "Linked campaigns",
+   "rest_base": "kits_campaign_link",
+   "rest_namespace": "wp/v2",
+   "slug": "kits_campaign_link",
+   "types": [
+    "aw_news",
+    "aw_legal",
+    "post",
+    "aw_press",
+    "aw_opportunity",
+    "aw_campaign",
+    "aw_social"
+   ]
+  },
+  "kits_content_type": {
+   "_links": {
+    "collection": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/taxonomies"
+     }
+    ],
+    "curies": [
+     {
+      "href": "https://api.w.org/{rel}",
+      "name": "wp",
+      "templated": true
+     }
+    ],
+    "wp:items": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/kits_content_type"
+     }
+    ]
+   },
+   "description": "What kind of item it is: news, press, legal order, guide, job. Not a tag.",
+   "hierarchical": true,
+   "name": "Content types",
+   "rest_base": "kits_content_type",
+   "rest_namespace": "wp/v2",
+   "slug": "kits_content_type",
+   "types": [
+    "aw_news",
+    "aw_legal",
+    "aw_opportunity",
+    "aw_press",
+    "post"
+   ]
+  },
+  "kits_media_group": {
+   "_links": {
+    "collection": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/taxonomies"
+     }
+    ],
+    "curies": [
+     {
+      "href": "https://api.w.org/{rel}",
+      "name": "wp",
+      "templated": true
+     }
+    ],
+    "wp:items": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/media-groups"
+     }
+    ]
+   },
+   "description": "",
+   "hierarchical": false,
+   "name": "Media groups",
+   "rest_base": "media-groups",
+   "rest_namespace": "wp/v2",
+   "slug": "kits_media_group",
+   "types": [
+    "attachment"
+   ]
+  },
+  "kits_place": {
+   "_links": {
+    "collection": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/taxonomies"
+     }
+    ],
+    "curies": [
+     {
+      "href": "https://api.w.org/{rel}",
+      "name": "wp",
+      "templated": true
+     }
+    ],
+    "wp:items": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/kits_place"
+     }
+    ]
+   },
+   "description": "The state or district an item is about.",
+   "hierarchical": true,
+   "name": "Places",
+   "rest_base": "kits_place",
+   "rest_namespace": "wp/v2",
+   "slug": "kits_place",
+   "types": [
+    "aw_news",
+    "aw_legal",
+    "aw_opportunity",
+    "aw_press",
+    "post"
+   ]
+  },
+  "kits_source": {
+   "_links": {
+    "collection": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/taxonomies"
+     }
+    ],
+    "curies": [
+     {
+      "href": "https://api.w.org/{rel}",
+      "name": "wp",
+      "templated": true
+     }
+    ],
+    "wp:items": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/kits_source"
+     }
+    ]
+   },
+   "description": "The publisher or organisation an item came from.",
+   "hierarchical": false,
+   "name": "Sources",
+   "rest_base": "kits_source",
+   "rest_namespace": "wp/v2",
+   "slug": "kits_source",
+   "types": [
+    "aw_news",
+    "aw_legal",
+    "aw_opportunity",
+    "aw_press",
+    "post"
+   ]
+  },
+  "nav_menu": {
+   "_links": {
+    "collection": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/taxonomies"
+     }
+    ],
+    "curies": [
+     {
+      "href": "https://api.w.org/{rel}",
+      "name": "wp",
+      "templated": true
+     }
+    ],
+    "wp:items": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/menus"
+     }
+    ]
+   },
+   "description": "",
+   "hierarchical": false,
+   "name": "Navigation Menus",
+   "rest_base": "menus",
+   "rest_namespace": "wp/v2",
+   "slug": "nav_menu",
+   "types": [
+    "nav_menu_item"
+   ]
+  },
+  "planweb_channel": {
+   "_links": {
+    "collection": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/taxonomies"
+     }
+    ],
+    "curies": [
+     {
+      "href": "https://api.w.org/{rel}",
+      "name": "wp",
+      "templated": true
+     }
+    ],
+    "wp:items": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/planweb_channel"
+     }
+    ]
+   },
+   "description": "",
+   "hierarchical": false,
+   "name": "Tags",
+   "rest_base": "planweb_channel",
+   "rest_namespace": "wp/v2",
+   "slug": "planweb_channel",
+   "types": [
+    "planweb_entry"
+   ]
+  },
+  "planweb_owner": {
+   "_links": {
+    "collection": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/taxonomies"
+     }
+    ],
+    "curies": [
+     {
+      "href": "https://api.w.org/{rel}",
+      "name": "wp",
+      "templated": true
+     }
+    ],
+    "wp:items": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/planweb_owner"
+     }
+    ]
+   },
+   "description": "",
+   "hierarchical": false,
+   "name": "Tags",
+   "rest_base": "planweb_owner",
+   "rest_namespace": "wp/v2",
+   "slug": "planweb_owner",
+   "types": [
+    "planweb_entry"
+   ]
+  },
+  "planweb_type": {
+   "_links": {
+    "collection": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/taxonomies"
+     }
+    ],
+    "curies": [
+     {
+      "href": "https://api.w.org/{rel}",
+      "name": "wp",
+      "templated": true
+     }
+    ],
+    "wp:items": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/planweb_type"
+     }
+    ]
+   },
+   "description": "",
+   "hierarchical": false,
+   "name": "Tags",
+   "rest_base": "planweb_type",
+   "rest_namespace": "wp/v2",
+   "slug": "planweb_type",
+   "types": [
+    "planweb_entry"
+   ]
+  },
+  "post_tag": {
+   "_links": {
+    "collection": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/taxonomies"
+     }
+    ],
+    "curies": [
+     {
+      "href": "https://api.w.org/{rel}",
+      "name": "wp",
+      "templated": true
+     }
+    ],
+    "wp:items": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/tags"
+     }
+    ]
+   },
+   "description": "",
+   "hierarchical": false,
+   "name": "Tags",
+   "rest_base": "tags",
+   "rest_namespace": "wp/v2",
+   "slug": "post_tag",
+   "types": [
+    "post",
+    "aw_press",
+    "aw_news",
+    "aw_legal",
+    "aw_campaign",
+    "aw_opportunity",
+    "aw_listing"
+   ]
+  },
+  "wp_pattern_category": {
+   "_links": {
+    "collection": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/taxonomies"
+     }
+    ],
+    "curies": [
+     {
+      "href": "https://api.w.org/{rel}",
+      "name": "wp",
+      "templated": true
+     }
+    ],
+    "wp:items": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/wp_pattern_category"
+     }
+    ]
+   },
+   "description": "",
+   "hierarchical": false,
+   "name": "Pattern Categories",
+   "rest_base": "wp_pattern_category",
+   "rest_namespace": "wp/v2",
+   "slug": "wp_pattern_category",
+   "types": [
+    "wp_block"
+   ]
+  }
+ },
+ "terms": {
+  "category": [
+   {
+    "count": 735,
+    "id": 182,
+    "name": "Community Dogs",
+    "parent": 0,
+    "slug": "community-dogs"
+   },
+   {
+    "count": 214,
+    "id": 183,
+    "name": "Animal Birth Control",
+    "parent": 0,
+    "slug": "animal-birth-control"
+   },
+   {
+    "count": 221,
+    "id": 184,
+    "name": "Rabies and Public Health",
+    "parent": 0,
+    "slug": "rabies-public-health"
+   },
+   {
+    "count": 485,
+    "id": 185,
+    "name": "Cruelty and Prosecution",
+    "parent": 0,
+    "slug": "cruelty-prosecution"
+   },
+   {
+    "count": 180,
+    "id": 186,
+    "name": "Feeders and Caregivers",
+    "parent": 0,
+    "slug": "feeders-caregivers"
+   },
+   {
+    "count": 283,
+    "id": 187,
+    "name": "Cattle and Gaushalas",
+    "parent": 0,
+    "slug": "cattle-gaushalas"
+   },
+   {
+    "count": 128,
+    "id": 188,
+    "name": "Animal Transport and Slaughter",
+    "parent": 0,
+    "slug": "transport-slaughter"
+   },
+   {
+    "count": 854,
+    "id": 189,
+    "name": "Wildlife",
+    "parent": 0,
+    "slug": "wildlife"
+   },
+   {
+    "count": 111,
+    "id": 190,
+    "name": "Birds",
+    "parent": 0,
+    "slug": "birds"
+   },
+   {
+    "count": 194,
+    "id": 191,
+    "name": "Pets, Breeding and Pet Shops",
+    "parent": 0,
+    "slug": "pets-breeding"
+   },
+   {
+    "count": 66,
+    "id": 192,
+    "name": "Adoption",
+    "parent": 0,
+    "slug": "adoption"
+   },
+   {
+    "count": 109,
+    "id": 193,
+    "name": "Performing and Captive Animals",
+    "parent": 0,
+    "slug": "performing-captive-animals"
+   },
+   {
+    "count": 542,
+    "id": 194,
+    "name": "Laws and Rules",
+    "parent": 0,
+    "slug": "laws-rules"
+   },
+   {
+    "count": 422,
+    "id": 195,
+    "name": "Courts and Judgments",
+    "parent": 0,
+    "slug": "courts-judgments"
+   },
+   {
+    "count": 772,
+    "id": 196,
+    "name": "Policy and Government",
+    "parent": 0,
+    "slug": "policy-government"
+   },
+   {
+    "count": 72,
+    "id": 197,
+    "name": "Disaster and Emergency Rescue",
+    "parent": 0,
+    "slug": "disaster-rescue"
+   },
+   {
+    "count": 413,
+    "id": 198,
+    "name": "Veterinary Care",
+    "parent": 0,
+    "slug": "veterinary-care"
+   },
+   {
+    "count": 304,
+    "id": 199,
+    "name": "Campaigns and Civic Action",
+    "parent": 0,
+    "slug": "campaigns-civic-action"
+   },
+   {
+    "count": 65,
+    "id": 1078,
+    "name": "Animal Experimentation",
+    "parent": 0,
+    "slug": "animal-experimentation"
+   },
+   {
+    "count": 0,
+    "id": 1123,
+    "name": "Uncategorized",
+    "parent": 0,
+    "slug": "uncategorized"
+   }
+  ],
+  "kits_animal": [
+   {
+    "count": 387,
+    "id": 1334,
+    "name": "Dogs",
+    "slug": "dogs"
+   },
+   {
+    "count": 184,
+    "id": 1335,
+    "name": "Cats",
+    "slug": "cats"
+   },
+   {
+    "count": 286,
+    "id": 1336,
+    "name": "Cattle",
+    "slug": "cattle"
+   },
+   {
+    "count": 149,
+    "id": 1337,
+    "name": "Birds",
+    "slug": "birds"
+   },
+   {
+    "count": 48,
+    "id": 1338,
+    "name": "Horses and donkeys",
+    "slug": "horses"
+   },
+   {
+    "count": 11,
+    "id": 1339,
+    "name": "Goats and sheep",
+    "slug": "goats"
+   },
+   {
+    "count": 4,
+    "id": 1340,
+    "name": "Pigs",
+    "slug": "pigs"
+   },
+   {
+    "count": 12,
+    "id": 1341,
+    "name": "Monkeys",
+    "slug": "monkeys"
+   },
+   {
+    "count": 5,
+    "id": 1342,
+    "name": "Elephants",
+    "slug": "elephants"
+   },
+   {
+    "count": 4,
+    "id": 1343,
+    "name": "Camels",
+    "slug": "camels"
+   },
+   {
+    "count": 38,
+    "id": 1344,
+    "name": "Reptiles",
+    "slug": "reptiles"
+   },
+   {
+    "count": 156,
+    "id": 1345,
+    "name": "Wildlife",
+    "slug": "wildlife"
+   },
+   {
+    "count": 2,
+    "id": 1346,
+    "name": "All animals",
+    "slug": "all"
+   },
+   {
+    "count": 9,
+    "id": 1347,
+    "name": "Other animals",
+    "slug": "other"
+   }
+  ],
+  "kits_campaign_link": [
+   {
+    "count": 76,
+    "id": 1076,
+    "name": "India Writes for Its Community Dogs",
+    "slug": "campaign-india-writes-community-dogs"
+   },
+   {
+    "count": 112,
+    "id": 1077,
+    "name": "Object to the draft lab animal rules 2026",
+    "slug": "campaign-lab-animals-2026"
+   },
+   {
+    "count": 49,
+    "id": 1093,
+    "name": "Keep animals safe this Diwali",
+    "slug": "campaign-diwali-firecrackers-2026"
+   },
+   {
+    "count": 62,
+    "id": 1094,
+    "name": "Supreme Court stray dogs",
+    "slug": "campaign-supreme-court-stray-dogs"
+   },
+   {
+    "count": 124,
+    "id": 1309,
+    "name": "Rabies Awareness India",
+    "slug": "campaign-rabies-india"
+   }
+  ],
+  "kits_content_type": [
+   {
+    "count": 2087,
+    "id": 1311,
+    "name": "News",
+    "parent": 0,
+    "slug": "news"
+   },
+   {
+    "count": 69,
+    "id": 1312,
+    "name": "Press",
+    "parent": 0,
+    "slug": "press"
+   },
+   {
+    "count": 52,
+    "id": 1313,
+    "name": "Legal",
+    "parent": 0,
+    "slug": "legal"
+   },
+   {
+    "count": 6,
+    "id": 1314,
+    "name": "Act",
+    "parent": 1313,
+    "slug": "act"
+   },
+   {
+    "count": 17,
+    "id": 1315,
+    "name": "Rule",
+    "parent": 1313,
+    "slug": "rule"
+   },
+   {
+    "count": 1,
+    "id": 1316,
+    "name": "Order",
+    "parent": 1313,
+    "slug": "order"
+   },
+   {
+    "count": 23,
+    "id": 1317,
+    "name": "Circular",
+    "parent": 1313,
+    "slug": "circular"
+   },
+   {
+    "count": 3,
+    "id": 1318,
+    "name": "Notification",
+    "parent": 1313,
+    "slug": "notification"
+   },
+   {
+    "count": 8,
+    "id": 1319,
+    "name": "Judgment",
+    "parent": 1313,
+    "slug": "judgment"
+   },
+   {
+    "count": 4,
+    "id": 1320,
+    "name": "Advisory",
+    "parent": 1313,
+    "slug": "advisory"
+   },
+   {
+    "count": 47,
+    "id": 1321,
+    "name": "Official release",
+    "parent": 1313,
+    "slug": "official-release"
+   },
+   {
+    "count": 0,
+    "id": 1322,
+    "name": "Guidance",
+    "parent": 0,
+    "slug": "guidance"
+   },
+   {
+    "count": 59,
+    "id": 1323,
+    "name": "Guide",
+    "parent": 1322,
+    "slug": "guide"
+   },
+   {
+    "count": 6,
+    "id": 1324,
+    "name": "Template",
+    "parent": 1322,
+    "slug": "template"
+   },
+   {
+    "count": 1,
+    "id": 1325,
+    "name": "FAQ",
+    "parent": 1322,
+    "slug": "faq"
+   },
+   {
+    "count": 159,
+    "id": 1326,
+    "name": "Research",
+    "parent": 1322,
+    "slug": "research"
+   },
+   {
+    "count": 0,
+    "id": 1327,
+    "name": "Opportunity",
+    "parent": 0,
+    "slug": "opportunity"
+   },
+   {
+    "count": 12,
+    "id": 1328,
+    "name": "Job",
+    "parent": 1327,
+    "slug": "job"
+   },
+   {
+    "count": 1,
+    "id": 1329,
+    "name": "Internship",
+    "parent": 1327,
+    "slug": "internship"
+   },
+   {
+    "count": 0,
+    "id": 1330,
+    "name": "Fellowship",
+    "parent": 1327,
+    "slug": "fellowship"
+   },
+   {
+    "count": 0,
+    "id": 1331,
+    "name": "Grant",
+    "parent": 1327,
+    "slug": "grant"
+   },
+   {
+    "count": 3,
+    "id": 1332,
+    "name": "Volunteer",
+    "parent": 1327,
+    "slug": "volunteer"
+   },
+   {
+    "count": 2,
+    "id": 1333,
+    "name": "Event",
+    "parent": 0,
+    "slug": "event"
+   },
+   {
+    "count": 1,
+    "id": 2706,
+    "name": "Profile",
+    "parent": 0,
+    "slug": "profile"
+   }
+  ],
+  "kits_media_group": [
+   {
+    "count": 488,
+    "id": 1081,
+    "name": "Favicon",
+    "slug": "favicon"
+   },
+   {
+    "count": 420,
+    "id": 1082,
+    "name": "Logo",
+    "slug": "logo"
+   },
+   {
+    "count": 2403,
+    "id": 1083,
+    "name": "News image",
+    "slug": "news-image"
+   },
+   {
+    "count": 3447,
+    "id": 1084,
+    "name": "Listing photo",
+    "slug": "listing-photo"
+   },
+   {
+    "count": 183,
+    "id": 1085,
+    "name": "Library document",
+    "slug": "library-document"
+   },
+   {
+    "count": 71,
+    "id": 1086,
+    "name": "Press image",
+    "slug": "press-image"
+   },
+   {
+    "count": 55,
+    "id": 1087,
+    "name": "Campaign photo",
+    "slug": "campaign-photo"
+   },
+   {
+    "count": 118,
+    "id": 1088,
+    "name": "Stock photo",
+    "slug": "stock-photo"
+   },
+   {
+    "count": 2,
+    "id": 1089,
+    "name": "Email banner",
+    "slug": "email-banner"
+   },
+   {
+    "count": 225,
+    "id": 1090,
+    "name": "Guide image",
+    "slug": "guide-image"
+   },
+   {
+    "count": 0,
+    "id": 1091,
+    "name": "Document",
+    "slug": "document"
+   },
+   {
+    "count": 308,
+    "id": 1092,
+    "name": "Other",
+    "slug": "other"
+   },
+   {
+    "count": 40,
+    "id": 1117,
+    "name": "Source icon",
+    "slug": "source-icon"
+   }
+  ],
+  "kits_place": [
+   {
+    "count": 0,
+    "id": 1885,
+    "name": "Andaman and Nicobar Islands",
+    "parent": 0,
+    "slug": "andaman-and-nicobar-islands"
+   },
+   {
+    "count": 0,
+    "id": 1886,
+    "name": "Nicobars",
+    "parent": 1885,
+    "slug": "nicobars"
+   },
+   {
+    "count": 0,
+    "id": 1887,
+    "name": "North And Middle Andaman",
+    "parent": 1885,
+    "slug": "north-and-middle-andaman"
+   },
+   {
+    "count": 0,
+    "id": 1888,
+    "name": "South Andamans",
+    "parent": 1885,
+    "slug": "south-andamans"
+   },
+   {
+    "count": 0,
+    "id": 1889,
+    "name": "Andhra Pradesh",
+    "parent": 0,
+    "slug": "andhra-pradesh"
+   },
+   {
+    "count": 0,
+    "id": 1890,
+    "name": "Alluri Sitharama Raju",
+    "parent": 1889,
+    "slug": "alluri-sitharama-raju"
+   },
+   {
+    "count": 0,
+    "id": 1891,
+    "name": "Anakapalli",
+    "parent": 1889,
+    "slug": "anakapalli"
+   },
+   {
+    "count": 0,
+    "id": 1892,
+    "name": "Ananthapuramu",
+    "parent": 1889,
+    "slug": "ananthapuramu"
+   },
+   {
+    "count": 0,
+    "id": 1893,
+    "name": "Annamayya",
+    "parent": 1889,
+    "slug": "annamayya"
+   },
+   {
+    "count": 0,
+    "id": 1894,
+    "name": "Bapatla",
+    "parent": 1889,
+    "slug": "bapatla"
+   },
+   {
+    "count": 0,
+    "id": 1895,
+    "name": "Chittoor",
+    "parent": 1889,
+    "slug": "chittoor"
+   },
+   {
+    "count": 0,
+    "id": 1896,
+    "name": "Dr. B.R. Ambedkar Konaseema",
+    "parent": 1889,
+    "slug": "dr-b-r-ambedkar-konaseema"
+   },
+   {
+    "count": 0,
+    "id": 1897,
+    "name": "East Godavari",
+    "parent": 1889,
+    "slug": "east-godavari"
+   },
+   {
+    "count": 0,
+    "id": 1898,
+    "name": "Eluru",
+    "parent": 1889,
+    "slug": "eluru"
+   },
+   {
+    "count": 0,
+    "id": 1899,
+    "name": "Guntur",
+    "parent": 1889,
+    "slug": "guntur"
+   },
+   {
+    "count": 0,
+    "id": 1900,
+    "name": "Kakinada",
+    "parent": 1889,
+    "slug": "kakinada"
+   },
+   {
+    "count": 0,
+    "id": 1901,
+    "name": "Krishna",
+    "parent": 1889,
+    "slug": "krishna"
+   },
+   {
+    "count": 0,
+    "id": 1902,
+    "name": "Kurnool",
+    "parent": 1889,
+    "slug": "kurnool"
+   },
+   {
+    "count": 0,
+    "id": 1903,
+    "name": "Markapuram",
+    "parent": 1889,
+    "slug": "markapuram"
+   },
+   {
+    "count": 0,
+    "id": 1904,
+    "name": "NTR",
+    "parent": 1889,
+    "slug": "ntr"
+   },
+   {
+    "count": 0,
+    "id": 1905,
+    "name": "Nandyal",
+    "parent": 1889,
+    "slug": "nandyal"
+   },
+   {
+    "count": 0,
+    "id": 1906,
+    "name": "Palnadu",
+    "parent": 1889,
+    "slug": "palnadu"
+   },
+   {
+    "count": 0,
+    "id": 1907,
+    "name": "Parvathipuram Manyam",
+    "parent": 1889,
+    "slug": "parvathipuram-manyam"
+   },
+   {
+    "count": 0,
+    "id": 1908,
+    "name": "Polavaram",
+    "parent": 1889,
+    "slug": "polavaram"
+   },
+   {
+    "count": 0,
+    "id": 1909,
+    "name": "Prakasam",
+    "parent": 1889,
+    "slug": "prakasam"
+   },
+   {
+    "count": 0,
+    "id": 1910,
+    "name": "Sri Potti Sriramulu Nellore",
+    "parent": 1889,
+    "slug": "sri-potti-sriramulu-nellore"
+   },
+   {
+    "count": 0,
+    "id": 1911,
+    "name": "Sri Sathya Sai",
+    "parent": 1889,
+    "slug": "sri-sathya-sai"
+   },
+   {
+    "count": 0,
+    "id": 1912,
+    "name": "Srikakulam",
+    "parent": 1889,
+    "slug": "srikakulam"
+   },
+   {
+    "count": 0,
+    "id": 1913,
+    "name": "Tirupati",
+    "parent": 1889,
+    "slug": "tirupati"
+   },
+   {
+    "count": 0,
+    "id": 1914,
+    "name": "Visakhapatnam",
+    "parent": 1889,
+    "slug": "visakhapatnam"
+   },
+   {
+    "count": 0,
+    "id": 1915,
+    "name": "Vizianagaram",
+    "parent": 1889,
+    "slug": "vizianagaram"
+   },
+   {
+    "count": 0,
+    "id": 1916,
+    "name": "West Godavari",
+    "parent": 1889,
+    "slug": "west-godavari"
+   },
+   {
+    "count": 0,
+    "id": 1917,
+    "name": "Y.S.R. Kadapa",
+    "parent": 1889,
+    "slug": "y-s-r-kadapa"
+   },
+   {
+    "count": 0,
+    "id": 1918,
+    "name": "Arunachal Pradesh",
+    "parent": 0,
+    "slug": "arunachal-pradesh"
+   },
+   {
+    "count": 0,
+    "id": 1919,
+    "name": "Anjaw",
+    "parent": 1918,
+    "slug": "anjaw"
+   },
+   {
+    "count": 0,
+    "id": 1920,
+    "name": "Bichom",
+    "parent": 1918,
+    "slug": "bichom"
+   },
+   {
+    "count": 0,
+    "id": 1921,
+    "name": "Changlang",
+    "parent": 1918,
+    "slug": "changlang"
+   },
+   {
+    "count": 0,
+    "id": 1922,
+    "name": "Dibang Valley",
+    "parent": 1918,
+    "slug": "dibang-valley"
+   },
+   {
+    "count": 0,
+    "id": 1923,
+    "name": "East Kameng",
+    "parent": 1918,
+    "slug": "east-kameng"
+   },
+   {
+    "count": 0,
+    "id": 1924,
+    "name": "East Siang",
+    "parent": 1918,
+    "slug": "east-siang"
+   },
+   {
+    "count": 0,
+    "id": 1925,
+    "name": "Kamle",
+    "parent": 1918,
+    "slug": "kamle"
+   },
+   {
+    "count": 0,
+    "id": 1926,
+    "name": "Keyi Panyor",
+    "parent": 1918,
+    "slug": "keyi-panyor"
+   },
+   {
+    "count": 0,
+    "id": 1927,
+    "name": "Kra Daadi",
+    "parent": 1918,
+    "slug": "kra-daadi"
+   },
+   {
+    "count": 0,
+    "id": 1928,
+    "name": "Kurung Kumey",
+    "parent": 1918,
+    "slug": "kurung-kumey"
+   },
+   {
+    "count": 0,
+    "id": 1929,
+    "name": "Leparada",
+    "parent": 1918,
+    "slug": "leparada"
+   },
+   {
+    "count": 0,
+    "id": 1930,
+    "name": "Lohit",
+    "parent": 1918,
+    "slug": "lohit"
+   },
+   {
+    "count": 0,
+    "id": 1931,
+    "name": "Longding",
+    "parent": 1918,
+    "slug": "longding"
+   },
+   {
+    "count": 0,
+    "id": 1932,
+    "name": "Lower Dibang Valley",
+    "parent": 1918,
+    "slug": "lower-dibang-valley"
+   },
+   {
+    "count": 0,
+    "id": 1933,
+    "name": "Lower Siang",
+    "parent": 1918,
+    "slug": "lower-siang"
+   },
+   {
+    "count": 0,
+    "id": 1934,
+    "name": "Lower Subansiri",
+    "parent": 1918,
+    "slug": "lower-subansiri"
+   },
+   {
+    "count": 0,
+    "id": 1935,
+    "name": "Namsai",
+    "parent": 1918,
+    "slug": "namsai"
+   },
+   {
+    "count": 0,
+    "id": 1936,
+    "name": "Pakke Kessang",
+    "parent": 1918,
+    "slug": "pakke-kessang"
+   },
+   {
+    "count": 0,
+    "id": 1937,
+    "name": "Papum Pare",
+    "parent": 1918,
+    "slug": "papum-pare"
+   },
+   {
+    "count": 0,
+    "id": 1938,
+    "name": "Shi Yomi",
+    "parent": 1918,
+    "slug": "shi-yomi"
+   },
+   {
+    "count": 0,
+    "id": 1939,
+    "name": "Siang",
+    "parent": 1918,
+    "slug": "siang"
+   },
+   {
+    "count": 0,
+    "id": 1940,
+    "name": "Tawang",
+    "parent": 1918,
+    "slug": "tawang"
+   },
+   {
+    "count": 0,
+    "id": 1941,
+    "name": "Tirap",
+    "parent": 1918,
+    "slug": "tirap"
+   },
+   {
+    "count": 0,
+    "id": 1942,
+    "name": "Upper Siang",
+    "parent": 1918,
+    "slug": "upper-siang"
+   },
+   {
+    "count": 0,
+    "id": 1943,
+    "name": "Upper Subansiri",
+    "parent": 1918,
+    "slug": "upper-subansiri"
+   },
+   {
+    "count": 0,
+    "id": 1944,
+    "name": "West Kameng",
+    "parent": 1918,
+    "slug": "west-kameng"
+   },
+   {
+    "count": 0,
+    "id": 1945,
+    "name": "West Siang",
+    "parent": 1918,
+    "slug": "west-siang"
+   },
+   {
+    "count": 0,
+    "id": 1946,
+    "name": "Assam",
+    "parent": 0,
+    "slug": "assam"
+   },
+   {
+    "count": 0,
+    "id": 1947,
+    "name": "Bajali",
+    "parent": 1946,
+    "slug": "bajali"
+   },
+   {
+    "count": 0,
+    "id": 1948,
+    "name": "Baksa",
+    "parent": 1946,
+    "slug": "baksa"
+   },
+   {
+    "count": 0,
+    "id": 1949,
+    "name": "Barpeta",
+    "parent": 1946,
+    "slug": "barpeta"
+   },
+   {
+    "count": 0,
+    "id": 1950,
+    "name": "Biswanath",
+    "parent": 1946,
+    "slug": "biswanath"
+   },
+   {
+    "count": 0,
+    "id": 1951,
+    "name": "Bongaigaon",
+    "parent": 1946,
+    "slug": "bongaigaon"
+   },
+   {
+    "count": 0,
+    "id": 1952,
+    "name": "Cachar",
+    "parent": 1946,
+    "slug": "cachar"
+   },
+   {
+    "count": 0,
+    "id": 1953,
+    "name": "Charaideo",
+    "parent": 1946,
+    "slug": "charaideo"
+   },
+   {
+    "count": 0,
+    "id": 1954,
+    "name": "Chirang",
+    "parent": 1946,
+    "slug": "chirang"
+   },
+   {
+    "count": 0,
+    "id": 1955,
+    "name": "Darrang",
+    "parent": 1946,
+    "slug": "darrang"
+   },
+   {
+    "count": 0,
+    "id": 1956,
+    "name": "Dhemaji",
+    "parent": 1946,
+    "slug": "dhemaji"
+   },
+   {
+    "count": 0,
+    "id": 1957,
+    "name": "Dhubri",
+    "parent": 1946,
+    "slug": "dhubri"
+   },
+   {
+    "count": 0,
+    "id": 1958,
+    "name": "Dibrugarh",
+    "parent": 1946,
+    "slug": "dibrugarh"
+   },
+   {
+    "count": 0,
+    "id": 1959,
+    "name": "Dima Hasao",
+    "parent": 1946,
+    "slug": "dima-hasao"
+   },
+   {
+    "count": 0,
+    "id": 1960,
+    "name": "Goalpara",
+    "parent": 1946,
+    "slug": "goalpara"
+   },
+   {
+    "count": 0,
+    "id": 1961,
+    "name": "Golaghat",
+    "parent": 1946,
+    "slug": "golaghat"
+   },
+   {
+    "count": 0,
+    "id": 1962,
+    "name": "Hailakandi",
+    "parent": 1946,
+    "slug": "hailakandi"
+   },
+   {
+    "count": 0,
+    "id": 1963,
+    "name": "Hojai",
+    "parent": 1946,
+    "slug": "hojai"
+   },
+   {
+    "count": 0,
+    "id": 1964,
+    "name": "Jorhat",
+    "parent": 1946,
+    "slug": "jorhat"
+   },
+   {
+    "count": 0,
+    "id": 1965,
+    "name": "Kamrup",
+    "parent": 1946,
+    "slug": "kamrup"
+   },
+   {
+    "count": 0,
+    "id": 1966,
+    "name": "Kamrup Metro",
+    "parent": 1946,
+    "slug": "kamrup-metro"
+   },
+   {
+    "count": 0,
+    "id": 1967,
+    "name": "Karbi Anglong",
+    "parent": 1946,
+    "slug": "karbi-anglong"
+   },
+   {
+    "count": 0,
+    "id": 1968,
+    "name": "Kokrajhar",
+    "parent": 1946,
+    "slug": "kokrajhar"
+   },
+   {
+    "count": 0,
+    "id": 1969,
+    "name": "Lakhimpur",
+    "parent": 1946,
+    "slug": "lakhimpur"
+   },
+   {
+    "count": 0,
+    "id": 1970,
+    "name": "Majuli",
+    "parent": 1946,
+    "slug": "majuli"
+   },
+   {
+    "count": 0,
+    "id": 1971,
+    "name": "Marigaon",
+    "parent": 1946,
+    "slug": "marigaon"
+   },
+   {
+    "count": 0,
+    "id": 1972,
+    "name": "Nagaon",
+    "parent": 1946,
+    "slug": "nagaon"
+   },
+   {
+    "count": 0,
+    "id": 1973,
+    "name": "Nalbari",
+    "parent": 1946,
+    "slug": "nalbari"
+   },
+   {
+    "count": 0,
+    "id": 1974,
+    "name": "Sivasagar",
+    "parent": 1946,
+    "slug": "sivasagar"
+   },
+   {
+    "count": 0,
+    "id": 1975,
+    "name": "Sonitpur",
+    "parent": 1946,
+    "slug": "sonitpur"
+   },
+   {
+    "count": 0,
+    "id": 1976,
+    "name": "South Salmara Mancachar",
+    "parent": 1946,
+    "slug": "south-salmara-mancachar"
+   },
+   {
+    "count": 0,
+    "id": 1977,
+    "name": "Sribhumi",
+    "parent": 1946,
+    "slug": "sribhumi"
+   },
+   {
+    "count": 0,
+    "id": 1978,
+    "name": "Tamulpur",
+    "parent": 1946,
+    "slug": "tamulpur"
+   },
+   {
+    "count": 0,
+    "id": 1979,
+    "name": "Tinsukia",
+    "parent": 1946,
+    "slug": "tinsukia"
+   },
+   {
+    "count": 0,
+    "id": 1980,
+    "name": "Udalguri",
+    "parent": 1946,
+    "slug": "udalguri"
+   },
+   {
+    "count": 0,
+    "id": 1981,
+    "name": "West Karbi Anglong",
+    "parent": 1946,
+    "slug": "west-karbi-anglong"
+   },
+   {
+    "count": 0,
+    "id": 1982,
+    "name": "Bihar",
+    "parent": 0,
+    "slug": "bihar"
+   },
+   {
+    "count": 0,
+    "id": 1983,
+    "name": "Araria",
+    "parent": 1982,
+    "slug": "araria"
+   },
+   {
+    "count": 0,
+    "id": 1984,
+    "name": "Arwal",
+    "parent": 1982,
+    "slug": "arwal"
+   },
+   {
+    "count": 0,
+    "id": 1985,
+    "name": "Aurangabad",
+    "parent": 1982,
+    "slug": "aurangabad"
+   },
+   {
+    "count": 0,
+    "id": 1986,
+    "name": "Banka",
+    "parent": 1982,
+    "slug": "banka"
+   },
+   {
+    "count": 0,
+    "id": 1987,
+    "name": "Begusarai",
+    "parent": 1982,
+    "slug": "begusarai"
+   },
+   {
+    "count": 0,
+    "id": 1988,
+    "name": "Bhagalpur",
+    "parent": 1982,
+    "slug": "bhagalpur"
+   },
+   {
+    "count": 0,
+    "id": 1989,
+    "name": "Bhojpur",
+    "parent": 1982,
+    "slug": "bhojpur"
+   },
+   {
+    "count": 0,
+    "id": 1990,
+    "name": "Buxar",
+    "parent": 1982,
+    "slug": "buxar"
+   },
+   {
+    "count": 0,
+    "id": 1991,
+    "name": "Darbhanga",
+    "parent": 1982,
+    "slug": "darbhanga"
+   },
+   {
+    "count": 0,
+    "id": 1992,
+    "name": "Gaya",
+    "parent": 1982,
+    "slug": "gaya"
+   },
+   {
+    "count": 0,
+    "id": 1993,
+    "name": "Gopalganj",
+    "parent": 1982,
+    "slug": "gopalganj"
+   },
+   {
+    "count": 0,
+    "id": 1994,
+    "name": "Jamui",
+    "parent": 1982,
+    "slug": "jamui"
+   },
+   {
+    "count": 0,
+    "id": 1995,
+    "name": "Jehanabad",
+    "parent": 1982,
+    "slug": "jehanabad"
+   },
+   {
+    "count": 0,
+    "id": 1996,
+    "name": "Kaimur (Bhabua)",
+    "parent": 1982,
+    "slug": "kaimur-bhabua"
+   },
+   {
+    "count": 0,
+    "id": 1997,
+    "name": "Katihar",
+    "parent": 1982,
+    "slug": "katihar"
+   },
+   {
+    "count": 0,
+    "id": 1998,
+    "name": "Khagaria",
+    "parent": 1982,
+    "slug": "khagaria"
+   },
+   {
+    "count": 0,
+    "id": 1999,
+    "name": "Kishanganj",
+    "parent": 1982,
+    "slug": "kishanganj"
+   },
+   {
+    "count": 0,
+    "id": 2000,
+    "name": "Lakhisarai",
+    "parent": 1982,
+    "slug": "lakhisarai"
+   },
+   {
+    "count": 0,
+    "id": 2001,
+    "name": "Madhepura",
+    "parent": 1982,
+    "slug": "madhepura"
+   },
+   {
+    "count": 0,
+    "id": 2002,
+    "name": "Madhubani",
+    "parent": 1982,
+    "slug": "madhubani"
+   },
+   {
+    "count": 0,
+    "id": 2003,
+    "name": "Munger",
+    "parent": 1982,
+    "slug": "munger"
+   },
+   {
+    "count": 0,
+    "id": 2004,
+    "name": "Muzaffarpur",
+    "parent": 1982,
+    "slug": "muzaffarpur"
+   },
+   {
+    "count": 0,
+    "id": 2005,
+    "name": "Nalanda",
+    "parent": 1982,
+    "slug": "nalanda"
+   },
+   {
+    "count": 0,
+    "id": 2006,
+    "name": "Nawada",
+    "parent": 1982,
+    "slug": "nawada"
+   },
+   {
+    "count": 0,
+    "id": 2007,
+    "name": "Pashchim Champaran",
+    "parent": 1982,
+    "slug": "pashchim-champaran"
+   },
+   {
+    "count": 0,
+    "id": 2008,
+    "name": "Patna",
+    "parent": 1982,
+    "slug": "patna"
+   },
+   {
+    "count": 0,
+    "id": 2009,
+    "name": "Purbi Champaran",
+    "parent": 1982,
+    "slug": "purbi-champaran"
+   },
+   {
+    "count": 0,
+    "id": 2010,
+    "name": "Purnia",
+    "parent": 1982,
+    "slug": "purnia"
+   },
+   {
+    "count": 0,
+    "id": 2011,
+    "name": "Rohtas",
+    "parent": 1982,
+    "slug": "rohtas"
+   },
+   {
+    "count": 0,
+    "id": 2012,
+    "name": "Saharsa",
+    "parent": 1982,
+    "slug": "saharsa"
+   },
+   {
+    "count": 0,
+    "id": 2013,
+    "name": "Samastipur",
+    "parent": 1982,
+    "slug": "samastipur"
+   },
+   {
+    "count": 0,
+    "id": 2014,
+    "name": "Saran",
+    "parent": 1982,
+    "slug": "saran"
+   },
+   {
+    "count": 0,
+    "id": 2015,
+    "name": "Sheikhpura",
+    "parent": 1982,
+    "slug": "sheikhpura"
+   },
+   {
+    "count": 0,
+    "id": 2016,
+    "name": "Sheohar",
+    "parent": 1982,
+    "slug": "sheohar"
+   },
+   {
+    "count": 0,
+    "id": 2017,
+    "name": "Sitamarhi",
+    "parent": 1982,
+    "slug": "sitamarhi"
+   },
+   {
+    "count": 0,
+    "id": 2018,
+    "name": "Siwan",
+    "parent": 1982,
+    "slug": "siwan"
+   },
+   {
+    "count": 0,
+    "id": 2019,
+    "name": "Supaul",
+    "parent": 1982,
+    "slug": "supaul"
+   },
+   {
+    "count": 0,
+    "id": 2020,
+    "name": "Vaishali",
+    "parent": 1982,
+    "slug": "vaishali"
+   },
+   {
+    "count": 0,
+    "id": 2021,
+    "name": "Chandigarh",
+    "parent": 0,
+    "slug": "chandigarh-ut"
+   },
+   {
+    "count": 0,
+    "id": 2022,
+    "name": "Chandigarh",
+    "parent": 2021,
+    "slug": "chandigarh"
+   },
+   {
+    "count": 0,
+    "id": 2023,
+    "name": "Chhattisgarh",
+    "parent": 0,
+    "slug": "chhattisgarh"
+   },
+   {
+    "count": 0,
+    "id": 2024,
+    "name": "Balod",
+    "parent": 2023,
+    "slug": "balod"
+   },
+   {
+    "count": 0,
+    "id": 2025,
+    "name": "Balodabazar-Bhatapara",
+    "parent": 2023,
+    "slug": "balodabazar-bhatapara"
+   },
+   {
+    "count": 0,
+    "id": 2026,
+    "name": "Balrampur-Ramanujganj",
+    "parent": 2023,
+    "slug": "balrampur-ramanujganj"
+   },
+   {
+    "count": 0,
+    "id": 2027,
+    "name": "Bastar",
+    "parent": 2023,
+    "slug": "bastar"
+   },
+   {
+    "count": 0,
+    "id": 2028,
+    "name": "Bemetara",
+    "parent": 2023,
+    "slug": "bemetara"
+   },
+   {
+    "count": 0,
+    "id": 2029,
+    "name": "Bijapur",
+    "parent": 2023,
+    "slug": "bijapur"
+   },
+   {
+    "count": 0,
+    "id": 2030,
+    "name": "Bilaspur",
+    "parent": 2023,
+    "slug": "bilaspur-chhattisgarh"
+   },
+   {
+    "count": 0,
+    "id": 2031,
+    "name": "Dakshin Bastar Dantewada",
+    "parent": 2023,
+    "slug": "dakshin-bastar-dantewada"
+   },
+   {
+    "count": 0,
+    "id": 2032,
+    "name": "Dhamtari",
+    "parent": 2023,
+    "slug": "dhamtari"
+   },
+   {
+    "count": 0,
+    "id": 2033,
+    "name": "Durg",
+    "parent": 2023,
+    "slug": "durg"
+   },
+   {
+    "count": 0,
+    "id": 2034,
+    "name": "Gariyaband",
+    "parent": 2023,
+    "slug": "gariyaband"
+   },
+   {
+    "count": 0,
+    "id": 2035,
+    "name": "Gaurela-Pendra-Marwahi",
+    "parent": 2023,
+    "slug": "gaurela-pendra-marwahi"
+   },
+   {
+    "count": 0,
+    "id": 2036,
+    "name": "Janjgir-Champa",
+    "parent": 2023,
+    "slug": "janjgir-champa"
+   },
+   {
+    "count": 0,
+    "id": 2037,
+    "name": "Jashpur",
+    "parent": 2023,
+    "slug": "jashpur"
+   },
+   {
+    "count": 0,
+    "id": 2038,
+    "name": "Kabeerdham",
+    "parent": 2023,
+    "slug": "kabeerdham"
+   },
+   {
+    "count": 0,
+    "id": 2039,
+    "name": "Khairagarh-Chhuikhadan-Gandai",
+    "parent": 2023,
+    "slug": "khairagarh-chhuikhadan-gandai"
+   },
+   {
+    "count": 0,
+    "id": 2040,
+    "name": "Kondagaon",
+    "parent": 2023,
+    "slug": "kondagaon"
+   },
+   {
+    "count": 0,
+    "id": 2041,
+    "name": "Korba",
+    "parent": 2023,
+    "slug": "korba"
+   },
+   {
+    "count": 0,
+    "id": 2042,
+    "name": "Korea",
+    "parent": 2023,
+    "slug": "korea"
+   },
+   {
+    "count": 0,
+    "id": 2043,
+    "name": "Mahasamund",
+    "parent": 2023,
+    "slug": "mahasamund"
+   },
+   {
+    "count": 0,
+    "id": 2044,
+    "name": "Manendragarh-Chirmiri-Bharatpur(M C B)",
+    "parent": 2023,
+    "slug": "manendragarh-chirmiri-bharatpurm-c-b"
+   },
+   {
+    "count": 0,
+    "id": 2045,
+    "name": "Mohla-Manpur-Ambagarh Chouki",
+    "parent": 2023,
+    "slug": "mohla-manpur-ambagarh-chouki"
+   },
+   {
+    "count": 0,
+    "id": 2046,
+    "name": "Mungeli",
+    "parent": 2023,
+    "slug": "mungeli"
+   },
+   {
+    "count": 0,
+    "id": 2047,
+    "name": "Narayanpur",
+    "parent": 2023,
+    "slug": "narayanpur"
+   },
+   {
+    "count": 0,
+    "id": 2048,
+    "name": "Raigarh",
+    "parent": 2023,
+    "slug": "raigarh"
+   },
+   {
+    "count": 0,
+    "id": 2049,
+    "name": "Raipur",
+    "parent": 2023,
+    "slug": "raipur"
+   },
+   {
+    "count": 0,
+    "id": 2050,
+    "name": "Rajnandgaon",
+    "parent": 2023,
+    "slug": "rajnandgaon"
+   },
+   {
+    "count": 0,
+    "id": 2051,
+    "name": "Sakti",
+    "parent": 2023,
+    "slug": "sakti"
+   },
+   {
+    "count": 0,
+    "id": 2052,
+    "name": "Sarangarh-Bilaigarh",
+    "parent": 2023,
+    "slug": "sarangarh-bilaigarh"
+   },
+   {
+    "count": 0,
+    "id": 2053,
+    "name": "Sukma",
+    "parent": 2023,
+    "slug": "sukma"
+   },
+   {
+    "count": 0,
+    "id": 2054,
+    "name": "Surajpur",
+    "parent": 2023,
+    "slug": "surajpur"
+   },
+   {
+    "count": 0,
+    "id": 2055,
+    "name": "Surguja",
+    "parent": 2023,
+    "slug": "surguja"
+   },
+   {
+    "count": 0,
+    "id": 2056,
+    "name": "Uttar Bastar Kanker",
+    "parent": 2023,
+    "slug": "uttar-bastar-kanker"
+   },
+   {
+    "count": 0,
+    "id": 2057,
+    "name": "Delhi",
+    "parent": 0,
+    "slug": "delhi"
+   },
+   {
+    "count": 0,
+    "id": 2058,
+    "name": "Central",
+    "parent": 2057,
+    "slug": "central"
+   },
+   {
+    "count": 0,
+    "id": 2059,
+    "name": "Central North",
+    "parent": 2057,
+    "slug": "central-north"
+   },
+   {
+    "count": 0,
+    "id": 2060,
+    "name": "East",
+    "parent": 2057,
+    "slug": "east"
+   },
+   {
+    "count": 0,
+    "id": 2061,
+    "name": "New Delhi",
+    "parent": 2057,
+    "slug": "new-delhi"
+   },
+   {
+    "count": 0,
+    "id": 2062,
+    "name": "North",
+    "parent": 2057,
+    "slug": "north"
+   },
+   {
+    "count": 0,
+    "id": 2063,
+    "name": "North East",
+    "parent": 2057,
+    "slug": "north-east"
+   },
+   {
+    "count": 0,
+    "id": 2064,
+    "name": "North West",
+    "parent": 2057,
+    "slug": "north-west"
+   },
+   {
+    "count": 0,
+    "id": 2065,
+    "name": "Old Delhi",
+    "parent": 2057,
+    "slug": "old-delhi"
+   },
+   {
+    "count": 0,
+    "id": 2066,
+    "name": "Outer North",
+    "parent": 2057,
+    "slug": "outer-north"
+   },
+   {
+    "count": 0,
+    "id": 2067,
+    "name": "South",
+    "parent": 2057,
+    "slug": "south"
+   },
+   {
+    "count": 0,
+    "id": 2068,
+    "name": "South East",
+    "parent": 2057,
+    "slug": "south-east"
+   },
+   {
+    "count": 0,
+    "id": 2069,
+    "name": "South West",
+    "parent": 2057,
+    "slug": "south-west"
+   },
+   {
+    "count": 0,
+    "id": 2070,
+    "name": "West",
+    "parent": 2057,
+    "slug": "west"
+   },
+   {
+    "count": 0,
+    "id": 2071,
+    "name": "Goa",
+    "parent": 0,
+    "slug": "goa"
+   },
+   {
+    "count": 0,
+    "id": 2072,
+    "name": "Kushavati",
+    "parent": 2071,
+    "slug": "kushavati"
+   },
+   {
+    "count": 0,
+    "id": 2073,
+    "name": "North Goa",
+    "parent": 2071,
+    "slug": "north-goa"
+   },
+   {
+    "count": 0,
+    "id": 2074,
+    "name": "South Goa",
+    "parent": 2071,
+    "slug": "south-goa"
+   },
+   {
+    "count": 0,
+    "id": 2075,
+    "name": "Gujarat",
+    "parent": 0,
+    "slug": "gujarat"
+   },
+   {
+    "count": 0,
+    "id": 2076,
+    "name": "Ahmedabad",
+    "parent": 2075,
+    "slug": "ahmedabad"
+   },
+   {
+    "count": 0,
+    "id": 2077,
+    "name": "Amreli",
+    "parent": 2075,
+    "slug": "amreli"
+   },
+   {
+    "count": 0,
+    "id": 2078,
+    "name": "Anand",
+    "parent": 2075,
+    "slug": "anand"
+   },
+   {
+    "count": 0,
+    "id": 2079,
+    "name": "Arvalli",
+    "parent": 2075,
+    "slug": "arvalli"
+   },
+   {
+    "count": 0,
+    "id": 2080,
+    "name": "Banas Kantha",
+    "parent": 2075,
+    "slug": "banas-kantha"
+   },
+   {
+    "count": 0,
+    "id": 2081,
+    "name": "Bharuch",
+    "parent": 2075,
+    "slug": "bharuch"
+   },
+   {
+    "count": 0,
+    "id": 2082,
+    "name": "Bhavnagar",
+    "parent": 2075,
+    "slug": "bhavnagar"
+   },
+   {
+    "count": 0,
+    "id": 2083,
+    "name": "Botad",
+    "parent": 2075,
+    "slug": "botad"
+   },
+   {
+    "count": 0,
+    "id": 2084,
+    "name": "Chhotaudepur",
+    "parent": 2075,
+    "slug": "chhotaudepur"
+   },
+   {
+    "count": 0,
+    "id": 2085,
+    "name": "Dahod",
+    "parent": 2075,
+    "slug": "dahod"
+   },
+   {
+    "count": 0,
+    "id": 2086,
+    "name": "Dangs",
+    "parent": 2075,
+    "slug": "dangs"
+   },
+   {
+    "count": 0,
+    "id": 2087,
+    "name": "Devbhumi Dwarka",
+    "parent": 2075,
+    "slug": "devbhumi-dwarka"
+   },
+   {
+    "count": 0,
+    "id": 2088,
+    "name": "Gandhinagar",
+    "parent": 2075,
+    "slug": "gandhinagar"
+   },
+   {
+    "count": 0,
+    "id": 2089,
+    "name": "Gir Somnath",
+    "parent": 2075,
+    "slug": "gir-somnath"
+   },
+   {
+    "count": 0,
+    "id": 2090,
+    "name": "Jamnagar",
+    "parent": 2075,
+    "slug": "jamnagar"
+   },
+   {
+    "count": 0,
+    "id": 2091,
+    "name": "Junagadh",
+    "parent": 2075,
+    "slug": "junagadh"
+   },
+   {
+    "count": 0,
+    "id": 2092,
+    "name": "Kachchh",
+    "parent": 2075,
+    "slug": "kachchh"
+   },
+   {
+    "count": 0,
+    "id": 2093,
+    "name": "Kheda",
+    "parent": 2075,
+    "slug": "kheda"
+   },
+   {
+    "count": 0,
+    "id": 2094,
+    "name": "Mahesana",
+    "parent": 2075,
+    "slug": "mahesana"
+   },
+   {
+    "count": 0,
+    "id": 2095,
+    "name": "Mahisagar",
+    "parent": 2075,
+    "slug": "mahisagar"
+   },
+   {
+    "count": 0,
+    "id": 2096,
+    "name": "Morbi",
+    "parent": 2075,
+    "slug": "morbi"
+   },
+   {
+    "count": 0,
+    "id": 2097,
+    "name": "Narmada",
+    "parent": 2075,
+    "slug": "narmada"
+   },
+   {
+    "count": 0,
+    "id": 2098,
+    "name": "Navsari",
+    "parent": 2075,
+    "slug": "navsari"
+   },
+   {
+    "count": 0,
+    "id": 2099,
+    "name": "Panch Mahals",
+    "parent": 2075,
+    "slug": "panch-mahals"
+   },
+   {
+    "count": 0,
+    "id": 2100,
+    "name": "Patan",
+    "parent": 2075,
+    "slug": "patan"
+   },
+   {
+    "count": 0,
+    "id": 2101,
+    "name": "Porbandar",
+    "parent": 2075,
+    "slug": "porbandar"
+   },
+   {
+    "count": 0,
+    "id": 2102,
+    "name": "Rajkot",
+    "parent": 2075,
+    "slug": "rajkot"
+   },
+   {
+    "count": 0,
+    "id": 2103,
+    "name": "Sabar Kantha",
+    "parent": 2075,
+    "slug": "sabar-kantha"
+   },
+   {
+    "count": 0,
+    "id": 2104,
+    "name": "Surat",
+    "parent": 2075,
+    "slug": "surat"
+   },
+   {
+    "count": 0,
+    "id": 2105,
+    "name": "Surendranagar",
+    "parent": 2075,
+    "slug": "surendranagar"
+   },
+   {
+    "count": 0,
+    "id": 2106,
+    "name": "Tapi",
+    "parent": 2075,
+    "slug": "tapi"
+   },
+   {
+    "count": 0,
+    "id": 2107,
+    "name": "Vadodara",
+    "parent": 2075,
+    "slug": "vadodara"
+   },
+   {
+    "count": 0,
+    "id": 2108,
+    "name": "Valsad",
+    "parent": 2075,
+    "slug": "valsad"
+   },
+   {
+    "count": 0,
+    "id": 2109,
+    "name": "Vav-Tharad",
+    "parent": 2075,
+    "slug": "vav-tharad"
+   },
+   {
+    "count": 0,
+    "id": 2110,
+    "name": "Haryana",
+    "parent": 0,
+    "slug": "haryana"
+   },
+   {
+    "count": 0,
+    "id": 2111,
+    "name": "Ambala",
+    "parent": 2110,
+    "slug": "ambala"
+   },
+   {
+    "count": 0,
+    "id": 2112,
+    "name": "Bhiwani",
+    "parent": 2110,
+    "slug": "bhiwani"
+   },
+   {
+    "count": 0,
+    "id": 2113,
+    "name": "Charkhi Dadri",
+    "parent": 2110,
+    "slug": "charkhi-dadri"
+   },
+   {
+    "count": 0,
+    "id": 2114,
+    "name": "Faridabad",
+    "parent": 2110,
+    "slug": "faridabad"
+   },
+   {
+    "count": 0,
+    "id": 2115,
+    "name": "Fatehabad",
+    "parent": 2110,
+    "slug": "fatehabad"
+   },
+   {
+    "count": 0,
+    "id": 2116,
+    "name": "Gurugram",
+    "parent": 2110,
+    "slug": "gurugram"
+   },
+   {
+    "count": 0,
+    "id": 2117,
+    "name": "Hansi",
+    "parent": 2110,
+    "slug": "hansi"
+   },
+   {
+    "count": 0,
+    "id": 2118,
+    "name": "Hisar",
+    "parent": 2110,
+    "slug": "hisar"
+   },
+   {
+    "count": 0,
+    "id": 2119,
+    "name": "Jhajjar",
+    "parent": 2110,
+    "slug": "jhajjar"
+   },
+   {
+    "count": 0,
+    "id": 2120,
+    "name": "Jind",
+    "parent": 2110,
+    "slug": "jind"
+   },
+   {
+    "count": 0,
+    "id": 2121,
+    "name": "Kaithal",
+    "parent": 2110,
+    "slug": "kaithal"
+   },
+   {
+    "count": 0,
+    "id": 2122,
+    "name": "Karnal",
+    "parent": 2110,
+    "slug": "karnal"
+   },
+   {
+    "count": 0,
+    "id": 2123,
+    "name": "Kurukshetra",
+    "parent": 2110,
+    "slug": "kurukshetra"
+   },
+   {
+    "count": 0,
+    "id": 2124,
+    "name": "Mahendragarh",
+    "parent": 2110,
+    "slug": "mahendragarh"
+   },
+   {
+    "count": 0,
+    "id": 2125,
+    "name": "Nuh",
+    "parent": 2110,
+    "slug": "nuh"
+   },
+   {
+    "count": 0,
+    "id": 2126,
+    "name": "Palwal",
+    "parent": 2110,
+    "slug": "palwal"
+   },
+   {
+    "count": 0,
+    "id": 2127,
+    "name": "Panchkula",
+    "parent": 2110,
+    "slug": "panchkula"
+   },
+   {
+    "count": 0,
+    "id": 2128,
+    "name": "Panipat",
+    "parent": 2110,
+    "slug": "panipat"
+   },
+   {
+    "count": 0,
+    "id": 2129,
+    "name": "Rewari",
+    "parent": 2110,
+    "slug": "rewari"
+   },
+   {
+    "count": 0,
+    "id": 2130,
+    "name": "Rohtak",
+    "parent": 2110,
+    "slug": "rohtak"
+   },
+   {
+    "count": 0,
+    "id": 2131,
+    "name": "Sirsa",
+    "parent": 2110,
+    "slug": "sirsa"
+   },
+   {
+    "count": 0,
+    "id": 2132,
+    "name": "Sonipat",
+    "parent": 2110,
+    "slug": "sonipat"
+   },
+   {
+    "count": 0,
+    "id": 2133,
+    "name": "Yamunanagar",
+    "parent": 2110,
+    "slug": "yamunanagar"
+   },
+   {
+    "count": 0,
+    "id": 2134,
+    "name": "Himachal Pradesh",
+    "parent": 0,
+    "slug": "himachal-pradesh"
+   },
+   {
+    "count": 0,
+    "id": 2135,
+    "name": "Bilaspur",
+    "parent": 2134,
+    "slug": "bilaspur-himachal-pradesh"
+   },
+   {
+    "count": 0,
+    "id": 2136,
+    "name": "Chamba",
+    "parent": 2134,
+    "slug": "chamba"
+   },
+   {
+    "count": 0,
+    "id": 2137,
+    "name": "Hamirpur",
+    "parent": 2134,
+    "slug": "hamirpur-himachal-pradesh"
+   },
+   {
+    "count": 0,
+    "id": 2138,
+    "name": "Kangra",
+    "parent": 2134,
+    "slug": "kangra"
+   },
+   {
+    "count": 0,
+    "id": 2139,
+    "name": "Kinnaur",
+    "parent": 2134,
+    "slug": "kinnaur"
+   },
+   {
+    "count": 0,
+    "id": 2140,
+    "name": "Kullu",
+    "parent": 2134,
+    "slug": "kullu"
+   },
+   {
+    "count": 0,
+    "id": 2141,
+    "name": "Lahaul And Spiti",
+    "parent": 2134,
+    "slug": "lahaul-and-spiti"
+   },
+   {
+    "count": 0,
+    "id": 2142,
+    "name": "Mandi",
+    "parent": 2134,
+    "slug": "mandi"
+   },
+   {
+    "count": 0,
+    "id": 2143,
+    "name": "Shimla",
+    "parent": 2134,
+    "slug": "shimla"
+   },
+   {
+    "count": 0,
+    "id": 2144,
+    "name": "Sirmaur",
+    "parent": 2134,
+    "slug": "sirmaur"
+   },
+   {
+    "count": 0,
+    "id": 2145,
+    "name": "Solan",
+    "parent": 2134,
+    "slug": "solan"
+   },
+   {
+    "count": 0,
+    "id": 2146,
+    "name": "Una",
+    "parent": 2134,
+    "slug": "una"
+   },
+   {
+    "count": 0,
+    "id": 2147,
+    "name": "Jammu and Kashmir",
+    "parent": 0,
+    "slug": "jammu-and-kashmir"
+   },
+   {
+    "count": 0,
+    "id": 2148,
+    "name": "Anantnag",
+    "parent": 2147,
+    "slug": "anantnag"
+   },
+   {
+    "count": 0,
+    "id": 2149,
+    "name": "Bandipora",
+    "parent": 2147,
+    "slug": "bandipora"
+   },
+   {
+    "count": 0,
+    "id": 2150,
+    "name": "Baramulla",
+    "parent": 2147,
+    "slug": "baramulla"
+   },
+   {
+    "count": 0,
+    "id": 2151,
+    "name": "Budgam",
+    "parent": 2147,
+    "slug": "budgam"
+   },
+   {
+    "count": 0,
+    "id": 2152,
+    "name": "Doda",
+    "parent": 2147,
+    "slug": "doda"
+   },
+   {
+    "count": 0,
+    "id": 2153,
+    "name": "Ganderbal",
+    "parent": 2147,
+    "slug": "ganderbal"
+   },
+   {
+    "count": 0,
+    "id": 2154,
+    "name": "Jammu",
+    "parent": 2147,
+    "slug": "jammu"
+   },
+   {
+    "count": 0,
+    "id": 2155,
+    "name": "Kathua",
+    "parent": 2147,
+    "slug": "kathua"
+   },
+   {
+    "count": 0,
+    "id": 2156,
+    "name": "Kishtwar",
+    "parent": 2147,
+    "slug": "kishtwar"
+   },
+   {
+    "count": 0,
+    "id": 2157,
+    "name": "Kulgam",
+    "parent": 2147,
+    "slug": "kulgam"
+   },
+   {
+    "count": 0,
+    "id": 2158,
+    "name": "Kupwara",
+    "parent": 2147,
+    "slug": "kupwara"
+   },
+   {
+    "count": 0,
+    "id": 2159,
+    "name": "Poonch",
+    "parent": 2147,
+    "slug": "poonch"
+   },
+   {
+    "count": 0,
+    "id": 2160,
+    "name": "Pulwama",
+    "parent": 2147,
+    "slug": "pulwama"
+   },
+   {
+    "count": 0,
+    "id": 2161,
+    "name": "Rajouri",
+    "parent": 2147,
+    "slug": "rajouri"
+   },
+   {
+    "count": 0,
+    "id": 2162,
+    "name": "Ramban",
+    "parent": 2147,
+    "slug": "ramban"
+   },
+   {
+    "count": 0,
+    "id": 2163,
+    "name": "Reasi",
+    "parent": 2147,
+    "slug": "reasi"
+   },
+   {
+    "count": 0,
+    "id": 2164,
+    "name": "Samba",
+    "parent": 2147,
+    "slug": "samba"
+   },
+   {
+    "count": 0,
+    "id": 2165,
+    "name": "Shopian",
+    "parent": 2147,
+    "slug": "shopian"
+   },
+   {
+    "count": 0,
+    "id": 2166,
+    "name": "Srinagar",
+    "parent": 2147,
+    "slug": "srinagar"
+   },
+   {
+    "count": 0,
+    "id": 2167,
+    "name": "Udhampur",
+    "parent": 2147,
+    "slug": "udhampur"
+   },
+   {
+    "count": 0,
+    "id": 2168,
+    "name": "Jharkhand",
+    "parent": 0,
+    "slug": "jharkhand"
+   },
+   {
+    "count": 0,
+    "id": 2169,
+    "name": "Bokaro",
+    "parent": 2168,
+    "slug": "bokaro"
+   },
+   {
+    "count": 0,
+    "id": 2170,
+    "name": "Chatra",
+    "parent": 2168,
+    "slug": "chatra"
+   },
+   {
+    "count": 0,
+    "id": 2171,
+    "name": "Deoghar",
+    "parent": 2168,
+    "slug": "deoghar"
+   },
+   {
+    "count": 0,
+    "id": 2172,
+    "name": "Dhanbad",
+    "parent": 2168,
+    "slug": "dhanbad"
+   },
+   {
+    "count": 0,
+    "id": 2173,
+    "name": "Dumka",
+    "parent": 2168,
+    "slug": "dumka"
+   },
+   {
+    "count": 0,
+    "id": 2174,
+    "name": "East Singhbhum",
+    "parent": 2168,
+    "slug": "east-singhbum"
+   },
+   {
+    "count": 0,
+    "id": 2175,
+    "name": "Garhwa",
+    "parent": 2168,
+    "slug": "garhwa"
+   },
+   {
+    "count": 0,
+    "id": 2176,
+    "name": "Giridih",
+    "parent": 2168,
+    "slug": "giridih"
+   },
+   {
+    "count": 0,
+    "id": 2177,
+    "name": "Godda",
+    "parent": 2168,
+    "slug": "godda"
+   },
+   {
+    "count": 0,
+    "id": 2178,
+    "name": "Gumla",
+    "parent": 2168,
+    "slug": "gumla"
+   },
+   {
+    "count": 0,
+    "id": 2179,
+    "name": "Hazaribagh",
+    "parent": 2168,
+    "slug": "hazaribagh"
+   },
+   {
+    "count": 0,
+    "id": 2180,
+    "name": "Jamtara",
+    "parent": 2168,
+    "slug": "jamtara"
+   },
+   {
+    "count": 0,
+    "id": 2181,
+    "name": "Khunti",
+    "parent": 2168,
+    "slug": "khunti"
+   },
+   {
+    "count": 0,
+    "id": 2182,
+    "name": "Koderma",
+    "parent": 2168,
+    "slug": "koderma"
+   },
+   {
+    "count": 0,
+    "id": 2183,
+    "name": "Latehar",
+    "parent": 2168,
+    "slug": "latehar"
+   },
+   {
+    "count": 0,
+    "id": 2184,
+    "name": "Lohardaga",
+    "parent": 2168,
+    "slug": "lohardaga"
+   },
+   {
+    "count": 0,
+    "id": 2185,
+    "name": "Pakur",
+    "parent": 2168,
+    "slug": "pakur"
+   },
+   {
+    "count": 0,
+    "id": 2186,
+    "name": "Palamu",
+    "parent": 2168,
+    "slug": "palamu"
+   },
+   {
+    "count": 0,
+    "id": 2187,
+    "name": "Ramgarh",
+    "parent": 2168,
+    "slug": "ramgarh"
+   },
+   {
+    "count": 0,
+    "id": 2188,
+    "name": "Ranchi",
+    "parent": 2168,
+    "slug": "ranchi"
+   },
+   {
+    "count": 0,
+    "id": 2189,
+    "name": "Sahebganj",
+    "parent": 2168,
+    "slug": "sahebganj"
+   },
+   {
+    "count": 0,
+    "id": 2190,
+    "name": "Saraikela Kharsawan",
+    "parent": 2168,
+    "slug": "saraikela-kharsawan"
+   },
+   {
+    "count": 0,
+    "id": 2191,
+    "name": "Simdega",
+    "parent": 2168,
+    "slug": "simdega"
+   },
+   {
+    "count": 0,
+    "id": 2192,
+    "name": "West Singhbhum",
+    "parent": 2168,
+    "slug": "west-singhbhum"
+   },
+   {
+    "count": 0,
+    "id": 2193,
+    "name": "Karnataka",
+    "parent": 0,
+    "slug": "karnataka"
+   },
+   {
+    "count": 0,
+    "id": 2194,
+    "name": "Bagalkote",
+    "parent": 2193,
+    "slug": "bagalkote"
+   },
+   {
+    "count": 0,
+    "id": 2195,
+    "name": "Ballari",
+    "parent": 2193,
+    "slug": "ballari"
+   },
+   {
+    "count": 0,
+    "id": 2196,
+    "name": "Belagavi",
+    "parent": 2193,
+    "slug": "belagavi"
+   },
+   {
+    "count": 0,
+    "id": 2197,
+    "name": "Bengaluru Rural",
+    "parent": 2193,
+    "slug": "bengaluru-rural"
+   },
+   {
+    "count": 0,
+    "id": 2198,
+    "name": "Bengaluru South",
+    "parent": 2193,
+    "slug": "bengaluru-south"
+   },
+   {
+    "count": 0,
+    "id": 2199,
+    "name": "Bengaluru Urban",
+    "parent": 2193,
+    "slug": "bengaluru-urban"
+   },
+   {
+    "count": 0,
+    "id": 2200,
+    "name": "Bidar",
+    "parent": 2193,
+    "slug": "bidar"
+   },
+   {
+    "count": 0,
+    "id": 2201,
+    "name": "Chamarajanagar",
+    "parent": 2193,
+    "slug": "chamarajanagar"
+   },
+   {
+    "count": 0,
+    "id": 2202,
+    "name": "Chikkaballapura",
+    "parent": 2193,
+    "slug": "chikkaballapura"
+   },
+   {
+    "count": 0,
+    "id": 2203,
+    "name": "Chikkamagaluru",
+    "parent": 2193,
+    "slug": "chikkamagaluru"
+   },
+   {
+    "count": 0,
+    "id": 2204,
+    "name": "Chitradurga",
+    "parent": 2193,
+    "slug": "chitradurga"
+   },
+   {
+    "count": 0,
+    "id": 2205,
+    "name": "Dakshina Kannada",
+    "parent": 2193,
+    "slug": "dakshina-kannada"
+   },
+   {
+    "count": 0,
+    "id": 2206,
+    "name": "Davanagere",
+    "parent": 2193,
+    "slug": "davanagere"
+   },
+   {
+    "count": 0,
+    "id": 2207,
+    "name": "Dharwad",
+    "parent": 2193,
+    "slug": "dharwad"
+   },
+   {
+    "count": 0,
+    "id": 2208,
+    "name": "Gadag",
+    "parent": 2193,
+    "slug": "gadag"
+   },
+   {
+    "count": 0,
+    "id": 2209,
+    "name": "Hassan",
+    "parent": 2193,
+    "slug": "hassan"
+   },
+   {
+    "count": 0,
+    "id": 2210,
+    "name": "Haveri",
+    "parent": 2193,
+    "slug": "haveri"
+   },
+   {
+    "count": 0,
+    "id": 2211,
+    "name": "Kalaburagi",
+    "parent": 2193,
+    "slug": "kalaburagi"
+   },
+   {
+    "count": 0,
+    "id": 2212,
+    "name": "Kodagu",
+    "parent": 2193,
+    "slug": "kodagu"
+   },
+   {
+    "count": 0,
+    "id": 2213,
+    "name": "Kolar",
+    "parent": 2193,
+    "slug": "kolar"
+   },
+   {
+    "count": 0,
+    "id": 2214,
+    "name": "Koppal",
+    "parent": 2193,
+    "slug": "koppal"
+   },
+   {
+    "count": 0,
+    "id": 2215,
+    "name": "Mandya",
+    "parent": 2193,
+    "slug": "mandya"
+   },
+   {
+    "count": 0,
+    "id": 2216,
+    "name": "Mysuru",
+    "parent": 2193,
+    "slug": "mysuru"
+   },
+   {
+    "count": 0,
+    "id": 2217,
+    "name": "Raichur",
+    "parent": 2193,
+    "slug": "raichur"
+   },
+   {
+    "count": 0,
+    "id": 2218,
+    "name": "Shivamogga",
+    "parent": 2193,
+    "slug": "shivamogga"
+   },
+   {
+    "count": 0,
+    "id": 2219,
+    "name": "Tumakuru",
+    "parent": 2193,
+    "slug": "tumakuru"
+   },
+   {
+    "count": 0,
+    "id": 2220,
+    "name": "Udupi",
+    "parent": 2193,
+    "slug": "udupi"
+   },
+   {
+    "count": 0,
+    "id": 2221,
+    "name": "Uttara Kannada",
+    "parent": 2193,
+    "slug": "uttara-kannada"
+   },
+   {
+    "count": 0,
+    "id": 2222,
+    "name": "Vijayanagara",
+    "parent": 2193,
+    "slug": "vijayanagara"
+   },
+   {
+    "count": 0,
+    "id": 2223,
+    "name": "Vijayapura",
+    "parent": 2193,
+    "slug": "vijayapura"
+   },
+   {
+    "count": 0,
+    "id": 2224,
+    "name": "Yadgir",
+    "parent": 2193,
+    "slug": "yadgir"
+   },
+   {
+    "count": 0,
+    "id": 2225,
+    "name": "Kerala",
+    "parent": 0,
+    "slug": "kerala"
+   },
+   {
+    "count": 0,
+    "id": 2226,
+    "name": "Alappuzha",
+    "parent": 2225,
+    "slug": "alappuzha"
+   },
+   {
+    "count": 0,
+    "id": 2227,
+    "name": "Ernakulam",
+    "parent": 2225,
+    "slug": "ernakulam"
+   },
+   {
+    "count": 0,
+    "id": 2228,
+    "name": "Idukki",
+    "parent": 2225,
+    "slug": "idukki"
+   },
+   {
+    "count": 0,
+    "id": 2229,
+    "name": "Kannur",
+    "parent": 2225,
+    "slug": "kannur"
+   },
+   {
+    "count": 0,
+    "id": 2230,
+    "name": "Kasaragod",
+    "parent": 2225,
+    "slug": "kasaragod"
+   },
+   {
+    "count": 0,
+    "id": 2231,
+    "name": "Kollam",
+    "parent": 2225,
+    "slug": "kollam"
+   },
+   {
+    "count": 0,
+    "id": 2232,
+    "name": "Kottayam",
+    "parent": 2225,
+    "slug": "kottayam"
+   },
+   {
+    "count": 0,
+    "id": 2233,
+    "name": "Kozhikode",
+    "parent": 2225,
+    "slug": "kozhikode"
+   },
+   {
+    "count": 0,
+    "id": 2234,
+    "name": "Malappuram",
+    "parent": 2225,
+    "slug": "malappuram"
+   },
+   {
+    "count": 0,
+    "id": 2235,
+    "name": "Palakkad",
+    "parent": 2225,
+    "slug": "palakkad"
+   },
+   {
+    "count": 0,
+    "id": 2236,
+    "name": "Pathanamthitta",
+    "parent": 2225,
+    "slug": "pathanamthitta"
+   },
+   {
+    "count": 0,
+    "id": 2237,
+    "name": "Thiruvananthapuram",
+    "parent": 2225,
+    "slug": "thiruvananthapuram"
+   },
+   {
+    "count": 0,
+    "id": 2238,
+    "name": "Thrissur",
+    "parent": 2225,
+    "slug": "thrissur"
+   },
+   {
+    "count": 0,
+    "id": 2239,
+    "name": "Wayanad",
+    "parent": 2225,
+    "slug": "wayanad"
+   },
+   {
+    "count": 0,
+    "id": 2240,
+    "name": "Ladakh",
+    "parent": 0,
+    "slug": "ladakh"
+   },
+   {
+    "count": 0,
+    "id": 2241,
+    "name": "Kargil",
+    "parent": 2240,
+    "slug": "kargil"
+   },
+   {
+    "count": 0,
+    "id": 2242,
+    "name": "Leh Ladakh",
+    "parent": 2240,
+    "slug": "leh-ladakh"
+   },
+   {
+    "count": 0,
+    "id": 2243,
+    "name": "Lakshadweep",
+    "parent": 0,
+    "slug": "lakshadweep"
+   },
+   {
+    "count": 0,
+    "id": 2244,
+    "name": "Lakshadweep District",
+    "parent": 2243,
+    "slug": "lakshadweep-district"
+   },
+   {
+    "count": 0,
+    "id": 2245,
+    "name": "Madhya Pradesh",
+    "parent": 0,
+    "slug": "madhya-pradesh"
+   },
+   {
+    "count": 0,
+    "id": 2246,
+    "name": "Agar-Malwa",
+    "parent": 2245,
+    "slug": "agar-malwa"
+   },
+   {
+    "count": 0,
+    "id": 2247,
+    "name": "Alirajpur",
+    "parent": 2245,
+    "slug": "alirajpur"
+   },
+   {
+    "count": 0,
+    "id": 2248,
+    "name": "Anuppur",
+    "parent": 2245,
+    "slug": "anuppur"
+   },
+   {
+    "count": 0,
+    "id": 2249,
+    "name": "Ashoknagar",
+    "parent": 2245,
+    "slug": "ashoknagar"
+   },
+   {
+    "count": 0,
+    "id": 2250,
+    "name": "Balaghat",
+    "parent": 2245,
+    "slug": "balaghat"
+   },
+   {
+    "count": 0,
+    "id": 2251,
+    "name": "Barwani",
+    "parent": 2245,
+    "slug": "barwani"
+   },
+   {
+    "count": 0,
+    "id": 2252,
+    "name": "Betul",
+    "parent": 2245,
+    "slug": "betul"
+   },
+   {
+    "count": 0,
+    "id": 2253,
+    "name": "Bhind",
+    "parent": 2245,
+    "slug": "bhind"
+   },
+   {
+    "count": 0,
+    "id": 2254,
+    "name": "Bhopal",
+    "parent": 2245,
+    "slug": "bhopal"
+   },
+   {
+    "count": 0,
+    "id": 2255,
+    "name": "Burhanpur",
+    "parent": 2245,
+    "slug": "burhanpur"
+   },
+   {
+    "count": 0,
+    "id": 2256,
+    "name": "Chhatarpur",
+    "parent": 2245,
+    "slug": "chhatarpur"
+   },
+   {
+    "count": 0,
+    "id": 2257,
+    "name": "Chhindwara",
+    "parent": 2245,
+    "slug": "chhindwara"
+   },
+   {
+    "count": 0,
+    "id": 2258,
+    "name": "Damoh",
+    "parent": 2245,
+    "slug": "damoh"
+   },
+   {
+    "count": 0,
+    "id": 2259,
+    "name": "Datia",
+    "parent": 2245,
+    "slug": "datia"
+   },
+   {
+    "count": 0,
+    "id": 2260,
+    "name": "Dewas",
+    "parent": 2245,
+    "slug": "dewas"
+   },
+   {
+    "count": 0,
+    "id": 2261,
+    "name": "Dhar",
+    "parent": 2245,
+    "slug": "dhar"
+   },
+   {
+    "count": 0,
+    "id": 2262,
+    "name": "Dindori",
+    "parent": 2245,
+    "slug": "dindori"
+   },
+   {
+    "count": 0,
+    "id": 2263,
+    "name": "Guna",
+    "parent": 2245,
+    "slug": "guna"
+   },
+   {
+    "count": 0,
+    "id": 2264,
+    "name": "Gwalior",
+    "parent": 2245,
+    "slug": "gwalior"
+   },
+   {
+    "count": 0,
+    "id": 2265,
+    "name": "Harda",
+    "parent": 2245,
+    "slug": "harda"
+   },
+   {
+    "count": 0,
+    "id": 2266,
+    "name": "Indore",
+    "parent": 2245,
+    "slug": "indore"
+   },
+   {
+    "count": 0,
+    "id": 2267,
+    "name": "Jabalpur",
+    "parent": 2245,
+    "slug": "jabalpur"
+   },
+   {
+    "count": 0,
+    "id": 2268,
+    "name": "Jhabua",
+    "parent": 2245,
+    "slug": "jhabua"
+   },
+   {
+    "count": 0,
+    "id": 2269,
+    "name": "Katni",
+    "parent": 2245,
+    "slug": "katni"
+   },
+   {
+    "count": 0,
+    "id": 2270,
+    "name": "Khandwa (East Nimar)",
+    "parent": 2245,
+    "slug": "khandwa-east-nimar"
+   },
+   {
+    "count": 0,
+    "id": 2271,
+    "name": "Khargone (West Nimar)",
+    "parent": 2245,
+    "slug": "khargone-west-nimar"
+   },
+   {
+    "count": 0,
+    "id": 2272,
+    "name": "Maihar",
+    "parent": 2245,
+    "slug": "maihar"
+   },
+   {
+    "count": 0,
+    "id": 2273,
+    "name": "Mandla",
+    "parent": 2245,
+    "slug": "mandla"
+   },
+   {
+    "count": 0,
+    "id": 2274,
+    "name": "Mandsaur",
+    "parent": 2245,
+    "slug": "mandsaur"
+   },
+   {
+    "count": 0,
+    "id": 2275,
+    "name": "Mauganj",
+    "parent": 2245,
+    "slug": "mauganj"
+   },
+   {
+    "count": 0,
+    "id": 2276,
+    "name": "Morena",
+    "parent": 2245,
+    "slug": "morena"
+   },
+   {
+    "count": 0,
+    "id": 2277,
+    "name": "Narmadapuram",
+    "parent": 2245,
+    "slug": "narmadapuram"
+   },
+   {
+    "count": 0,
+    "id": 2278,
+    "name": "Narsimhapur",
+    "parent": 2245,
+    "slug": "narsimhapur"
+   },
+   {
+    "count": 0,
+    "id": 2279,
+    "name": "Neemuch",
+    "parent": 2245,
+    "slug": "neemuch"
+   },
+   {
+    "count": 0,
+    "id": 2280,
+    "name": "Niwari",
+    "parent": 2245,
+    "slug": "niwari"
+   },
+   {
+    "count": 0,
+    "id": 2281,
+    "name": "Pandhurna",
+    "parent": 2245,
+    "slug": "pandhurna"
+   },
+   {
+    "count": 0,
+    "id": 2282,
+    "name": "Panna",
+    "parent": 2245,
+    "slug": "panna"
+   },
+   {
+    "count": 0,
+    "id": 2283,
+    "name": "Raisen",
+    "parent": 2245,
+    "slug": "raisen"
+   },
+   {
+    "count": 0,
+    "id": 2284,
+    "name": "Rajgarh",
+    "parent": 2245,
+    "slug": "rajgarh"
+   },
+   {
+    "count": 0,
+    "id": 2285,
+    "name": "Ratlam",
+    "parent": 2245,
+    "slug": "ratlam"
+   },
+   {
+    "count": 0,
+    "id": 2286,
+    "name": "Rewa",
+    "parent": 2245,
+    "slug": "rewa"
+   },
+   {
+    "count": 0,
+    "id": 2287,
+    "name": "Sagar",
+    "parent": 2245,
+    "slug": "sagar"
+   },
+   {
+    "count": 0,
+    "id": 2288,
+    "name": "Satna",
+    "parent": 2245,
+    "slug": "satna"
+   },
+   {
+    "count": 0,
+    "id": 2289,
+    "name": "Sehore",
+    "parent": 2245,
+    "slug": "sehore"
+   },
+   {
+    "count": 0,
+    "id": 2290,
+    "name": "Seoni",
+    "parent": 2245,
+    "slug": "seoni"
+   },
+   {
+    "count": 0,
+    "id": 2291,
+    "name": "Shahdol",
+    "parent": 2245,
+    "slug": "shahdol"
+   },
+   {
+    "count": 0,
+    "id": 2292,
+    "name": "Shajapur",
+    "parent": 2245,
+    "slug": "shajapur"
+   },
+   {
+    "count": 0,
+    "id": 2293,
+    "name": "Sheopur",
+    "parent": 2245,
+    "slug": "sheopur"
+   },
+   {
+    "count": 0,
+    "id": 2294,
+    "name": "Shivpuri",
+    "parent": 2245,
+    "slug": "shivpuri"
+   },
+   {
+    "count": 0,
+    "id": 2295,
+    "name": "Sidhi",
+    "parent": 2245,
+    "slug": "sidhi"
+   },
+   {
+    "count": 0,
+    "id": 2296,
+    "name": "Singrauli",
+    "parent": 2245,
+    "slug": "singrauli"
+   },
+   {
+    "count": 0,
+    "id": 2297,
+    "name": "Tikamgarh",
+    "parent": 2245,
+    "slug": "tikamgarh"
+   },
+   {
+    "count": 0,
+    "id": 2298,
+    "name": "Ujjain",
+    "parent": 2245,
+    "slug": "ujjain"
+   },
+   {
+    "count": 0,
+    "id": 2299,
+    "name": "Umaria",
+    "parent": 2245,
+    "slug": "umaria"
+   },
+   {
+    "count": 0,
+    "id": 2300,
+    "name": "Vidisha",
+    "parent": 2245,
+    "slug": "vidisha"
+   },
+   {
+    "count": 0,
+    "id": 2301,
+    "name": "Maharashtra",
+    "parent": 0,
+    "slug": "maharashtra"
+   },
+   {
+    "count": 0,
+    "id": 2302,
+    "name": "Ahilyanagar",
+    "parent": 2301,
+    "slug": "ahilyanagar"
+   },
+   {
+    "count": 0,
+    "id": 2303,
+    "name": "Akola",
+    "parent": 2301,
+    "slug": "akola"
+   },
+   {
+    "count": 0,
+    "id": 2304,
+    "name": "Amravati",
+    "parent": 2301,
+    "slug": "amravati"
+   },
+   {
+    "count": 0,
+    "id": 2305,
+    "name": "Beed",
+    "parent": 2301,
+    "slug": "beed"
+   },
+   {
+    "count": 0,
+    "id": 2306,
+    "name": "Bhandara",
+    "parent": 2301,
+    "slug": "bhandara"
+   },
+   {
+    "count": 0,
+    "id": 2307,
+    "name": "Buldhana",
+    "parent": 2301,
+    "slug": "buldhana"
+   },
+   {
+    "count": 0,
+    "id": 2308,
+    "name": "Chandrapur",
+    "parent": 2301,
+    "slug": "chandrapur"
+   },
+   {
+    "count": 0,
+    "id": 2309,
+    "name": "Chhatrapati Sambhajinagar",
+    "parent": 2301,
+    "slug": "chhatrapati-sambhajinagar"
+   },
+   {
+    "count": 0,
+    "id": 2310,
+    "name": "Dharashiv",
+    "parent": 2301,
+    "slug": "dharashiv"
+   },
+   {
+    "count": 0,
+    "id": 2311,
+    "name": "Dhule",
+    "parent": 2301,
+    "slug": "dhule"
+   },
+   {
+    "count": 0,
+    "id": 2312,
+    "name": "Gadchiroli",
+    "parent": 2301,
+    "slug": "gadchiroli"
+   },
+   {
+    "count": 0,
+    "id": 2313,
+    "name": "Gondia",
+    "parent": 2301,
+    "slug": "gondia"
+   },
+   {
+    "count": 0,
+    "id": 2314,
+    "name": "Hingoli",
+    "parent": 2301,
+    "slug": "hingoli"
+   },
+   {
+    "count": 0,
+    "id": 2315,
+    "name": "Jalgaon",
+    "parent": 2301,
+    "slug": "jalgaon"
+   },
+   {
+    "count": 0,
+    "id": 2316,
+    "name": "Jalna",
+    "parent": 2301,
+    "slug": "jalna"
+   },
+   {
+    "count": 0,
+    "id": 2317,
+    "name": "Kolhapur",
+    "parent": 2301,
+    "slug": "kolhapur"
+   },
+   {
+    "count": 0,
+    "id": 2318,
+    "name": "Latur",
+    "parent": 2301,
+    "slug": "latur"
+   },
+   {
+    "count": 0,
+    "id": 2319,
+    "name": "Mumbai",
+    "parent": 2301,
+    "slug": "mumbai"
+   },
+   {
+    "count": 0,
+    "id": 2320,
+    "name": "Mumbai Suburban",
+    "parent": 2301,
+    "slug": "mumbai-suburban"
+   },
+   {
+    "count": 0,
+    "id": 2321,
+    "name": "Nagpur",
+    "parent": 2301,
+    "slug": "nagpur"
+   },
+   {
+    "count": 0,
+    "id": 2322,
+    "name": "Nanded",
+    "parent": 2301,
+    "slug": "nanded"
+   },
+   {
+    "count": 0,
+    "id": 2323,
+    "name": "Nandurbar",
+    "parent": 2301,
+    "slug": "nandurbar"
+   },
+   {
+    "count": 0,
+    "id": 2324,
+    "name": "Nashik",
+    "parent": 2301,
+    "slug": "nashik"
+   },
+   {
+    "count": 0,
+    "id": 2325,
+    "name": "Palghar",
+    "parent": 2301,
+    "slug": "palghar"
+   },
+   {
+    "count": 0,
+    "id": 2326,
+    "name": "Parbhani",
+    "parent": 2301,
+    "slug": "parbhani"
+   },
+   {
+    "count": 0,
+    "id": 2327,
+    "name": "Pune",
+    "parent": 2301,
+    "slug": "pune"
+   },
+   {
+    "count": 0,
+    "id": 2328,
+    "name": "Raigad",
+    "parent": 2301,
+    "slug": "raigad"
+   },
+   {
+    "count": 0,
+    "id": 2329,
+    "name": "Ratnagiri",
+    "parent": 2301,
+    "slug": "ratnagiri"
+   },
+   {
+    "count": 0,
+    "id": 2330,
+    "name": "Sangli",
+    "parent": 2301,
+    "slug": "sangli"
+   },
+   {
+    "count": 0,
+    "id": 2331,
+    "name": "Satara",
+    "parent": 2301,
+    "slug": "satara"
+   },
+   {
+    "count": 0,
+    "id": 2332,
+    "name": "Sindhudurg",
+    "parent": 2301,
+    "slug": "sindhudurg"
+   },
+   {
+    "count": 0,
+    "id": 2333,
+    "name": "Solapur",
+    "parent": 2301,
+    "slug": "solapur"
+   },
+   {
+    "count": 0,
+    "id": 2334,
+    "name": "Thane",
+    "parent": 2301,
+    "slug": "thane"
+   },
+   {
+    "count": 0,
+    "id": 2335,
+    "name": "Wardha",
+    "parent": 2301,
+    "slug": "wardha"
+   },
+   {
+    "count": 0,
+    "id": 2336,
+    "name": "Washim",
+    "parent": 2301,
+    "slug": "washim"
+   },
+   {
+    "count": 0,
+    "id": 2337,
+    "name": "Yavatmal",
+    "parent": 2301,
+    "slug": "yavatmal"
+   },
+   {
+    "count": 0,
+    "id": 2338,
+    "name": "Manipur",
+    "parent": 0,
+    "slug": "manipur"
+   },
+   {
+    "count": 0,
+    "id": 2339,
+    "name": "Bishnupur",
+    "parent": 2338,
+    "slug": "bishnupur"
+   },
+   {
+    "count": 0,
+    "id": 2340,
+    "name": "Chandel",
+    "parent": 2338,
+    "slug": "chandel"
+   },
+   {
+    "count": 0,
+    "id": 2341,
+    "name": "Churachandpur",
+    "parent": 2338,
+    "slug": "churachandpur"
+   },
+   {
+    "count": 0,
+    "id": 2342,
+    "name": "Imphal East",
+    "parent": 2338,
+    "slug": "imphal-east"
+   },
+   {
+    "count": 0,
+    "id": 2343,
+    "name": "Imphal West",
+    "parent": 2338,
+    "slug": "imphal-west"
+   },
+   {
+    "count": 0,
+    "id": 2344,
+    "name": "Jiribam",
+    "parent": 2338,
+    "slug": "jiribam"
+   },
+   {
+    "count": 0,
+    "id": 2345,
+    "name": "Kakching",
+    "parent": 2338,
+    "slug": "kakching"
+   },
+   {
+    "count": 0,
+    "id": 2346,
+    "name": "Kamjong",
+    "parent": 2338,
+    "slug": "kamjong"
+   },
+   {
+    "count": 0,
+    "id": 2347,
+    "name": "Kangpokpi",
+    "parent": 2338,
+    "slug": "kangpokpi"
+   },
+   {
+    "count": 0,
+    "id": 2348,
+    "name": "Noney",
+    "parent": 2338,
+    "slug": "noney"
+   },
+   {
+    "count": 0,
+    "id": 2349,
+    "name": "Pherzawl",
+    "parent": 2338,
+    "slug": "pherzawl"
+   },
+   {
+    "count": 0,
+    "id": 2350,
+    "name": "Senapati",
+    "parent": 2338,
+    "slug": "senapati"
+   },
+   {
+    "count": 0,
+    "id": 2351,
+    "name": "Tamenglong",
+    "parent": 2338,
+    "slug": "tamenglong"
+   },
+   {
+    "count": 0,
+    "id": 2352,
+    "name": "Tengnoupal",
+    "parent": 2338,
+    "slug": "tengnoupal"
+   },
+   {
+    "count": 0,
+    "id": 2353,
+    "name": "Thoubal",
+    "parent": 2338,
+    "slug": "thoubal"
+   },
+   {
+    "count": 0,
+    "id": 2354,
+    "name": "Ukhrul",
+    "parent": 2338,
+    "slug": "ukhrul"
+   },
+   {
+    "count": 0,
+    "id": 2355,
+    "name": "Meghalaya",
+    "parent": 0,
+    "slug": "meghalaya"
+   },
+   {
+    "count": 0,
+    "id": 2356,
+    "name": "East Garo Hills",
+    "parent": 2355,
+    "slug": "east-garo-hills"
+   },
+   {
+    "count": 0,
+    "id": 2357,
+    "name": "East Jaintia Hills",
+    "parent": 2355,
+    "slug": "east-jaintia-hills"
+   },
+   {
+    "count": 0,
+    "id": 2358,
+    "name": "East Khasi Hills",
+    "parent": 2355,
+    "slug": "east-khasi-hills"
+   },
+   {
+    "count": 0,
+    "id": 2359,
+    "name": "Eastern West Khasi Hills",
+    "parent": 2355,
+    "slug": "eastern-west-khasi-hills"
+   },
+   {
+    "count": 0,
+    "id": 2360,
+    "name": "North Garo Hills",
+    "parent": 2355,
+    "slug": "north-garo-hills"
+   },
+   {
+    "count": 0,
+    "id": 2361,
+    "name": "Ri Bhoi",
+    "parent": 2355,
+    "slug": "ri-bhoi"
+   },
+   {
+    "count": 0,
+    "id": 2362,
+    "name": "South Garo Hills",
+    "parent": 2355,
+    "slug": "south-garo-hills"
+   },
+   {
+    "count": 0,
+    "id": 2363,
+    "name": "South West Garo Hills",
+    "parent": 2355,
+    "slug": "south-west-garo-hills"
+   },
+   {
+    "count": 0,
+    "id": 2364,
+    "name": "South West Khasi Hills",
+    "parent": 2355,
+    "slug": "south-west-khasi-hills"
+   },
+   {
+    "count": 0,
+    "id": 2365,
+    "name": "West Garo Hills",
+    "parent": 2355,
+    "slug": "west-garo-hills"
+   },
+   {
+    "count": 0,
+    "id": 2366,
+    "name": "West Jaintia Hills",
+    "parent": 2355,
+    "slug": "west-jaintia-hills"
+   },
+   {
+    "count": 0,
+    "id": 2367,
+    "name": "West Khasi Hills",
+    "parent": 2355,
+    "slug": "west-khasi-hills"
+   },
+   {
+    "count": 0,
+    "id": 2368,
+    "name": "Mizoram",
+    "parent": 0,
+    "slug": "mizoram"
+   },
+   {
+    "count": 0,
+    "id": 2369,
+    "name": "Aizawl",
+    "parent": 2368,
+    "slug": "aizawl"
+   },
+   {
+    "count": 0,
+    "id": 2370,
+    "name": "Champhai",
+    "parent": 2368,
+    "slug": "champhai"
+   },
+   {
+    "count": 0,
+    "id": 2371,
+    "name": "Hnahthial",
+    "parent": 2368,
+    "slug": "hnahthial"
+   },
+   {
+    "count": 0,
+    "id": 2372,
+    "name": "Khawzawl",
+    "parent": 2368,
+    "slug": "khawzawl"
+   },
+   {
+    "count": 0,
+    "id": 2373,
+    "name": "Kolasib",
+    "parent": 2368,
+    "slug": "kolasib"
+   },
+   {
+    "count": 0,
+    "id": 2374,
+    "name": "Lawngtlai",
+    "parent": 2368,
+    "slug": "lawngtlai"
+   },
+   {
+    "count": 0,
+    "id": 2375,
+    "name": "Lunglei",
+    "parent": 2368,
+    "slug": "lunglei"
+   },
+   {
+    "count": 0,
+    "id": 2376,
+    "name": "Mamit",
+    "parent": 2368,
+    "slug": "mamit"
+   },
+   {
+    "count": 0,
+    "id": 2377,
+    "name": "Saitual",
+    "parent": 2368,
+    "slug": "saitual"
+   },
+   {
+    "count": 0,
+    "id": 2378,
+    "name": "Serchhip",
+    "parent": 2368,
+    "slug": "serchhip"
+   },
+   {
+    "count": 0,
+    "id": 2379,
+    "name": "Siaha",
+    "parent": 2368,
+    "slug": "siaha"
+   },
+   {
+    "count": 0,
+    "id": 2380,
+    "name": "Nagaland",
+    "parent": 0,
+    "slug": "nagaland"
+   },
+   {
+    "count": 0,
+    "id": 2381,
+    "name": "Chumoukedima",
+    "parent": 2380,
+    "slug": "chumoukedima"
+   },
+   {
+    "count": 0,
+    "id": 2382,
+    "name": "Dimapur",
+    "parent": 2380,
+    "slug": "dimapur"
+   },
+   {
+    "count": 0,
+    "id": 2383,
+    "name": "Kiphire",
+    "parent": 2380,
+    "slug": "kiphire"
+   },
+   {
+    "count": 0,
+    "id": 2384,
+    "name": "Kohima",
+    "parent": 2380,
+    "slug": "kohima"
+   },
+   {
+    "count": 0,
+    "id": 2385,
+    "name": "Longleng",
+    "parent": 2380,
+    "slug": "longleng"
+   },
+   {
+    "count": 0,
+    "id": 2386,
+    "name": "Meluri",
+    "parent": 2380,
+    "slug": "meluri"
+   },
+   {
+    "count": 0,
+    "id": 2387,
+    "name": "Mokokchung",
+    "parent": 2380,
+    "slug": "mokokchung"
+   },
+   {
+    "count": 0,
+    "id": 2388,
+    "name": "Mon",
+    "parent": 2380,
+    "slug": "mon"
+   },
+   {
+    "count": 0,
+    "id": 2389,
+    "name": "Niuland",
+    "parent": 2380,
+    "slug": "niuland"
+   },
+   {
+    "count": 0,
+    "id": 2390,
+    "name": "Noklak",
+    "parent": 2380,
+    "slug": "noklak"
+   },
+   {
+    "count": 0,
+    "id": 2391,
+    "name": "Peren",
+    "parent": 2380,
+    "slug": "peren"
+   },
+   {
+    "count": 0,
+    "id": 2392,
+    "name": "Phek",
+    "parent": 2380,
+    "slug": "phek"
+   },
+   {
+    "count": 0,
+    "id": 2393,
+    "name": "Shamator",
+    "parent": 2380,
+    "slug": "shamator"
+   },
+   {
+    "count": 0,
+    "id": 2394,
+    "name": "Tseminyu",
+    "parent": 2380,
+    "slug": "tseminyu"
+   },
+   {
+    "count": 0,
+    "id": 2395,
+    "name": "Tuensang",
+    "parent": 2380,
+    "slug": "tuensang"
+   },
+   {
+    "count": 0,
+    "id": 2396,
+    "name": "Wokha",
+    "parent": 2380,
+    "slug": "wokha"
+   },
+   {
+    "count": 0,
+    "id": 2397,
+    "name": "Zunheboto",
+    "parent": 2380,
+    "slug": "zunheboto"
+   },
+   {
+    "count": 0,
+    "id": 2398,
+    "name": "Odisha",
+    "parent": 0,
+    "slug": "odisha"
+   },
+   {
+    "count": 0,
+    "id": 2399,
+    "name": "Angul",
+    "parent": 2398,
+    "slug": "anugola"
+   },
+   {
+    "count": 0,
+    "id": 2400,
+    "name": "Balangir",
+    "parent": 2398,
+    "slug": "balangir"
+   },
+   {
+    "count": 0,
+    "id": 2401,
+    "name": "Baleshwar",
+    "parent": 2398,
+    "slug": "baleshwar"
+   },
+   {
+    "count": 0,
+    "id": 2402,
+    "name": "Bargarh",
+    "parent": 2398,
+    "slug": "baragada"
+   },
+   {
+    "count": 0,
+    "id": 2403,
+    "name": "Bhadrak",
+    "parent": 2398,
+    "slug": "bhadrak"
+   },
+   {
+    "count": 0,
+    "id": 2404,
+    "name": "Boudh",
+    "parent": 2398,
+    "slug": "boudh"
+   },
+   {
+    "count": 0,
+    "id": 2405,
+    "name": "Cuttack",
+    "parent": 2398,
+    "slug": "kataka"
+   },
+   {
+    "count": 0,
+    "id": 2406,
+    "name": "Deogarh",
+    "parent": 2398,
+    "slug": "debagada"
+   },
+   {
+    "count": 0,
+    "id": 2407,
+    "name": "Dhenkanal",
+    "parent": 2398,
+    "slug": "dhenkanal"
+   },
+   {
+    "count": 0,
+    "id": 2408,
+    "name": "Gajapati",
+    "parent": 2398,
+    "slug": "gajapati"
+   },
+   {
+    "count": 0,
+    "id": 2409,
+    "name": "Ganjam",
+    "parent": 2398,
+    "slug": "ganjam"
+   },
+   {
+    "count": 0,
+    "id": 2410,
+    "name": "Jagatsinghapur",
+    "parent": 2398,
+    "slug": "jagatsinghapur"
+   },
+   {
+    "count": 0,
+    "id": 2411,
+    "name": "Jajpur",
+    "parent": 2398,
+    "slug": "jajpur"
+   },
+   {
+    "count": 0,
+    "id": 2412,
+    "name": "Jharsuguda",
+    "parent": 2398,
+    "slug": "jharsuguda"
+   },
+   {
+    "count": 0,
+    "id": 2413,
+    "name": "Kalahandi",
+    "parent": 2398,
+    "slug": "kalahandi"
+   },
+   {
+    "count": 0,
+    "id": 2414,
+    "name": "Kandhamal",
+    "parent": 2398,
+    "slug": "kandhamala"
+   },
+   {
+    "count": 0,
+    "id": 2415,
+    "name": "Kendrapara",
+    "parent": 2398,
+    "slug": "kendrapada"
+   },
+   {
+    "count": 0,
+    "id": 2416,
+    "name": "Kendujhar",
+    "parent": 2398,
+    "slug": "kendujhar"
+   },
+   {
+    "count": 0,
+    "id": 2417,
+    "name": "Khordha",
+    "parent": 2398,
+    "slug": "khordha"
+   },
+   {
+    "count": 0,
+    "id": 2418,
+    "name": "Koraput",
+    "parent": 2398,
+    "slug": "koraput"
+   },
+   {
+    "count": 0,
+    "id": 2419,
+    "name": "Malkangiri",
+    "parent": 2398,
+    "slug": "malkangiri"
+   },
+   {
+    "count": 0,
+    "id": 2420,
+    "name": "Mayurbhanj",
+    "parent": 2398,
+    "slug": "mayurbhanj"
+   },
+   {
+    "count": 0,
+    "id": 2421,
+    "name": "Nabarangpur",
+    "parent": 2398,
+    "slug": "nabarangpur"
+   },
+   {
+    "count": 0,
+    "id": 2422,
+    "name": "Nayagarh",
+    "parent": 2398,
+    "slug": "nayagada"
+   },
+   {
+    "count": 0,
+    "id": 2423,
+    "name": "Nuapada",
+    "parent": 2398,
+    "slug": "nuapada"
+   },
+   {
+    "count": 0,
+    "id": 2424,
+    "name": "Puri",
+    "parent": 2398,
+    "slug": "puri"
+   },
+   {
+    "count": 0,
+    "id": 2425,
+    "name": "Rayagada",
+    "parent": 2398,
+    "slug": "rayagada"
+   },
+   {
+    "count": 0,
+    "id": 2426,
+    "name": "Sambalpur",
+    "parent": 2398,
+    "slug": "sambalpur"
+   },
+   {
+    "count": 0,
+    "id": 2427,
+    "name": "Subarnapur",
+    "parent": 2398,
+    "slug": "subarnapur"
+   },
+   {
+    "count": 0,
+    "id": 2428,
+    "name": "Sundargarh",
+    "parent": 2398,
+    "slug": "sundaragada"
+   },
+   {
+    "count": 0,
+    "id": 2429,
+    "name": "Puducherry",
+    "parent": 0,
+    "slug": "puducherry-ut"
+   },
+   {
+    "count": 0,
+    "id": 2430,
+    "name": "Karaikal",
+    "parent": 2429,
+    "slug": "karaikal"
+   },
+   {
+    "count": 0,
+    "id": 2431,
+    "name": "Puducherry",
+    "parent": 2429,
+    "slug": "puducherry"
+   },
+   {
+    "count": 0,
+    "id": 2432,
+    "name": "Punjab",
+    "parent": 0,
+    "slug": "punjab"
+   },
+   {
+    "count": 0,
+    "id": 2433,
+    "name": "Amritsar",
+    "parent": 2432,
+    "slug": "amritsar"
+   },
+   {
+    "count": 0,
+    "id": 2434,
+    "name": "Barnala",
+    "parent": 2432,
+    "slug": "barnala"
+   },
+   {
+    "count": 0,
+    "id": 2435,
+    "name": "Bathinda",
+    "parent": 2432,
+    "slug": "bathinda"
+   },
+   {
+    "count": 0,
+    "id": 2436,
+    "name": "Faridkot",
+    "parent": 2432,
+    "slug": "faridkot"
+   },
+   {
+    "count": 0,
+    "id": 2437,
+    "name": "Fatehgarh Sahib",
+    "parent": 2432,
+    "slug": "fatehgarh-sahib"
+   },
+   {
+    "count": 0,
+    "id": 2438,
+    "name": "Fazilka",
+    "parent": 2432,
+    "slug": "fazilka"
+   },
+   {
+    "count": 0,
+    "id": 2439,
+    "name": "Ferozepur",
+    "parent": 2432,
+    "slug": "ferozepur"
+   },
+   {
+    "count": 0,
+    "id": 2440,
+    "name": "Gurdaspur",
+    "parent": 2432,
+    "slug": "gurdaspur"
+   },
+   {
+    "count": 0,
+    "id": 2441,
+    "name": "Hoshiarpur",
+    "parent": 2432,
+    "slug": "hoshiarpur"
+   },
+   {
+    "count": 0,
+    "id": 2442,
+    "name": "Jalandhar",
+    "parent": 2432,
+    "slug": "jalandhar"
+   },
+   {
+    "count": 0,
+    "id": 2443,
+    "name": "Kapurthala",
+    "parent": 2432,
+    "slug": "kapurthala"
+   },
+   {
+    "count": 0,
+    "id": 2444,
+    "name": "Ludhiana",
+    "parent": 2432,
+    "slug": "ludhiana"
+   },
+   {
+    "count": 0,
+    "id": 2445,
+    "name": "Malerkotla",
+    "parent": 2432,
+    "slug": "malerkotla"
+   },
+   {
+    "count": 0,
+    "id": 2446,
+    "name": "Mansa",
+    "parent": 2432,
+    "slug": "mansa"
+   },
+   {
+    "count": 0,
+    "id": 2447,
+    "name": "Moga",
+    "parent": 2432,
+    "slug": "moga"
+   },
+   {
+    "count": 0,
+    "id": 2448,
+    "name": "Pathankot",
+    "parent": 2432,
+    "slug": "pathankot"
+   },
+   {
+    "count": 0,
+    "id": 2449,
+    "name": "Patiala",
+    "parent": 2432,
+    "slug": "patiala"
+   },
+   {
+    "count": 0,
+    "id": 2450,
+    "name": "Rupnagar",
+    "parent": 2432,
+    "slug": "rupnagar"
+   },
+   {
+    "count": 0,
+    "id": 2451,
+    "name": "S.A.S Nagar",
+    "parent": 2432,
+    "slug": "s-a-s-nagar"
+   },
+   {
+    "count": 0,
+    "id": 2452,
+    "name": "Sangrur",
+    "parent": 2432,
+    "slug": "sangrur"
+   },
+   {
+    "count": 0,
+    "id": 2453,
+    "name": "Shahid Bhagat Singh Nagar",
+    "parent": 2432,
+    "slug": "shahid-bhagat-singh-nagar"
+   },
+   {
+    "count": 0,
+    "id": 2454,
+    "name": "Sri Muktsar Sahib",
+    "parent": 2432,
+    "slug": "sri-muktsar-sahib"
+   },
+   {
+    "count": 0,
+    "id": 2455,
+    "name": "Tarn Taran",
+    "parent": 2432,
+    "slug": "tarn-taran"
+   },
+   {
+    "count": 0,
+    "id": 2456,
+    "name": "Rajasthan",
+    "parent": 0,
+    "slug": "rajasthan"
+   },
+   {
+    "count": 0,
+    "id": 2457,
+    "name": "Ajmer",
+    "parent": 2456,
+    "slug": "ajmer"
+   },
+   {
+    "count": 0,
+    "id": 2458,
+    "name": "Alwar",
+    "parent": 2456,
+    "slug": "alwar"
+   },
+   {
+    "count": 0,
+    "id": 2459,
+    "name": "Balotra",
+    "parent": 2456,
+    "slug": "balotra"
+   },
+   {
+    "count": 0,
+    "id": 2460,
+    "name": "Banswara",
+    "parent": 2456,
+    "slug": "banswara"
+   },
+   {
+    "count": 0,
+    "id": 2461,
+    "name": "Baran",
+    "parent": 2456,
+    "slug": "baran"
+   },
+   {
+    "count": 0,
+    "id": 2462,
+    "name": "Barmer",
+    "parent": 2456,
+    "slug": "barmer"
+   },
+   {
+    "count": 0,
+    "id": 2463,
+    "name": "Beawar",
+    "parent": 2456,
+    "slug": "beawar"
+   },
+   {
+    "count": 0,
+    "id": 2464,
+    "name": "Bharatpur",
+    "parent": 2456,
+    "slug": "bharatpur"
+   },
+   {
+    "count": 0,
+    "id": 2465,
+    "name": "Bhilwara",
+    "parent": 2456,
+    "slug": "bhilwara"
+   },
+   {
+    "count": 0,
+    "id": 2466,
+    "name": "Bikaner",
+    "parent": 2456,
+    "slug": "bikaner"
+   },
+   {
+    "count": 0,
+    "id": 2467,
+    "name": "Bundi",
+    "parent": 2456,
+    "slug": "bundi"
+   },
+   {
+    "count": 0,
+    "id": 2468,
+    "name": "Chittorgarh",
+    "parent": 2456,
+    "slug": "chittorgarh"
+   },
+   {
+    "count": 0,
+    "id": 2469,
+    "name": "Churu",
+    "parent": 2456,
+    "slug": "churu"
+   },
+   {
+    "count": 0,
+    "id": 2470,
+    "name": "Dausa",
+    "parent": 2456,
+    "slug": "dausa"
+   },
+   {
+    "count": 0,
+    "id": 2471,
+    "name": "Deeg",
+    "parent": 2456,
+    "slug": "deeg"
+   },
+   {
+    "count": 0,
+    "id": 2472,
+    "name": "Dholpur",
+    "parent": 2456,
+    "slug": "dholpur"
+   },
+   {
+    "count": 0,
+    "id": 2473,
+    "name": "Didwana-Kuchaman",
+    "parent": 2456,
+    "slug": "didwana-kuchaman"
+   },
+   {
+    "count": 0,
+    "id": 2474,
+    "name": "Dungarpur",
+    "parent": 2456,
+    "slug": "dungarpur"
+   },
+   {
+    "count": 0,
+    "id": 2475,
+    "name": "Ganganagar",
+    "parent": 2456,
+    "slug": "ganganagar"
+   },
+   {
+    "count": 0,
+    "id": 2476,
+    "name": "Hanumangarh",
+    "parent": 2456,
+    "slug": "hanumangarh"
+   },
+   {
+    "count": 0,
+    "id": 2477,
+    "name": "Jaipur",
+    "parent": 2456,
+    "slug": "jaipur"
+   },
+   {
+    "count": 0,
+    "id": 2478,
+    "name": "Jaisalmer",
+    "parent": 2456,
+    "slug": "jaisalmer"
+   },
+   {
+    "count": 0,
+    "id": 2479,
+    "name": "Jalore",
+    "parent": 2456,
+    "slug": "jalore"
+   },
+   {
+    "count": 0,
+    "id": 2480,
+    "name": "Jhalawar",
+    "parent": 2456,
+    "slug": "jhalawar"
+   },
+   {
+    "count": 0,
+    "id": 2481,
+    "name": "Jhunjhunu",
+    "parent": 2456,
+    "slug": "jhunjhunu"
+   },
+   {
+    "count": 0,
+    "id": 2482,
+    "name": "Jodhpur",
+    "parent": 2456,
+    "slug": "jodhpur"
+   },
+   {
+    "count": 0,
+    "id": 2483,
+    "name": "Karauli",
+    "parent": 2456,
+    "slug": "karauli"
+   },
+   {
+    "count": 0,
+    "id": 2484,
+    "name": "Khairthal-Tijara",
+    "parent": 2456,
+    "slug": "khairthal-tijara"
+   },
+   {
+    "count": 0,
+    "id": 2485,
+    "name": "Kota",
+    "parent": 2456,
+    "slug": "kota"
+   },
+   {
+    "count": 0,
+    "id": 2486,
+    "name": "Kotputli-Behror",
+    "parent": 2456,
+    "slug": "kotputli-behror"
+   },
+   {
+    "count": 0,
+    "id": 2487,
+    "name": "Nagaur",
+    "parent": 2456,
+    "slug": "nagaur"
+   },
+   {
+    "count": 0,
+    "id": 2488,
+    "name": "Pali",
+    "parent": 2456,
+    "slug": "pali"
+   },
+   {
+    "count": 0,
+    "id": 2489,
+    "name": "Phalodi",
+    "parent": 2456,
+    "slug": "phalodi"
+   },
+   {
+    "count": 0,
+    "id": 2490,
+    "name": "Pratapgarh",
+    "parent": 2456,
+    "slug": "pratapgarh-rajasthan"
+   },
+   {
+    "count": 0,
+    "id": 2491,
+    "name": "Rajsamand",
+    "parent": 2456,
+    "slug": "rajsamand"
+   },
+   {
+    "count": 0,
+    "id": 2492,
+    "name": "Salumbar",
+    "parent": 2456,
+    "slug": "salumbar"
+   },
+   {
+    "count": 0,
+    "id": 2493,
+    "name": "Sawai Madhopur",
+    "parent": 2456,
+    "slug": "sawai-madhopur"
+   },
+   {
+    "count": 0,
+    "id": 2494,
+    "name": "Sikar",
+    "parent": 2456,
+    "slug": "sikar"
+   },
+   {
+    "count": 0,
+    "id": 2495,
+    "name": "Sirohi",
+    "parent": 2456,
+    "slug": "sirohi"
+   },
+   {
+    "count": 0,
+    "id": 2496,
+    "name": "Tonk",
+    "parent": 2456,
+    "slug": "tonk"
+   },
+   {
+    "count": 0,
+    "id": 2497,
+    "name": "Udaipur",
+    "parent": 2456,
+    "slug": "udaipur"
+   },
+   {
+    "count": 0,
+    "id": 2498,
+    "name": "Sikkim",
+    "parent": 0,
+    "slug": "sikkim"
+   },
+   {
+    "count": 0,
+    "id": 2499,
+    "name": "Gangtok",
+    "parent": 2498,
+    "slug": "gangtok"
+   },
+   {
+    "count": 0,
+    "id": 2500,
+    "name": "Gyalshing",
+    "parent": 2498,
+    "slug": "gyalshing"
+   },
+   {
+    "count": 0,
+    "id": 2501,
+    "name": "Mangan",
+    "parent": 2498,
+    "slug": "mangan"
+   },
+   {
+    "count": 0,
+    "id": 2502,
+    "name": "Namchi",
+    "parent": 2498,
+    "slug": "namchi"
+   },
+   {
+    "count": 0,
+    "id": 2503,
+    "name": "Pakyong",
+    "parent": 2498,
+    "slug": "pakyong"
+   },
+   {
+    "count": 0,
+    "id": 2504,
+    "name": "Soreng",
+    "parent": 2498,
+    "slug": "soreng"
+   },
+   {
+    "count": 0,
+    "id": 2505,
+    "name": "Tamil Nadu",
+    "parent": 0,
+    "slug": "tamil-nadu"
+   },
+   {
+    "count": 0,
+    "id": 2506,
+    "name": "Ariyalur",
+    "parent": 2505,
+    "slug": "ariyalur"
+   },
+   {
+    "count": 0,
+    "id": 2507,
+    "name": "Chengalpattu",
+    "parent": 2505,
+    "slug": "chengalpattu"
+   },
+   {
+    "count": 0,
+    "id": 2508,
+    "name": "Chennai",
+    "parent": 2505,
+    "slug": "chennai"
+   },
+   {
+    "count": 0,
+    "id": 2509,
+    "name": "Coimbatore",
+    "parent": 2505,
+    "slug": "coimbatore"
+   },
+   {
+    "count": 0,
+    "id": 2510,
+    "name": "Cuddalore",
+    "parent": 2505,
+    "slug": "cuddalore"
+   },
+   {
+    "count": 0,
+    "id": 2511,
+    "name": "Dharmapuri",
+    "parent": 2505,
+    "slug": "dharmapuri"
+   },
+   {
+    "count": 0,
+    "id": 2512,
+    "name": "Dindigul",
+    "parent": 2505,
+    "slug": "dindigul"
+   },
+   {
+    "count": 0,
+    "id": 2513,
+    "name": "Erode",
+    "parent": 2505,
+    "slug": "erode"
+   },
+   {
+    "count": 0,
+    "id": 2514,
+    "name": "Kallakurichi",
+    "parent": 2505,
+    "slug": "kallakurichi"
+   },
+   {
+    "count": 0,
+    "id": 2515,
+    "name": "Kancheepuram",
+    "parent": 2505,
+    "slug": "kancheepuram"
+   },
+   {
+    "count": 0,
+    "id": 2516,
+    "name": "Kanniyakumari",
+    "parent": 2505,
+    "slug": "kanniyakumari"
+   },
+   {
+    "count": 0,
+    "id": 2517,
+    "name": "Karur",
+    "parent": 2505,
+    "slug": "karur"
+   },
+   {
+    "count": 0,
+    "id": 2518,
+    "name": "Krishnagiri",
+    "parent": 2505,
+    "slug": "krishnagiri"
+   },
+   {
+    "count": 0,
+    "id": 2519,
+    "name": "Madurai",
+    "parent": 2505,
+    "slug": "madurai"
+   },
+   {
+    "count": 0,
+    "id": 2520,
+    "name": "Mayiladuthurai",
+    "parent": 2505,
+    "slug": "mayiladuthurai"
+   },
+   {
+    "count": 0,
+    "id": 2521,
+    "name": "Nagapattinam",
+    "parent": 2505,
+    "slug": "nagapattinam"
+   },
+   {
+    "count": 0,
+    "id": 2522,
+    "name": "Namakkal",
+    "parent": 2505,
+    "slug": "namakkal"
+   },
+   {
+    "count": 0,
+    "id": 2523,
+    "name": "Perambalur",
+    "parent": 2505,
+    "slug": "perambalur"
+   },
+   {
+    "count": 0,
+    "id": 2524,
+    "name": "Pudukkottai",
+    "parent": 2505,
+    "slug": "pudukkottai"
+   },
+   {
+    "count": 0,
+    "id": 2525,
+    "name": "Ramanathapuram",
+    "parent": 2505,
+    "slug": "ramanathapuram"
+   },
+   {
+    "count": 0,
+    "id": 2526,
+    "name": "Ranipet",
+    "parent": 2505,
+    "slug": "ranipet"
+   },
+   {
+    "count": 0,
+    "id": 2527,
+    "name": "Salem",
+    "parent": 2505,
+    "slug": "salem"
+   },
+   {
+    "count": 0,
+    "id": 2528,
+    "name": "Sivaganga",
+    "parent": 2505,
+    "slug": "sivaganga"
+   },
+   {
+    "count": 0,
+    "id": 2529,
+    "name": "Tenkasi",
+    "parent": 2505,
+    "slug": "tenkasi"
+   },
+   {
+    "count": 0,
+    "id": 2530,
+    "name": "Thanjavur",
+    "parent": 2505,
+    "slug": "thanjavur"
+   },
+   {
+    "count": 0,
+    "id": 2531,
+    "name": "The Nilgiris",
+    "parent": 2505,
+    "slug": "the-nilgiris"
+   },
+   {
+    "count": 0,
+    "id": 2532,
+    "name": "Theni",
+    "parent": 2505,
+    "slug": "theni"
+   },
+   {
+    "count": 0,
+    "id": 2533,
+    "name": "Thiruvallur",
+    "parent": 2505,
+    "slug": "thiruvallur"
+   },
+   {
+    "count": 0,
+    "id": 2534,
+    "name": "Thiruvarur",
+    "parent": 2505,
+    "slug": "thiruvarur"
+   },
+   {
+    "count": 0,
+    "id": 2535,
+    "name": "Thoothukkudi",
+    "parent": 2505,
+    "slug": "thoothukkudi"
+   },
+   {
+    "count": 0,
+    "id": 2536,
+    "name": "Tiruchirappalli",
+    "parent": 2505,
+    "slug": "tiruchirappalli"
+   },
+   {
+    "count": 0,
+    "id": 2537,
+    "name": "Tirunelveli",
+    "parent": 2505,
+    "slug": "tirunelveli"
+   },
+   {
+    "count": 0,
+    "id": 2538,
+    "name": "Tirupathur",
+    "parent": 2505,
+    "slug": "tirupathur"
+   },
+   {
+    "count": 0,
+    "id": 2539,
+    "name": "Tiruppur",
+    "parent": 2505,
+    "slug": "tiruppur"
+   },
+   {
+    "count": 0,
+    "id": 2540,
+    "name": "Tiruvannamalai",
+    "parent": 2505,
+    "slug": "tiruvannamalai"
+   },
+   {
+    "count": 0,
+    "id": 2541,
+    "name": "Vellore",
+    "parent": 2505,
+    "slug": "vellore"
+   },
+   {
+    "count": 0,
+    "id": 2542,
+    "name": "Viluppuram",
+    "parent": 2505,
+    "slug": "viluppuram"
+   },
+   {
+    "count": 0,
+    "id": 2543,
+    "name": "Virudhunagar",
+    "parent": 2505,
+    "slug": "virudhunagar"
+   },
+   {
+    "count": 0,
+    "id": 2544,
+    "name": "Telangana",
+    "parent": 0,
+    "slug": "telangana"
+   },
+   {
+    "count": 0,
+    "id": 2545,
+    "name": "Adilabad",
+    "parent": 2544,
+    "slug": "adilabad"
+   },
+   {
+    "count": 0,
+    "id": 2546,
+    "name": "Bhadradri Kothagudem",
+    "parent": 2544,
+    "slug": "bhadradri-kothagudem"
+   },
+   {
+    "count": 0,
+    "id": 2547,
+    "name": "Hanumakonda",
+    "parent": 2544,
+    "slug": "hanumakonda"
+   },
+   {
+    "count": 0,
+    "id": 2548,
+    "name": "Hyderabad",
+    "parent": 2544,
+    "slug": "hyderabad"
+   },
+   {
+    "count": 0,
+    "id": 2549,
+    "name": "Jagitial",
+    "parent": 2544,
+    "slug": "jagitial"
+   },
+   {
+    "count": 0,
+    "id": 2550,
+    "name": "Jangoan",
+    "parent": 2544,
+    "slug": "jangoan"
+   },
+   {
+    "count": 0,
+    "id": 2551,
+    "name": "Jayashankar Bhupalapally",
+    "parent": 2544,
+    "slug": "jayashankar-bhupalapally"
+   },
+   {
+    "count": 0,
+    "id": 2552,
+    "name": "Jogulamba Gadwal",
+    "parent": 2544,
+    "slug": "jogulamba-gadwal"
+   },
+   {
+    "count": 0,
+    "id": 2553,
+    "name": "Kamareddy",
+    "parent": 2544,
+    "slug": "kamareddy"
+   },
+   {
+    "count": 0,
+    "id": 2554,
+    "name": "Karimnagar",
+    "parent": 2544,
+    "slug": "karimnagar"
+   },
+   {
+    "count": 0,
+    "id": 2555,
+    "name": "Khammam",
+    "parent": 2544,
+    "slug": "khammam"
+   },
+   {
+    "count": 0,
+    "id": 2556,
+    "name": "Kumuram Bheem Asifabad",
+    "parent": 2544,
+    "slug": "kumuram-bheem-asifabad"
+   },
+   {
+    "count": 0,
+    "id": 2557,
+    "name": "Mahabubabad",
+    "parent": 2544,
+    "slug": "mahabubabad"
+   },
+   {
+    "count": 0,
+    "id": 2558,
+    "name": "Mahabubnagar",
+    "parent": 2544,
+    "slug": "mahabubnagar"
+   },
+   {
+    "count": 0,
+    "id": 2559,
+    "name": "Mancherial",
+    "parent": 2544,
+    "slug": "mancherial"
+   },
+   {
+    "count": 0,
+    "id": 2560,
+    "name": "Medak",
+    "parent": 2544,
+    "slug": "medak"
+   },
+   {
+    "count": 0,
+    "id": 2561,
+    "name": "Medchal Malkajgiri",
+    "parent": 2544,
+    "slug": "medchal-malkajgiri"
+   },
+   {
+    "count": 0,
+    "id": 2562,
+    "name": "Mulugu",
+    "parent": 2544,
+    "slug": "mulugu"
+   },
+   {
+    "count": 0,
+    "id": 2563,
+    "name": "Nagarkurnool",
+    "parent": 2544,
+    "slug": "nagarkurnool"
+   },
+   {
+    "count": 0,
+    "id": 2564,
+    "name": "Nalgonda",
+    "parent": 2544,
+    "slug": "nalgonda"
+   },
+   {
+    "count": 0,
+    "id": 2565,
+    "name": "Narayanpet",
+    "parent": 2544,
+    "slug": "narayanpet"
+   },
+   {
+    "count": 0,
+    "id": 2566,
+    "name": "Nirmal",
+    "parent": 2544,
+    "slug": "nirmal"
+   },
+   {
+    "count": 0,
+    "id": 2567,
+    "name": "Nizamabad",
+    "parent": 2544,
+    "slug": "nizamabad"
+   },
+   {
+    "count": 0,
+    "id": 2568,
+    "name": "Peddapalli",
+    "parent": 2544,
+    "slug": "peddapalli"
+   },
+   {
+    "count": 0,
+    "id": 2569,
+    "name": "Rajanna Sircilla",
+    "parent": 2544,
+    "slug": "rajanna-sircilla"
+   },
+   {
+    "count": 0,
+    "id": 2570,
+    "name": "Ranga Reddy",
+    "parent": 2544,
+    "slug": "ranga-reddy"
+   },
+   {
+    "count": 0,
+    "id": 2571,
+    "name": "Sangareddy",
+    "parent": 2544,
+    "slug": "sangareddy"
+   },
+   {
+    "count": 0,
+    "id": 2572,
+    "name": "Siddipet",
+    "parent": 2544,
+    "slug": "siddipet"
+   },
+   {
+    "count": 0,
+    "id": 2573,
+    "name": "Suryapet",
+    "parent": 2544,
+    "slug": "suryapet"
+   },
+   {
+    "count": 0,
+    "id": 2574,
+    "name": "Vikarabad",
+    "parent": 2544,
+    "slug": "vikarabad"
+   },
+   {
+    "count": 0,
+    "id": 2575,
+    "name": "Wanaparthy",
+    "parent": 2544,
+    "slug": "wanaparthy"
+   },
+   {
+    "count": 0,
+    "id": 2576,
+    "name": "Warangal",
+    "parent": 2544,
+    "slug": "warangal"
+   },
+   {
+    "count": 0,
+    "id": 2577,
+    "name": "Yadadri Bhuvanagiri",
+    "parent": 2544,
+    "slug": "yadadri-bhuvanagiri"
+   },
+   {
+    "count": 0,
+    "id": 2578,
+    "name": "The Dadra and Nagar Haveli and Daman and Diu",
+    "parent": 0,
+    "slug": "the-dadra-and-nagar-haveli-and-daman-and-diu"
+   },
+   {
+    "count": 0,
+    "id": 2579,
+    "name": "Dadra And Nagar Haveli",
+    "parent": 2578,
+    "slug": "dadra-and-nagar-haveli"
+   },
+   {
+    "count": 0,
+    "id": 2580,
+    "name": "Daman",
+    "parent": 2578,
+    "slug": "daman"
+   },
+   {
+    "count": 0,
+    "id": 2581,
+    "name": "Diu",
+    "parent": 2578,
+    "slug": "diu"
+   },
+   {
+    "count": 0,
+    "id": 2582,
+    "name": "Tripura",
+    "parent": 0,
+    "slug": "tripura"
+   },
+   {
+    "count": 0,
+    "id": 2583,
+    "name": "Dhalai",
+    "parent": 2582,
+    "slug": "dhalai"
+   },
+   {
+    "count": 0,
+    "id": 2584,
+    "name": "Gomati",
+    "parent": 2582,
+    "slug": "gomati"
+   },
+   {
+    "count": 0,
+    "id": 2585,
+    "name": "Khowai",
+    "parent": 2582,
+    "slug": "khowai"
+   },
+   {
+    "count": 0,
+    "id": 2586,
+    "name": "North Tripura",
+    "parent": 2582,
+    "slug": "north-tripura"
+   },
+   {
+    "count": 0,
+    "id": 2587,
+    "name": "Sepahijala",
+    "parent": 2582,
+    "slug": "sepahijala"
+   },
+   {
+    "count": 0,
+    "id": 2588,
+    "name": "South Tripura",
+    "parent": 2582,
+    "slug": "south-tripura"
+   },
+   {
+    "count": 0,
+    "id": 2589,
+    "name": "Unakoti",
+    "parent": 2582,
+    "slug": "unakoti"
+   },
+   {
+    "count": 0,
+    "id": 2590,
+    "name": "West Tripura",
+    "parent": 2582,
+    "slug": "west-tripura"
+   },
+   {
+    "count": 0,
+    "id": 2591,
+    "name": "Uttar Pradesh",
+    "parent": 0,
+    "slug": "uttar-pradesh"
+   },
+   {
+    "count": 0,
+    "id": 2592,
+    "name": "Agra",
+    "parent": 2591,
+    "slug": "agra"
+   },
+   {
+    "count": 0,
+    "id": 2593,
+    "name": "Aligarh",
+    "parent": 2591,
+    "slug": "aligarh"
+   },
+   {
+    "count": 0,
+    "id": 2594,
+    "name": "Ambedkar Nagar",
+    "parent": 2591,
+    "slug": "ambedkar-nagar"
+   },
+   {
+    "count": 0,
+    "id": 2595,
+    "name": "Amethi",
+    "parent": 2591,
+    "slug": "amethi"
+   },
+   {
+    "count": 0,
+    "id": 2596,
+    "name": "Amroha",
+    "parent": 2591,
+    "slug": "amroha"
+   },
+   {
+    "count": 0,
+    "id": 2597,
+    "name": "Auraiya",
+    "parent": 2591,
+    "slug": "auraiya"
+   },
+   {
+    "count": 0,
+    "id": 2598,
+    "name": "Ayodhya",
+    "parent": 2591,
+    "slug": "ayodhya"
+   },
+   {
+    "count": 0,
+    "id": 2599,
+    "name": "Azamgarh",
+    "parent": 2591,
+    "slug": "azamgarh"
+   },
+   {
+    "count": 0,
+    "id": 2600,
+    "name": "Baghpat",
+    "parent": 2591,
+    "slug": "baghpat"
+   },
+   {
+    "count": 0,
+    "id": 2601,
+    "name": "Bahraich",
+    "parent": 2591,
+    "slug": "bahraich"
+   },
+   {
+    "count": 0,
+    "id": 2602,
+    "name": "Ballia",
+    "parent": 2591,
+    "slug": "ballia"
+   },
+   {
+    "count": 0,
+    "id": 2603,
+    "name": "Balrampur",
+    "parent": 2591,
+    "slug": "balrampur"
+   },
+   {
+    "count": 0,
+    "id": 2604,
+    "name": "Banda",
+    "parent": 2591,
+    "slug": "banda"
+   },
+   {
+    "count": 0,
+    "id": 2605,
+    "name": "Bara Banki",
+    "parent": 2591,
+    "slug": "bara-banki"
+   },
+   {
+    "count": 0,
+    "id": 2606,
+    "name": "Bareilly",
+    "parent": 2591,
+    "slug": "bareilly"
+   },
+   {
+    "count": 0,
+    "id": 2607,
+    "name": "Basti",
+    "parent": 2591,
+    "slug": "basti"
+   },
+   {
+    "count": 0,
+    "id": 2608,
+    "name": "Bhadohi",
+    "parent": 2591,
+    "slug": "bhadohi"
+   },
+   {
+    "count": 0,
+    "id": 2609,
+    "name": "Bijnor",
+    "parent": 2591,
+    "slug": "bijnor"
+   },
+   {
+    "count": 0,
+    "id": 2610,
+    "name": "Budaun",
+    "parent": 2591,
+    "slug": "budaun"
+   },
+   {
+    "count": 0,
+    "id": 2611,
+    "name": "Bulandshahr",
+    "parent": 2591,
+    "slug": "bulandshahr"
+   },
+   {
+    "count": 0,
+    "id": 2612,
+    "name": "Chandauli",
+    "parent": 2591,
+    "slug": "chandauli"
+   },
+   {
+    "count": 0,
+    "id": 2613,
+    "name": "Chitrakoot",
+    "parent": 2591,
+    "slug": "chitrakoot"
+   },
+   {
+    "count": 0,
+    "id": 2614,
+    "name": "Deoria",
+    "parent": 2591,
+    "slug": "deoria"
+   },
+   {
+    "count": 0,
+    "id": 2615,
+    "name": "Etah",
+    "parent": 2591,
+    "slug": "etah"
+   },
+   {
+    "count": 0,
+    "id": 2616,
+    "name": "Etawah",
+    "parent": 2591,
+    "slug": "etawah"
+   },
+   {
+    "count": 0,
+    "id": 2617,
+    "name": "Farrukhabad",
+    "parent": 2591,
+    "slug": "farrukhabad"
+   },
+   {
+    "count": 0,
+    "id": 2618,
+    "name": "Fatehpur",
+    "parent": 2591,
+    "slug": "fatehpur"
+   },
+   {
+    "count": 0,
+    "id": 2619,
+    "name": "Firozabad",
+    "parent": 2591,
+    "slug": "firozabad"
+   },
+   {
+    "count": 0,
+    "id": 2620,
+    "name": "Gautam Buddha Nagar",
+    "parent": 2591,
+    "slug": "gautam-buddha-nagar"
+   },
+   {
+    "count": 0,
+    "id": 2621,
+    "name": "Ghaziabad",
+    "parent": 2591,
+    "slug": "ghaziabad"
+   },
+   {
+    "count": 0,
+    "id": 2622,
+    "name": "Ghazipur",
+    "parent": 2591,
+    "slug": "ghazipur"
+   },
+   {
+    "count": 0,
+    "id": 2623,
+    "name": "Gonda",
+    "parent": 2591,
+    "slug": "gonda"
+   },
+   {
+    "count": 0,
+    "id": 2624,
+    "name": "Gorakhpur",
+    "parent": 2591,
+    "slug": "gorakhpur"
+   },
+   {
+    "count": 0,
+    "id": 2625,
+    "name": "Hamirpur",
+    "parent": 2591,
+    "slug": "hamirpur-uttar-pradesh"
+   },
+   {
+    "count": 0,
+    "id": 2626,
+    "name": "Hapur",
+    "parent": 2591,
+    "slug": "hapur"
+   },
+   {
+    "count": 0,
+    "id": 2627,
+    "name": "Hardoi",
+    "parent": 2591,
+    "slug": "hardoi"
+   },
+   {
+    "count": 0,
+    "id": 2628,
+    "name": "Hathras",
+    "parent": 2591,
+    "slug": "hathras"
+   },
+   {
+    "count": 0,
+    "id": 2629,
+    "name": "Jalaun",
+    "parent": 2591,
+    "slug": "jalaun"
+   },
+   {
+    "count": 0,
+    "id": 2630,
+    "name": "Jaunpur",
+    "parent": 2591,
+    "slug": "jaunpur"
+   },
+   {
+    "count": 0,
+    "id": 2631,
+    "name": "Jhansi",
+    "parent": 2591,
+    "slug": "jhansi"
+   },
+   {
+    "count": 0,
+    "id": 2632,
+    "name": "Kannauj",
+    "parent": 2591,
+    "slug": "kannauj"
+   },
+   {
+    "count": 0,
+    "id": 2633,
+    "name": "Kanpur Dehat",
+    "parent": 2591,
+    "slug": "kanpur-dehat"
+   },
+   {
+    "count": 0,
+    "id": 2634,
+    "name": "Kanpur Nagar",
+    "parent": 2591,
+    "slug": "kanpur-nagar"
+   },
+   {
+    "count": 0,
+    "id": 2635,
+    "name": "Kasganj",
+    "parent": 2591,
+    "slug": "kasganj"
+   },
+   {
+    "count": 0,
+    "id": 2636,
+    "name": "Kaushambi",
+    "parent": 2591,
+    "slug": "kaushambi"
+   },
+   {
+    "count": 0,
+    "id": 2637,
+    "name": "Kheri",
+    "parent": 2591,
+    "slug": "kheri"
+   },
+   {
+    "count": 0,
+    "id": 2638,
+    "name": "Kushinagar",
+    "parent": 2591,
+    "slug": "kushinagar"
+   },
+   {
+    "count": 0,
+    "id": 2639,
+    "name": "Lalitpur",
+    "parent": 2591,
+    "slug": "lalitpur"
+   },
+   {
+    "count": 0,
+    "id": 2640,
+    "name": "Lucknow",
+    "parent": 2591,
+    "slug": "lucknow"
+   },
+   {
+    "count": 0,
+    "id": 2641,
+    "name": "Mahoba",
+    "parent": 2591,
+    "slug": "mahoba"
+   },
+   {
+    "count": 0,
+    "id": 2642,
+    "name": "Mahrajganj",
+    "parent": 2591,
+    "slug": "mahrajganj"
+   },
+   {
+    "count": 0,
+    "id": 2643,
+    "name": "Mainpuri",
+    "parent": 2591,
+    "slug": "mainpuri"
+   },
+   {
+    "count": 0,
+    "id": 2644,
+    "name": "Mathura",
+    "parent": 2591,
+    "slug": "mathura"
+   },
+   {
+    "count": 0,
+    "id": 2645,
+    "name": "Mau",
+    "parent": 2591,
+    "slug": "mau"
+   },
+   {
+    "count": 0,
+    "id": 2646,
+    "name": "Meerut",
+    "parent": 2591,
+    "slug": "meerut"
+   },
+   {
+    "count": 0,
+    "id": 2647,
+    "name": "Mirzapur",
+    "parent": 2591,
+    "slug": "mirzapur"
+   },
+   {
+    "count": 0,
+    "id": 2648,
+    "name": "Moradabad",
+    "parent": 2591,
+    "slug": "moradabad"
+   },
+   {
+    "count": 0,
+    "id": 2649,
+    "name": "Muzaffarnagar",
+    "parent": 2591,
+    "slug": "muzaffarnagar"
+   },
+   {
+    "count": 0,
+    "id": 2650,
+    "name": "Pilibhit",
+    "parent": 2591,
+    "slug": "pilibhit"
+   },
+   {
+    "count": 0,
+    "id": 2651,
+    "name": "Pratapgarh",
+    "parent": 2591,
+    "slug": "pratapgarh-uttar-pradesh"
+   },
+   {
+    "count": 0,
+    "id": 2652,
+    "name": "Prayagraj",
+    "parent": 2591,
+    "slug": "prayagraj"
+   },
+   {
+    "count": 0,
+    "id": 2653,
+    "name": "Rae Bareli",
+    "parent": 2591,
+    "slug": "rae-bareli"
+   },
+   {
+    "count": 0,
+    "id": 2654,
+    "name": "Rampur",
+    "parent": 2591,
+    "slug": "rampur"
+   },
+   {
+    "count": 0,
+    "id": 2655,
+    "name": "Saharanpur",
+    "parent": 2591,
+    "slug": "saharanpur"
+   },
+   {
+    "count": 0,
+    "id": 2656,
+    "name": "Sambhal",
+    "parent": 2591,
+    "slug": "sambhal"
+   },
+   {
+    "count": 0,
+    "id": 2657,
+    "name": "Sant Kabir Nagar",
+    "parent": 2591,
+    "slug": "sant-kabir-nagar"
+   },
+   {
+    "count": 0,
+    "id": 2658,
+    "name": "Shahjahanpur",
+    "parent": 2591,
+    "slug": "shahjahanpur"
+   },
+   {
+    "count": 0,
+    "id": 2659,
+    "name": "Shamli",
+    "parent": 2591,
+    "slug": "shamli"
+   },
+   {
+    "count": 0,
+    "id": 2660,
+    "name": "Shrawasti",
+    "parent": 2591,
+    "slug": "shrawasti"
+   },
+   {
+    "count": 0,
+    "id": 2661,
+    "name": "Siddharthnagar",
+    "parent": 2591,
+    "slug": "siddharthnagar"
+   },
+   {
+    "count": 0,
+    "id": 2662,
+    "name": "Sitapur",
+    "parent": 2591,
+    "slug": "sitapur"
+   },
+   {
+    "count": 0,
+    "id": 2663,
+    "name": "Sonbhadra",
+    "parent": 2591,
+    "slug": "sonbhadra"
+   },
+   {
+    "count": 0,
+    "id": 2664,
+    "name": "Sultanpur",
+    "parent": 2591,
+    "slug": "sultanpur"
+   },
+   {
+    "count": 0,
+    "id": 2665,
+    "name": "Unnao",
+    "parent": 2591,
+    "slug": "unnao"
+   },
+   {
+    "count": 0,
+    "id": 2666,
+    "name": "Varanasi",
+    "parent": 2591,
+    "slug": "varanasi"
+   },
+   {
+    "count": 0,
+    "id": 2667,
+    "name": "Uttarakhand",
+    "parent": 0,
+    "slug": "uttarakhand"
+   },
+   {
+    "count": 0,
+    "id": 2668,
+    "name": "Almora",
+    "parent": 2667,
+    "slug": "almora"
+   },
+   {
+    "count": 0,
+    "id": 2669,
+    "name": "Bageshwar",
+    "parent": 2667,
+    "slug": "bageshwar"
+   },
+   {
+    "count": 0,
+    "id": 2670,
+    "name": "Chamoli",
+    "parent": 2667,
+    "slug": "chamoli"
+   },
+   {
+    "count": 0,
+    "id": 2671,
+    "name": "Champawat",
+    "parent": 2667,
+    "slug": "champawat"
+   },
+   {
+    "count": 0,
+    "id": 2672,
+    "name": "Dehradun",
+    "parent": 2667,
+    "slug": "dehradun"
+   },
+   {
+    "count": 0,
+    "id": 2673,
+    "name": "Haridwar",
+    "parent": 2667,
+    "slug": "haridwar"
+   },
+   {
+    "count": 0,
+    "id": 2674,
+    "name": "Nainital",
+    "parent": 2667,
+    "slug": "nainital"
+   },
+   {
+    "count": 0,
+    "id": 2675,
+    "name": "Pauri Garhwal",
+    "parent": 2667,
+    "slug": "pauri-garhwal"
+   },
+   {
+    "count": 0,
+    "id": 2676,
+    "name": "Pithoragarh",
+    "parent": 2667,
+    "slug": "pithoragarh"
+   },
+   {
+    "count": 0,
+    "id": 2677,
+    "name": "Rudraprayag",
+    "parent": 2667,
+    "slug": "rudraprayag"
+   },
+   {
+    "count": 0,
+    "id": 2678,
+    "name": "Tehri Garhwal",
+    "parent": 2667,
+    "slug": "tehri-garhwal"
+   },
+   {
+    "count": 0,
+    "id": 2679,
+    "name": "Udham Singh Nagar",
+    "parent": 2667,
+    "slug": "udham-singh-nagar"
+   },
+   {
+    "count": 0,
+    "id": 2680,
+    "name": "Uttarkashi",
+    "parent": 2667,
+    "slug": "uttarkashi"
+   },
+   {
+    "count": 0,
+    "id": 2681,
+    "name": "West Bengal",
+    "parent": 0,
+    "slug": "west-bengal"
+   },
+   {
+    "count": 0,
+    "id": 2682,
+    "name": "Alipurduar",
+    "parent": 2681,
+    "slug": "alipurduar"
+   },
+   {
+    "count": 0,
+    "id": 2683,
+    "name": "Bankura",
+    "parent": 2681,
+    "slug": "bankura"
+   },
+   {
+    "count": 0,
+    "id": 2684,
+    "name": "Birbhum",
+    "parent": 2681,
+    "slug": "birbhum"
+   },
+   {
+    "count": 0,
+    "id": 2685,
+    "name": "Cooch Behar",
+    "parent": 2681,
+    "slug": "cooch-behar"
+   },
+   {
+    "count": 0,
+    "id": 2686,
+    "name": "Dakshin Dinajpur",
+    "parent": 2681,
+    "slug": "dakshin-dinajpur"
+   },
+   {
+    "count": 0,
+    "id": 2687,
+    "name": "Darjeeling",
+    "parent": 2681,
+    "slug": "darjeeling"
+   },
+   {
+    "count": 0,
+    "id": 2688,
+    "name": "Hooghly",
+    "parent": 2681,
+    "slug": "hooghly"
+   },
+   {
+    "count": 0,
+    "id": 2689,
+    "name": "Howrah",
+    "parent": 2681,
+    "slug": "howrah"
+   },
+   {
+    "count": 0,
+    "id": 2690,
+    "name": "Jalpaiguri",
+    "parent": 2681,
+    "slug": "jalpaiguri"
+   },
+   {
+    "count": 0,
+    "id": 2691,
+    "name": "Jhargram",
+    "parent": 2681,
+    "slug": "jhargram"
+   },
+   {
+    "count": 0,
+    "id": 2692,
+    "name": "Kalimpong",
+    "parent": 2681,
+    "slug": "kalimpong"
+   },
+   {
+    "count": 0,
+    "id": 2693,
+    "name": "Kolkata",
+    "parent": 2681,
+    "slug": "kolkata"
+   },
+   {
+    "count": 0,
+    "id": 2694,
+    "name": "Malda",
+    "parent": 2681,
+    "slug": "malda"
+   },
+   {
+    "count": 0,
+    "id": 2695,
+    "name": "Murshidabad",
+    "parent": 2681,
+    "slug": "murshidabad"
+   },
+   {
+    "count": 0,
+    "id": 2696,
+    "name": "Nadia",
+    "parent": 2681,
+    "slug": "nadia"
+   },
+   {
+    "count": 0,
+    "id": 2697,
+    "name": "North 24 Parganas",
+    "parent": 2681,
+    "slug": "north-24-parganas"
+   },
+   {
+    "count": 0,
+    "id": 2698,
+    "name": "Paschim Bardhaman",
+    "parent": 2681,
+    "slug": "paschim-bardhaman"
+   },
+   {
+    "count": 0,
+    "id": 2699,
+    "name": "Paschim Medinipur",
+    "parent": 2681,
+    "slug": "paschim-medinipur"
+   },
+   {
+    "count": 0,
+    "id": 2700,
+    "name": "Purba Bardhaman",
+    "parent": 2681,
+    "slug": "purba-bardhaman"
+   },
+   {
+    "count": 0,
+    "id": 2701,
+    "name": "Purba Medinipur",
+    "parent": 2681,
+    "slug": "purba-medinipur"
+   },
+   {
+    "count": 0,
+    "id": 2702,
+    "name": "Purulia",
+    "parent": 2681,
+    "slug": "purulia"
+   },
+   {
+    "count": 0,
+    "id": 2703,
+    "name": "South 24 Parganas",
+    "parent": 2681,
+    "slug": "south-24-parganas"
+   },
+   {
+    "count": 0,
+    "id": 2704,
+    "name": "Uttar Dinajpur",
+    "parent": 2681,
+    "slug": "uttar-dinajpur"
+   }
+  ],
+  "kits_source": [
+   {
+    "count": 1,
+    "id": 1348,
+    "name": "BollySpice.com",
+    "slug": "bollyspice-com"
+   },
+   {
+    "count": 1,
+    "id": 1349,
+    "name": "storyboard18.com",
+    "slug": "storyboard18-com"
+   },
+   {
+    "count": 19,
+    "id": 1350,
+    "name": "ANI News",
+    "slug": "ani-news"
+   },
+   {
+    "count": 89,
+    "id": 1351,
+    "name": "Animal Welfare Board of India",
+    "slug": "animal-welfare-board-of-india"
+   },
+   {
+    "count": 1,
+    "id": 1352,
+    "name": "World Health Organization",
+    "slug": "world-health-organization"
+   },
+   {
+    "count": 5,
+    "id": 1353,
+    "name": "WION",
+    "slug": "wion"
+   },
+   {
+    "count": 391,
+    "id": 1354,
+    "name": "The Times of India",
+    "slug": "the-times-of-india"
+   },
+   {
+    "count": 3,
+    "id": 1355,
+    "name": "Kashmir Observer",
+    "slug": "kashmir-observer"
+   },
+   {
+    "count": 34,
+    "id": 1356,
+    "name": "India Today",
+    "slug": "india-today"
+   },
+   {
+    "count": 74,
+    "id": 1357,
+    "name": "PETA India",
+    "slug": "peta-india"
+   },
+   {
+    "count": 0,
+    "id": 1358,
+    "name": "The Hindu \u2013 Energy &amp; Environment",
+    "slug": "the-hindu-energy-environment"
+   },
+   {
+    "count": 0,
+    "id": 1359,
+    "name": "Animal Welfare Board of India \u2013 Circulars",
+    "slug": "animal-welfare-board-of-india-circulars"
+   },
+   {
+    "count": 0,
+    "id": 1360,
+    "name": "Animal Welfare Board of India \u2013 Notifications",
+    "slug": "animal-welfare-board-of-india-notifications"
+   },
+   {
+    "count": 57,
+    "id": 1361,
+    "name": "PIB",
+    "slug": "pib"
+   },
+   {
+    "count": 4,
+    "id": 1362,
+    "name": "Supreme Court of India",
+    "slug": "supreme-court-of-india"
+   },
+   {
+    "count": 101,
+    "id": 1363,
+    "name": "Live Law",
+    "slug": "live-law"
+   },
+   {
+    "count": 31,
+    "id": 1364,
+    "name": "Bar and Bench",
+    "slug": "bar-and-bench"
+   },
+   {
+    "count": 11,
+    "id": 1365,
+    "name": "Mid-Day",
+    "slug": "mid-day"
+   },
+   {
+    "count": 3,
+    "id": 1366,
+    "name": "Mongabay News",
+    "slug": "mongabay-news"
+   },
+   {
+    "count": 0,
+    "id": 1367,
+    "name": "The News Mill",
+    "slug": "the-news-mill"
+   },
+   {
+    "count": 46,
+    "id": 1368,
+    "name": "The Hindu",
+    "slug": "the-hindu"
+   },
+   {
+    "count": 37,
+    "id": 1369,
+    "name": "ThePrint",
+    "slug": "theprint"
+   },
+   {
+    "count": 2,
+    "id": 1370,
+    "name": "CNBC TV18",
+    "slug": "cnbc-tv18"
+   },
+   {
+    "count": 1,
+    "id": 1371,
+    "name": "in.eventfaqs.com",
+    "slug": "in-eventfaqs-com"
+   },
+   {
+    "count": 4,
+    "id": 1372,
+    "name": "YourStory.com",
+    "slug": "yourstory-com"
+   },
+   {
+    "count": 1,
+    "id": 1373,
+    "name": "Fortune India",
+    "slug": "fortune-india"
+   },
+   {
+    "count": 0,
+    "id": 1374,
+    "name": "Jammu Links News",
+    "slug": "jammu-links-news"
+   },
+   {
+    "count": 4,
+    "id": 1375,
+    "name": "News18",
+    "slug": "news18"
+   },
+   {
+    "count": 1,
+    "id": 1376,
+    "name": "Business Today",
+    "slug": "business-today"
+   },
+   {
+    "count": 1,
+    "id": 1377,
+    "name": "WWF-India careers",
+    "slug": "wwf-india-careers"
+   },
+   {
+    "count": 11,
+    "id": 1378,
+    "name": "Wildlife SOS careers",
+    "slug": "wildlife-sos-careers"
+   },
+   {
+    "count": 42,
+    "id": 1379,
+    "name": "Hindustan Times",
+    "slug": "hindustan-times"
+   },
+   {
+    "count": 0,
+    "id": 1380,
+    "name": "LiveLaw",
+    "slug": "livelaw"
+   },
+   {
+    "count": 5,
+    "id": 1381,
+    "name": "TheWire.in",
+    "slug": "thewire-in"
+   },
+   {
+    "count": 5,
+    "id": 1382,
+    "name": "LatestLY",
+    "slug": "latestly"
+   },
+   {
+    "count": 1,
+    "id": 1383,
+    "name": "Adgully.com",
+    "slug": "adgully-com"
+   },
+   {
+    "count": 0,
+    "id": 1384,
+    "name": "Shiksha.com",
+    "slug": "shiksha-com"
+   },
+   {
+    "count": 9,
+    "id": 1385,
+    "name": "Mathrubhumi English",
+    "slug": "mathrubhumi-english"
+   },
+   {
+    "count": 69,
+    "id": 1386,
+    "name": "Free Press Journal",
+    "slug": "free-press-journal"
+   },
+   {
+    "count": 2,
+    "id": 1387,
+    "name": "ET Now",
+    "slug": "et-now"
+   },
+   {
+    "count": 6,
+    "id": 1388,
+    "name": "Greater Kashmir",
+    "slug": "greater-kashmir"
+   },
+   {
+    "count": 1,
+    "id": 1389,
+    "name": "English Bombay Samachar",
+    "slug": "english-bombay-samachar"
+   },
+   {
+    "count": 18,
+    "id": 1390,
+    "name": "Telangana Today",
+    "slug": "telangana-today"
+   },
+   {
+    "count": 17,
+    "id": 1391,
+    "name": "The Hans India",
+    "slug": "the-hans-india"
+   },
+   {
+    "count": 6,
+    "id": 1392,
+    "name": "Hyderabad Mail",
+    "slug": "hyderabad-mail"
+   },
+   {
+    "count": 8,
+    "id": 1393,
+    "name": "Lawtext",
+    "slug": "lawtext"
+   },
+   {
+    "count": 0,
+    "id": 1394,
+    "name": "Bangkok Post",
+    "slug": "bangkok-post"
+   },
+   {
+    "count": 2,
+    "id": 1395,
+    "name": "BBC",
+    "slug": "bbc"
+   },
+   {
+    "count": 10,
+    "id": 1396,
+    "name": "Humane World for Animals",
+    "slug": "humane-world-for-animals"
+   },
+   {
+    "count": 2,
+    "id": 1397,
+    "name": "Zee News",
+    "slug": "zee-news"
+   },
+   {
+    "count": 2,
+    "id": 1398,
+    "name": "The News Minute",
+    "slug": "the-news-minute"
+   },
+   {
+    "count": 1,
+    "id": 1399,
+    "name": "Face2News",
+    "slug": "face2news"
+   },
+   {
+    "count": 7,
+    "id": 1400,
+    "name": "Mongabay India",
+    "slug": "mongabay-india"
+   },
+   {
+    "count": 1,
+    "id": 1401,
+    "name": "International Business Times UK",
+    "slug": "international-business-times-uk"
+   },
+   {
+    "count": 105,
+    "id": 1402,
+    "name": "The New Indian Express",
+    "slug": "the-new-indian-express"
+   },
+   {
+    "count": 1,
+    "id": 1403,
+    "name": "Kashmir News Observer",
+    "slug": "kashmir-news-observer"
+   },
+   {
+    "count": 3,
+    "id": 1404,
+    "name": "The Independent",
+    "slug": "the-independent"
+   },
+   {
+    "count": 3,
+    "id": 1405,
+    "name": "Indulge Express",
+    "slug": "indulge-express"
+   },
+   {
+    "count": 0,
+    "id": 1406,
+    "name": "www.thehawk.in",
+    "slug": "www-thehawk-in"
+   },
+   {
+    "count": 3,
+    "id": 1407,
+    "name": "The Logical Indian",
+    "slug": "the-logical-indian"
+   },
+   {
+    "count": 32,
+    "id": 1408,
+    "name": "NDTV",
+    "slug": "ndtv"
+   },
+   {
+    "count": 10,
+    "id": 1409,
+    "name": "Bhaskar English",
+    "slug": "bhaskar-english"
+   },
+   {
+    "count": 2,
+    "id": 1410,
+    "name": "The Star",
+    "slug": "the-star"
+   },
+   {
+    "count": 2,
+    "id": 1411,
+    "name": "India's News.Net",
+    "slug": "indias-news-net"
+   },
+   {
+    "count": 2,
+    "id": 1412,
+    "name": "Infomance",
+    "slug": "infomance"
+   },
+   {
+    "count": 1,
+    "id": 1413,
+    "name": "t2ONLINE",
+    "slug": "t2online"
+   },
+   {
+    "count": 5,
+    "id": 1414,
+    "name": "News9live",
+    "slug": "news9live"
+   },
+   {
+    "count": 1,
+    "id": 1415,
+    "name": "Telangana Tribune",
+    "slug": "telangana-tribune"
+   },
+   {
+    "count": 1,
+    "id": 1416,
+    "name": "DW.com",
+    "slug": "dw-com"
+   },
+   {
+    "count": 9,
+    "id": 1417,
+    "name": "Bangalore Mirror",
+    "slug": "bangalore-mirror"
+   },
+   {
+    "count": 37,
+    "id": 1418,
+    "name": "Deccan Herald",
+    "slug": "deccan-herald"
+   },
+   {
+    "count": 1,
+    "id": 1419,
+    "name": "Mashable India",
+    "slug": "mashable-india"
+   },
+   {
+    "count": 0,
+    "id": 1420,
+    "name": "Pioneer Daily",
+    "slug": "pioneer-daily"
+   },
+   {
+    "count": 2,
+    "id": 1421,
+    "name": "Times Now",
+    "slug": "times-now"
+   },
+   {
+    "count": 65,
+    "id": 1422,
+    "name": "The Indian Express",
+    "slug": "the-indian-express"
+   },
+   {
+    "count": 2,
+    "id": 1423,
+    "name": "Global Agriculture",
+    "slug": "global-agriculture"
+   },
+   {
+    "count": 3,
+    "id": 1424,
+    "name": "The Financial World",
+    "slug": "the-financial-world"
+   },
+   {
+    "count": 2,
+    "id": 1425,
+    "name": "Press Trust of India",
+    "slug": "press-trust-of-india"
+   },
+   {
+    "count": 67,
+    "id": 1426,
+    "name": "The Tribune",
+    "slug": "the-tribune"
+   },
+   {
+    "count": 1,
+    "id": 1427,
+    "name": "Oneindia",
+    "slug": "oneindia"
+   },
+   {
+    "count": 2,
+    "id": 1428,
+    "name": "India Legal",
+    "slug": "india-legal"
+   },
+   {
+    "count": 2,
+    "id": 1429,
+    "name": "The CSR Journal",
+    "slug": "the-csr-journal"
+   },
+   {
+    "count": 1,
+    "id": 1430,
+    "name": "The Assam Tribune",
+    "slug": "the-assam-tribune"
+   },
+   {
+    "count": 3,
+    "id": 1431,
+    "name": "World Animal News",
+    "slug": "world-animal-news"
+   },
+   {
+    "count": 2,
+    "id": 1432,
+    "name": "Frontline Magazine",
+    "slug": "frontline-magazine"
+   },
+   {
+    "count": 0,
+    "id": 1433,
+    "name": "GujaratSamachar English",
+    "slug": "gujaratsamachar-english"
+   },
+   {
+    "count": 4,
+    "id": 1434,
+    "name": "SCC Online",
+    "slug": "scc-online"
+   },
+   {
+    "count": 1,
+    "id": 1435,
+    "name": "Legal Maestros",
+    "slug": "legal-maestros"
+   },
+   {
+    "count": 6,
+    "id": 1436,
+    "name": "Republic World",
+    "slug": "republic-world"
+   },
+   {
+    "count": 2,
+    "id": 1437,
+    "name": "Guwahati Plus",
+    "slug": "guwahati-plus"
+   },
+   {
+    "count": 13,
+    "id": 1438,
+    "name": "ETV Bharat",
+    "slug": "etv-bharat"
+   },
+   {
+    "count": 4,
+    "id": 1439,
+    "name": "Vajiram &amp; Ravi",
+    "slug": "vajiram-ravi"
+   },
+   {
+    "count": 0,
+    "id": 1440,
+    "name": "FreeJobAlert.Com",
+    "slug": "freejobalert-com"
+   },
+   {
+    "count": 1,
+    "id": 1441,
+    "name": "Indiatimes",
+    "slug": "indiatimes"
+   },
+   {
+    "count": 19,
+    "id": 1442,
+    "name": "The Sentinel - of this Land, for its People",
+    "slug": "the-sentinel-of-this-land-for-its-people"
+   },
+   {
+    "count": 1,
+    "id": 1443,
+    "name": "The Revelator",
+    "slug": "the-revelator"
+   },
+   {
+    "count": 8,
+    "id": 1444,
+    "name": "Down To Earth",
+    "slug": "down-to-earth"
+   },
+   {
+    "count": 2,
+    "id": 1445,
+    "name": "Udaipur Kiran",
+    "slug": "udaipur-kiran"
+   },
+   {
+    "count": 1,
+    "id": 1446,
+    "name": "AOL.ca",
+    "slug": "aol-ca"
+   },
+   {
+    "count": 9,
+    "id": 1447,
+    "name": "The Economic Times",
+    "slug": "the-economic-times"
+   },
+   {
+    "count": 1,
+    "id": 1448,
+    "name": "Dogs Today Magazine",
+    "slug": "dogs-today-magazine"
+   },
+   {
+    "count": 2,
+    "id": 1449,
+    "name": "Homegrown",
+    "slug": "homegrown"
+   },
+   {
+    "count": 0,
+    "id": 1450,
+    "name": "South China Morning Post",
+    "slug": "south-china-morning-post"
+   },
+   {
+    "count": 1,
+    "id": 1451,
+    "name": "CTV News",
+    "slug": "ctv-news"
+   },
+   {
+    "count": 2,
+    "id": 1452,
+    "name": "The Leaflet",
+    "slug": "the-leaflet"
+   },
+   {
+    "count": 1,
+    "id": 1453,
+    "name": "NewsGram",
+    "slug": "newsgram"
+   },
+   {
+    "count": 10,
+    "id": 1454,
+    "name": "India TV News",
+    "slug": "india-tv-news"
+   },
+   {
+    "count": 1,
+    "id": 1455,
+    "name": "DNA India",
+    "slug": "dna-india"
+   },
+   {
+    "count": 1,
+    "id": 1456,
+    "name": "STV News",
+    "slug": "stv-news"
+   },
+   {
+    "count": 4,
+    "id": 1457,
+    "name": "Garhwal Post",
+    "slug": "garhwal-post"
+   },
+   {
+    "count": 1,
+    "id": 1458,
+    "name": "orfonline.org",
+    "slug": "orfonline-org"
+   },
+   {
+    "count": 2,
+    "id": 1459,
+    "name": "The Legal Affair",
+    "slug": "the-legal-affair"
+   },
+   {
+    "count": 20,
+    "id": 1460,
+    "name": "Deccan Chronicle",
+    "slug": "deccan-chronicle"
+   },
+   {
+    "count": 2,
+    "id": 1461,
+    "name": "The Straits Times",
+    "slug": "the-straits-times"
+   },
+   {
+    "count": 27,
+    "id": 1462,
+    "name": "India Today NE",
+    "slug": "india-today-ne"
+   },
+   {
+    "count": 7,
+    "id": 1463,
+    "name": "The Siasat Daily",
+    "slug": "the-siasat-daily"
+   },
+   {
+    "count": 1,
+    "id": 1464,
+    "name": "Policy Circle",
+    "slug": "policy-circle"
+   },
+   {
+    "count": 3,
+    "id": 1465,
+    "name": "Ahmedabad Mirror",
+    "slug": "ahmedabad-mirror"
+   },
+   {
+    "count": 1,
+    "id": 1466,
+    "name": "Supreme Court of India \u00b7 Indian Supreme Court Judgments dataset (CC BY 4.0)",
+    "slug": "supreme-court-of-india-%c2%b7-indian-supreme-court-judgments-dataset-cc-by-4-0"
+   },
+   {
+    "count": 3,
+    "id": 1467,
+    "name": "The Statesman",
+    "slug": "the-statesman"
+   },
+   {
+    "count": 0,
+    "id": 1468,
+    "name": "Guwahati Plus News",
+    "slug": "guwahati-plus-news"
+   },
+   {
+    "count": 2,
+    "id": 1469,
+    "name": "Awaz The Voice",
+    "slug": "awaz-the-voice"
+   },
+   {
+    "count": 1,
+    "id": 1470,
+    "name": "IOL",
+    "slug": "iol"
+   },
+   {
+    "count": 1,
+    "id": 1471,
+    "name": "Madhyamam",
+    "slug": "madhyamam"
+   },
+   {
+    "count": 7,
+    "id": 1472,
+    "name": "Telegraph India",
+    "slug": "telegraph-india"
+   },
+   {
+    "count": 1,
+    "id": 1473,
+    "name": "www.metroindia.net",
+    "slug": "www-metroindia-net"
+   },
+   {
+    "count": 1,
+    "id": 1474,
+    "name": "The Sunday Guardian",
+    "slug": "the-sunday-guardian"
+   },
+   {
+    "count": 4,
+    "id": 1475,
+    "name": "Livemint",
+    "slug": "livemint"
+   },
+   {
+    "count": 3,
+    "id": 1476,
+    "name": "Pioneer Edge",
+    "slug": "pioneer-edge"
+   },
+   {
+    "count": 2,
+    "id": 1477,
+    "name": "LawStreet Journal",
+    "slug": "lawstreet-journal"
+   },
+   {
+    "count": 4,
+    "id": 1478,
+    "name": "Swarajya",
+    "slug": "swarajya"
+   },
+   {
+    "count": 2,
+    "id": 1479,
+    "name": "Verdictum",
+    "slug": "verdictum"
+   },
+   {
+    "count": 4,
+    "id": 1480,
+    "name": "Moneycontrol.com",
+    "slug": "moneycontrol-com"
+   },
+   {
+    "count": 1,
+    "id": 1481,
+    "name": "The Bridge Chronicle",
+    "slug": "the-bridge-chronicle"
+   },
+   {
+    "count": 1,
+    "id": 1482,
+    "name": "Geo News",
+    "slug": "geo-news"
+   },
+   {
+    "count": 1,
+    "id": 1483,
+    "name": "Manorama Yearbook",
+    "slug": "manorama-yearbook"
+   },
+   {
+    "count": 5,
+    "id": 1484,
+    "name": "OpIndia",
+    "slug": "opindia"
+   },
+   {
+    "count": 1,
+    "id": 1485,
+    "name": "Struggle for Hindu Existence",
+    "slug": "struggle-for-hindu-existence"
+   },
+   {
+    "count": 2,
+    "id": 1486,
+    "name": "Kashmir Life",
+    "slug": "kashmir-life"
+   },
+   {
+    "count": 2,
+    "id": 1487,
+    "name": "India Development Review",
+    "slug": "india-development-review"
+   },
+   {
+    "count": 2,
+    "id": 1488,
+    "name": "Pune Mirror",
+    "slug": "pune-mirror"
+   },
+   {
+    "count": 2,
+    "id": 1489,
+    "name": "India.com",
+    "slug": "india-com"
+   },
+   {
+    "count": 26,
+    "id": 1490,
+    "name": "The Better India",
+    "slug": "the-better-india"
+   },
+   {
+    "count": 3,
+    "id": 1491,
+    "name": "LawBeat",
+    "slug": "lawbeat"
+   },
+   {
+    "count": 2,
+    "id": 1492,
+    "name": "Pratidin Time",
+    "slug": "pratidin-time"
+   },
+   {
+    "count": 3,
+    "id": 1493,
+    "name": "Adda247",
+    "slug": "adda247"
+   },
+   {
+    "count": 2,
+    "id": 1494,
+    "name": "Gulf News",
+    "slug": "gulf-news"
+   },
+   {
+    "count": 7,
+    "id": 1495,
+    "name": "NewsBytes",
+    "slug": "newsbytes"
+   },
+   {
+    "count": 1,
+    "id": 1496,
+    "name": "World Animal Protection",
+    "slug": "world-animal-protection"
+   },
+   {
+    "count": 1,
+    "id": 1497,
+    "name": "ScoopWhoop",
+    "slug": "scoopwhoop"
+   },
+   {
+    "count": 1,
+    "id": 1498,
+    "name": "NewsMeter",
+    "slug": "newsmeter"
+   },
+   {
+    "count": 1,
+    "id": 1499,
+    "name": "OIPA",
+    "slug": "oipa"
+   },
+   {
+    "count": 1,
+    "id": 1500,
+    "name": "UNITED24 Media",
+    "slug": "united24-media"
+   },
+   {
+    "count": 0,
+    "id": 1501,
+    "name": "newskarnataka.com",
+    "slug": "newskarnataka-com"
+   },
+   {
+    "count": 10,
+    "id": 1502,
+    "name": "Rediff",
+    "slug": "rediff"
+   },
+   {
+    "count": 1,
+    "id": 1503,
+    "name": "Connected to India",
+    "slug": "connected-to-india"
+   },
+   {
+    "count": 1,
+    "id": 1504,
+    "name": "Indianweekender",
+    "slug": "indianweekender"
+   },
+   {
+    "count": 5,
+    "id": 1505,
+    "name": "Firstpost",
+    "slug": "firstpost"
+   },
+   {
+    "count": 1,
+    "id": 1506,
+    "name": "Vidhi Centre for Legal Policy",
+    "slug": "vidhi-centre-for-legal-policy"
+   },
+   {
+    "count": 2,
+    "id": 1507,
+    "name": "IBTimes India",
+    "slug": "ibtimes-india"
+   },
+   {
+    "count": 2,
+    "id": 1508,
+    "name": "DIPR Nagaland",
+    "slug": "dipr-nagaland"
+   },
+   {
+    "count": 1,
+    "id": 1509,
+    "name": "BW Legal World",
+    "slug": "bw-legal-world"
+   },
+   {
+    "count": 2,
+    "id": 1510,
+    "name": "Brut",
+    "slug": "brut"
+   },
+   {
+    "count": 0,
+    "id": 1511,
+    "name": "NammaWard",
+    "slug": "nammaward"
+   },
+   {
+    "count": 1,
+    "id": 1512,
+    "name": "Mars, Incorporated",
+    "slug": "mars-incorporated"
+   },
+   {
+    "count": 0,
+    "id": 1513,
+    "name": "Eastern Mirror (Nagaland)",
+    "slug": "eastern-mirror-nagaland"
+   },
+   {
+    "count": 1,
+    "id": 1514,
+    "name": "Hercircle",
+    "slug": "hercircle"
+   },
+   {
+    "count": 4,
+    "id": 1515,
+    "name": "The Week",
+    "slug": "the-week"
+   },
+   {
+    "count": 15,
+    "id": 1516,
+    "name": "Onmanorama",
+    "slug": "onmanorama"
+   },
+   {
+    "count": 2,
+    "id": 1517,
+    "name": "In Defense of Animals",
+    "slug": "in-defense-of-animals"
+   },
+   {
+    "count": 1,
+    "id": 1518,
+    "name": "CNA",
+    "slug": "cna"
+   },
+   {
+    "count": 4,
+    "id": 1519,
+    "name": "Usthadian",
+    "slug": "www-usthadian-com"
+   },
+   {
+    "count": 2,
+    "id": 1520,
+    "name": "Dainik Jagran MP CG",
+    "slug": "dainik-jagran-mp-cg"
+   },
+   {
+    "count": 4,
+    "id": 1521,
+    "name": "Outlook India",
+    "slug": "outlook-india"
+   },
+   {
+    "count": 6,
+    "id": 1522,
+    "name": "Scroll.in",
+    "slug": "scroll-in"
+   },
+   {
+    "count": 2,
+    "id": 1523,
+    "name": "Vegan First",
+    "slug": "vegan-first"
+   },
+   {
+    "count": 7,
+    "id": 1524,
+    "name": "Business Standard",
+    "slug": "business-standard"
+   },
+   {
+    "count": 2,
+    "id": 1525,
+    "name": "Drishti IAS",
+    "slug": "drishti-ias"
+   },
+   {
+    "count": 1,
+    "id": 1526,
+    "name": "fundsforNGOs - Grants and Resources for Sustainability",
+    "slug": "fundsforngos-grants-and-resources-for-sustainability"
+   },
+   {
+    "count": 1,
+    "id": 1527,
+    "name": "News India Times",
+    "slug": "news-india-times"
+   },
+   {
+    "count": 0,
+    "id": 1528,
+    "name": "The South African Star",
+    "slug": "the-south-african-star"
+   },
+   {
+    "count": 1,
+    "id": 1529,
+    "name": "Muslim Network TV",
+    "slug": "muslim-network-tv"
+   },
+   {
+    "count": 5,
+    "id": 1530,
+    "name": "GK Today",
+    "slug": "gk-today"
+   },
+   {
+    "count": 2,
+    "id": 1531,
+    "name": "EasternEye",
+    "slug": "easterneye"
+   },
+   {
+    "count": 1,
+    "id": 1532,
+    "name": "Outlook Traveller",
+    "slug": "outlook-traveller"
+   },
+   {
+    "count": 2,
+    "id": 1533,
+    "name": "People for the Ethical Treatment of Animals (PETA)",
+    "slug": "people-for-the-ethical-treatment-of-animals-peta"
+   },
+   {
+    "count": 1,
+    "id": 1534,
+    "name": "ABC News - Breaking News, Latest News and Videos",
+    "slug": "abc-news-breaking-news-latest-news-and-videos"
+   },
+   {
+    "count": 1,
+    "id": 1535,
+    "name": "Supreme Court Observer",
+    "slug": "supreme-court-observer"
+   },
+   {
+    "count": 1,
+    "id": 1536,
+    "name": "Nature",
+    "slug": "nature"
+   },
+   {
+    "count": 2,
+    "id": 1537,
+    "name": "Animals 24-7",
+    "slug": "animals-24-7"
+   },
+   {
+    "count": 1,
+    "id": 1538,
+    "name": "The Probe",
+    "slug": "the-probe"
+   },
+   {
+    "count": 1,
+    "id": 1539,
+    "name": "Vision IAS",
+    "slug": "vision-ias"
+   },
+   {
+    "count": 1,
+    "id": 1540,
+    "name": "India Data Map",
+    "slug": "india-data-map"
+   },
+   {
+    "count": 1,
+    "id": 1541,
+    "name": "International Journal of Housing Markets and Analysis",
+    "slug": "international-journal-of-housing-markets-and-analysis"
+   },
+   {
+    "count": 2,
+    "id": 1542,
+    "name": "bioRxiv",
+    "slug": "biorxiv"
+   },
+   {
+    "count": 1,
+    "id": 1543,
+    "name": "Young Nurses Journal of Research",
+    "slug": "young-nurses-journal-of-research"
+   },
+   {
+    "count": 3,
+    "id": 1544,
+    "name": "International Journal of Research in Medical Sciences",
+    "slug": "international-journal-of-research-in-medical-sciences"
+   },
+   {
+    "count": 1,
+    "id": 1545,
+    "name": "Bengal Physician Journal",
+    "slug": "bengal-physician-journal"
+   },
+   {
+    "count": 2,
+    "id": 1546,
+    "name": "Indian Journal of Medical Research",
+    "slug": "indian-journal-of-medical-research"
+   },
+   {
+    "count": 1,
+    "id": 1547,
+    "name": "Current Sociology",
+    "slug": "current-sociology"
+   },
+   {
+    "count": 1,
+    "id": 1548,
+    "name": "Tropical Ecology",
+    "slug": "tropical-ecology"
+   },
+   {
+    "count": 2,
+    "id": 1549,
+    "name": "BMJ open",
+    "slug": "bmj-open"
+   },
+   {
+    "count": 3,
+    "id": 1550,
+    "name": "PLoS neglected tropical diseases",
+    "slug": "plos-neglected-tropical-diseases"
+   },
+   {
+    "count": 3,
+    "id": 1551,
+    "name": "The American journal of tropical medicine and hygiene",
+    "slug": "the-american-journal-of-tropical-medicine-and-hygiene"
+   },
+   {
+    "count": 4,
+    "id": 1552,
+    "name": "International Journal For Multidisciplinary Research",
+    "slug": "international-journal-for-multidisciplinary-research"
+   },
+   {
+    "count": 8,
+    "id": 1553,
+    "name": "International Journal Of Community Medicine And Public Health",
+    "slug": "international-journal-of-community-medicine-and-public-health"
+   },
+   {
+    "count": 1,
+    "id": 1554,
+    "name": "The Lancet regional health. Southeast Asia",
+    "slug": "the-lancet-regional-health-southeast-asia"
+   },
+   {
+    "count": 1,
+    "id": 1555,
+    "name": "AUC GEOGRAPHICA",
+    "slug": "auc-geographica"
+   },
+   {
+    "count": 1,
+    "id": 1556,
+    "name": "International Journal of Research in Agronomy",
+    "slug": "international-journal-of-research-in-agronomy"
+   },
+   {
+    "count": 1,
+    "id": 1557,
+    "name": "REST Journal on Emerging trends in Modelling and Manufacturing",
+    "slug": "rest-journal-on-emerging-trends-in-modelling-and-manufacturing"
+   },
+   {
+    "count": 1,
+    "id": 1558,
+    "name": "Journal of Biomedical and Pharmaceutical Research",
+    "slug": "journal-of-biomedical-and-pharmaceutical-research"
+   },
+   {
+    "count": 1,
+    "id": 1559,
+    "name": "Indian Journal of Public Administration",
+    "slug": "indian-journal-of-public-administration"
+   },
+   {
+    "count": 1,
+    "id": 1560,
+    "name": "The Journal of Wildlife Management",
+    "slug": "the-journal-of-wildlife-management"
+   },
+   {
+    "count": 1,
+    "id": 1561,
+    "name": "International Journal of Educational Innovations and Research",
+    "slug": "international-journal-of-educational-innovations-and-research"
+   },
+   {
+    "count": 1,
+    "id": 1562,
+    "name": "International Journal of Science and Healthcare Research",
+    "slug": "international-journal-of-science-and-healthcare-research"
+   },
+   {
+    "count": 1,
+    "id": 1563,
+    "name": "Ambio",
+    "slug": "ambio"
+   },
+   {
+    "count": 2,
+    "id": 1564,
+    "name": "UTTAR PRADESH JOURNAL OF ZOOLOGY",
+    "slug": "uttar-pradesh-journal-of-zoology"
+   },
+   {
+    "count": 2,
+    "id": 1565,
+    "name": "Academic forensic pathology",
+    "slug": "academic-forensic-pathology"
+   },
+   {
+    "count": 2,
+    "id": 1566,
+    "name": "Transactions of the Royal Society of Tropical Medicine and Hygiene",
+    "slug": "transactions-of-the-royal-society-of-tropical-medicine-and-hygiene"
+   },
+   {
+    "count": 1,
+    "id": 1567,
+    "name": "International Journal of Science and Research (IJSR)",
+    "slug": "international-journal-of-science-and-research-ijsr"
+   },
+   {
+    "count": 1,
+    "id": 1568,
+    "name": "Tropical diseases, travel medicine and vaccines",
+    "slug": "tropical-diseases-travel-medicine-and-vaccines"
+   },
+   {
+    "count": 1,
+    "id": 1569,
+    "name": "OIDA International Journal of Sustainable Development",
+    "slug": "oida-international-journal-of-sustainable-development"
+   },
+   {
+    "count": 1,
+    "id": 1570,
+    "name": "International Journal of Law, Justice and Jurisprudence",
+    "slug": "international-journal-of-law-justice-and-jurisprudence"
+   },
+   {
+    "count": 1,
+    "id": 1571,
+    "name": "International Journal of Veterinary Sciences and Animal Husbandry",
+    "slug": "international-journal-of-veterinary-sciences-and-animal-husbandry"
+   },
+   {
+    "count": 1,
+    "id": 1572,
+    "name": "Society and Culture in South Asia",
+    "slug": "society-and-culture-in-south-asia"
+   },
+   {
+    "count": 3,
+    "id": 1573,
+    "name": "Research Square",
+    "slug": "research-square"
+   },
+   {
+    "count": 1,
+    "id": 1574,
+    "name": "Vaccines",
+    "slug": "vaccines"
+   },
+   {
+    "count": 7,
+    "id": 1575,
+    "name": "APCRI Journal",
+    "slug": "apcri-journal"
+   },
+   {
+    "count": 1,
+    "id": 1576,
+    "name": "Gene",
+    "slug": "gene"
+   },
+   {
+    "count": 1,
+    "id": 1577,
+    "name": "Nature Cities",
+    "slug": "nature-cities"
+   },
+   {
+    "count": 2,
+    "id": 1578,
+    "name": "One health (Amsterdam, Netherlands)",
+    "slug": "one-health-amsterdam-netherlands"
+   },
+   {
+    "count": 1,
+    "id": 1579,
+    "name": "Tropical medicine and health",
+    "slug": "tropical-medicine-and-health"
+   },
+   {
+    "count": 2,
+    "id": 1580,
+    "name": "medRxiv",
+    "slug": "medrxiv"
+   },
+   {
+    "count": 2,
+    "id": 1581,
+    "name": "Environmental management",
+    "slug": "environmental-management"
+   },
+   {
+    "count": 1,
+    "id": 1582,
+    "name": "Journal of public health (Oxford, England)",
+    "slug": "journal-of-public-health-oxford-england"
+   },
+   {
+    "count": 0,
+    "id": 1583,
+    "name": "The Indian journal of medical research",
+    "slug": "the-indian-journal-of-medical-research"
+   },
+   {
+    "count": 1,
+    "id": 1584,
+    "name": "Iranian Journal of Veterinary Medicine",
+    "slug": "iranian-journal-of-veterinary-medicine"
+   },
+   {
+    "count": 1,
+    "id": 1585,
+    "name": "Bioinformation",
+    "slug": "bioinformation"
+   },
+   {
+    "count": 1,
+    "id": 1586,
+    "name": "Indian Journal of Community Health",
+    "slug": "indian-journal-of-community-health"
+   },
+   {
+    "count": 2,
+    "id": 1587,
+    "name": "Journal of Political Ecology",
+    "slug": "journal-of-political-ecology"
+   },
+   {
+    "count": 1,
+    "id": 1588,
+    "name": "Journal of Agriculture and Forestry University",
+    "slug": "journal-of-agriculture-and-forestry-university"
+   },
+   {
+    "count": 1,
+    "id": 1589,
+    "name": "Research Journal of Pharmacy and Technology",
+    "slug": "research-journal-of-pharmacy-and-technology"
+   },
+   {
+    "count": 1,
+    "id": 1590,
+    "name": "Clinical and experimental vaccine research",
+    "slug": "clinical-and-experimental-vaccine-research"
+   },
+   {
+    "count": 2,
+    "id": 1591,
+    "name": "International Journal of Advanced Biochemistry Research",
+    "slug": "international-journal-of-advanced-biochemistry-research"
+   },
+   {
+    "count": 1,
+    "id": 1592,
+    "name": "PeerJ",
+    "slug": "peerj"
+   },
+   {
+    "count": 1,
+    "id": 1593,
+    "name": "Brazilian journal of microbiology : [publication of the Brazilian Society for Microbiology]",
+    "slug": "brazilian-journal-of-microbiology-publication-of-the-brazilian-society-for-microbiology"
+   },
+   {
+    "count": 1,
+    "id": 1594,
+    "name": "International Journal Of Recent Trends In Multidisciplinary Research",
+    "slug": "international-journal-of-recent-trends-in-multidisciplinary-research"
+   },
+   {
+    "count": 1,
+    "id": 1595,
+    "name": "Current Science",
+    "slug": "current-science"
+   },
+   {
+    "count": 1,
+    "id": 1596,
+    "name": "Wild",
+    "slug": "wild"
+   },
+   {
+    "count": 2,
+    "id": 1597,
+    "name": "Scientific reports",
+    "slug": "scientific-reports"
+   },
+   {
+    "count": 5,
+    "id": 1598,
+    "name": "Discover Public Health",
+    "slug": "discover-public-health"
+   },
+   {
+    "count": 2,
+    "id": 1599,
+    "name": "INDIAN JOURNAL OF LEGAL REVIEW",
+    "slug": "indian-journal-of-legal-review"
+   },
+   {
+    "count": 1,
+    "id": 1600,
+    "name": "Journal of Biology and Nature",
+    "slug": "journal-of-biology-and-nature"
+   },
+   {
+    "count": 1,
+    "id": 1601,
+    "name": "Ecological Research",
+    "slug": "ecological-research"
+   },
+   {
+    "count": 1,
+    "id": 1602,
+    "name": "BMC veterinary research",
+    "slug": "bmc-veterinary-research"
+   },
+   {
+    "count": 2,
+    "id": 1603,
+    "name": "Frontiers in Conservation Science",
+    "slug": "frontiers-in-conservation-science"
+   },
+   {
+    "count": 1,
+    "id": 1604,
+    "name": "Infectious diseases (London, England)",
+    "slug": "infectious-diseases-london-england"
+   },
+   {
+    "count": 2,
+    "id": 1605,
+    "name": "Indian journal of community medicine : official publication of Indian Association of Preventive &amp; Social Medicine",
+    "slug": "indian-journal-of-community-medicine-official-publication-of-indian-association-of-preventive-social-medicine"
+   },
+   {
+    "count": 1,
+    "id": 1606,
+    "name": "Wildlife Biology",
+    "slug": "wildlife-biology"
+   },
+   {
+    "count": 1,
+    "id": 1607,
+    "name": "BMC infectious diseases",
+    "slug": "bmc-infectious-diseases"
+   },
+   {
+    "count": 1,
+    "id": 1608,
+    "name": "Tropical animal health and production",
+    "slug": "tropical-animal-health-and-production"
+   },
+   {
+    "count": 2,
+    "id": 1609,
+    "name": "The Medico-legal journal",
+    "slug": "the-medico-legal-journal"
+   },
+   {
+    "count": 1,
+    "id": 1610,
+    "name": "Veterinary research forum : an international quarterly journal",
+    "slug": "veterinary-research-forum-an-international-quarterly-journal"
+   },
+   {
+    "count": 1,
+    "id": 1611,
+    "name": "Frontiers in veterinary science",
+    "slug": "frontiers-in-veterinary-science"
+   },
+   {
+    "count": 1,
+    "id": 1612,
+    "name": "Zoonoses and public health",
+    "slug": "zoonoses-and-public-health"
+   },
+   {
+    "count": 1,
+    "id": 1613,
+    "name": "Conservation biology.",
+    "slug": "conservation-biology"
+   },
+   {
+    "count": 1,
+    "id": 1614,
+    "name": "LEOH - Journal of Animal Law, Ethics and One Health",
+    "slug": "leoh-journal-of-animal-law-ethics-and-one-health"
+   },
+   {
+    "count": 1,
+    "id": 1615,
+    "name": "Asian Journal of Geographical Research",
+    "slug": "asian-journal-of-geographical-research"
+   },
+   {
+    "count": 1,
+    "id": 1616,
+    "name": "Vaccine",
+    "slug": "vaccine"
+   },
+   {
+    "count": 1,
+    "id": 1617,
+    "name": "Conflict Resolution Quarterly",
+    "slug": "conflict-resolution-quarterly"
+   },
+   {
+    "count": 1,
+    "id": 1618,
+    "name": "International Journal of Innovative Research in Technology",
+    "slug": "international-journal-of-innovative-research-in-technology"
+   },
+   {
+    "count": 1,
+    "id": 1619,
+    "name": "Therapeutic advances in vaccines and immunotherapy",
+    "slug": "therapeutic-advances-in-vaccines-and-immunotherapy"
+   },
+   {
+    "count": 1,
+    "id": 1620,
+    "name": "Green Letters",
+    "slug": "green-letters"
+   },
+   {
+    "count": 1,
+    "id": 1621,
+    "name": "Asian journal of transfusion science",
+    "slug": "asian-journal-of-transfusion-science"
+   },
+   {
+    "count": 1,
+    "id": 1622,
+    "name": "Central University of Kashmir Law Review",
+    "slug": "central-university-of-kashmir-law-review"
+   },
+   {
+    "count": 1,
+    "id": 1623,
+    "name": "Gajah",
+    "slug": "gajah"
+   },
+   {
+    "count": 1,
+    "id": 1624,
+    "name": "Asian Journal of Research in Zoology",
+    "slug": "asian-journal-of-research-in-zoology"
+   },
+   {
+    "count": 1,
+    "id": 1625,
+    "name": "Preventive veterinary medicine",
+    "slug": "preventive-veterinary-medicine"
+   },
+   {
+    "count": 1,
+    "id": 1626,
+    "name": "Journal of Medical Academics",
+    "slug": "journal-of-medical-academics"
+   },
+   {
+    "count": 1,
+    "id": 1627,
+    "name": "Virus genes",
+    "slug": "virus-genes"
+   },
+   {
+    "count": 1,
+    "id": 1628,
+    "name": "Ecology and evolution",
+    "slug": "ecology-and-evolution"
+   },
+   {
+    "count": 2,
+    "id": 1629,
+    "name": "International Journal of Innovative Science and Research Technology",
+    "slug": "international-journal-of-innovative-science-and-research-technology"
+   },
+   {
+    "count": 1,
+    "id": 1630,
+    "name": "Natural and Engineering Sciences",
+    "slug": "natural-and-engineering-sciences"
+   },
+   {
+    "count": 1,
+    "id": 1631,
+    "name": "Indian Journal Of Science And Technology",
+    "slug": "indian-journal-of-science-and-technology"
+   },
+   {
+    "count": 1,
+    "id": 1632,
+    "name": "BMC Public Health",
+    "slug": "bmc-public-health"
+   },
+   {
+    "count": 2,
+    "id": 1633,
+    "name": "Cureus",
+    "slug": "cureus"
+   },
+   {
+    "count": 2,
+    "id": 1634,
+    "name": "International Journal of Agriculture Extension and Social Development",
+    "slug": "international-journal-of-agriculture-extension-and-social-development"
+   },
+   {
+    "count": 1,
+    "id": 1635,
+    "name": "Journal of family medicine and primary care",
+    "slug": "journal-of-family-medicine-and-primary-care"
+   },
+   {
+    "count": 1,
+    "id": 1636,
+    "name": "Conservation Science and Practice",
+    "slug": "conservation-science-and-practice"
+   },
+   {
+    "count": 1,
+    "id": 1637,
+    "name": "International Journal of Applied Mathematics",
+    "slug": "international-journal-of-applied-mathematics"
+   },
+   {
+    "count": 1,
+    "id": 1638,
+    "name": "Biology Bulletin",
+    "slug": "biology-bulletin"
+   },
+   {
+    "count": 1,
+    "id": 1639,
+    "name": "The Conversation",
+    "slug": "the-conversation"
+   },
+   {
+    "count": 0,
+    "id": 1640,
+    "name": "streamlinefeed.co.ke",
+    "slug": "streamlinefeed-co-ke"
+   },
+   {
+    "count": 2,
+    "id": 1641,
+    "name": "United News of India",
+    "slug": "united-news-of-india"
+   },
+   {
+    "count": 1,
+    "id": 1642,
+    "name": "Rare Bird Alert",
+    "slug": "rare-bird-alert"
+   },
+   {
+    "count": 3,
+    "id": 1643,
+    "name": "Newstrack English",
+    "slug": "newstrack-english"
+   },
+   {
+    "count": 1,
+    "id": 1644,
+    "name": "Hub News",
+    "slug": "hub-news"
+   },
+   {
+    "count": 1,
+    "id": 1645,
+    "name": "Organiser",
+    "slug": "organiser"
+   },
+   {
+    "count": 5,
+    "id": 1646,
+    "name": "inkl",
+    "slug": "inkl"
+   },
+   {
+    "count": 1,
+    "id": 1647,
+    "name": "Hello Vizag",
+    "slug": "hello-vizag"
+   },
+   {
+    "count": 2,
+    "id": 1648,
+    "name": "Big News Network.com",
+    "slug": "big-news-network-com"
+   },
+   {
+    "count": 7,
+    "id": 1649,
+    "name": "Lokmat Times",
+    "slug": "lokmat-times"
+   },
+   {
+    "count": 1,
+    "id": 1650,
+    "name": "National Herald",
+    "slug": "national-herald"
+   },
+   {
+    "count": 1,
+    "id": 1651,
+    "name": "NST Online",
+    "slug": "nst-online"
+   },
+   {
+    "count": 9,
+    "id": 1652,
+    "name": "Asianet Newsable",
+    "slug": "asianet-newsable"
+   },
+   {
+    "count": 0,
+    "id": 1653,
+    "name": "Britannica",
+    "slug": "britannica"
+   },
+   {
+    "count": 11,
+    "id": 1654,
+    "name": "DD News",
+    "slug": "dd-news"
+   },
+   {
+    "count": 1,
+    "id": 1655,
+    "name": "The Northlines",
+    "slug": "the-northlines"
+   },
+   {
+    "count": 1,
+    "id": 1656,
+    "name": "MediaNews4U",
+    "slug": "medianews4u"
+   },
+   {
+    "count": 1,
+    "id": 1657,
+    "name": "Good News Network",
+    "slug": "good-news-network"
+   },
+   {
+    "count": 1,
+    "id": 1658,
+    "name": "Utkarsh Classes",
+    "slug": "utkarsh-classes"
+   },
+   {
+    "count": 1,
+    "id": 1659,
+    "name": "Education Times",
+    "slug": "education-times"
+   },
+   {
+    "count": 1,
+    "id": 1660,
+    "name": "www.expresshealthcare.in",
+    "slug": "www-expresshealthcare-in"
+   },
+   {
+    "count": 9,
+    "id": 1661,
+    "name": "The Cool Down",
+    "slug": "the-cool-down"
+   },
+   {
+    "count": 1,
+    "id": 1662,
+    "name": "PR Newswire",
+    "slug": "pr-newswire"
+   },
+   {
+    "count": 4,
+    "id": 1663,
+    "name": "ANDAMAN SHEEKHA",
+    "slug": "andaman-sheekha"
+   },
+   {
+    "count": 12,
+    "id": 1664,
+    "name": "Urban Acres",
+    "slug": "urban-acres"
+   },
+   {
+    "count": 2,
+    "id": 1665,
+    "name": "Dynamite News",
+    "slug": "dynamite-news"
+   },
+   {
+    "count": 0,
+    "id": 1666,
+    "name": "Indianmasterminds",
+    "slug": "indianmasterminds"
+   },
+   {
+    "count": 2,
+    "id": 1667,
+    "name": "Careers360",
+    "slug": "careers360"
+   },
+   {
+    "count": 1,
+    "id": 1668,
+    "name": "Nicobar Times",
+    "slug": "nicobar-times"
+   },
+   {
+    "count": 4,
+    "id": 1669,
+    "name": "Ommcom News",
+    "slug": "ommcom-news"
+   },
+   {
+    "count": 4,
+    "id": 1670,
+    "name": "India Gazette",
+    "slug": "www-indiagazette-com"
+   },
+   {
+    "count": 0,
+    "id": 1671,
+    "name": "https://www.usthadian.com/",
+    "slug": "https-www-usthadian-com"
+   },
+   {
+    "count": 2,
+    "id": 1672,
+    "name": "Passionate In Marketing",
+    "slug": "passionate-in-marketing"
+   },
+   {
+    "count": 2,
+    "id": 1673,
+    "name": "PNN Digital",
+    "slug": "pnn-digital"
+   },
+   {
+    "count": 2,
+    "id": 1674,
+    "name": "The Animal Reader",
+    "slug": "the-animal-reader"
+   },
+   {
+    "count": 2,
+    "id": 1675,
+    "name": "News On AIR",
+    "slug": "news-on-air"
+   },
+   {
+    "count": 3,
+    "id": 1676,
+    "name": "The Wave Andaman",
+    "slug": "the-wave-andaman"
+   },
+   {
+    "count": 2,
+    "id": 1677,
+    "name": "CNN",
+    "slug": "cnn"
+   },
+   {
+    "count": 11,
+    "id": 1678,
+    "name": "NewsX",
+    "slug": "newsx"
+   },
+   {
+    "count": 1,
+    "id": 1679,
+    "name": "illustrated Daily News",
+    "slug": "illustrated-daily-news"
+   },
+   {
+    "count": 1,
+    "id": 1680,
+    "name": "Psychology Today",
+    "slug": "psychology-today"
+   },
+   {
+    "count": 9,
+    "id": 1681,
+    "name": "Dailyhunt",
+    "slug": "dailyhunt"
+   },
+   {
+    "count": 0,
+    "id": 1682,
+    "name": "dairynews.today",
+    "slug": "dairynews-today"
+   },
+   {
+    "count": 4,
+    "id": 1683,
+    "name": "Daily Excelsior",
+    "slug": "daily-excelsior"
+   },
+   {
+    "count": 1,
+    "id": 1684,
+    "name": "Central Chronicle",
+    "slug": "central-chronicle"
+   },
+   {
+    "count": 2,
+    "id": 1685,
+    "name": "Hindustan Times on MSN",
+    "slug": "hindustan-times-on-msn"
+   },
+   {
+    "count": 0,
+    "id": 1686,
+    "name": "Wilderness TV on MSN",
+    "slug": "wilderness-tv-on-msn"
+   },
+   {
+    "count": 1,
+    "id": 1687,
+    "name": "News18 on MSN",
+    "slug": "news18-on-msn"
+   },
+   {
+    "count": 0,
+    "id": 1688,
+    "name": "HinduPost",
+    "slug": "hindupost"
+   },
+   {
+    "count": 5,
+    "id": 1689,
+    "name": "DeshGujarat",
+    "slug": "deshgujarat"
+   },
+   {
+    "count": 1,
+    "id": 1690,
+    "name": "HIMACHAL HEADLINES",
+    "slug": "himachal-headlines"
+   },
+   {
+    "count": 1,
+    "id": 1691,
+    "name": "Sakshi Post",
+    "slug": "sakshi-post"
+   },
+   {
+    "count": 2,
+    "id": 1692,
+    "name": "Punjab News Express",
+    "slug": "punjab-news-express"
+   },
+   {
+    "count": 1,
+    "id": 1693,
+    "name": "The Good Men Project",
+    "slug": "the-good-men-project"
+   },
+   {
+    "count": 5,
+    "id": 1694,
+    "name": "CCSEA",
+    "slug": "ccsea"
+   },
+   {
+    "count": 1,
+    "id": 1695,
+    "name": "Gazette of India (via CCSEA)",
+    "slug": "gazette-of-india-via-ccsea"
+   },
+   {
+    "count": 2,
+    "id": 1696,
+    "name": "Delhi High Court",
+    "slug": "delhi-high-court"
+   },
+   {
+    "count": 3,
+    "id": 1697,
+    "name": "Gazette of India",
+    "slug": "gazette-of-india"
+   },
+   {
+    "count": 2,
+    "id": 1698,
+    "name": "The Shillong Times",
+    "slug": "the-shillong-times"
+   },
+   {
+    "count": 2,
+    "id": 1699,
+    "name": "News Karnataka",
+    "slug": "news-karnataka"
+   },
+   {
+    "count": 1,
+    "id": 1700,
+    "name": "tennews.in",
+    "slug": "tennews-in"
+   },
+   {
+    "count": 1,
+    "id": 1701,
+    "name": "English Varthabharati",
+    "slug": "english-varthabharati"
+   },
+   {
+    "count": 1,
+    "id": 1702,
+    "name": "WWF India",
+    "slug": "wwf-india"
+   },
+   {
+    "count": 0,
+    "id": 1703,
+    "name": "IANS LIVE",
+    "slug": "ians-live"
+   },
+   {
+    "count": 3,
+    "id": 1704,
+    "name": "Daijiworld",
+    "slug": "daijiworld"
+   },
+   {
+    "count": 1,
+    "id": 1705,
+    "name": "Kashmir Despatch",
+    "slug": "kashmir-despatch"
+   },
+   {
+    "count": 1,
+    "id": 1706,
+    "name": "OnlineKhabar English News",
+    "slug": "onlinekhabar-english-news"
+   },
+   {
+    "count": 2,
+    "id": 1707,
+    "name": "People for Animals",
+    "slug": "people-for-animals"
+   },
+   {
+    "count": 3,
+    "id": 1708,
+    "name": "The Kashmir Horizon",
+    "slug": "the-kashmir-horizon"
+   },
+   {
+    "count": 1,
+    "id": 1709,
+    "name": "UdaipurTimes.com",
+    "slug": "udaipurtimes-com"
+   },
+   {
+    "count": 2,
+    "id": 1710,
+    "name": "Patna Press",
+    "slug": "patna-press"
+   },
+   {
+    "count": 9,
+    "id": 1711,
+    "name": "Pragativadi",
+    "slug": "pragativadi"
+   },
+   {
+    "count": 3,
+    "id": 1712,
+    "name": "India Education Diary",
+    "slug": "india-education-diary"
+   },
+   {
+    "count": 1,
+    "id": 1713,
+    "name": "Femina",
+    "slug": "femina"
+   },
+   {
+    "count": 1,
+    "id": 1714,
+    "name": "EcoPortal.net",
+    "slug": "ecoportal-net"
+   },
+   {
+    "count": 1,
+    "id": 1715,
+    "name": "International Journal of Drug Delivery Technology",
+    "slug": "international-journal-of-drug-delivery-technology"
+   },
+   {
+    "count": 1,
+    "id": 1716,
+    "name": "Geology, Ecology, and Landscapes",
+    "slug": "geology-ecology-and-landscapes"
+   },
+   {
+    "count": 1,
+    "id": 1717,
+    "name": "JK MONITOR",
+    "slug": "jk-monitor"
+   },
+   {
+    "count": 1,
+    "id": 1718,
+    "name": "Kerala Kaumudi",
+    "slug": "kerala-kaumudi"
+   },
+   {
+    "count": 1,
+    "id": 1719,
+    "name": "Zoom TV",
+    "slug": "zoom-tv"
+   },
+   {
+    "count": 1,
+    "id": 1720,
+    "name": "Gallinews",
+    "slug": "gallinews"
+   },
+   {
+    "count": 1,
+    "id": 1721,
+    "name": "Newspatrolling.com",
+    "slug": "newspatrolling-com"
+   },
+   {
+    "count": 0,
+    "id": 1722,
+    "name": "Swarajyamag",
+    "slug": "swarajyamag"
+   },
+   {
+    "count": 1,
+    "id": 1723,
+    "name": "India News Network",
+    "slug": "india-news-network"
+   },
+   {
+    "count": 1,
+    "id": 1724,
+    "name": "NE NOW",
+    "slug": "ne-now"
+   },
+   {
+    "count": 1,
+    "id": 1725,
+    "name": "https://greenpost.com.pk/",
+    "slug": "https-greenpost-com-pk"
+   },
+   {
+    "count": 2,
+    "id": 1726,
+    "name": "Babushahi.com",
+    "slug": "babushahi-com"
+   },
+   {
+    "count": 0,
+    "id": 1727,
+    "name": "https://www.indiagazette.com/",
+    "slug": "https-www-indiagazette-com"
+   },
+   {
+    "count": 1,
+    "id": 1728,
+    "name": "AP News",
+    "slug": "ap-news"
+   },
+   {
+    "count": 0,
+    "id": 1729,
+    "name": "urbanacres.in",
+    "slug": "urbanacres-in"
+   },
+   {
+    "count": 1,
+    "id": 1730,
+    "name": "IMPACT Magazine",
+    "slug": "impact-magazine"
+   },
+   {
+    "count": 0,
+    "id": 1731,
+    "name": "english.gujaratsamachar",
+    "slug": "english-gujaratsamachar"
+   },
+   {
+    "count": 2,
+    "id": 1732,
+    "name": "Times Pets on MSN",
+    "slug": "times-pets-on-msn"
+   },
+   {
+    "count": 2,
+    "id": 1733,
+    "name": "Mirror Now on MSN",
+    "slug": "mirror-now-on-msn"
+   },
+   {
+    "count": 0,
+    "id": 1734,
+    "name": "IndiaWest",
+    "slug": "indiawest"
+   },
+   {
+    "count": 13,
+    "id": 1735,
+    "name": "The Hawk",
+    "slug": "the-hawk"
+   },
+   {
+    "count": 2,
+    "id": 1736,
+    "name": "INDToday",
+    "slug": "indtoday"
+   },
+   {
+    "count": 1,
+    "id": 1737,
+    "name": "\u0634\u0628\u0643\u0629 \u062a\u0648\u0627\u0635\u0644 \u0627\u0644\u0625\u062e\u0628\u0627\u0631\u064a\u0629",
+    "slug": "%d8%b4%d8%a8%d9%83%d8%a9-%d8%aa%d9%88%d8%a7%d8%b5%d9%84-%d8%a7%d9%84%d8%a5%d8%ae%d8%a8%d8%a7%d8%b1%d9%8a%d8%a9"
+   },
+   {
+    "count": 1,
+    "id": 1738,
+    "name": "Healthline",
+    "slug": "healthline"
+   },
+   {
+    "count": 1,
+    "id": 1739,
+    "name": "Inventiva",
+    "slug": "inventiva"
+   },
+   {
+    "count": 3,
+    "id": 1740,
+    "name": "Clarion India",
+    "slug": "clarion-india"
+   },
+   {
+    "count": 2,
+    "id": 1741,
+    "name": "Eastern Mirror",
+    "slug": "eastern-mirror"
+   },
+   {
+    "count": 1,
+    "id": 1742,
+    "name": "https://grihik.com/",
+    "slug": "https-grihik-com"
+   },
+   {
+    "count": 1,
+    "id": 1743,
+    "name": "Madras High Court",
+    "slug": "madras-high-court"
+   },
+   {
+    "count": 1,
+    "id": 1744,
+    "name": "Metro Vaartha",
+    "slug": "metro-vaartha"
+   },
+   {
+    "count": 0,
+    "id": 1745,
+    "name": "People For Animals (Substack)",
+    "slug": "people-for-animals-substack"
+   },
+   {
+    "count": 1,
+    "id": 1746,
+    "name": "Yahoo News Canada",
+    "slug": "yahoo-news-canada"
+   },
+   {
+    "count": 1,
+    "id": 1747,
+    "name": "Jacksonville Journal-Courier",
+    "slug": "jacksonville-journal-courier"
+   },
+   {
+    "count": 1,
+    "id": 1748,
+    "name": "PM India",
+    "slug": "pm-india"
+   },
+   {
+    "count": 1,
+    "id": 1749,
+    "name": "Jagran Josh",
+    "slug": "jagran-josh"
+   },
+   {
+    "count": 2,
+    "id": 1750,
+    "name": "Business Upturn",
+    "slug": "business-upturn"
+   },
+   {
+    "count": 3,
+    "id": 1751,
+    "name": "NE India Broadcast",
+    "slug": "ne-india-broadcast"
+   },
+   {
+    "count": 1,
+    "id": 1752,
+    "name": "Administration of Union Territory of Ladakh",
+    "slug": "administration-of-union-territory-of-ladakh"
+   },
+   {
+    "count": 1,
+    "id": 1753,
+    "name": "Mangalorean.com",
+    "slug": "mangalorean-com"
+   },
+   {
+    "count": 1,
+    "id": 1754,
+    "name": "Telugu Times",
+    "slug": "telugu-times"
+   },
+   {
+    "count": 0,
+    "id": 1755,
+    "name": "Press Information Bureau",
+    "slug": "press-information-bureau"
+   },
+   {
+    "count": 4,
+    "id": 1756,
+    "name": "Northeast News",
+    "slug": "northeast-news"
+   },
+   {
+    "count": 1,
+    "id": 1757,
+    "name": "Taipei Times",
+    "slug": "taipei-times"
+   },
+   {
+    "count": 2,
+    "id": 1758,
+    "name": "The Cliff News",
+    "slug": "the-cliff-news"
+   },
+   {
+    "count": 1,
+    "id": 1759,
+    "name": "Echo Of Arunachal",
+    "slug": "echo-of-arunachal"
+   },
+   {
+    "count": 1,
+    "id": 1760,
+    "name": "Global Cosmetics News",
+    "slug": "global-cosmetics-news"
+   },
+   {
+    "count": 1,
+    "id": 1761,
+    "name": "The CSR Universe",
+    "slug": "the-csr-universe"
+   },
+   {
+    "count": 1,
+    "id": 1762,
+    "name": "EnviroNews Nigeria",
+    "slug": "environews-nigeria"
+   },
+   {
+    "count": 1,
+    "id": 1763,
+    "name": "Maktoob",
+    "slug": "maktoob"
+   },
+   {
+    "count": 1,
+    "id": 1764,
+    "name": "CSRwire",
+    "slug": "csrwire"
+   },
+   {
+    "count": 1,
+    "id": 1765,
+    "name": "Houston Chronicle",
+    "slug": "houston-chronicle"
+   },
+   {
+    "count": 0,
+    "id": 1766,
+    "name": "news - Mongabay",
+    "slug": "news-mongabay"
+   },
+   {
+    "count": 0,
+    "id": 1767,
+    "name": "IDA - In Defense of Animals",
+    "slug": "ida-in-defense-of-animals"
+   },
+   {
+    "count": 1,
+    "id": 1768,
+    "name": "Malay Mail",
+    "slug": "malay-mail"
+   },
+   {
+    "count": 2,
+    "id": 1769,
+    "name": "Countercurrents",
+    "slug": "countercurrents"
+   },
+   {
+    "count": 1,
+    "id": 1770,
+    "name": "India CSR",
+    "slug": "india-csr"
+   },
+   {
+    "count": 1,
+    "id": 1771,
+    "name": "UA.NEWS",
+    "slug": "ua-news"
+   },
+   {
+    "count": 1,
+    "id": 1772,
+    "name": "Sprouts News",
+    "slug": "sprouts-news"
+   },
+   {
+    "count": 1,
+    "id": 1773,
+    "name": "Prokerala",
+    "slug": "prokerala"
+   },
+   {
+    "count": 1,
+    "id": 1774,
+    "name": "Journal of Geomatics",
+    "slug": "journal-of-geomatics"
+   },
+   {
+    "count": 3,
+    "id": 1775,
+    "name": "MindRadix E-Magazine",
+    "slug": "mindradix-e-magazine"
+   },
+   {
+    "count": 2,
+    "id": 1776,
+    "name": "Curly Tales",
+    "slug": "curly-tales"
+   },
+   {
+    "count": 1,
+    "id": 1777,
+    "name": "FAOLEX (FAO), text last updated 1 Apr 2023",
+    "slug": "faolex-fao-text-last-updated-1-apr-2023"
+   },
+   {
+    "count": 1,
+    "id": 1778,
+    "name": "AgroSpectrum India",
+    "slug": "agrospectrum-india"
+   },
+   {
+    "count": 1,
+    "id": 1779,
+    "name": "Asian Basic and Applied Research Journal",
+    "slug": "asian-basic-and-applied-research-journal"
+   },
+   {
+    "count": 1,
+    "id": 1780,
+    "name": "Indian Journal of Veterinary and Animal Sciences Research",
+    "slug": "indian-journal-of-veterinary-and-animal-sciences-research"
+   },
+   {
+    "count": 1,
+    "id": 1781,
+    "name": "Journal of Entomology and Zoology Studies",
+    "slug": "journal-of-entomology-and-zoology-studies"
+   },
+   {
+    "count": 1,
+    "id": 1782,
+    "name": "Lex localis - Journal of Local Self-Government",
+    "slug": "lex-localis-journal-of-local-self-government"
+   },
+   {
+    "count": 0,
+    "id": 1783,
+    "name": "Human Ecology",
+    "slug": "human-ecology"
+   },
+   {
+    "count": 1,
+    "id": 1784,
+    "name": "Odisha Diary",
+    "slug": "odisha-diary"
+   },
+   {
+    "count": 1,
+    "id": 1785,
+    "name": "The Guardian",
+    "slug": "the-guardian"
+   },
+   {
+    "count": 1,
+    "id": 1786,
+    "name": "ThePetitionSite.com",
+    "slug": "thepetitionsite-com"
+   },
+   {
+    "count": 2,
+    "id": 1787,
+    "name": "IANS",
+    "slug": "ians"
+   },
+   {
+    "count": 1,
+    "id": 1788,
+    "name": "VOSD",
+    "slug": "vosd"
+   },
+   {
+    "count": 1,
+    "id": 1789,
+    "name": "JOURNAL OF CLINICAL AND DIAGNOSTIC RESEARCH",
+    "slug": "journal-of-clinical-and-diagnostic-research"
+   },
+   {
+    "count": 1,
+    "id": 1790,
+    "name": "Bold News",
+    "slug": "bold-news"
+   },
+   {
+    "count": 0,
+    "id": 1791,
+    "name": "pib.gov.in",
+    "slug": "pib-gov-in"
+   },
+   {
+    "count": 1,
+    "id": 1792,
+    "name": "Slurrp",
+    "slug": "slurrp"
+   },
+   {
+    "count": 1,
+    "id": 1793,
+    "name": "News Arena India",
+    "slug": "news-arena-india"
+   },
+   {
+    "count": 1,
+    "id": 1794,
+    "name": "EU Reporter",
+    "slug": "eu-reporter"
+   },
+   {
+    "count": 1,
+    "id": 1795,
+    "name": "The Avenue Mail",
+    "slug": "the-avenue-mail"
+   },
+   {
+    "count": 2,
+    "id": 1796,
+    "name": "International Fund for Animal Welfare | IFAW",
+    "slug": "international-fund-for-animal-welfare-ifaw"
+   },
+   {
+    "count": 1,
+    "id": 1797,
+    "name": "Mashable",
+    "slug": "mashable"
+   },
+   {
+    "count": 4,
+    "id": 1798,
+    "name": "Gujarat Samachar",
+    "slug": "gujarat-samachar"
+   },
+   {
+    "count": 3,
+    "id": 1799,
+    "name": "DD India",
+    "slug": "dd-india"
+   },
+   {
+    "count": 1,
+    "id": 1800,
+    "name": "RuralVoice",
+    "slug": "ruralvoice"
+   },
+   {
+    "count": 1,
+    "id": 1801,
+    "name": "Odisha Barta",
+    "slug": "odisha-barta"
+   },
+   {
+    "count": 1,
+    "id": 1802,
+    "name": "France 24",
+    "slug": "france-24"
+   },
+   {
+    "count": 2,
+    "id": 1803,
+    "name": "News Today",
+    "slug": "news-today"
+   },
+   {
+    "count": 1,
+    "id": 1804,
+    "name": "Loktej English",
+    "slug": "loktej-english"
+   },
+   {
+    "count": 1,
+    "id": 1805,
+    "name": "Kuwait Times",
+    "slug": "kuwait-times"
+   },
+   {
+    "count": 1,
+    "id": 1806,
+    "name": "Punjab Newsline",
+    "slug": "punjab-newsline"
+   },
+   {
+    "count": 2,
+    "id": 1807,
+    "name": "Sambad English",
+    "slug": "sambad-english"
+   },
+   {
+    "count": 2,
+    "id": 1808,
+    "name": "Construction World",
+    "slug": "construction-world"
+   },
+   {
+    "count": 1,
+    "id": 1809,
+    "name": "Frontiers in Public Health",
+    "slug": "frontiers-in-public-health"
+   },
+   {
+    "count": 3,
+    "id": 1810,
+    "name": "Bioengineer.org",
+    "slug": "bioengineer-org"
+   },
+   {
+    "count": 1,
+    "id": 1811,
+    "name": "Alt News",
+    "slug": "alt-news"
+   },
+   {
+    "count": 3,
+    "id": 1812,
+    "name": "Amar Ujala",
+    "slug": "amar-ujala"
+   },
+   {
+    "count": 0,
+    "id": 1813,
+    "name": "www.pib.gov.in",
+    "slug": "www-pib-gov-in"
+   },
+   {
+    "count": 1,
+    "id": 1814,
+    "name": "Open Magazine",
+    "slug": "open-magazine"
+   },
+   {
+    "count": 1,
+    "id": 1815,
+    "name": "NorthBlockSouthBlock",
+    "slug": "northblocksouthblock"
+   },
+   {
+    "count": 0,
+    "id": 1816,
+    "name": "https://www.tabla.com.sg/",
+    "slug": "https-www-tabla-com-sg"
+   },
+   {
+    "count": 2,
+    "id": 1817,
+    "name": "The Hitavada",
+    "slug": "the-hitavada"
+   },
+   {
+    "count": 3,
+    "id": 1818,
+    "name": "DT Next",
+    "slug": "dt-next"
+   },
+   {
+    "count": 1,
+    "id": 1819,
+    "name": "Global Village Space",
+    "slug": "global-village-space"
+   },
+   {
+    "count": 4,
+    "id": 1820,
+    "name": "MillenniumPost",
+    "slug": "millenniumpost"
+   },
+   {
+    "count": 1,
+    "id": 1821,
+    "name": "OdishaBytes",
+    "slug": "odishabytes"
+   },
+   {
+    "count": 2,
+    "id": 1822,
+    "name": "The Goan",
+    "slug": "the-goan"
+   },
+   {
+    "count": 2,
+    "id": 1823,
+    "name": "Ministry of Environment, Forest and Climate Change",
+    "slug": "ministry-of-environment-forest-and-climate-change"
+   },
+   {
+    "count": 1,
+    "id": 1824,
+    "name": "India Code",
+    "slug": "india-code"
+   },
+   {
+    "count": 1,
+    "id": 1825,
+    "name": "National Biodiversity Authority (text as amended in 2023)",
+    "slug": "national-biodiversity-authority-text-as-amended-in-2023"
+   },
+   {
+    "count": 1,
+    "id": 1826,
+    "name": "Legislative Department, Government of India",
+    "slug": "legislative-department-government-of-india"
+   },
+   {
+    "count": 0,
+    "id": 1827,
+    "name": "Lokmat",
+    "slug": "lokmat"
+   },
+   {
+    "count": 1,
+    "id": 1828,
+    "name": "Youth Ki Awaaz",
+    "slug": "youth-ki-awaaz"
+   },
+   {
+    "count": 2,
+    "id": 1829,
+    "name": "Inshorts",
+    "slug": "inshorts"
+   },
+   {
+    "count": 1,
+    "id": 1830,
+    "name": "5 Dariya News",
+    "slug": "5-dariya-news"
+   },
+   {
+    "count": 0,
+    "id": 1831,
+    "name": "The Business Standard",
+    "slug": "the-business-standard"
+   },
+   {
+    "count": 3,
+    "id": 1832,
+    "name": "Daily Pioneer",
+    "slug": "daily-pioneer"
+   },
+   {
+    "count": 0,
+    "id": 1833,
+    "name": "article-14.com",
+    "slug": "article-14-com"
+   },
+   {
+    "count": 0,
+    "id": 1834,
+    "name": "PLoS medicine",
+    "slug": "plos-medicine"
+   },
+   {
+    "count": 1,
+    "id": 1835,
+    "name": "Newz Daddy",
+    "slug": "newz-daddy"
+   },
+   {
+    "count": 1,
+    "id": 1836,
+    "name": "People's Archive of Rural India",
+    "slug": "peoples-archive-of-rural-india"
+   },
+   {
+    "count": 1,
+    "id": 1837,
+    "name": "News24",
+    "slug": "news24"
+   },
+   {
+    "count": 0,
+    "id": 1838,
+    "name": "\u0905\u092e\u0930 \u0909\u091c\u093e\u0932\u093e",
+    "slug": "%e0%a4%85%e0%a4%ae%e0%a4%b0-%e0%a4%89%e0%a4%9c%e0%a4%be%e0%a4%b2%e0%a4%be"
+   },
+   {
+    "count": 3,
+    "id": 1839,
+    "name": "Social News XYZ",
+    "slug": "social-news-xyz"
+   },
+   {
+    "count": 2,
+    "id": 1840,
+    "name": "Newsable Asianet News on MSN",
+    "slug": "newsable-asianet-news-on-msn"
+   },
+   {
+    "count": 1,
+    "id": 1841,
+    "name": "Indiablooms",
+    "slug": "indiablooms"
+   },
+   {
+    "count": 0,
+    "id": 1842,
+    "name": "Medical Dialogues",
+    "slug": "medical-dialogues"
+   },
+   {
+    "count": 1,
+    "id": 1843,
+    "name": "prameyanews.com",
+    "slug": "prameyanews-com"
+   },
+   {
+    "count": 1,
+    "id": 1844,
+    "name": "PravdaReport",
+    "slug": "pravdareport"
+   },
+   {
+    "count": 1,
+    "id": 1845,
+    "name": "jiji press",
+    "slug": "jiji-press"
+   },
+   {
+    "count": 0,
+    "id": 1846,
+    "name": "India Weekly",
+    "slug": "india-weekly"
+   },
+   {
+    "count": 1,
+    "id": 1847,
+    "name": "thepublicworld.com",
+    "slug": "thepublicworld-com"
+   },
+   {
+    "count": 1,
+    "id": 1848,
+    "name": "Yahoo",
+    "slug": "yahoo"
+   },
+   {
+    "count": 1,
+    "id": 1849,
+    "name": "The Herald Journal",
+    "slug": "the-herald-journal"
+   },
+   {
+    "count": 1,
+    "id": 1850,
+    "name": "Pharmabiz.com",
+    "slug": "pharmabiz-com"
+   },
+   {
+    "count": 1,
+    "id": 1851,
+    "name": "Newslaundry",
+    "slug": "newslaundry"
+   },
+   {
+    "count": 1,
+    "id": 1852,
+    "name": "aviNews",
+    "slug": "avinews"
+   },
+   {
+    "count": 1,
+    "id": 1853,
+    "name": "businessnewsthisweek.com",
+    "slug": "businessnewsthisweek-com"
+   },
+   {
+    "count": 0,
+    "id": 1854,
+    "name": "ETLegalWorld.com",
+    "slug": "etlegalworld-com"
+   },
+   {
+    "count": 1,
+    "id": 1855,
+    "name": "Living India News",
+    "slug": "living-india-news"
+   },
+   {
+    "count": 4,
+    "id": 1856,
+    "name": "Mumbai Mirror",
+    "slug": "mumbai-mirror"
+   },
+   {
+    "count": 1,
+    "id": 1857,
+    "name": "chronicleonline.com",
+    "slug": "chronicleonline-com"
+   },
+   {
+    "count": 0,
+    "id": 1858,
+    "name": "The Pioneer",
+    "slug": "the-pioneer"
+   },
+   {
+    "count": 1,
+    "id": 1859,
+    "name": "Research Matters",
+    "slug": "research-matters"
+   },
+   {
+    "count": 1,
+    "id": 1860,
+    "name": "The Right News",
+    "slug": "the-right-news"
+   },
+   {
+    "count": 1,
+    "id": 1861,
+    "name": "NDTV Profit",
+    "slug": "ndtv-profit"
+   },
+   {
+    "count": 1,
+    "id": 1862,
+    "name": "Asian Journal of Microbiology and Biotechnology",
+    "slug": "asian-journal-of-microbiology-and-biotechnology"
+   },
+   {
+    "count": 6,
+    "id": 1863,
+    "name": "Nature World News",
+    "slug": "nature-world-news"
+   },
+   {
+    "count": 1,
+    "id": 1864,
+    "name": "www.nationpathindia.com",
+    "slug": "www-nationpathindia-com"
+   },
+   {
+    "count": 2,
+    "id": 1865,
+    "name": "Dairy News Today",
+    "slug": "dairy-news-today"
+   },
+   {
+    "count": 1,
+    "id": 1866,
+    "name": "Yeni Safak English",
+    "slug": "yeni-safak-english"
+   },
+   {
+    "count": 1,
+    "id": 1867,
+    "name": "OrissaPOST",
+    "slug": "orissapost"
+   },
+   {
+    "count": 1,
+    "id": 1868,
+    "name": "Punekar News",
+    "slug": "punekar-news"
+   },
+   {
+    "count": 1,
+    "id": 1869,
+    "name": "The South First",
+    "slug": "the-south-first"
+   },
+   {
+    "count": 1,
+    "id": 1870,
+    "name": "TRIPURA STAR NEWS",
+    "slug": "tripura-star-news"
+   },
+   {
+    "count": 1,
+    "id": 1871,
+    "name": "medadmit.in",
+    "slug": "medadmit-in"
+   },
+   {
+    "count": 1,
+    "id": 1872,
+    "name": "India.com on MSN",
+    "slug": "india-com-on-msn"
+   },
+   {
+    "count": 1,
+    "id": 1873,
+    "name": "Timeslife on MSN",
+    "slug": "timeslife-on-msn"
+   },
+   {
+    "count": 1,
+    "id": 1874,
+    "name": "The New Indian Express on MSN",
+    "slug": "the-new-indian-express-on-msn"
+   },
+   {
+    "count": 0,
+    "id": 1875,
+    "name": "Early Times",
+    "slug": "early-times"
+   },
+   {
+    "count": 1,
+    "id": 1876,
+    "name": "ABP News on MSN",
+    "slug": "abp-news-on-msn"
+   },
+   {
+    "count": 1,
+    "id": 1877,
+    "name": "NationalWorld",
+    "slug": "nationalworld"
+   },
+   {
+    "count": 0,
+    "id": 1878,
+    "name": "\u092a\u0940\u0906\u0908\u092c\u0940",
+    "slug": "%e0%a4%aa%e0%a5%80%e0%a4%86%e0%a4%88%e0%a4%ac%e0%a5%80"
+   },
+   {
+    "count": 3,
+    "id": 1879,
+    "name": "Indian Masterminds",
+    "slug": "indian-masterminds"
+   },
+   {
+    "count": 1,
+    "id": 1880,
+    "name": "Rediff.com",
+    "slug": "rediff-com"
+   },
+   {
+    "count": 1,
+    "id": 1881,
+    "name": "Content Media Solution",
+    "slug": "content-media-solution"
+   },
+   {
+    "count": 1,
+    "id": 1882,
+    "name": "www.thesamaja.com",
+    "slug": "www-thesamaja-com"
+   },
+   {
+    "count": 1,
+    "id": 1883,
+    "name": "Deshabhimani",
+    "slug": "deshabhimani"
+   },
+   {
+    "count": 1,
+    "id": 1884,
+    "name": "Denkstrom",
+    "slug": "denkstrom"
+   }
+  ],
+  "nav_menu": [],
+  "planweb_channel": [],
+  "planweb_owner": [],
+  "planweb_type": [],
+  "post_tag": [
+   {
+    "count": 364,
+    "id": 153,
+    "name": "Animal Shelter",
+    "slug": "animal-shelter"
+   },
+   {
+    "count": 236,
+    "id": 154,
+    "name": "Veterinary Hospital",
+    "slug": "veterinary-hospital"
+   },
+   {
+    "count": 0,
+    "id": 155,
+    "name": "Veterinary Clinic",
+    "slug": "veterinary-clinic"
+   },
+   {
+    "count": 88,
+    "id": 156,
+    "name": "Animal Ambulance",
+    "slug": "animal-ambulance"
+   },
+   {
+    "count": 3,
+    "id": 157,
+    "name": "Emergency Rescue",
+    "slug": "emergency-rescue"
+   },
+   {
+    "count": 864,
+    "id": 158,
+    "name": "Rescue Group",
+    "slug": "rescue-group"
+   },
+   {
+    "count": 73,
+    "id": 159,
+    "name": "ABC Centre",
+    "slug": "abc-centre"
+   },
+   {
+    "count": 8,
+    "id": 160,
+    "name": "Sanctuary",
+    "slug": "sanctuary"
+   },
+   {
+    "count": 2190,
+    "id": 161,
+    "name": "Gaushala",
+    "slug": "gaushala"
+   },
+   {
+    "count": 83,
+    "id": 162,
+    "name": "Wildlife Rescue",
+    "slug": "wildlife-rescue"
+   },
+   {
+    "count": 9,
+    "id": 163,
+    "name": "Bird Hospital",
+    "slug": "bird-hospital"
+   },
+   {
+    "count": 1,
+    "id": 164,
+    "name": "Adoption Network",
+    "slug": "adoption-network"
+   },
+   {
+    "count": 0,
+    "id": 165,
+    "name": "Feeder Network",
+    "slug": "feeder-network"
+   },
+   {
+    "count": 5347,
+    "id": 166,
+    "name": "Animal Welfare NGO",
+    "slug": "animal-welfare-organisation"
+   },
+   {
+    "count": 414,
+    "id": 168,
+    "name": "Legal Aid",
+    "slug": "legal-aid"
+   },
+   {
+    "count": 3,
+    "id": 200,
+    "name": "Volunteer",
+    "slug": "volunteer"
+   },
+   {
+    "count": 1,
+    "id": 202,
+    "name": "Internship",
+    "slug": "internship"
+   },
+   {
+    "count": 12,
+    "id": 203,
+    "name": "Job",
+    "slug": "job"
+   },
+   {
+    "count": 0,
+    "id": 204,
+    "name": "Fellowship",
+    "slug": "fellowship"
+   },
+   {
+    "count": 0,
+    "id": 205,
+    "name": "Grant",
+    "slug": "grant"
+   },
+   {
+    "count": 2,
+    "id": 206,
+    "name": "Event",
+    "slug": "event"
+   },
+   {
+    "count": 798,
+    "id": 1027,
+    "name": "Veterinary Dispensary",
+    "slug": "veterinary-dispensary"
+   },
+   {
+    "count": 29,
+    "id": 1028,
+    "name": "1962 Mobile Veterinary Unit",
+    "slug": "mobile-veterinary-unit"
+   },
+   {
+    "count": 197,
+    "id": 1029,
+    "name": "Government Veterinary Office",
+    "slug": "veterinary-office"
+   },
+   {
+    "count": 6,
+    "id": 1030,
+    "name": "Act",
+    "slug": "act"
+   },
+   {
+    "count": 17,
+    "id": 1031,
+    "name": "Rule",
+    "slug": "rule"
+   },
+   {
+    "count": 1,
+    "id": 1032,
+    "name": "Order",
+    "slug": "order"
+   },
+   {
+    "count": 8,
+    "id": 1033,
+    "name": "Judgment",
+    "slug": "judgment"
+   },
+   {
+    "count": 23,
+    "id": 1034,
+    "name": "Circular",
+    "slug": "circular"
+   },
+   {
+    "count": 3,
+    "id": 1035,
+    "name": "Notification",
+    "slug": "notification"
+   },
+   {
+    "count": 59,
+    "id": 1042,
+    "name": "Guide",
+    "slug": "guide"
+   },
+   {
+    "count": 6,
+    "id": 1045,
+    "name": "Template",
+    "slug": "template"
+   },
+   {
+    "count": 160,
+    "id": 1047,
+    "name": "Research",
+    "slug": "research"
+   },
+   {
+    "count": 1,
+    "id": 1048,
+    "name": "FAQ",
+    "slug": "faq"
+   },
+   {
+    "count": 573,
+    "id": 1050,
+    "name": "Rescue Work",
+    "slug": "rescue"
+   },
+   {
+    "count": 357,
+    "id": 1051,
+    "name": "Treatment and Vet Care",
+    "slug": "treatment"
+   },
+   {
+    "count": 338,
+    "id": 1052,
+    "name": "Sheltering",
+    "slug": "shelter"
+   },
+   {
+    "count": 264,
+    "id": 1053,
+    "name": "Adoption Service",
+    "slug": "adoption"
+   },
+   {
+    "count": 177,
+    "id": 1054,
+    "name": "Feeding",
+    "slug": "feeding"
+   },
+   {
+    "count": 259,
+    "id": 1055,
+    "name": "Sterilisation (ABC)",
+    "slug": "sterilisation"
+   },
+   {
+    "count": 193,
+    "id": 1056,
+    "name": "Vaccination",
+    "slug": "vaccination"
+   },
+   {
+    "count": 111,
+    "id": 1057,
+    "name": "Ambulance Service",
+    "slug": "ambulance"
+   },
+   {
+    "count": 50,
+    "id": 1058,
+    "name": "Boarding and Fostering",
+    "slug": "boarding-foster"
+   },
+   {
+    "count": 28,
+    "id": 1060,
+    "name": "Legal Help",
+    "slug": "legal-help"
+   },
+   {
+    "count": 151,
+    "id": 1061,
+    "name": "Cattle Care",
+    "slug": "cattle-care"
+   },
+   {
+    "count": 4,
+    "id": 1063,
+    "name": "Advisory",
+    "slug": "advisory"
+   },
+   {
+    "count": 47,
+    "id": 1064,
+    "name": "Official Release",
+    "slug": "official-release"
+   },
+   {
+    "count": 1,
+    "id": 1074,
+    "name": "Draft",
+    "slug": "draft"
+   },
+   {
+    "count": 182,
+    "id": 1079,
+    "name": "Animal Welfare",
+    "slug": "animal-welfare"
+   },
+   {
+    "count": 33,
+    "id": 1080,
+    "name": "Bird Treatment",
+    "slug": "bird-treatment"
+   },
+   {
+    "count": 435,
+    "id": 1116,
+    "name": "Pet Shop",
+    "slug": "pet-shop"
+   },
+   {
+    "count": 0,
+    "id": 1308,
+    "name": "Vishakha Shukla",
+    "slug": "vishakha-shukla"
+   },
+   {
+    "count": 1,
+    "id": 1310,
+    "name": "Profile",
+    "slug": "profile"
+   }
+  ],
+  "wp_pattern_category": [
+   {
+    "count": 9,
+    "id": 1062,
+    "name": "System",
+    "slug": "system"
+   },
+   {
+    "count": 1,
+    "id": 2705,
+    "name": "test",
+    "slug": "test"
+   }
+  ]
+ },
+ "types": {
+  "attachment": {
+   "_links": {
+    "collection": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/types"
+     }
+    ],
+    "curies": [
+     {
+      "href": "https://api.w.org/{rel}",
+      "name": "wp",
+      "templated": true
+     }
+    ],
+    "wp:items": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/media"
+     }
+    ]
+   },
+   "description": "",
+   "has_archive": false,
+   "hierarchical": false,
+   "icon": "dashicons-admin-media",
+   "name": "Media",
+   "rest_base": "media",
+   "rest_namespace": "wp/v2",
+   "scf_post_id": null,
+   "slug": "attachment",
+   "taxonomies": [
+    "kits_media_group"
+   ],
+   "template": [],
+   "template_lock": false
+  },
+  "aw_campaign": {
+   "_links": {
+    "collection": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/types"
+     }
+    ],
+    "curies": [
+     {
+      "href": "https://api.w.org/{rel}",
+      "name": "wp",
+      "templated": true
+     }
+    ],
+    "wp:items": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/aw_campaign"
+     }
+    ]
+   },
+   "description": "",
+   "has_archive": false,
+   "hierarchical": false,
+   "icon": "dashicons-flag",
+   "name": "Campaigns",
+   "rest_base": "aw_campaign",
+   "rest_namespace": "wp/v2",
+   "scf_post_id": null,
+   "slug": "aw_campaign",
+   "taxonomies": [
+    "category",
+    "post_tag",
+    "kits_campaign_link"
+   ],
+   "template": [],
+   "template_lock": false
+  },
+  "aw_legal": {
+   "_links": {
+    "collection": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/types"
+     }
+    ],
+    "curies": [
+     {
+      "href": "https://api.w.org/{rel}",
+      "name": "wp",
+      "templated": true
+     }
+    ],
+    "wp:items": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/aw_legal"
+     }
+    ]
+   },
+   "description": "",
+   "has_archive": false,
+   "hierarchical": false,
+   "icon": "dashicons-bank",
+   "name": "Library",
+   "rest_base": "aw_legal",
+   "rest_namespace": "wp/v2",
+   "scf_post_id": null,
+   "slug": "aw_legal",
+   "taxonomies": [
+    "category",
+    "post_tag",
+    "kits_content_type",
+    "kits_source",
+    "kits_animal",
+    "kits_campaign_link",
+    "kits_place"
+   ],
+   "template": [],
+   "template_lock": false
+  },
+  "aw_listing": {
+   "_links": {
+    "collection": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/types"
+     }
+    ],
+    "curies": [
+     {
+      "href": "https://api.w.org/{rel}",
+      "name": "wp",
+      "templated": true
+     }
+    ],
+    "wp:items": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/aw_listing"
+     }
+    ]
+   },
+   "description": "",
+   "has_archive": false,
+   "hierarchical": false,
+   "icon": "dashicons-location",
+   "name": "Directory",
+   "rest_base": "aw_listing",
+   "rest_namespace": "wp/v2",
+   "scf_post_id": null,
+   "slug": "aw_listing",
+   "taxonomies": [
+    "category",
+    "post_tag",
+    "kits_animal"
+   ],
+   "template": [],
+   "template_lock": false
+  },
+  "aw_news": {
+   "_links": {
+    "collection": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/types"
+     }
+    ],
+    "curies": [
+     {
+      "href": "https://api.w.org/{rel}",
+      "name": "wp",
+      "templated": true
+     }
+    ],
+    "wp:items": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/aw_news"
+     }
+    ]
+   },
+   "description": "",
+   "has_archive": false,
+   "hierarchical": false,
+   "icon": "dashicons-media-text",
+   "name": "News",
+   "rest_base": "aw_news",
+   "rest_namespace": "wp/v2",
+   "scf_post_id": null,
+   "slug": "aw_news",
+   "taxonomies": [
+    "category",
+    "post_tag",
+    "kits_content_type",
+    "kits_source",
+    "kits_animal",
+    "kits_campaign_link",
+    "kits_place"
+   ],
+   "template": [],
+   "template_lock": false
+  },
+  "aw_opportunity": {
+   "_links": {
+    "collection": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/types"
+     }
+    ],
+    "curies": [
+     {
+      "href": "https://api.w.org/{rel}",
+      "name": "wp",
+      "templated": true
+     }
+    ],
+    "wp:items": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/aw_opportunity"
+     }
+    ]
+   },
+   "description": "",
+   "has_archive": false,
+   "hierarchical": false,
+   "icon": "dashicons-businessperson",
+   "name": "Opportunities",
+   "rest_base": "aw_opportunity",
+   "rest_namespace": "wp/v2",
+   "scf_post_id": null,
+   "slug": "aw_opportunity",
+   "taxonomies": [
+    "category",
+    "post_tag",
+    "kits_content_type",
+    "kits_source",
+    "kits_animal",
+    "kits_campaign_link",
+    "kits_place"
+   ],
+   "template": [],
+   "template_lock": false
+  },
+  "fcrm-dummy": {
+   "_links": {
+    "collection": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/types"
+     }
+    ],
+    "curies": [
+     {
+      "href": "https://api.w.org/{rel}",
+      "name": "wp",
+      "templated": true
+     }
+    ],
+    "wp:items": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/fcrm-dummy"
+     }
+    ]
+   },
+   "description": "",
+   "has_archive": false,
+   "hierarchical": false,
+   "icon": null,
+   "name": "Email-Body",
+   "rest_base": "fcrm-dummy",
+   "rest_namespace": "wp/v2",
+   "scf_post_id": null,
+   "slug": "fcrm-dummy",
+   "taxonomies": [],
+   "template": [],
+   "template_lock": false
+  },
+  "nav_menu_item": {
+   "_links": {
+    "collection": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/types"
+     }
+    ],
+    "curies": [
+     {
+      "href": "https://api.w.org/{rel}",
+      "name": "wp",
+      "templated": true
+     }
+    ],
+    "wp:items": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/menu-items"
+     }
+    ]
+   },
+   "description": "",
+   "has_archive": false,
+   "hierarchical": false,
+   "icon": null,
+   "name": "Navigation Menu Items",
+   "rest_base": "menu-items",
+   "rest_namespace": "wp/v2",
+   "scf_post_id": null,
+   "slug": "nav_menu_item",
+   "taxonomies": [
+    "nav_menu"
+   ],
+   "template": [],
+   "template_lock": false
+  },
+  "page": {
+   "_links": {
+    "collection": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/types"
+     }
+    ],
+    "curies": [
+     {
+      "href": "https://api.w.org/{rel}",
+      "name": "wp",
+      "templated": true
+     }
+    ],
+    "wp:items": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/pages"
+     }
+    ]
+   },
+   "description": "",
+   "has_archive": false,
+   "hierarchical": true,
+   "icon": "dashicons-admin-page",
+   "name": "Pages",
+   "rest_base": "pages",
+   "rest_namespace": "wp/v2",
+   "scf_post_id": null,
+   "slug": "page",
+   "taxonomies": [],
+   "template": [],
+   "template_lock": false
+  },
+  "planweb_entry": {
+   "_links": {
+    "collection": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/types"
+     }
+    ],
+    "curies": [
+     {
+      "href": "https://api.w.org/{rel}",
+      "name": "wp",
+      "templated": true
+     }
+    ],
+    "wp:items": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/planweb-entries"
+     }
+    ]
+   },
+   "description": "",
+   "has_archive": false,
+   "hierarchical": false,
+   "icon": null,
+   "name": "Calendar entries",
+   "rest_base": "planweb-entries",
+   "rest_namespace": "wp/v2",
+   "scf_post_id": null,
+   "slug": "planweb_entry",
+   "taxonomies": [
+    "planweb_type",
+    "planweb_channel",
+    "planweb_owner"
+   ],
+   "template": [],
+   "template_lock": false
+  },
+  "post": {
+   "_links": {
+    "collection": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/types"
+     }
+    ],
+    "curies": [
+     {
+      "href": "https://api.w.org/{rel}",
+      "name": "wp",
+      "templated": true
+     }
+    ],
+    "wp:items": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/posts"
+     }
+    ]
+   },
+   "description": "",
+   "has_archive": false,
+   "hierarchical": false,
+   "icon": "dashicons-book",
+   "name": "Resources",
+   "rest_base": "posts",
+   "rest_namespace": "wp/v2",
+   "scf_post_id": null,
+   "slug": "post",
+   "taxonomies": [
+    "category",
+    "post_tag",
+    "kits_content_type",
+    "kits_source",
+    "kits_animal",
+    "kits_campaign_link",
+    "kits_place"
+   ],
+   "template": [],
+   "template_lock": false
+  },
+  "rm_content_editor": {
+   "_links": {
+    "collection": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/types"
+     }
+    ],
+    "curies": [
+     {
+      "href": "https://api.w.org/{rel}",
+      "name": "wp",
+      "templated": true
+     }
+    ],
+    "wp:items": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/rm_content_editor"
+     }
+    ]
+   },
+   "description": "",
+   "has_archive": false,
+   "hierarchical": false,
+   "icon": null,
+   "name": "RM Content Editor",
+   "rest_base": "rm_content_editor",
+   "rest_namespace": "wp/v2",
+   "scf_post_id": null,
+   "slug": "rm_content_editor",
+   "taxonomies": [],
+   "template": [],
+   "template_lock": false
+  },
+  "wp_block": {
+   "_links": {
+    "collection": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/types"
+     }
+    ],
+    "curies": [
+     {
+      "href": "https://api.w.org/{rel}",
+      "name": "wp",
+      "templated": true
+     }
+    ],
+    "wp:items": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/blocks"
+     }
+    ]
+   },
+   "description": "",
+   "has_archive": false,
+   "hierarchical": false,
+   "icon": null,
+   "name": "Patterns",
+   "rest_base": "blocks",
+   "rest_namespace": "wp/v2",
+   "scf_post_id": null,
+   "slug": "wp_block",
+   "taxonomies": [
+    "wp_pattern_category"
+   ],
+   "template": [],
+   "template_lock": false
+  },
+  "wp_font_face": {
+   "_links": {
+    "collection": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/types"
+     }
+    ],
+    "curies": [
+     {
+      "href": "https://api.w.org/{rel}",
+      "name": "wp",
+      "templated": true
+     }
+    ],
+    "wp:items": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/font-families/(?P<font_family_id>[\\d]+)/font-faces"
+     }
+    ]
+   },
+   "description": "",
+   "has_archive": false,
+   "hierarchical": false,
+   "icon": null,
+   "name": "Font Faces",
+   "rest_base": "font-families/(?P<font_family_id>[\\d]+)/font-faces",
+   "rest_namespace": "wp/v2",
+   "scf_post_id": null,
+   "slug": "wp_font_face",
+   "taxonomies": [],
+   "template": [],
+   "template_lock": false
+  },
+  "wp_font_family": {
+   "_links": {
+    "collection": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/types"
+     }
+    ],
+    "curies": [
+     {
+      "href": "https://api.w.org/{rel}",
+      "name": "wp",
+      "templated": true
+     }
+    ],
+    "wp:items": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/font-families"
+     }
+    ]
+   },
+   "description": "",
+   "has_archive": false,
+   "hierarchical": false,
+   "icon": null,
+   "name": "Font Families",
+   "rest_base": "font-families",
+   "rest_namespace": "wp/v2",
+   "scf_post_id": null,
+   "slug": "wp_font_family",
+   "taxonomies": [],
+   "template": [],
+   "template_lock": false
+  },
+  "wp_global_styles": {
+   "_links": {
+    "collection": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/types"
+     }
+    ],
+    "curies": [
+     {
+      "href": "https://api.w.org/{rel}",
+      "name": "wp",
+      "templated": true
+     }
+    ],
+    "wp:items": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/global-styles"
+     }
+    ]
+   },
+   "description": "Global styles to include in themes.",
+   "has_archive": false,
+   "hierarchical": false,
+   "icon": null,
+   "name": "Global Styles",
+   "rest_base": "global-styles",
+   "rest_namespace": "wp/v2",
+   "scf_post_id": null,
+   "slug": "wp_global_styles",
+   "taxonomies": [],
+   "template": [],
+   "template_lock": false
+  },
+  "wp_navigation": {
+   "_links": {
+    "collection": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/types"
+     }
+    ],
+    "curies": [
+     {
+      "href": "https://api.w.org/{rel}",
+      "name": "wp",
+      "templated": true
+     }
+    ],
+    "wp:items": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/navigation"
+     }
+    ]
+   },
+   "description": "Navigation menus that can be inserted into your site.",
+   "has_archive": false,
+   "hierarchical": false,
+   "icon": null,
+   "name": "Navigation Menus",
+   "rest_base": "navigation",
+   "rest_namespace": "wp/v2",
+   "scf_post_id": null,
+   "slug": "wp_navigation",
+   "taxonomies": [],
+   "template": [],
+   "template_lock": false
+  },
+  "wp_template": {
+   "_links": {
+    "collection": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/types"
+     }
+    ],
+    "curies": [
+     {
+      "href": "https://api.w.org/{rel}",
+      "name": "wp",
+      "templated": true
+     }
+    ],
+    "wp:items": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/templates"
+     }
+    ]
+   },
+   "description": "Templates to include in your theme.",
+   "has_archive": false,
+   "hierarchical": false,
+   "icon": null,
+   "name": "Templates",
+   "rest_base": "templates",
+   "rest_namespace": "wp/v2",
+   "scf_post_id": null,
+   "slug": "wp_template",
+   "taxonomies": [],
+   "template": [],
+   "template_lock": false
+  },
+  "wp_template_part": {
+   "_links": {
+    "collection": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/types"
+     }
+    ],
+    "curies": [
+     {
+      "href": "https://api.w.org/{rel}",
+      "name": "wp",
+      "templated": true
+     }
+    ],
+    "wp:items": [
+     {
+      "href": "https://animalwrites.in/wp-json/wp/v2/template-parts"
+     }
+    ]
+   },
+   "description": "Template parts to include in your templates.",
+   "has_archive": false,
+   "hierarchical": false,
+   "icon": null,
+   "name": "Template Parts",
+   "rest_base": "template-parts",
+   "rest_namespace": "wp/v2",
+   "scf_post_id": null,
+   "slug": "wp_template_part",
+   "taxonomies": [],
+   "template": [],
+   "template_lock": false
+  }
+ }
+}

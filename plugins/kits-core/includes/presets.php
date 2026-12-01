@@ -60,7 +60,6 @@ const KITS_PRESETS_OPTION = 'kits_presets_enabled';
 function kits_presets_builtin_files(): array {
 	return array(
 		'kits-portfolio'   => 'portfolio.php',
-		'kits-card'        => 'card.php',
 		'kits-infographic' => 'infographic.php',
 		'kits-case-study'  => 'case-study.php',
 		'kits-event'       => 'event.php',

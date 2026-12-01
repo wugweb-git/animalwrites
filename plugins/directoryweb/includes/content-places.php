@@ -22,6 +22,9 @@ if ( ! defined( 'KITS_PLACE' ) ) {
 add_action(
 	'init',
 	function () {
+		if ( taxonomy_exists( KITS_PLACE ) ) {
+			return; // SCF's Local JSON (init 5) registered it first.
+		}
 		register_taxonomy(
 			KITS_PLACE,
 			array( 'aw_news', 'aw_legal', 'aw_opportunity', 'aw_press', 'post' ),
@@ -51,7 +54,7 @@ add_action(
 			)
 		);
 	},
-	5
+	6
 );
 
 /**

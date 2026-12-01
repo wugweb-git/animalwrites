@@ -9,6 +9,11 @@
  * active name comes from the marker option kits_taxonomy_rename ('1' = moved; anything else = not moved), so code and
  * data never disagree. KITS_CAMPAIGN_LINK and KITS_MEDIA_GROUP hold the active names; callers use them.
  *
+ * A second group (PlanWeb: planweb_type, planweb_channel, planweb_owner → kits_plan_type, kits_plan_channel,
+ * kits_plan_owner) has its own marker, kits_taxonomy_rename_plan, its own button and --group=plan on the command line.
+ * SCF's Local JSON always registers the new names; until a group has run, kits_taxonomy_drop_scf_copy() and PlanWeb's
+ * init 6 step drop that copy, so a list is never registered twice.
+ *
  * What the rename moves (and Undo moves back, from the option kits_taxonomy_rename_backup, saved before each change):
  * - term_taxonomy rows under the old names;
  * - menu items that point at one of the taxonomies (post meta _menu_item_object);
@@ -29,24 +34,47 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Old taxonomy name => new name.
+ * The renames, in groups. Each group has its own marker option, so a group added later (PlanWeb's, 1 Dec 2026) starts
+ * under its old names and moves on its own click, even where the first group already moved.
  *
- * @return array<string, string>
+ * @return array<string, array<string, string>> Marker option => ( old name => new name ).
  */
-function kits_taxonomy_renames() {
+function kits_taxonomy_rename_groups() {
 	return array(
-		'aw_campaign_link' => 'kits_campaign_link',
-		'aw_media_group'   => 'kits_media_group',
+		'kits_taxonomy_rename'      => array(
+			'aw_campaign_link' => 'kits_campaign_link',
+			'aw_media_group'   => 'kits_media_group',
+		),
+		'kits_taxonomy_rename_plan' => array(
+			'planweb_type'    => 'kits_plan_type',
+			'planweb_channel' => 'kits_plan_channel',
+			'planweb_owner'   => 'kits_plan_owner',
+		),
 	);
 }
 
 /**
- * True once the data has been moved to the new names.
+ * Old taxonomy name => new name, for one group (its marker option) or, with no argument, every group.
  *
+ * @param string $marker Marker option of a group, or ''.
+ * @return array<string, string>
+ */
+function kits_taxonomy_renames( $marker = '' ) {
+	$groups = kits_taxonomy_rename_groups();
+	if ( '' !== $marker ) {
+		return $groups[ $marker ] ?? array();
+	}
+	return array_merge( ...array_values( $groups ) );
+}
+
+/**
+ * True once a group's data has been moved to the new names.
+ *
+ * @param string $marker Marker option of the group (the first group by default).
  * @return bool
  */
-function kits_taxonomy_renamed() {
-	return '1' === (string) get_option( 'kits_taxonomy_rename', '' );
+function kits_taxonomy_renamed( $marker = 'kits_taxonomy_rename' ) {
+	return '1' === (string) get_option( $marker, '' );
 }
 
 /**
@@ -57,13 +85,27 @@ function kits_taxonomy_renamed() {
  */
 function kits_taxonomy_current( $taxonomy ) {
 	$taxonomy = (string) $taxonomy;
-	$map      = kits_taxonomy_renames();
-	$old      = array_search( $taxonomy, $map, true );
-	$old      = false !== $old ? $old : ( isset( $map[ $taxonomy ] ) ? $taxonomy : '' );
-	if ( '' === $old ) {
-		return $taxonomy;
+	foreach ( kits_taxonomy_rename_groups() as $marker => $map ) {
+		$old = array_search( $taxonomy, $map, true );
+		$old = false !== $old ? $old : ( isset( $map[ $taxonomy ] ) ? $taxonomy : '' );
+		if ( '' !== $old ) {
+			return kits_taxonomy_renamed( $marker ) ? $map[ $old ] : $old;
+		}
 	}
-	return kits_taxonomy_renamed() ? $map[ $old ] : $old;
+	return $taxonomy;
+}
+
+/**
+ * Until a group's rename has run, the data sits under the old name and the code registers the old name. SCF's Local JSON
+ * always registers the new name; drop that copy so a list is never registered twice. After the rename it stays.
+ *
+ * @param string $new New taxonomy name (the key of the SCF definition).
+ */
+function kits_taxonomy_drop_scf_copy( $new ) {
+	$new = (string) $new;
+	if ( kits_taxonomy_current( $new ) !== $new && taxonomy_exists( $new ) ) {
+		unregister_taxonomy( $new );
+	}
 }
 
 if ( ! defined( 'KITS_CAMPAIGN_LINK' ) ) {
@@ -96,11 +138,11 @@ function kits_taxonomy_rename_keys( array $map, array $value ) {
  *
  * @return array{move: array<string, int>, list: array<string, int>}
  */
-function kits_taxonomy_rename_counts() {
+function kits_taxonomy_rename_counts( $marker = 'kits_taxonomy_rename' ) {
 	global $wpdb;
 	$move = array();
 	$list = array();
-	foreach ( kits_taxonomy_renames() as $old => $new ) {
+	foreach ( kits_taxonomy_renames( $marker ) as $old => $new ) {
 		$like = '%' . $wpdb->esc_like( $old ) . '%';
 		$rm   = 0;
 		foreach ( KITS_TAXONOMY_RENAME_RM_OPTIONS as $opt ) {
@@ -130,12 +172,12 @@ function kits_taxonomy_rename_counts() {
  *
  * @return array<string, int> What moved.
  */
-function kits_taxonomy_rename_run() {
+function kits_taxonomy_rename_run( $marker = 'kits_taxonomy_rename' ) {
 	global $wpdb;
 	$done   = array();
 	$terms  = array();
 	$backup = (array) get_option( 'kits_taxonomy_rename_backup', array() );
-	foreach ( kits_taxonomy_renames() as $old => $new ) {
+	foreach ( kits_taxonomy_renames( $marker ) as $old => $new ) {
 		$rows  = (array) $wpdb->get_results( $wpdb->prepare( "SELECT term_taxonomy_id, term_id FROM {$wpdb->term_taxonomy} WHERE taxonomy = %s", $old ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		$meta  = array_map( 'intval', (array) $wpdb->get_col( $wpdb->prepare( "SELECT meta_id FROM {$wpdb->postmeta} WHERE meta_key = '_menu_item_object' AND meta_value = %s", $old ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		$ids   = array_map( 'intval', wp_list_pluck( $rows, 'term_taxonomy_id' ) );
@@ -154,7 +196,7 @@ function kits_taxonomy_rename_run() {
 	}
 	update_option( 'kits_taxonomy_rename_backup', $backup, false ); // Saved before any change; never deleted here.
 
-	foreach ( kits_taxonomy_renames() as $old => $new ) {
+	foreach ( kits_taxonomy_renames( $marker ) as $old => $new ) {
 		$wpdb->update( $wpdb->term_taxonomy, array( 'taxonomy' => $new ), array( 'taxonomy' => $old ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		$wpdb->update(
 			$wpdb->postmeta,
@@ -168,12 +210,12 @@ function kits_taxonomy_rename_run() {
 	foreach ( KITS_TAXONOMY_RENAME_RM_OPTIONS as $opt ) {
 		$value = get_option( $opt, null );
 		if ( is_array( $value ) ) {
-			$new_value                  = kits_taxonomy_rename_keys( kits_taxonomy_renames(), $value );
+			$new_value                  = kits_taxonomy_rename_keys( kits_taxonomy_renames( $marker ), $value );
 			$done[ "Rank Math {$opt}" ] = count( array_diff_key( $new_value, $value ) );
 			update_option( $opt, $new_value );
 		}
 	}
-	update_option( 'kits_taxonomy_rename', '1', true );
+	update_option( $marker, '1', true );
 	kits_taxonomy_rename_flush( $terms );
 	return $done;
 }
@@ -184,12 +226,12 @@ function kits_taxonomy_rename_run() {
  *
  * @return array<string, int> What moved back.
  */
-function kits_taxonomy_rename_undo() {
+function kits_taxonomy_rename_undo( $marker = 'kits_taxonomy_rename' ) {
 	global $wpdb;
 	$done   = array();
 	$terms  = array();
 	$backup = (array) get_option( 'kits_taxonomy_rename_backup', array() );
-	foreach ( kits_taxonomy_renames() as $old => $new ) {
+	foreach ( kits_taxonomy_renames( $marker ) as $old => $new ) {
 		$done[ "Terms {$old}" ]      = 0;
 		$done[ "Menu items {$old}" ] = 0;
 		foreach ( array_chunk( array_values( array_filter( array_map( 'intval', (array) ( $backup['terms'][ $old ] ?? array() ) ) ) ), 500 ) as $chunk ) {
@@ -205,12 +247,12 @@ function kits_taxonomy_rename_undo() {
 	foreach ( KITS_TAXONOMY_RENAME_RM_OPTIONS as $opt ) {
 		$now = get_option( $opt, null );
 		if ( is_array( $now ) ) {
-			$back                       = kits_taxonomy_rename_keys( array_flip( kits_taxonomy_renames() ), $now );
+			$back                       = kits_taxonomy_rename_keys( array_flip( kits_taxonomy_renames( $marker ) ), $now );
 			$done[ "Rank Math {$opt}" ] = count( array_diff_key( $back, $now ) );
 			update_option( $opt, $back );
 		}
 	}
-	update_option( 'kits_taxonomy_rename', 'undone', true );
+	update_option( $marker, 'undone', true );
 	kits_taxonomy_rename_flush( $terms );
 	return $done;
 }
@@ -260,34 +302,45 @@ function kits_taxonomy_rename_screen() {
 	kits_frame_screen( 'kits-taxonomy-rename', 'Taxonomy rename', 'kits_taxonomy_rename_body' );
 }
 
-/** What the screen prints inside the frame: the counts first, then one button (Rename now, or Undo once renamed). */
+/** What each group of the screen is called. */
+function kits_taxonomy_rename_titles() {
+	return array(
+		'kits_taxonomy_rename'      => array( 'Campaign links and media groups', 'kits_campaign_link, kits_media_group', 'aw_campaign_link, aw_media_group' ),
+		'kits_taxonomy_rename_plan' => array( 'PlanWeb lists', 'kits_plan_type, kits_plan_channel, kits_plan_owner', 'planweb_type, planweb_channel, planweb_owner' ),
+	);
+}
+
+/** What the screen prints inside the frame: for each group the counts, then one button (Rename now, or Undo once renamed). */
 function kits_taxonomy_rename_body(): void {
-	$counts  = kits_taxonomy_rename_counts();
-	$renamed = kits_taxonomy_renamed();
-	$did     = isset( $_GET['kits-done'] ) ? sanitize_key( wp_unslash( $_GET['kits-done'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a notice after the redirect; nothing changes here
+	$did   = isset( $_GET['kits-done'] ) ? sanitize_key( wp_unslash( $_GET['kits-done'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a notice after the redirect; nothing changes here
 	if ( 'run' === $did || 'undo' === $did ) {
 		printf( '<div class="notice notice-success"><p>%s</p></div>', esc_html( 'run' === $did ? 'Renamed. The counts below are after the change.' : 'Undone. The counts below are after the change.' ) );
 	}
-	$intro = $renamed
-		? 'The data is under the new names (kits_campaign_link, kits_media_group). Undo puts the backed-up rows and settings back under the old names, and the site switches back to them at once; terms made since stay under the new names.'
-		: 'The data is still under the old names (aw_campaign_link, aw_media_group), and the site uses them. Rename now moves what is counted under "Moves"; term IDs, slugs, term meta and assignments stay the same, and a backup of every changed row is saved first.';
-	printf( '<p>%s</p>', esc_html( $intro ) );
-	$parts = array(
-		'move' => 'Moves',
-		'list' => 'Listed only (not changed; saved Query Loops keep working)',
-	);
-	foreach ( $parts as $part => $title ) {
-		printf( '<h2>%s</h2><table class="widefat striped"><tbody>', esc_html( $title ) );
-		foreach ( $counts[ $part ] as $label => $n ) {
-			printf( '<tr><td>%s</td><td>%s</td></tr>', esc_html( $label ), esc_html( number_format_i18n( $n ) ) );
+	foreach ( kits_taxonomy_rename_titles() as $marker => $t ) {
+		$counts  = kits_taxonomy_rename_counts( $marker );
+		$renamed = kits_taxonomy_renamed( $marker );
+		printf( '<h2>%s</h2>', esc_html( $t[0] ) );
+		$intro = $renamed
+			? sprintf( 'The data is under the new names (%s). Undo puts the backed-up rows and settings back under the old names, and the site switches back to them at once; terms made since stay under the new names.', $t[1] )
+			: sprintf( 'The data is still under the old names (%s), and the site uses them. Rename now moves what is counted under "Moves"; term IDs, slugs, term meta and assignments stay the same, and a backup of every changed row is saved first.', $t[2] );
+		printf( '<p>%s</p>', esc_html( $intro ) );
+		$parts = array(
+			'move' => 'Moves',
+			'list' => 'Listed only (not changed; saved Query Loops keep working)',
+		);
+		foreach ( $parts as $part => $title ) {
+			printf( '<h3>%s</h3><table class="widefat striped"><tbody>', esc_html( $title ) );
+			foreach ( $counts[ $part ] as $label => $n ) {
+				printf( '<tr><td>%s</td><td>%s</td></tr>', esc_html( $label ), esc_html( number_format_i18n( $n ) ) );
+			}
+			echo '</tbody></table>';
 		}
-		echo '</tbody></table>';
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		wp_nonce_field( 'kits_taxonomy_rename' );
+		printf( '<input type="hidden" name="action" value="kits_taxonomy_rename"><input type="hidden" name="group" value="%s"><input type="hidden" name="do" value="%s">', esc_attr( $marker ), esc_attr( $renamed ? 'undo' : 'run' ) );
+		submit_button( $renamed ? 'Undo the rename' : 'Rename now', $renamed ? 'secondary' : 'primary' );
+		echo '</form>';
 	}
-	echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
-	wp_nonce_field( 'kits_taxonomy_rename' );
-	printf( '<input type="hidden" name="action" value="kits_taxonomy_rename"><input type="hidden" name="do" value="%s">', esc_attr( $renamed ? 'undo' : 'run' ) );
-	submit_button( $renamed ? 'Undo the rename' : 'Rename now', $renamed ? 'secondary' : 'primary' );
-	echo '</form>';
 }
 
 add_action(
@@ -297,11 +350,15 @@ add_action(
 			wp_die( esc_html( 'Sorry, you are not allowed to do this.' ) );
 		}
 		check_admin_referer( 'kits_taxonomy_rename' );
-		$do = isset( $_POST['do'] ) ? sanitize_key( wp_unslash( $_POST['do'] ) ) : '';
-		if ( 'run' === $do && ! kits_taxonomy_renamed() ) {
-			kits_taxonomy_rename_run();
-		} elseif ( 'undo' === $do && kits_taxonomy_renamed() ) {
-			kits_taxonomy_rename_undo();
+		$do     = isset( $_POST['do'] ) ? sanitize_key( wp_unslash( $_POST['do'] ) ) : '';
+		$marker = isset( $_POST['group'] ) ? sanitize_key( wp_unslash( $_POST['group'] ) ) : 'kits_taxonomy_rename';
+		if ( ! isset( kits_taxonomy_rename_groups()[ $marker ] ) ) {
+			$do = '';
+		}
+		if ( 'run' === $do && ! kits_taxonomy_renamed( $marker ) ) {
+			kits_taxonomy_rename_run( $marker );
+		} elseif ( 'undo' === $do && kits_taxonomy_renamed( $marker ) ) {
+			kits_taxonomy_rename_undo( $marker );
 		} else {
 			$do = '';
 		}
@@ -321,33 +378,42 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 		 * <action>
 		 * : status (counts only, changes nothing), run or undo.
 		 *
-		 * @param array $args Positional arguments.
+		 * [--group=<group>]
+		 * : Which group: campaign (campaign links and media groups, the default) or plan (the PlanWeb lists).
+		 *
+		 * @param array $args       Positional arguments.
+		 * @param array $assoc_args Named arguments.
 		 */
-		function ( $args ) {
+		function ( $args, $assoc_args = array() ) {
 			$action = (string) ( $args[0] ?? 'status' );
+			$group  = (string) ( $assoc_args['group'] ?? 'campaign' );
+			if ( ! in_array( $group, array( 'campaign', 'plan' ), true ) ) {
+				WP_CLI::error( 'Unknown --group. Use campaign or plan.' );
+			}
+			$marker = 'plan' === $group ? 'kits_taxonomy_rename_plan' : 'kits_taxonomy_rename';
 			$res    = array();
 			if ( 'run' === $action ) {
-				if ( kits_taxonomy_renamed() ) {
+				if ( kits_taxonomy_renamed( $marker ) ) {
 					WP_CLI::error( 'Already renamed.' );
 				}
-				$res = kits_taxonomy_rename_run();
+				$res = kits_taxonomy_rename_run( $marker );
 			} elseif ( 'undo' === $action ) {
-				if ( ! kits_taxonomy_renamed() ) {
+				if ( ! kits_taxonomy_renamed( $marker ) ) {
 					WP_CLI::error( 'Not renamed.' );
 				}
-				$res = kits_taxonomy_rename_undo();
+				$res = kits_taxonomy_rename_undo( $marker );
 			} elseif ( 'status' !== $action ) {
 				WP_CLI::error( 'Use status, run or undo.' );
 			}
 			foreach ( $res as $label => $n ) {
 				WP_CLI::log( sprintf( 'Changed: %s: %d', $label, $n ) );
 			}
-			foreach ( kits_taxonomy_rename_counts() as $part => $rows ) {
+			foreach ( kits_taxonomy_rename_counts( $marker ) as $part => $rows ) {
 				foreach ( $rows as $label => $n ) {
 					WP_CLI::log( sprintf( '%s: %s: %d', 'move' === $part ? 'Moves' : 'Listed', $label, $n ) );
 				}
 			}
-			WP_CLI::log( 'Marker kits_taxonomy_rename: ' . (string) get_option( 'kits_taxonomy_rename', 'not set' ) );
+			WP_CLI::log( 'Marker ' . $marker . ': ' . (string) get_option( $marker, 'not set' ) );
 			WP_CLI::success( 'Done.' );
 		}
 	);

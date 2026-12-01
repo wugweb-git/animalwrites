@@ -60,6 +60,24 @@ require_once KITS_CORE_DIR . 'includes/scf.php'; // SCF/ACF bridge (admin): Loca
 require_once KITS_CORE_DIR . 'includes/bindings.php'; // Block Bindings source kits/post-field; sites register keys on kits_post_fields
 require_once KITS_CORE_DIR . 'includes/presets.php'; // Content-type presets (kits-portfolio … kits-testimonial), each off until switched on in Kits → Settings
 require_once KITS_CORE_DIR . 'includes/presets-scf.php'; // SCF field groups (Local JSON, acf-json/) for the switched-on presets
+// The taxonomies' definitions: SCF's Local JSON (acf-json/taxonomy_*.json). The register_taxonomy() calls stay as the fallback with SCF off.
+add_filter(
+	'acf/settings/load_json',
+	function ( $paths ) {
+		$paths   = (array) $paths;
+		$paths[] = KITS_CORE_DIR . 'acf-json';
+		return $paths;
+	}
+);
+foreach ( array( 'kits_media_type', 'kits_media_group', 'kits_campaign_link', 'kits_content_type', 'kits_source', 'kits_animal' ) as $kits_tax ) {
+	add_filter( 'acf/settings/save_json/key=taxonomy_' . $kits_tax, fn() => KITS_CORE_DIR . 'acf-json' );
+}
+unset( $kits_tax );
+// The six preset types' definitions (named, empty, inactive: they register only when SCF is told to, and the presets switch stays the visibility layer).
+foreach ( array( 'kits_case_study', 'kits_event', 'kits_infographic', 'kits_person', 'kits_portfolio', 'kits_testimonial' ) as $kits_preset_type ) {
+	add_filter( 'acf/settings/save_json/key=post_type_' . $kits_preset_type, fn() => KITS_CORE_DIR . 'acf-json' );
+}
+unset( $kits_preset_type );
 require_once KITS_CORE_DIR . 'includes/blocks.php';
 require_once KITS_CORE_DIR . 'includes/demo.php';
 require_once KITS_CORE_DIR . 'includes/system-screen.php';
@@ -70,6 +88,7 @@ require_once KITS_CORE_DIR . 'includes/frontend-scripts.php'; // share, forms (A
 require_once KITS_CORE_DIR . 'includes/image-context.php';
 require_once KITS_CORE_DIR . 'includes/taxonomy-rename.php'; // aw_campaign_link / aw_media_group → kits_ names (moved from Animal Writes Core, 19 Nov 2026): KITS_CAMPAIGN_LINK, KITS_MEDIA_GROUP, kits_taxonomy_current(), Tools → Taxonomy rename
 require_once KITS_CORE_DIR . 'includes/media-groups.php'; // Media group label for every attachment: core taxonomy, column, REST (moved from Animal Writes Core, 18 Nov 2026)
+require_once KITS_CORE_DIR . 'includes/media-types.php'; // Media type (image, vector, icon ...): admin-only kind of file from its extension; wp kits media-type fills existing files (1 Dec 2026)
 require_once KITS_CORE_DIR . 'includes/content-taxonomies.php'; // Content type and Source taxonomies for News, Legal, Opportunities, Press, posts; Tools → Content taxonomies fills them (28 Nov 2026)
 require_once KITS_CORE_DIR . 'includes/category-images.php'; // category and tag photos (term meta aw_category_image) and the category banner
 require_once KITS_CORE_DIR . 'includes/thumbs.php'; // card pictures never repeat: option aw_thumb_map, GET /aw/v1/thumb-dupes (the deploy gate)

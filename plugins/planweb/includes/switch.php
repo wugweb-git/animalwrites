@@ -228,7 +228,8 @@ function planweb_setup() {
 			$role->add_cap( 'planweb_approve' );
 		}
 	}
-	foreach ( PLANWEB_TAXONOMIES as $tax => $values ) {
+	foreach ( PLANWEB_TAXONOMIES as $old_tax => $values ) {
+		$tax = planweb_tax( substr( $old_tax, 8 ) );
 		if ( ! taxonomy_exists( $tax ) ) {
 			return; // Try again on the next request.
 		}

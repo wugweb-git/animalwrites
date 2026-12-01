@@ -238,10 +238,10 @@ function t_check( $ok, $name ) {
 require dirname( __DIR__ ) . '/includes/bindings.php';
 require dirname( __DIR__ ) . '/includes/presets.php';
 
-$all = array( 'kits-portfolio', 'kits-card', 'kits-infographic', 'kits-case-study', 'kits-event', 'kits-person', 'kits-testimonial' );
+$all = array( 'kits-portfolio', 'kits-infographic', 'kits-case-study', 'kits-event', 'kits-person', 'kits-testimonial' );
 
-// Before init nothing is kept (labels are translated on init or later), then the seven are known.
-t_check( $all === array_keys( kits_presets() ), 'seven presets, in order' );
+// Before init nothing is kept (labels are translated on init or later), then the six are known.
+t_check( $all === array_keys( kits_presets() ), 'six presets, in order' );
 
 // A site's own presets (kits_presets), for the shared-key and same-type tests (fix 7): a meetup type reusing the event's
 // start key, and a second definition of kits_event, later in the list. Neither is switched on until those tests.
@@ -287,7 +287,7 @@ $own_tax['args']['taxonomies'] = array( 'post_tag', 'kits_event_type' );
 t_check( array( 'post_tag' ) === kits_preset_type_args( $own_tax )['taxonomies'], 'a preset cannot attach a taxonomy of its own' );
 
 // The saved list: known ids only, in the presets' order, each once.
-t_check( array( 'kits-card', 'kits-event' ) === kits_presets_clean( array( 'kits-event', 'nope', 'kits-card', 'kits-event', array( 'x' ) ) ), 'saved list: known ids, ordered, unique' );
+t_check( array( 'kits-infographic', 'kits-event' ) === kits_presets_clean( array( 'kits-event', 'nope', 'kits-infographic', 'kits-event', array( 'x' ) ) ), 'saved list: known ids, ordered, unique' );
 t_check( array() === kits_presets_clean( null ) && array() === kits_presets_clean( 'kits-event' ), 'saved list: nothing sent = all off' );
 
 // Switch two on (as the settings screen saves them).
@@ -445,7 +445,7 @@ t_check( 'publish' === $p38->post_status, 'review: no sweep while the consent fi
 $p38->post_status = 'pending';
 
 // Display formats: a picture as its address, profile links as links.
-$GLOBALS['t_options']['kits_presets_enabled'] = array( 'kits-card', 'kits-person' );
+$GLOBALS['t_options']['kits_presets_enabled'] = array( 'kits-infographic', 'kits-person' );
 $GLOBALS['t_types'][40] = 'kits_person';
 $GLOBALS['t_meta'][40]  = array(
 	'kits_person_photo' => 12,
@@ -455,16 +455,6 @@ $person = kits_presets()['kits-person'];
 t_check( 'https://example.test/uploads/12.png' === kits_preset_field_display( $person, 'kits_person_photo', 40 ), 'attachment shown as its address' );
 t_check( '<a href="https://www.example.org/a">example.org</a> · <a href="https://x.test/b">x.test</a>' === kits_preset_field_display( $person, 'kits_person_links', 40 ), 'profile links shown as links' );
 
-// Cards: viewable for Query Loop, but no list page, noindex and out of the sitemap.
-$card_args = kits_preset_type_args( kits_presets()['kits-card'] );
-t_check( false === $card_args['has_archive'] && true === $card_args['exclude_from_search'], 'card: no list page, not in search' );
-t_check( array( 'kits_card' ) === kits_presets_noindex_types(), 'card: noindex type' );
-$GLOBALS['t_current']   = 41;
-$GLOBALS['t_types'][41] = 'kits_card';
-t_check( ! empty( apply_filters( 'wp_robots', array() )['noindex'] ) && array( 'post' => 1 ) === apply_filters( 'wp_sitemaps_post_types', array( 'post' => 1, 'kits_card' => 1 ) ), 'card: robots noindex and no sitemap' );
-$rm = apply_filters( 'rank_math/frontend/robots', array( 'index' => 'index', 'follow' => 'follow' ) );
-t_check( 'noindex' === $rm['index'] && 'follow' === $rm['follow'], 'fix 4: card: Rank Math robots noindex' );
-t_check( true === apply_filters( 'rank_math/sitemap/exclude_post_type', false, 'kits_card' ) && false === apply_filters( 'rank_math/sitemap/exclude_post_type', false, 'post' ), 'fix 4: card: out of the Rank Math sitemap, other types kept' );
 $GLOBALS['t_current'] = 20;
 t_check( 'index' === apply_filters( 'rank_math/frontend/robots', array( 'index' => 'index' ) )['index'], 'fix 4: other types: Rank Math robots untouched' );
 $GLOBALS['t_current'] = 0;
@@ -496,7 +486,7 @@ kits_presets_field( array( 'preset' => 'kits-person' ) );
 $html = ob_get_clean();
 t_check( false !== strpos( $html, ' disabled' ) && false !== strpos( $html, 'type="hidden" name="kits_presets_enabled[]" value="kits-person"' ) && false !== strpos( $html, 'switched off in this site' ), 'screen: code override shown, stored value kept' );
 ob_start();
-kits_presets_field( array( 'preset' => 'kits-card' ) );
+kits_presets_field( array( 'preset' => 'kits-infographic' ) );
 t_check( false === strpos( ob_get_clean(), 'disabled' ), 'screen: a normal switch is not disabled' );
 $GLOBALS['t_hooks']['kits_presets_enabled'] = array();
 $GLOBALS['t_options']['kits_presets_enabled'] = array( 'kits-event', 'kits-testimonial' );
@@ -514,8 +504,8 @@ t_check( 'Custom' === apply_filters( 'kits_schema_map', array( 'kits_event' => a
 $GLOBALS['t_options']['kits_presets_enabled'] = array( 'kits-event', 'kits-testimonial' );
 
 // Code can switch a preset on; a broken definition is dropped.
-add_filter( 'kits_presets_enabled', fn( $ids ) => array_merge( $ids, array( 'kits-card', 'unknown' ) ) );
-t_check( array( 'kits-card', 'kits-event', 'kits-testimonial' ) === kits_presets_enabled(), 'kits_presets_enabled: code adds a preset; unknown ids ignored' );
+add_filter( 'kits_presets_enabled', fn( $ids ) => array_merge( $ids, array( 'kits-infographic', 'unknown' ) ) );
+t_check( array( 'kits-infographic', 'kits-event', 'kits-testimonial' ) === kits_presets_enabled(), 'kits_presets_enabled: code adds a preset; unknown ids ignored' );
 t_check( array() === kits_preset_normalise( 'x', array( 'post_type' => 'a_type_slug_that_is_too_long' ) ) && array() === kits_preset_normalise( 'x', array( 'post_type' => 'Bad Type' ) ), 'invalid post type slugs refused' );
 
 exit( $GLOBALS['t_fail'] );

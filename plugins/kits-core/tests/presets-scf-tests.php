@@ -72,7 +72,7 @@ function kits_t( bool $ok, string $name ) {
 // The built-in preset files, as includes/presets.php lists them (read from the file, so the list cannot drift).
 preg_match_all( "/'(kits-[a-z-]+)'\s*=>\s*'([a-z-]+\.php)'/", (string) file_get_contents( KITS_CORE_DIR . 'includes/presets.php' ), $m );
 $files = array_combine( $m[1], $m[2] );
-kits_t( 7 === count( $files ), 'seven built-in presets' );
+kits_t( 6 === count( $files ), 'six built-in presets (Cards is a block, not a type)' );
 
 $want_type = array(
 	'text'       => 'text',
