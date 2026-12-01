@@ -117,7 +117,7 @@ function aw_register_content_types() {
 		if ( 'aw_listing' === $type && defined( 'DIRECTORYWEB_LOADED' ) ) {
 			continue; // DirectoryWeb registers the listing type itself (directoryweb.php), with these same arguments
 		}
-		if ( ! post_type_exists( $type ) ) { // SCF's Local JSON (acf-json/post_type_*.json, init 5) registers it first when SCF is active; this is the fallback
+		if ( ! post_type_exists( $type ) && ! ( function_exists( 'kits_content_type_is_off' ) && kits_content_type_is_off( $type ) ) ) { // SCF's Local JSON (acf-json/post_type_*.json, init 5) registers it first when SCF is active; this is the fallback
 			register_post_type( $type, aw_content_type_args( $type ) );
 		}
 	}

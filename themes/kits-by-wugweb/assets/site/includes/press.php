@@ -115,8 +115,8 @@ function aw_press_sideload( $image, $id ) {
 add_action(
 	'init',
 	function () {
-		if ( post_type_exists( 'aw_press' ) ) {
-			return; // SCF's Local JSON (post_type_aw_press.json) registered it first.
+		if ( post_type_exists( 'aw_press' ) || ( function_exists( 'kits_content_type_is_off' ) && kits_content_type_is_off( 'aw_press' ) ) ) {
+			return; // SCF's Local JSON (post_type_aw_press.json) registered it first, or the type is switched off.
 		}
 		register_post_type(
 			'aw_press',
