@@ -29,7 +29,7 @@ def labels(sing, plur, hier, **given):
     out.update(given)
     return out
 
-def tax(key, sing, plur, types, hier, desc, public=False, ui=True, rest=True, rest_base=None, caps=None, given=None):
+def tax(key, sing, plur, types, hier, desc, public=False, ui=True, rest=True, rest_base=None, caps=None, given=None, menu=None):
     return {
         'key': 'taxonomy_' + key, 'title': plur, 'menu_order': 0, 'active': True, 'taxonomy': key,
         'object_type': types, 'advanced_configuration': True,
@@ -38,7 +38,7 @@ def tax(key, sing, plur, types, hier, desc, public=False, ui=True, rest=True, re
         'description': desc,
         'capabilities': caps or STD_CAPS,
         'public': public, 'publicly_queryable': public, 'hierarchical': hier,
-        'show_ui': ui, 'show_in_menu': ui, 'show_in_nav_menus': False, 'show_in_rest': rest,
+        'show_ui': ui, 'show_in_menu': ui if menu is None else menu, 'show_in_nav_menus': False, 'show_in_rest': rest,
         'rest_base': rest_base or key, 'rest_namespace': 'wp/v2', 'rest_controller_class': 'WP_REST_Terms_Controller',
         'show_tagcloud': False, 'show_in_quick_edit': ui, 'show_admin_column': ui,
         'rewrite': {'permalink_rewrite': 'no_permalink', 'with_front': '1', 'rewrite_hierarchical': '0'},
@@ -48,9 +48,11 @@ def tax(key, sing, plur, types, hier, desc, public=False, ui=True, rest=True, re
         'modified': 1796083200,
     }
 
+ADMIN_CAPS = {'manage_terms': 'manage_options', 'edit_terms': 'manage_options', 'delete_terms': 'manage_options', 'assign_terms': 'upload_files'}
 PW_CAPS = {'manage_terms': 'manage_options', 'edit_terms': 'manage_options', 'delete_terms': 'manage_options', 'assign_terms': 'edit_planweb_entries'}
 FILES = {
  'plugins/kits-core/acf-json': [
+  tax('kits_media_type', 'Media type', 'Media types', ['attachment'], False, 'The kind of file, from its extension: image, vector, icon, video, audio, document, archive. Admin only: never shown on the site.', rest=False, caps=ADMIN_CAPS, menu=False),
   tax('kits_media_group', 'Media usage', 'Media usage', ['attachment'], False, 'What a file is used for: a page, a resource, an opportunity, a profile, a share image, a document or a logo.', rest_base='media-groups'),
   tax('kits_campaign_link', 'Linked campaign', 'Linked campaigns', ['aw_news', 'aw_legal', 'post', 'aw_press', 'aw_opportunity', 'aw_campaign', 'aw_social'], False, 'Which campaign an item belongs to. Not a tag: no public page.'),
   tax('kits_content_type', 'Content type', 'Content types', NEWS + ['page'], True, 'What kind of item it is: news, press, legal order, guide, job. Not a tag.'),

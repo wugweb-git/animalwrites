@@ -69,7 +69,7 @@ add_filter(
 		return $paths;
 	}
 );
-foreach ( array( 'kits_media_group', 'kits_campaign_link', 'kits_content_type', 'kits_source', 'kits_animal' ) as $kits_tax ) {
+foreach ( array( 'kits_media_type', 'kits_media_group', 'kits_campaign_link', 'kits_content_type', 'kits_source', 'kits_animal' ) as $kits_tax ) {
 	add_filter( 'acf/settings/save_json/key=taxonomy_' . $kits_tax, fn() => KITS_CORE_DIR . 'acf-json' );
 }
 unset( $kits_tax );
@@ -88,6 +88,7 @@ require_once KITS_CORE_DIR . 'includes/frontend-scripts.php'; // share, forms (A
 require_once KITS_CORE_DIR . 'includes/image-context.php';
 require_once KITS_CORE_DIR . 'includes/taxonomy-rename.php'; // aw_campaign_link / aw_media_group → kits_ names (moved from Animal Writes Core, 19 Nov 2026): KITS_CAMPAIGN_LINK, KITS_MEDIA_GROUP, kits_taxonomy_current(), Tools → Taxonomy rename
 require_once KITS_CORE_DIR . 'includes/media-groups.php'; // Media group label for every attachment: core taxonomy, column, REST (moved from Animal Writes Core, 18 Nov 2026)
+require_once KITS_CORE_DIR . 'includes/media-types.php'; // Media type (image, vector, icon ...): admin-only kind of file from its extension; wp kits media-type fills existing files (1 Dec 2026)
 require_once KITS_CORE_DIR . 'includes/content-taxonomies.php'; // Content type and Source taxonomies for News, Legal, Opportunities, Press, posts; Tools → Content taxonomies fills them (28 Nov 2026)
 require_once KITS_CORE_DIR . 'includes/category-images.php'; // category and tag photos (term meta aw_category_image) and the category banner
 require_once KITS_CORE_DIR . 'includes/thumbs.php'; // card pictures never repeat: option aw_thumb_map, GET /aw/v1/thumb-dupes (the deploy gate)
