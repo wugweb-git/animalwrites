@@ -113,6 +113,8 @@ jobs:
         run: php plugins/kits-core/tests/shell-parts-tests.php
       - name: Kits content-type presets, off by default, native registration only (plugins/kits-core/tests/presets-tests.php)
         run: php plugins/kits-core/tests/presets-tests.php
+      - name: Kits content types, SCF's active flag is the switch (plugins/kits-core/tests/content-types-tests.php)
+        run: php plugins/kits-core/tests/content-types-tests.php
       - name: Kits ops, error pages and daily backup moved from Core (plugins/kits-core/tests/ops-tests.php)
         run: php plugins/kits-core/tests/ops-tests.php
       - name: Kits site operations moved from Core (cron stats, 404 words, deployed commit and purge, retention, keep-modified; plugins/kits-core/tests/site-ops-tests.php)

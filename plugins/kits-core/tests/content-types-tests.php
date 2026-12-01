@@ -28,12 +28,24 @@ function ct_check( $ok, $what ) {
 	$fail += $ok ? 0 : 1;
 	echo ( $ok ? 'ok   ' : 'FAIL ' ) . $what . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- command line.
 }
-ct_check( false === kits_content_type_is_off( 'aw_news' ), 'no entry: on' );
-$GLOBALS['t_opts'][ KITS_CONTENT_TYPES_OPTION ] = array( 'aw_news' => '0', 'aw_legal' => '1' );
-ct_check( true === kits_content_type_is_off( 'aw_news' ) && false === kits_content_type_is_off( 'aw_legal' ), 'saved 0 is off, 1 is on' );
+// SCF's flag is the switch: stub its lookup.
+$GLOBALS['t_scf'] = array();
+function acf_get_internal_post_type( $key, $kind ) {
+	$t = substr( $key, strlen( 'post_type_' ) );
+	return isset( $GLOBALS['t_scf'][ $t ] ) ? $GLOBALS['t_scf'][ $t ] : false;
+}
+ct_check( false === kits_content_type_is_off( 'aw_news' ), 'no SCF definition: not off (code registers it)' );
+$GLOBALS['t_scf'] = array(
+	'aw_news'  => array( 'ID' => 0, 'active' => false ),
+	'aw_legal' => array( 'ID' => 12, 'active' => true ),
+);
+ct_check( true === kits_content_type_is_off( 'aw_news' ) && false === kits_content_type_is_off( 'aw_legal' ), 'SCF inactive is off, active is on' );
+$s = kits_content_type_scf_state( 'aw_news' );
+ct_check( 0 === $s['id'] && false === $s['active'], 'a JSON-only definition has id 0' );
 ct_check( false === kits_content_type_is_off( 'post' ) && false === kits_content_type_is_off( 'page' ), 'core types are never off' );
 ct_check( false === kits_content_type_is_off( 'planweb_entry' ), 'a type that is not switchable is never off' );
-$c = kits_content_types_clean( array( 'aw_news' => '1', 'bogus' => '1', 'aw_press' => '' ) );
-ct_check( '1' === $c['aw_news'] && '0' === $c['aw_press'] && ! isset( $c['bogus'] ), 'clean: known keys only, 1 or 0' );
-ct_check( array_keys( $c ) === array_keys( kits_content_types_switchable() ), 'clean: every switchable key present' );
+$r = kits_content_type_set_active( 'aw_nothing', true );
+ct_check( false === $r['ok'] && 'error' === $r['state'], 'no SCF definition: read only, no change' );
+$r = kits_content_type_set_active( 'aw_legal', true );
+ct_check( true === $r['ok'] && 'unchanged' === $r['state'], 'already active: unchanged, nothing written' );
 echo $fail ? "FAILED\n" : "all passed\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- command line.
