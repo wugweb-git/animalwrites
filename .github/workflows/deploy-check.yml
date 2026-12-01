@@ -1,7 +1,8 @@
 # Deploy gate (S0.1). Work is pushed to wordpress-dev. This job lints every PHP file, boots WordPress with the
 # themes and plugins, adds one item of each kind, and loads one URL per page type. Any PHP fatal, 500 or
 # "critical error" fails the job. Only when it passes is the wordpress branch (which Hostinger deploys) moved to
-# the tested commit.
+# the tested commit, and only on a manual run with "deploy" set (tools/kits-ship.sh does that). A push to wordpress-dev,
+# including a merged pull request, runs the checks and deploys nothing (owner, 1 Dec 2026: two merged PRs went live by push).
 # On a pull request into wordpress-dev (owner, 24 Oct 2026) the same checks run and nothing else: no tag, no push, no
 # deploy. The live-site picture check is skipped there (it reads the live site, not the PR). Make this job's "check"
 # status required in the branch rules so a PR cannot merge until it passes.
@@ -14,6 +15,10 @@ on:
     branches: [wordpress-dev]
   workflow_dispatch:
     inputs:
+      deploy:
+        description: "Move the live branch (wordpress) to this commit once the checks pass. Only tools/kits-ship.sh sets this."
+        type: boolean
+        default: false
       skip_mail_check:
         description: "Deploy even if a FluentCRM campaign is sending, or the site can't say (emergencies only)"
         type: boolean
@@ -166,13 +171,13 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
       # Each deploy replaces the deployed folder, so mailweb is missing for a few seconds and a campaign batch that
-      # starts then fails (3 Nov 2026). A push to wordpress-dev deploys through this job, so the check lives here too,
+      # starts then fails (3 Nov 2026). A deploy run of this job moves the live branch, so the check lives here too,
       # not only in tools/kits-ship.sh. It fails closed; the manual run's "skip_mail_check" overrides it.
       - name: No deploy while a FluentCRM campaign is sending
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/wordpress-dev' && inputs.skip_mail_check != true
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/wordpress-dev' && inputs.deploy == true && inputs.skip_mail_check != true
         run: python3 tools/ci/mail_sending_check.py
       - name: Move the deploy branch to this commit, and mark it as a release
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/wordpress-dev'
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/wordpress-dev' && inputs.deploy == true
         run: |
           # Each deploy is a release tag; the last 5 are kept for one-command rollback (rollback.yml).
           # Branch and tag go in one push: a separate tag push straight after the branch was sometimes rejected
@@ -183,7 +188,7 @@ jobs:
           git fetch --tags --force
           git tag -l 'release-*' --sort=-creatordate | tail -n +6 | while read t; do git push origin ":refs/tags/$t"; done
       - name: Nudge the site so it purges its page cache once Hostinger has pulled this commit
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/wordpress-dev'
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/wordpress-dev' && inputs.deploy == true
         run: |
           # Cached pages never run PHP, so the deploy-purge hook (Kits Core includes/ops/deploy-purge.php) needs one uncached
           # request after the pull: the home page with a query string nobody else uses is a cache miss and a full page
