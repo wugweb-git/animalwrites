@@ -52,6 +52,6 @@ foreach ( $delta as $k => $n ) {
 }
 arsort( $moves );
 echo "(For reference: today's groups differ from the new rule on " . array_sum( $moves ) . " files; $none files have no group.)\n";
-foreach ( array() as $k => $n ) {
+foreach ( $moves as $k => $n ) {
 	echo str_pad( (string) $n, 6, ' ', STR_PAD_LEFT ) . '  ' . $k . "\n";
 }
