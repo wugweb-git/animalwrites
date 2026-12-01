@@ -1,0 +1,174 @@
+{
+    "key": "group_aw_press",
+    "title": "Press coverage",
+    "fields": [
+        {
+            "key": "field_kits_press_url",
+            "label": "Link to the coverage",
+            "name": "aw_press_url",
+            "aria-label": "",
+            "type": "url",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "https://"
+        },
+        {
+            "key": "field_kits_press_publisher",
+            "label": "Publisher",
+            "name": "aw_press_publisher",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_kits_press_date",
+            "label": "Date (YYYY-MM-DD)",
+            "name": "aw_press_date",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Stored as YYYY-MM-DD text, not SCF's date picker (which stores YYYYMMDD).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "2026-10-14"
+        },
+        {
+            "key": "field_kits_press_format",
+            "label": "Format",
+            "name": "aw_press_format",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "article": "Article",
+                "podcast": "Podcast",
+                "youtube-video": "YouTube video",
+                "instagram-post": "Instagram post",
+                "instagram-reel": "Instagram reel",
+                "facebook-post": "Facebook post",
+                "facebook-video": "Facebook video",
+                "x-post": "X post"
+            },
+            "default_value": "",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 1,
+            "ui": 0
+        },
+        {
+            "key": "field_kits_press_platform",
+            "label": "Platform",
+            "name": "aw_press_platform",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "web": "Website",
+                "instagram": "Instagram",
+                "facebook": "Facebook",
+                "linkedin": "LinkedIn",
+                "youtube": "YouTube",
+                "x": "X"
+            },
+            "default_value": "",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 1,
+            "ui": 0
+        },
+        {
+            "key": "field_kits_press_about",
+            "label": "Who the item is about",
+            "name": "kits_press_about",
+            "aria-label": "",
+            "type": "post_object",
+            "instructions": "Directory listings the coverage names.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "aw_listing"
+            ],
+            "post_status": [],
+            "taxonomy": [],
+            "return_format": "id",
+            "multiple": 1,
+            "allow_null": 1,
+            "bidirectional": 0,
+            "ui": 1,
+            "bidirectional_target": []
+        },
+        {
+            "key": "field_kits_press_notes",
+            "label": "Notes (not shown)",
+            "name": "aw_press_notes",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "rows": 2,
+            "new_lines": "",
+            "maxlength": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "aw_press"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": false,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1796113456
+}

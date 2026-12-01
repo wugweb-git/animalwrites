@@ -3,6 +3,31 @@
     "title": "Social post",
     "fields": [
         {
+            "key": "field_kits_social_about",
+            "label": "About",
+            "name": "kits_social_about",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "Whose post this is: ours, a campaign's, or someone else's.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "animal-writes": "Animal Writes",
+                "campaign": "Campaign",
+                "someone-else": "Someone else"
+            },
+            "default_value": "",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 1,
+            "ui": 0
+        },
+        {
             "key": "field_aw_social_url",
             "label": "Post link",
             "name": "aw_social_url",
@@ -271,5 +296,5 @@
     "active": true,
     "description": "Other people's public post about a campaign or an item: link, who posted it, when, our one-line summary, numbers at import.",
     "show_in_rest": 0,
-    "modified": 1795689430
+    "modified": 1796113456
 }
