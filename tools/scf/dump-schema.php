@@ -53,6 +53,17 @@ foreach ( (array) get_option( 'rewrite_rules' ) as $re => $target ) {
 ksort( $out['rewrite'] );
 ksort( $out['taxonomies'] );
 ksort( $out['post_types'] );
+// Field groups with their status (SCF's own posts: publish, draft, trash) and where each one comes from (db, json or both).
+$out['field_groups'] = array();
+foreach ( get_posts( array( 'post_type' => 'acf-field-group', 'post_status' => array( 'publish', 'draft', 'acf-disabled', 'trash' ), 'numberposts' => -1, 'suppress_filters' => true ) ) as $g ) { // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions
+	$out['field_groups'][] = array( 'key' => $g->post_excerpt, 'title' => $g->post_title, 'status' => $g->post_status, 'id' => $g->ID );
+}
+usort( $out['field_groups'], fn( $x, $y ) => strcmp( $x['key'] . $x['id'], $y['key'] . $y['id'] ) );
+if ( function_exists( 'acf_get_local_json_files' ) ) {
+	$out['local_json_files'] = array_values( array_map( 'basename', (array) acf_get_local_json_files( 'acf-field-group' ) ) );
+	$out['local_json_files'] = array_merge( $out['local_json_files'], array_values( array_map( 'basename', (array) acf_get_local_json_files( 'acf-taxonomy' ) ) ) );
+	sort( $out['local_json_files'] );
+}
 $server = rest_get_server();
 $out['rest_routes'] = array_values( array_filter( array_keys( $server->get_routes() ), fn( $r ) => preg_match( '#^/wp/v2/(media-groups|kits_|planweb)#', $r ) ) );
 sort( $out['rest_routes'] );
