@@ -59,6 +59,7 @@ require_once KITS_CORE_DIR . 'includes/primitives.php';
 require_once KITS_CORE_DIR . 'includes/scf.php'; // SCF/ACF bridge (admin): Local JSON folders and the field group registry
 require_once KITS_CORE_DIR . 'includes/bindings.php'; // Block Bindings source kits/post-field; sites register keys on kits_post_fields
 require_once KITS_CORE_DIR . 'includes/presets.php'; // Content-type presets (kits-portfolio … kits-testimonial), each off until switched on in Kits → Settings
+require_once KITS_CORE_DIR . 'includes/content-types.php'; // Settings → Content types: one table, On/Off per type around SCF (1 Dec 2026)
 require_once KITS_CORE_DIR . 'includes/presets-scf.php'; // SCF field groups (Local JSON, acf-json/) for the switched-on presets
 // The taxonomies' definitions: SCF's Local JSON (acf-json/taxonomy_*.json). The register_taxonomy() calls stay as the fallback with SCF off.
 add_filter(
