@@ -44,7 +44,7 @@
         "add_or_remove_items": "",
         "choose_from_most_used": ""
     },
-    "description": "What kind of item it is: news, press, legal order, guide, job. Not a tag.",
+    "description": "What kind of item it is: news, press, legal order, guide, job, page, form, survey. Not a tag.",
     "capabilities": {
         "manage_terms": "manage_categories",
         "edit_terms": "manage_categories",
@@ -81,5 +81,5 @@
     "meta_box": "default",
     "meta_box_cb": "",
     "meta_box_sanitize_cb": "",
-    "modified": 1796083200
+    "modified": 1796113006
 }

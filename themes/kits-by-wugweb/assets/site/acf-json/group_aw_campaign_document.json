@@ -1,6 +1,6 @@
 {
     "key": "group_aw_campaign_document",
-    "title": "Document",
+    "title": "Campaign document",
     "fields": [
         {
             "key": "field_aw_campaign_document_box",
@@ -39,5 +39,5 @@
     "active": true,
     "description": "The campaign document (Library item).",
     "show_in_rest": 0,
-    "modified": 1793476800
+    "modified": 1796112906
 }
