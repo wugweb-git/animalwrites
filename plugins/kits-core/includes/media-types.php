@@ -95,6 +95,19 @@ function kits_media_type_register() {
 }
 add_action( 'init', 'kits_media_type_register', 6 );
 
+/** SCF's JSON cannot carry a callback: add the generic term count (counts files of any status) to the taxonomy SCF registers. */
+add_filter(
+	'acf/taxonomy/registration_args',
+	function ( $args, $post ) {
+		if ( is_array( $post ) && isset( $post['taxonomy'] ) && KITS_MEDIA_TYPE === $post['taxonomy'] ) {
+			$args['update_count_callback'] = '_update_generic_term_count';
+		}
+		return $args;
+	},
+	10,
+	2
+);
+
 /**
  * Give a file its type when it has none. Adds only.
  *

@@ -55,6 +55,19 @@ function kits_media_group_register() {
 }
 add_action( 'init', 'kits_media_group_register' );
 
+/** SCF's JSON cannot carry a callback: add the generic term count (counts files of any status) to the taxonomy SCF registers. */
+add_filter(
+	'acf/taxonomy/registration_args',
+	function ( $args, $post ) {
+		if ( is_array( $post ) && isset( $post['taxonomy'] ) && kits_media_group_taxonomy() === $post['taxonomy'] ) {
+			$args['update_count_callback'] = '_update_generic_term_count';
+		}
+		return $args;
+	},
+	10,
+	2
+);
+
 /**
  * Name of the group for a file, by the first matching rule. Pure: no WordPress calls.
  *

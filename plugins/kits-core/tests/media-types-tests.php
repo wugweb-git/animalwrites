@@ -3,6 +3,9 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	define( 'ABSPATH', __DIR__ . '/' );
 }
+if ( ! function_exists( 'add_filter' ) ) {
+	function add_filter() {}
+}
 if ( ! function_exists( 'add_action' ) ) {
 	function add_action() {}
 }
