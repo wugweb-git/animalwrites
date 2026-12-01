@@ -122,3 +122,30 @@ for t in PT:
     with open(os.path.join(d, 'post_type_%s.json' % t['post_type']), 'w') as f:
         json.dump(t, f, indent=4, ensure_ascii=False); f.write('\n')
     print(d, t['post_type'])
+
+# ---- the seven Kits preset types: named, empty (no taxonomies, no fields), INACTIVE, so SCF registers nothing ----
+def preset(key, s, p, slug, icon, desc, archive=True, card=False):
+    ls, lp = s.lower(), p.lower()
+    t = posttype(key, s, p, desc, ['title', 'editor', 'excerpt', 'thumbnail', 'revisions', 'custom-fields'], [], True, True,
+                 given={'add_new': 'Add ' + ls, 'add_new_item': 'Add ' + ls, 'not_found': 'No %s found.' % lp,
+                        'not_found_in_trash': 'No %s found in the Trash.' % lp}, active=False, icon=icon, public=True, queryable=True)
+    t.update({'show_in_admin_bar': True, 'show_in_nav_menus': not card, 'exclude_from_search': card, 'has_archive': archive,
+              'menu_icon': {'type': 'dashicons', 'value': icon},
+              'rewrite': {'permalink_rewrite': 'custom_permalink', 'slug': slug, 'with_front': '0', 'feeds': '0', 'pages': '1'},
+              'query_var': 'post_type_key'})
+    t['labels'].pop('template_name', None)
+    return t
+
+PRESETS = [
+ preset('kits_card', 'Card', 'Cards', 'cards', 'dashicons-index-card', 'Small reusable cards, such as tips and facts: a picture, one line and a link, shown inside other pages (no list page, not in search engines).', archive=False, card=True),
+ preset('kits_case_study', 'Case study', 'Case studies', 'case-studies', 'dashicons-analytics', 'Case studies: the problem, the approach, the outcome and the figures.'),
+ preset('kits_event', 'Event', 'Events', 'events', 'dashicons-calendar-alt', 'Events: start, end, place and an online address.'),
+ preset('kits_infographic', 'Infographic', 'Infographics', 'infographics', 'dashicons-chart-pie', 'Infographics, each with a long text description for people who cannot see the picture, its source and a link to the data.'),
+ preset('kits_person', 'Person', 'People', 'people', 'dashicons-groups', 'Team members and contributors: role, photo and public profile links. No private details.'),
+ preset('kits_portfolio', 'Portfolio item', 'Portfolio', 'portfolio', 'dashicons-portfolio', 'Work the site shows: client, year, role and a link.'),
+ preset('kits_testimonial', 'Testimonial', 'Testimonials', 'testimonials', 'dashicons-format-quote', 'Quotes from people, each shown only after the date of their consent is filled in.'),
+]
+for t in PRESETS:
+    with open(os.path.join('plugins/kits-core/acf-json', 'post_type_%s.json' % t['post_type']), 'w') as f:
+        json.dump(t, f, indent=4, ensure_ascii=False); f.write('\n')
+    print('plugins/kits-core/acf-json', t['post_type'], 'inactive')
