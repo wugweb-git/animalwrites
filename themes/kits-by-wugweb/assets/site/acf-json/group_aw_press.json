@@ -134,6 +134,76 @@
             "bidirectional_target": []
         },
         {
+            "key": "field_kits_press_logo",
+            "label": "Publisher logo",
+            "name": "aw_press_logo",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Stored as the media ID, as before.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "library": "all",
+            "preview_size": "thumbnail",
+            "min_width": 0,
+            "min_height": 0,
+            "min_size": 0,
+            "max_width": 0,
+            "max_height": 0,
+            "max_size": 0,
+            "mime_types": ""
+        },
+        {
+            "key": "field_kits_press_account",
+            "label": "Account handle (e.g. @name, r/sub)",
+            "name": "aw_press_account",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_kits_press_thumb_src",
+            "label": "Thumbnail source URL",
+            "name": "aw_press_thumb_src",
+            "aria-label": "",
+            "type": "url",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_kits_press_video",
+            "label": "Video embed URL",
+            "name": "aw_press_video",
+            "aria-label": "",
+            "type": "url",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
             "key": "field_kits_press_notes",
             "label": "Notes (not shown)",
             "name": "aw_press_notes",
@@ -167,8 +237,8 @@
     "label_placement": "top",
     "instruction_placement": "label",
     "hide_on_screen": "",
-    "active": false,
+    "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796113456
+    "modified": 1796113924
 }

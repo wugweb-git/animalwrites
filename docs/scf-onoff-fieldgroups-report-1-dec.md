@@ -37,3 +37,8 @@ No options page built. Trashed `uy` (id 29834 on live) is deleted only on the ow
 
 ## Live (not an item here)
 Live is at `4f43d8b` (deployed). Re-tag dry run on live: 24379, 144, 145: 1318 to 1313 (Legal); 168: 1332 to 1327 (Opportunity); 167: 1329,1332 to 1329; 169: 1333,1332 to 1333. Not applied: the owner asked to see the list first.
+
+## Update after the owner's yes (1 Dec, late)
+- **Live re-tag applied** (live at `4f43d8b`): 24379, 144, 145 now Legal; 168 Opportunity; 167 Internship only; 169 Event only; terms 1318 and 1332 removed (checked: both gone, the six items carry the expected terms).
+- **Options page "uy" (id 29834) deleted** on live.
+- **Press and Campaign groups activated** in this branch. Press: the Coverage box keeps only the preview refresh; the fields (including logo, account, thumbnail source and video, which the first draft left out) are SCF's, and the article-preview fetch now runs on `acf/save_post` so a link typed in the same save is used. Not tested on a WordPress with SCF this round; test on staging before merge. The plan copy in `docs/` is now the owner's merged plan (`Claude outputs/scf-schema-plan-1-dec.md`) plus one "done" line.
