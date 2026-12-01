@@ -56,7 +56,7 @@ add_action(
 		);
 		kits_register_taxonomy_once(
 			KITS_CONTENT_TYPE,
-			KITS_CONTENT_TAX_TYPES,
+			array_merge( KITS_CONTENT_TAX_TYPES, array( 'page' ) ), // pages too (owner, 1 Dec 2026)
 			array_merge(
 				$common,
 				array(
@@ -134,6 +134,14 @@ add_action(
 /**
  * Content type tree: parent name => child slug => child name.
  *
+ * What a content type is (owner, 1 Dec 2026): a published item with its own page, a card block and a page pattern; it
+ * may take input (forms, surveys). A modal, popup, drawer or banner is a block, not a type. A layout (mosaic, grid,
+ * masonry, ajax library) is a pattern and is not a taxonomy. A term is added only when its card and pattern exist;
+ * Survey and Timeline stay empty until then. No Gallery (a gallery is a pattern) and no Media file (a media file has
+ * no page of its own, so `attachment` is not attached to this taxonomy).
+ * Profile: a Resource tagged "profile" (kits_is_profile() reads this term), so it is a term here and not data only.
+ * Removed 1 Dec 2026: Notification (under Legal) and Volunteer (under Opportunity). Template stays under Guidance.
+ *
  * @return array<string, array<string, string>>
  */
 function kits_content_type_tree() {
@@ -145,7 +153,6 @@ function kits_content_type_tree() {
 			'rule'             => 'Rule',
 			'order'            => 'Order',
 			'circular'         => 'Circular',
-			'notification'     => 'Notification',
 			'judgment'         => 'Judgment',
 			'advisory'         => 'Advisory',
 			'official-release' => 'Official release',
@@ -161,9 +168,13 @@ function kits_content_type_tree() {
 			'internship' => 'Internship',
 			'fellowship' => 'Fellowship',
 			'grant'      => 'Grant',
-			'volunteer'  => 'Volunteer',
 		),
 		'Event'       => array(),
+		'Page'        => array(),
+		'Profile'     => array(),
+		'Form'        => array(),
+		'Survey'      => array(),
+		'Timeline'    => array(),
 	);
 }
 
@@ -213,6 +224,7 @@ function kits_content_type_defaults() {
 		'aw_press'       => 'Press',
 		'aw_legal'       => 'Legal',
 		'aw_opportunity' => 'Opportunity',
+		'page'           => 'Page',
 	);
 }
 

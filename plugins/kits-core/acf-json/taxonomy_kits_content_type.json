@@ -9,7 +9,8 @@
         "aw_legal",
         "aw_opportunity",
         "aw_press",
-        "post"
+        "post",
+        "page"
     ],
     "advanced_configuration": true,
     "import_date": "2026-12-01 00:00:00",
