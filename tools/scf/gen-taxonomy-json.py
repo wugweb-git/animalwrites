@@ -51,7 +51,7 @@ def tax(key, sing, plur, types, hier, desc, public=False, ui=True, rest=True, re
 PW_CAPS = {'manage_terms': 'manage_options', 'edit_terms': 'manage_options', 'delete_terms': 'manage_options', 'assign_terms': 'edit_planweb_entries'}
 FILES = {
  'plugins/kits-core/acf-json': [
-  tax('kits_media_group', 'Media group', 'Media groups', ['attachment'], False, 'Which group a file belongs to (set from its name and where it is used).', rest_base='media-groups'),
+  tax('kits_media_group', 'Media usage', 'Media usage', ['attachment'], False, 'What a file is used for: a page, a resource, an opportunity, a profile, a share image, a document or a logo.', rest_base='media-groups'),
   tax('kits_campaign_link', 'Linked campaign', 'Linked campaigns', ['aw_news', 'aw_legal', 'post', 'aw_press', 'aw_opportunity', 'aw_campaign', 'aw_social'], False, 'Which campaign an item belongs to. Not a tag: no public page.'),
   tax('kits_content_type', 'Content type', 'Content types', NEWS + ['page'], True, 'What kind of item it is: news, press, legal order, guide, job. Not a tag.'),
   tax('kits_source', 'Source', 'Sources', NEWS, False, 'The publisher or organisation an item came from.'),
