@@ -1,6 +1,6 @@
 {
     "key": "group_aw_listing_photos",
-    "title": "Photos and support",
+    "title": "Photos and links",
     "fields": [
         {
             "key": "field_aw_listing_msg_logo",
@@ -170,11 +170,11 @@
     "menu_order": 6,
     "position": "normal",
     "style": "default",
-    "label_placement": "left",
+    "label_placement": "top",
     "instruction_placement": "field",
     "hide_on_screen": "",
     "active": true,
     "description": "Directory listing details. Each field reads and writes the listing meta key of the same name (animal-writes-core meta.php).",
     "show_in_rest": 0,
-    "modified": 1793506771
+    "modified": 1796112906
 }

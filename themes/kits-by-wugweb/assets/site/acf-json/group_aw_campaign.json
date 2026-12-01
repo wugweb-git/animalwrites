@@ -1,6 +1,6 @@
 {
     "key": "group_aw_campaign",
-    "title": "Event",
+    "title": "Campaign details",
     "fields": [
         {
             "key": "field_aw_campaign_event_date",
@@ -98,11 +98,11 @@
     "menu_order": 0,
     "position": "normal",
     "style": "default",
-    "label_placement": "left",
+    "label_placement": "top",
     "instruction_placement": "field",
     "hide_on_screen": "",
     "active": true,
     "description": "Campaign event details.",
     "show_in_rest": 0,
-    "modified": 1793476800
+    "modified": 1796112906
 }
