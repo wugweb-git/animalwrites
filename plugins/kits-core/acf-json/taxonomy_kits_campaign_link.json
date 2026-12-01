@@ -10,7 +10,8 @@
         "post",
         "aw_press",
         "aw_opportunity",
-        "aw_campaign"
+        "aw_campaign",
+        "aw_social"
     ],
     "advanced_configuration": true,
     "import_date": "2026-12-01 00:00:00",

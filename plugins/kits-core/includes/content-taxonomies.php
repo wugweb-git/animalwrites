@@ -25,6 +25,20 @@ const KITS_SOURCE             = 'kits_source';
 const KITS_ANIMAL             = 'kits_animal';
 const KITS_CONTENT_TAX_TYPES  = array( 'aw_news', 'aw_legal', 'aw_opportunity', 'aw_press', 'post' );
 
+/**
+ * Register a taxonomy only when it does not exist yet: SCF's Local JSON (acf-json/taxonomy_*.json, init 5) registers
+ * it first when SCF is active; with SCF off this code registers it, so nothing breaks.
+ *
+ * @param string          $tax   Taxonomy key.
+ * @param string|string[] $types Post types.
+ * @param array           $args  register_taxonomy() arguments.
+ */
+function kits_register_taxonomy_once( $tax, $types, $args ) {
+	if ( ! taxonomy_exists( $tax ) ) {
+		register_taxonomy( $tax, $types, $args );
+	}
+}
+
 add_action(
 	'init',
 	function () {
@@ -40,7 +54,7 @@ add_action(
 			'rewrite'            => false,
 			'query_var'          => false,
 		);
-		register_taxonomy(
+		kits_register_taxonomy_once(
 			KITS_CONTENT_TYPE,
 			KITS_CONTENT_TAX_TYPES,
 			array_merge(
@@ -61,7 +75,7 @@ add_action(
 				)
 			)
 		);
-		register_taxonomy(
+		kits_register_taxonomy_once(
 			KITS_SOURCE,
 			KITS_CONTENT_TAX_TYPES,
 			array_merge(
@@ -82,7 +96,7 @@ add_action(
 				)
 			)
 		);
-		register_taxonomy(
+		kits_register_taxonomy_once(
 			KITS_ANIMAL,
 			array_merge( array( 'aw_listing' ), KITS_CONTENT_TAX_TYPES ),
 			array_merge(
@@ -114,7 +128,7 @@ add_action(
 			)
 		);
 	},
-	5
+	6
 );
 
 /**

@@ -65,6 +65,19 @@ require_once PLANWEB_DIR . 'includes/model.php';
 require_once PLANWEB_DIR . 'includes/ui-model.php';
 require_once PLANWEB_DIR . 'includes/switch.php';
 require_once PLANWEB_DIR . 'includes/store.php';
+// The three taxonomies' definitions: SCF's Local JSON (acf-json/taxonomy_planweb_*.json); store.php registers them only when SCF did not.
+add_filter(
+	'acf/settings/load_json',
+	function ( $paths ) {
+		$paths   = (array) $paths;
+		$paths[] = PLANWEB_DIR . 'acf-json';
+		return $paths;
+	}
+);
+foreach ( array( 'planweb_type', 'planweb_channel', 'planweb_owner' ) as $planweb_tax ) {
+	add_filter( 'acf/settings/save_json/key=taxonomy_' . $planweb_tax, fn() => PLANWEB_DIR . 'acf-json' );
+}
+unset( $planweb_tax );
 require_once PLANWEB_DIR . 'includes/import.php';
 require_once PLANWEB_DIR . 'includes/admin-table.php';
 require_once PLANWEB_DIR . 'includes/admin.php';
