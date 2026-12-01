@@ -2,9 +2,9 @@
 /**
  * Content type and Source: two taxonomies for News, Legal, Opportunities, Press and posts (owner, 28 Nov 2026).
  *
- * - kits_content_type (hierarchical): what kind of item it is. News, Press, Legal (act, rule, order, circular, notification,
+ * - kits_content_type (hierarchical): what kind of item it is. News, Press, Legal (act, rule, order, circular,
  *   judgment, advisory, official release), Guidance (guide, template, faq, research), Opportunity (job, internship, fellowship,
- *   grant, volunteer), Event. Until now the specific kinds were loose tags in the same list as the Directory types.
+ *   grant), Event, Page, Profile, Form, Survey, Timeline. Until now the specific kinds were loose tags in the same list as the Directory types.
  * - kits_source (flat): the publisher or organisation an item came from, one term each, with its website as term meta
  *   (kits_source_site). Until now it was free text on each item (aw_source_name), spelled differently from item to item.
  * - kits_animal (flat): which animals an item is about, one list for Directory listings and content (owner, 28 Nov 2026:
@@ -70,7 +70,7 @@ add_action(
 						'search_items'  => 'Search content types',
 						'not_found'     => 'No content types',
 					),
-					'description'  => 'What kind of item it is: news, press, legal order, guide, job. Not a tag.',
+					'description'  => 'What kind of item it is: news, press, legal order, guide, job, page, form, survey. Not a tag.',
 					'hierarchical' => true,
 				)
 			)

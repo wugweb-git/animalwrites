@@ -35,9 +35,10 @@
         "slug_field_description": "The slug is the URL-friendly version of the name.",
         "parent_field_description": "",
         "desc_field_description": "The description is not prominent by default; some themes may show it.",
-        "separate_items_with_commas": "",
-        "add_or_remove_items": "",
-        "choose_from_most_used": ""
+        "separate_items_with_commas": "Separate media usage with commas",
+        "add_or_remove_items": "Add or remove media usage",
+        "choose_from_most_used": "Choose from the most used media usage",
+        "popular_items": "Popular media usage"
     },
     "description": "What a file is used for: a page, a resource, an opportunity, a profile, a share image, a document or a logo.",
     "capabilities": {
@@ -76,5 +77,5 @@
     "meta_box": "default",
     "meta_box_cb": "",
     "meta_box_sanitize_cb": "",
-    "modified": 1796083200
+    "modified": 1796113006
 }
