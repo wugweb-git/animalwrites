@@ -82,10 +82,10 @@
         },
         {
             "key": "field_aw_profile_org",
-            "label": "Organisation (Directory listing ID)",
+            "label": "Organisation (Directory listing)",
             "name": "kits_profile_org",
             "aria-label": "",
-            "type": "number",
+            "type": "post_object",
             "instructions": "The Directory listing of their organisation.",
             "required": 0,
             "conditional_logic": 0,
@@ -94,15 +94,24 @@
                 "class": "",
                 "id": ""
             },
-            "min": 0,
-            "step": 1
+            "post_type": [
+                "aw_listing"
+            ],
+            "post_status": [],
+            "taxonomy": [],
+            "return_format": "id",
+            "multiple": 0,
+            "allow_null": 1,
+            "bidirectional": 0,
+            "ui": 1,
+            "bidirectional_target": []
         },
         {
             "key": "field_aw_profile_campaign",
-            "label": "Related campaign (campaign ID)",
+            "label": "Related campaign",
             "name": "kits_profile_campaign",
             "aria-label": "",
-            "type": "number",
+            "type": "post_object",
             "instructions": "Optional.",
             "required": 0,
             "conditional_logic": 0,
@@ -111,8 +120,17 @@
                 "class": "",
                 "id": ""
             },
-            "min": 0,
-            "step": 1
+            "post_type": [
+                "aw_campaign"
+            ],
+            "post_status": [],
+            "taxonomy": [],
+            "return_format": "id",
+            "multiple": 0,
+            "allow_null": 1,
+            "bidirectional": 0,
+            "ui": 1,
+            "bidirectional_target": []
         },
         {
             "key": "field_aw_profile_photo_credit",
@@ -484,10 +502,10 @@
                 },
                 {
                     "key": "field_aw_profile_evidence_news",
-                    "label": "News or Media item on this site (ID)",
+                    "label": "News or Media item on this site",
                     "name": "item",
                     "aria-label": "",
-                    "type": "number",
+                    "type": "post_object",
                     "instructions": "Optional: the item in Animal Writes that covers it.",
                     "required": 0,
                     "conditional_logic": 0,
@@ -496,9 +514,19 @@
                         "class": "",
                         "id": ""
                     },
-                    "min": 0,
-                    "step": 1,
-                    "parent_repeater": "field_aw_profile_evidence"
+                    "parent_repeater": "field_aw_profile_evidence",
+                    "post_type": [
+                        "aw_news",
+                        "aw_press"
+                    ],
+                    "post_status": [],
+                    "taxonomy": [],
+                    "return_format": "id",
+                    "multiple": 0,
+                    "allow_null": 1,
+                    "bidirectional": 0,
+                    "ui": 1,
+                    "bidirectional_target": []
                 }
             ]
         }
