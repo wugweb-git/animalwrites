@@ -6,6 +6,7 @@
     "taxonomy": "kits_animal",
     "object_type": [
         "aw_listing",
+        "directoryweb_listing",
         "aw_news",
         "aw_legal",
         "aw_opportunity",

@@ -55,7 +55,7 @@ FILES = {
   tax('kits_campaign_link', 'Linked campaign', 'Linked campaigns', ['aw_news', 'aw_legal', 'post', 'aw_press', 'aw_opportunity', 'aw_campaign', 'aw_social'], False, 'Which campaign an item belongs to. Not a tag: no public page.'),
   tax('kits_content_type', 'Content type', 'Content types', NEWS, True, 'What kind of item it is: news, press, legal order, guide, job. Not a tag.'),
   tax('kits_source', 'Source', 'Sources', NEWS, False, 'The publisher or organisation an item came from.'),
-  tax('kits_animal', 'Animal', 'Animals', ['aw_listing'] + NEWS, False, 'Which animals an item is about. One list for the Directory and content.'),
+  tax('kits_animal', 'Animal', 'Animals', ['aw_listing', 'directoryweb_listing'] + NEWS, False, 'Which animals an item is about. One list for the Directory and content.'),
  ],
  'plugins/directoryweb/acf-json': [
   tax('kits_place', 'Place', 'Places', NEWS, True, 'The state or district an item is about.'),
