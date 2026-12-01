@@ -73,3 +73,52 @@ for d, items in FILES.items():
             json.dump(t, f, indent=4, ensure_ascii=False)
             f.write('\n')
         print(d, t['taxonomy'])
+
+# ---- post types (Stage 2, private types first): aw_press and aw_social, owned by the theme's site layer ----
+def ptlabels(s, p, **given):
+    ls, lp = s.lower(), p.lower()
+    out = {'name': p, 'singular_name': s, 'menu_name': p, 'all_items': 'All ' + lp, 'add_new': 'Add ' + ls, 'add_new_item': 'Add ' + ls,
+           'edit_item': 'Edit ' + ls, 'new_item': 'New ' + ls, 'view_item': 'View ' + ls, 'view_items': 'View ' + lp,
+           'search_items': 'Search ' + lp, 'not_found': 'No ' + lp + ' found.', 'not_found_in_trash': 'No ' + lp + ' in Trash.',
+           'parent_item_colon': '', 'archives': s + ' archives', 'attributes': s + ' attributes',
+           'featured_image': 'Featured image', 'set_featured_image': 'Set featured image', 'remove_featured_image': 'Remove featured image',
+           'use_featured_image': 'Use as featured image', 'insert_into_item': 'Insert into ' + ls, 'uploaded_to_this_item': 'Uploaded to this ' + ls,
+           'filter_items_list': 'Filter ' + lp + ' list', 'filter_by_date': 'Filter ' + lp + ' by date',
+           'items_list_navigation': p + ' list navigation', 'items_list': p + ' list',
+           'item_published': s + ' published.', 'item_published_privately': s + ' published privately.',
+           'item_reverted_to_draft': s + ' reverted to draft.', 'item_scheduled': s + ' scheduled.', 'item_updated': s + ' updated.',
+           'item_link': s + ' link', 'item_link_description': 'A link to a ' + ls + '.'}
+    out.update(given)
+    return out
+
+def posttype(key, s, p, desc, supports, taxes, menu, rest, given=None, active=True, icon=None, public=False, queryable=False):
+    return {
+        'key': 'post_type_' + key, 'title': p, 'menu_order': 0, 'active': active, 'post_type': key, 'advanced_configuration': True,
+        'import_date': '2026-12-01 00:00:00', 'labels': ptlabels(s, p, **(given or {})), 'description': desc,
+        'public': public, 'hierarchical': False, 'exclude_from_search': not public, 'publicly_queryable': queryable,
+        'show_ui': True, 'show_in_menu': True if menu is True else True, 'admin_menu_parent': '' if menu is True else menu,
+        'show_in_admin_bar': True if key == 'aw_press' else False, 'show_in_nav_menus': False,
+        'show_in_rest': rest, 'rest_base': '', 'rest_namespace': 'wp/v2', 'rest_controller_class': 'WP_REST_Posts_Controller',
+        'menu_position': '', 'menu_icon': {'type': 'dashicons', 'value': icon} if icon else '',
+        'rename_capabilities': False, 'singular_capability_name': 'post', 'plural_capability_name': 'posts',
+        'supports': supports, 'taxonomies': taxes, 'has_archive': False, 'has_archive_slug': '',
+        'rewrite': {'permalink_rewrite': 'no_permalink' if key == 'aw_social' else 'post_type_key', 'with_front': '1', 'feeds': '0', 'pages': '1'},
+        'query_var': 'none' if key == 'aw_social' else 'post_type_key', 'query_var_name': '',
+        'can_export': True, 'delete_with_user': False, 'register_meta_box_cb': '', 'enter_title_here': '', 'modified': 1796083200,
+    }
+
+PT = [
+ posttype('aw_press', 'Press item', 'Press coverage', '', ['title', 'thumbnail'], ['post_tag'], True, False,
+          given={'all_items': 'All coverage', 'add_new': 'Add coverage', 'add_new_item': 'Add coverage', 'edit_item': 'Edit press item'}, icon='dashicons-megaphone'),
+ # aw_social is registered by the theme only while the Social posts module is on (aw_social_on()); active false keeps the
+ # definition in git without registering the type when the module is off. Switch it on in SCF when the module is retired.
+ posttype('aw_social', 'Social post', 'Social posts', "Other people's public posts about a campaign or an item. Shown only inside linked pages.", ['title'], ['kits_campaign_link'],
+          'edit.php?post_type=aw_news', False, active=False,
+          given={'all_items': 'Social posts', 'add_new': 'Add social post', 'add_new_item': 'Add social post', 'not_found': 'No social posts found.'}),
+]
+d = 'themes/kits-by-wugweb/assets/site/acf-json'
+os.makedirs(d, exist_ok=True)
+for t in PT:
+    with open(os.path.join(d, 'post_type_%s.json' % t['post_type']), 'w') as f:
+        json.dump(t, f, indent=4, ensure_ascii=False); f.write('\n')
+    print(d, t['post_type'])
