@@ -43,6 +43,30 @@ function planweb_tax( string $list ): string {
 	return $old;
 }
 
+/**
+ * The switch acts around SCF: when PlanWeb is Off, anything SCF's Local JSON registered at init 5 (the entry type and the
+ * three lists) is unregistered at init 6, so Off means no type, no rewrite rules and no REST route, as without SCF.
+ */
+add_action(
+	'init',
+	function () {
+		if ( planweb_on() ) {
+			return;
+		}
+		foreach ( array_keys( PLANWEB_TAXONOMIES ) as $old_tax ) {
+			foreach ( array( $old_tax, 'kits_plan_' . substr( $old_tax, 8 ) ) as $name ) {
+				if ( taxonomy_exists( $name ) ) {
+					unregister_taxonomy( $name );
+				}
+			}
+		}
+		if ( post_type_exists( PLANWEB_TYPE ) ) {
+			unregister_post_type( PLANWEB_TYPE );
+		}
+	},
+	6
+);
+
 add_action(
 	'init',
 	function () {
