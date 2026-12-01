@@ -157,7 +157,7 @@ function kits_content_type_json_tidy( $type ) {
 	}
 	$files = acf_get_local_json_files( 'acf-post-type' );
 	$key   = 'post_type_' . $type;
-	if ( empty( $files[ $key ] ) || ! is_readable( $files[ $key ] ) || ! is_writable( $files[ $key ] ) ) {
+	if ( empty( $files[ $key ] ) || ! is_readable( $files[ $key ] ) || ! is_writable( $files[ $key ] ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_is_writable -- a local JSON file SCF just wrote.
 		return;
 	}
 	$data = json_decode( (string) file_get_contents( $files[ $key ] ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- a local JSON file.
