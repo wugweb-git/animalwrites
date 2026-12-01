@@ -228,7 +228,7 @@ function kits_content_types_counts( array $types ) {
 		return $out;
 	}
 	$in   = implode( ',', array_fill( 0, count( $types ), '%s' ) );
-	$rows = $wpdb->get_results( $wpdb->prepare( "SELECT post_type, COUNT(*) n FROM {$wpdb->posts} WHERE post_type IN ($in) AND post_status NOT IN ('trash','auto-draft') GROUP BY post_type", $types ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- placeholders only.
+	$rows = $wpdb->get_results( $wpdb->prepare( "SELECT post_type, COUNT(*) n FROM {$wpdb->posts} WHERE post_type IN ($in) AND post_status NOT IN ('trash','auto-draft') GROUP BY post_type", $types ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- placeholders only, one per type.
 	foreach ( (array) $rows as $row ) {
 		$out[ $row->post_type ] = (int) $row->n;
 	}
