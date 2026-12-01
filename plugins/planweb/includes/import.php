@@ -97,7 +97,7 @@ function planweb_import(): array {
 		update_post_meta( $id, 'planweb_repeat', 'none' );
 		update_post_meta( $id, 'planweb_source', 'aw_team_dates' );
 		update_post_meta( $id, 'planweb_source_key', $r['key'] );
-		wp_set_object_terms( $id, array( 'reminder' ), 'planweb_type' );
+		wp_set_object_terms( $id, array( 'reminder' ), planweb_tax( 'type' ) );
 		if ( '' !== planweb_personal_data_problem( $r['title'] . "\n" . $r['note'] ) ) {
 			$personal[] = (int) $id;
 		}

@@ -21,6 +21,25 @@ const PLANWEB_TAXONOMIES = array(
 	'planweb_owner'   => PLANWEB_OWNERS,
 );
 
+/**
+ * The taxonomy name in use for one of the three lists ('type', 'channel' or 'owner'). Kits Core's Tools → Taxonomy rename
+ * moves planweb_* to kits_plan_*: until it has run (and without Kits Core) the earlier name is used, after it the new
+ * one. The REST base stays planweb_{list} either way, so the routes and the clients do not change.
+ *
+ * @param string $list type, channel or owner.
+ * @return string
+ */
+function planweb_tax( string $list ): string {
+	$old = 'planweb_' . $list;
+	if ( function_exists( 'kits_taxonomy_current' ) ) {
+		$now = kits_taxonomy_current( $old );
+		if ( is_string( $now ) && '' !== $now ) {
+			return $now;
+		}
+	}
+	return $old;
+}
+
 add_action(
 	'init',
 	function () {
@@ -51,14 +70,16 @@ add_action(
 				'supports'            => array( 'title', 'editor', 'revisions', 'custom-fields' ),
 			)
 		);
-		foreach ( array_keys( PLANWEB_TAXONOMIES ) as $tax ) {
+		foreach ( array_keys( PLANWEB_TAXONOMIES ) as $old_tax ) {
+			$tax = planweb_tax( substr( $old_tax, 8 ) );
 			if ( taxonomy_exists( $tax ) ) {
-				continue; // SCF's Local JSON (acf-json/taxonomy_planweb_*.json) registered it first.
+				continue; // SCF's Local JSON (acf-json/taxonomy_kits_plan_*.json) registered it first.
 			}
 			register_taxonomy(
 				$tax,
 				PLANWEB_TYPE,
 				array(
+					'rest_base'          => $old_tax, // the route stays /wp/v2/planweb_type whatever the key is called
 					'public'             => false,
 					'publicly_queryable' => false,
 					'show_ui'            => false,
@@ -233,7 +254,7 @@ add_filter(
 		// Type: one term of the fixed list, required on create (planweb_type holds term IDs in REST).
 		if ( isset( $request['planweb_type'] ) || ! $request['id'] ) {
 			$ids       = array_filter( array_map( 'absint', (array) ( $request['planweb_type'] ?? array() ) ) );
-			$term      = 1 === count( $ids ) ? get_term( reset( $ids ), 'planweb_type' ) : null;
+			$term      = 1 === count( $ids ) ? get_term( reset( $ids ), planweb_tax( 'type' ) ) : null;
 			$f['type'] = $term && ! is_wp_error( $term ) ? (string) $term->slug : '';
 		}
 		$err = planweb_check_fields( $f, (int) $request['id'] );
@@ -325,7 +346,7 @@ function planweb_entry( $post ) {
 		return is_array( $t ) && $t ? (string) $t[0]->slug : '';
 	};
 	$status   = (string) get_post_meta( $post->ID, 'planweb_status', true );
-	$channels = get_the_terms( $post, 'planweb_channel' );
+	$channels = get_the_terms( $post, planweb_tax( 'channel' ) );
 	$channels = is_array( $channels ) ? array_values( array_map( fn( $t ) => (string) $t->slug, $channels ) ) : array();
 	// The list's order, not the database's, so "X, LinkedIn" reads the same everywhere.
 	$channels = array_merge( array_values( array_intersect( array_keys( PLANWEB_CHANNELS ), $channels ) ), array_values( array_diff( $channels, array_keys( PLANWEB_CHANNELS ) ) ) );
@@ -335,10 +356,10 @@ function planweb_entry( $post ) {
 		'time'     => (string) get_post_meta( $post->ID, 'planweb_time', true ),
 		'title'    => (string) $post->post_title,
 		'note'     => (string) $post->post_content,
-		'type'     => $term( 'planweb_type' ),
+		'type'     => $term( planweb_tax( 'type' ) ),
 		'channel'  => $channels[0] ?? '',
 		'channels' => $channels,
-		'owner'    => $term( 'planweb_owner' ),
+		'owner'    => $term( planweb_tax( 'owner' ) ),
 		'status'   => '' === $status ? 'idea' : $status,
 		'link'     => (string) get_post_meta( $post->ID, 'planweb_link', true ),
 		'flag'     => (string) get_post_meta( $post->ID, 'planweb_flag', true ),
@@ -451,12 +472,12 @@ function planweb_save_entry( array $f, int $id = 0, bool $people = true ) {
 	update_post_meta( $id, 'planweb_status', (string) ( $f['status'] ?? 'idea' ) );
 	update_post_meta( $id, 'planweb_link', esc_url_raw( (string) ( $f['link'] ?? '' ) ) );
 	foreach ( array(
-		'planweb_type'  => 'type',
-		'planweb_owner' => 'owner',
-	) as $tax => $k ) {
+		'type'  => 'type',
+		'owner' => 'owner',
+	) as $list => $k ) {
 		$slug = (string) ( $f[ $k ] ?? '' );
-		wp_set_object_terms( $id, '' === $slug ? array() : array( $slug ), $tax );
+		wp_set_object_terms( $id, '' === $slug ? array() : array( $slug ), planweb_tax( $list ) );
 	}
-	wp_set_object_terms( $id, $channels, 'planweb_channel' );
+	wp_set_object_terms( $id, $channels, planweb_tax( 'channel' ) );
 	return (int) $id;
 }

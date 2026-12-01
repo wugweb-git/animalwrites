@@ -49,7 +49,7 @@ function planweb_migrate_1114(): array {
 		update_option( PLANWEB_MIGRATE . '_lock', time(), false ); // A run that died long ago.
 	}
 	foreach ( array_keys( PLANWEB_CHANNELS ) as $slug ) {
-		if ( ! term_exists( $slug, 'planweb_channel' ) ) {
+		if ( ! term_exists( $slug, planweb_tax( 'channel' ) ) ) {
 			delete_option( PLANWEB_MIGRATE . '_lock' );
 			return array(); // The list values are not in place yet; try again later.
 		}
@@ -62,7 +62,7 @@ function planweb_migrate_1114(): array {
 	foreach ( planweb_entries( '', '', array( 'posts_per_page' => -1 ) ) as $e ) {
 		$named = planweb_title_channels( $e['title'] );
 		if ( $named && array_diff( $named, $e['channels'] ) ) {
-			wp_set_object_terms( $e['id'], $named, 'planweb_channel', true ); // Added to what it has.
+			wp_set_object_terms( $e['id'], $named, planweb_tax( 'channel' ), true ); // Added to what it has.
 			$result['channels'][] = $e['id'];
 		}
 	}

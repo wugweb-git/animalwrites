@@ -447,9 +447,9 @@ function planweb_rest_entries( WP_REST_Request $request ) {
 	}
 	$tax = array();
 	foreach ( array(
-		'type'    => 'planweb_type',
-		'channel' => 'planweb_channel',
-		'owner'   => 'planweb_owner',
+		'type'    => planweb_tax( 'type' ),
+		'channel' => planweb_tax( 'channel' ),
+		'owner'   => planweb_tax( 'owner' ),
 	) as $k => $taxonomy ) {
 		if ( '' !== $a[ $k ] ) {
 			$tax[] = array(
@@ -620,7 +620,7 @@ function planweb_settings_payload(): array {
 		$used = array();
 		foreach ( (array) get_terms(
 			array(
-				'taxonomy'   => $tax,
+				'taxonomy'   => planweb_tax( substr( $tax, 8 ) ),
 				'hide_empty' => false,
 			)
 		) as $t ) {

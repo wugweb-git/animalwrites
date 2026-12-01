@@ -61,9 +61,9 @@ FILES = {
   tax('kits_place', 'Place', 'Places', NEWS, True, 'The state or district an item is about.'),
  ],
  'plugins/planweb/acf-json': [
-  tax('planweb_type', 'Type', 'Types', ['planweb_entry'], False, 'What kind of calendar entry it is. Fixed values.', ui=False, caps=PW_CAPS),
-  tax('planweb_channel', 'Channel', 'Channels', ['planweb_entry'], False, 'Where a calendar entry goes. Fixed values.', ui=False, caps=PW_CAPS),
-  tax('planweb_owner', 'Owner', 'Owners', ['planweb_entry'], False, 'Who looks after a calendar entry. Fixed values.', ui=False, caps=PW_CAPS),
+  tax('kits_plan_type', 'Type', 'Types', ['planweb_entry'], False, 'What kind of calendar entry it is. Fixed values.', ui=False, caps=PW_CAPS, rest_base='planweb_type'),
+  tax('kits_plan_channel', 'Channel', 'Channels', ['planweb_entry'], False, 'Where a calendar entry goes. Fixed values.', ui=False, caps=PW_CAPS, rest_base='planweb_channel'),
+  tax('kits_plan_owner', 'Owner', 'Owners', ['planweb_entry'], False, 'Who looks after a calendar entry. Fixed values.', ui=False, caps=PW_CAPS, rest_base='planweb_owner'),
  ],
 }
 for d, items in FILES.items():

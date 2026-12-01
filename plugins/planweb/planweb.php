@@ -74,7 +74,7 @@ add_filter(
 		return $paths;
 	}
 );
-foreach ( array( 'planweb_type', 'planweb_channel', 'planweb_owner' ) as $planweb_tax ) {
+foreach ( array( 'kits_plan_type', 'kits_plan_channel', 'kits_plan_owner' ) as $planweb_tax ) {
 	add_filter( 'acf/settings/save_json/key=taxonomy_' . $planweb_tax, fn() => PLANWEB_DIR . 'acf-json' );
 }
 unset( $planweb_tax );

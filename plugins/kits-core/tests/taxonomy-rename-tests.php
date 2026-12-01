@@ -195,6 +195,18 @@ check( 'undo keeps the backup', isset( get_option( 'kits_taxonomy_rename_backup'
 
 check( 'key rename touches only the names', array( 'tax_kits_media_group_x' => 1, 'pt_post' => 2 ) === kits_taxonomy_rename_keys( kits_taxonomy_renames(), array( 'tax_aw_media_group_x' => 1, 'pt_post' => 2 ) ) );
 
+// The PlanWeb group has its own marker: it stays under the old names while the first group is moved (live, 1 Dec 2026).
+update_option( 'kits_taxonomy_rename', '1' );
+check( 'plan group: first group moved, plan names still old', 'planweb_type' === kits_taxonomy_current( 'kits_plan_type' ) && 'planweb_owner' === kits_taxonomy_current( 'planweb_owner' ) && 'kits_media_group' === kits_taxonomy_current( 'aw_media_group' ) );
+check( 'plan group: counts list only its own taxonomies', isset( kits_taxonomy_rename_counts( 'kits_taxonomy_rename_plan' )['move']['Terms under planweb_channel'] ) && ! isset( kits_taxonomy_rename_counts( 'kits_taxonomy_rename_plan' )['move']['Terms under aw_media_group'] ) );
+$wpdb->tt[] = array( 'term_taxonomy_id' => 31, 'term_id' => 401, 'taxonomy' => 'planweb_type' );
+$wpdb->tt[] = array( 'term_taxonomy_id' => 32, 'term_id' => 402, 'taxonomy' => 'planweb_channel' );
+kits_taxonomy_rename_run( 'kits_taxonomy_rename_plan' );
+check( 'plan group: run moves only the plan terms', 'kits_plan_type' === $wpdb->tt[5]['taxonomy'] && 'kits_plan_channel' === $wpdb->tt[6]['taxonomy'] && 'kits_campaign_link' === $wpdb->tt[4]['taxonomy'] );
+check( 'plan group: marker set, new names active; the first group is untouched', '1' === get_option( 'kits_taxonomy_rename_plan' ) && 'kits_plan_type' === kits_taxonomy_current( 'planweb_type' ) && 'kits_plan_owner' === kits_taxonomy_current( 'planweb_owner' ) );
+kits_taxonomy_rename_undo( 'kits_taxonomy_rename_plan' );
+check( 'plan group: undo puts them back and leaves the first group', 'planweb_type' === $wpdb->tt[5]['taxonomy'] && 'undone' === get_option( 'kits_taxonomy_rename_plan' ) && 'planweb_type' === kits_taxonomy_current( 'kits_plan_type' ) && '1' === get_option( 'kits_taxonomy_rename' ) );
+
 // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- CLI test output.
 fwrite( STDOUT, $fails ? "\n$fails failed\n" : "\nall passed\n" ); // CLI test output.
 exit( $fails ? 1 : 0 );
