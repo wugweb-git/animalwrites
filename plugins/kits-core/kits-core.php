@@ -73,8 +73,8 @@ foreach ( array( 'kits_media_group', 'kits_campaign_link', 'kits_content_type', 
 	add_filter( 'acf/settings/save_json/key=taxonomy_' . $kits_tax, fn() => KITS_CORE_DIR . 'acf-json' );
 }
 unset( $kits_tax );
-// The seven preset types' definitions (named, empty, inactive: they register only when SCF is told to, and the presets switch stays the visibility layer).
-foreach ( array( 'kits_card', 'kits_case_study', 'kits_event', 'kits_infographic', 'kits_person', 'kits_portfolio', 'kits_testimonial' ) as $kits_preset_type ) {
+// The six preset types' definitions (named, empty, inactive: they register only when SCF is told to, and the presets switch stays the visibility layer).
+foreach ( array( 'kits_case_study', 'kits_event', 'kits_infographic', 'kits_person', 'kits_portfolio', 'kits_testimonial' ) as $kits_preset_type ) {
 	add_filter( 'acf/settings/save_json/key=post_type_' . $kits_preset_type, fn() => KITS_CORE_DIR . 'acf-json' );
 }
 unset( $kits_preset_type );

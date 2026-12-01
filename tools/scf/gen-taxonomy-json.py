@@ -137,7 +137,6 @@ def preset(key, s, p, slug, icon, desc, archive=True, card=False):
     return t
 
 PRESETS = [
- preset('kits_card', 'Card', 'Cards', 'cards', 'dashicons-index-card', 'Small reusable cards, such as tips and facts: a picture, one line and a link, shown inside other pages (no list page, not in search engines).', archive=False, card=True),
  preset('kits_case_study', 'Case study', 'Case studies', 'case-studies', 'dashicons-analytics', 'Case studies: the problem, the approach, the outcome and the figures.'),
  preset('kits_event', 'Event', 'Events', 'events', 'dashicons-calendar-alt', 'Events: start, end, place and an online address.'),
  preset('kits_infographic', 'Infographic', 'Infographics', 'infographics', 'dashicons-chart-pie', 'Infographics, each with a long text description for people who cannot see the picture, its source and a link to the data.'),
