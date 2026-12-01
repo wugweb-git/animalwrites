@@ -78,6 +78,7 @@ foreach ( array( 'planweb_type', 'planweb_channel', 'planweb_owner' ) as $planwe
 	add_filter( 'acf/settings/save_json/key=taxonomy_' . $planweb_tax, fn() => PLANWEB_DIR . 'acf-json' );
 }
 unset( $planweb_tax );
+add_filter( 'acf/settings/save_json/key=post_type_planweb_entry', fn() => PLANWEB_DIR . 'acf-json' );
 require_once PLANWEB_DIR . 'includes/import.php';
 require_once PLANWEB_DIR . 'includes/admin-table.php';
 require_once PLANWEB_DIR . 'includes/admin.php';
