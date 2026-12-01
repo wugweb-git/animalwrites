@@ -149,3 +149,45 @@ for t in PRESETS:
     with open(os.path.join('plugins/kits-core/acf-json', 'post_type_%s.json' % t['post_type']), 'w') as f:
         json.dump(t, f, indent=4, ensure_ascii=False); f.write('\n')
     print('plugins/kits-core/acf-json', t['post_type'], 'inactive')
+
+# ---- the content post types, written from the live register_post_type() arguments (aw_content_type_args() and
+# aw_content_type_labels() in the theme's content/content-types.php), not exported from a build. Labels the code does not set are
+# left empty so WordPress keeps its own default, as it does now. has_archive is the code's value; the hubs filter (priority 20)
+# still turns it off, exactly as it does for a type registered in code. ----
+def live_type(key, s, p, slug, supports, icon, rewrite_slug=None):
+    ls, lp = s.lower(), p.lower()
+    t = posttype(key, s, p, '', supports, ['category', 'post_tag'], True, True, icon=icon, public=True, queryable=True)
+    keep = {'name': p, 'singular_name': s, 'menu_name': p, 'name_admin_bar': s, 'all_items': 'All ' + p, 'add_new': 'Add New',
+            'add_new_item': 'Add ' + s, 'edit_item': 'Edit ' + s, 'new_item': 'New ' + s, 'view_item': 'View ' + s, 'view_items': 'View ' + p,
+            'search_items': 'Search ' + p, 'not_found': 'No %s found.' % lp, 'not_found_in_trash': 'No %s found in Trash.' % lp,
+            'archives': s + ' archives', 'attributes': s + ' attributes', 'insert_into_item': 'Insert into ' + ls,
+            'uploaded_to_this_item': 'Uploaded to this ' + ls, 'filter_items_list': 'Filter %s list' % lp,
+            'items_list_navigation': p + ' list navigation', 'items_list': p + ' list', 'item_published': s + ' published.', 'item_updated': s + ' updated.'}
+    t['labels'] = {k: keep.get(k, '') for k in t['labels']}
+    t['labels'].update(keep)
+    t.update({'show_in_admin_bar': True, 'show_in_nav_menus': True, 'show_in_rest': True, 'has_archive': True, 'has_archive_slug': slug,
+              'rewrite': {'permalink_rewrite': 'custom_permalink', 'slug': rewrite_slug or slug, 'with_front': '0', 'feeds': '1', 'pages': '1'},
+              'query_var': 'post_type_key', 'menu_icon': {'type': 'dashicons', 'value': icon}, 'modified': 1796084100})
+    return t
+
+LIVE = [
+ ('themes/kits-by-wugweb/assets/site/acf-json', live_type('aw_news', 'News item', 'News', 'news', ['title', 'excerpt', 'thumbnail', 'custom-fields', 'revisions'], 'dashicons-media-text')),
+ ('themes/kits-by-wugweb/assets/site/acf-json', live_type('aw_legal', 'Library item', 'Library', 'library', ['title', 'editor', 'excerpt', 'custom-fields', 'revisions'], 'dashicons-bank')),
+ ('themes/kits-by-wugweb/assets/site/acf-json', live_type('aw_campaign', 'Campaign', 'Campaign Hub', 'campaigns', ['title', 'editor', 'excerpt', 'thumbnail', 'custom-fields', 'revisions'], 'dashicons-flag')),
+ ('themes/kits-by-wugweb/assets/site/acf-json', live_type('aw_opportunity', 'Opportunity', 'Opportunities', 'opportunities', ['title', 'editor', 'excerpt', 'custom-fields', 'revisions'], 'dashicons-businessperson')),
+ ('plugins/directoryweb/acf-json', live_type('aw_listing', 'Listing', 'Directory', 'directory', ['title', 'editor', 'excerpt', 'thumbnail', 'custom-fields', 'revisions'], 'dashicons-location', rewrite_slug='directory/org')),
+]
+for d, t in LIVE:
+    with open(os.path.join(d, 'post_type_%s.json' % t['post_type']), 'w') as f:
+        json.dump(t, f, indent=4, ensure_ascii=False); f.write('\n')
+    print(d, t['post_type'], 'live args')
+
+# ---- types already live in code: only the labels the code sets are written, so the registered type is the same ----
+def only_labels(path, keep):
+    t = json.load(open(path))
+    t['labels'] = {k: (t['labels'].get(k, '') if k in keep else '') for k in t['labels']}
+    json.dump(t, open(path, 'w'), indent=4, ensure_ascii=False); open(path, 'a').write('\n')
+
+only_labels('themes/kits-by-wugweb/assets/site/acf-json/post_type_aw_press.json',
+            {'name', 'singular_name', 'all_items', 'add_new', 'add_new_item', 'edit_item', 'menu_name'})
+only_labels('plugins/planweb/acf-json/post_type_planweb_entry.json', {'name', 'singular_name'})

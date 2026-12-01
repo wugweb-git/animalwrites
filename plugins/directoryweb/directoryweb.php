@@ -130,7 +130,7 @@ foreach ( DIRECTORYWEB_SCF_GROUPS as $directoryweb_group ) {
 }
 unset( $directoryweb_group );
 add_filter( 'acf/settings/save_json/key=taxonomy_kits_place', fn() => DIRECTORYWEB_DIR . 'acf-json' );
-add_filter( 'acf/settings/save_json/key=post_type_directoryweb_listing', fn() => DIRECTORYWEB_DIR . 'acf-json' ); // the listing type's definition; the claims type keeps its capability map in code // kits_place's definition (taxonomy_kits_place.json); includes/content-places.php registers it only when SCF did not.
+add_filter( 'acf/settings/save_json/key=post_type_aw_listing', fn() => DIRECTORYWEB_DIR . 'acf-json' ); // the listing type's definition; the claims type keeps its capability map in code // kits_place's definition (taxonomy_kits_place.json); includes/content-places.php registers it only when SCF did not.
 add_filter( 'aw_scf_groups', fn( $groups ) => array_merge( (array) $groups, DIRECTORYWEB_SCF_GROUPS ) );
 
 /** Plugins → DirectoryWeb → Settings. */

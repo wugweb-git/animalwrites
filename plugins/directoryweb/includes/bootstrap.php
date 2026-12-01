@@ -17,7 +17,9 @@ function directoryweb_register_listing_type(): void {
 	if ( ! function_exists( 'aw_content_type_args' ) ) {
 		return;
 	}
-	register_post_type( 'aw_listing', aw_content_type_args( 'aw_listing' ) );
+	if ( ! post_type_exists( 'aw_listing' ) ) { // SCF's Local JSON (post_type_aw_listing.json, init 5) registers it first when SCF is active; this is the fallback
+		register_post_type( 'aw_listing', aw_content_type_args( 'aw_listing' ) );
+	}
 	register_taxonomy_for_object_type( 'category', 'aw_listing' );
 }
 /** One flush of the rewrite rules after the first deploy of a version (the Directory addresses come from this plugin now). */

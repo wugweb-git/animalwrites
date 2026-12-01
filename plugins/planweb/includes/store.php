@@ -46,30 +46,32 @@ add_action(
 		if ( ! planweb_on() ) {
 			return;
 		}
-		register_post_type(
-			PLANWEB_TYPE,
-			array(
-				'labels'              => array(
-					'name'          => __( 'Calendar entries', 'planweb' ),
-					'singular_name' => __( 'Calendar entry', 'planweb' ),
-				),
-				'public'              => false,
-				'publicly_queryable'  => false,
-				'exclude_from_search' => true,
-				'show_ui'             => false, // PlanWeb's own screens (admin.php).
-				'show_in_nav_menus'   => false,
-				'show_in_rest'        => true,
-				'rest_base'           => 'planweb-entries',
-				'rewrite'             => false,
-				'query_var'           => false,
-				'has_archive'         => false,
-				'can_export'          => true,
-				'delete_with_user'    => false,
-				'capability_type'     => array( 'planweb_entry', 'planweb_entries' ),
-				'map_meta_cap'        => true,
-				'supports'            => array( 'title', 'editor', 'revisions', 'custom-fields' ),
-			)
-		);
+		if ( ! post_type_exists( PLANWEB_TYPE ) ) { // SCF's Local JSON (post_type_planweb_entry.json, init 5) registers it first when SCF is active; this is the fallback
+			register_post_type(
+				PLANWEB_TYPE,
+				array(
+					'labels'              => array(
+						'name'          => __( 'Calendar entries', 'planweb' ),
+						'singular_name' => __( 'Calendar entry', 'planweb' ),
+					),
+					'public'              => false,
+					'publicly_queryable'  => false,
+					'exclude_from_search' => true,
+					'show_ui'             => false, // PlanWeb's own screens (admin.php).
+					'show_in_nav_menus'   => false,
+					'show_in_rest'        => true,
+					'rest_base'           => 'planweb-entries',
+					'rewrite'             => false,
+					'query_var'           => false,
+					'has_archive'         => false,
+					'can_export'          => true,
+					'delete_with_user'    => false,
+					'capability_type'     => array( 'planweb_entry', 'planweb_entries' ),
+					'map_meta_cap'        => true,
+					'supports'            => array( 'title', 'editor', 'revisions', 'custom-fields' ),
+				)
+			);
+		}
 		foreach ( array_keys( PLANWEB_TAXONOMIES ) as $old_tax ) {
 			$tax = planweb_tax( substr( $old_tax, 8 ) );
 			if ( taxonomy_exists( $tax ) ) {
