@@ -41,9 +41,10 @@
         "slug_field_description": "The slug is the URL-friendly version of the name.",
         "parent_field_description": "",
         "desc_field_description": "The description is not prominent by default; some themes may show it.",
-        "separate_items_with_commas": "",
-        "add_or_remove_items": "",
-        "choose_from_most_used": ""
+        "separate_items_with_commas": "Separate animals with commas",
+        "add_or_remove_items": "Add or remove animals",
+        "choose_from_most_used": "Choose from the most used animals",
+        "popular_items": "Popular animals"
     },
     "description": "Which animals an item is about. One list for the Directory and content.",
     "capabilities": {
@@ -82,5 +83,5 @@
     "meta_box": "default",
     "meta_box_cb": "",
     "meta_box_sanitize_cb": "",
-    "modified": 1796083200
+    "modified": 1796113006
 }
