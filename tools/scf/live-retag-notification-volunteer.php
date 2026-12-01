@@ -1,7 +1,7 @@
 <?php
 /**
  * Live, separate step (owner, 1 Dec 2026): re-tag six items, then remove the Notification (1318) and Volunteer (1332)
- * terms. Run only after the owner has seen the list below, after merge, through tools/aw-ship.sh.
+ * terms. Run only after the owner has seen the list below, after merge, through tools/kits-ship.sh.
  *
  *   wp eval-file tools/scf/live-retag-notification-volunteer.php          (dry run: prints the plan)
  *   wp eval-file tools/scf/live-retag-notification-volunteer.php apply    (does it)
@@ -51,14 +51,25 @@ foreach ( $plan as $id => $p ) {
 	$have = wp_get_object_terms( $id, $tax, array( 'fields' => 'ids' ) );
 	$to   = 'undo' === $mode ? array_map( fn( $x ) => isset( $map[ $x ] ) ? $map[ $x ] : $x, $p['before'] ) : $p['after'];
 	echo "$id now " . implode( ',', $have ) . ' -> ' . implode( ',', $to ) . "\n";
+	$expect = 'undo' === $mode ? $p['after'] : $p['before'];
+	$same   = array_map( 'intval', 'undo' === $mode ? array_map( fn( $x ) => isset( $map[ $x ] ) ? $map[ $x ] : $x, $expect ) : $expect );
+	$cur    = array_map( 'intval', $have );
+	sort( $same );
+	sort( $cur );
+	if ( 'dry' !== $mode && $cur !== $same ) {
+		echo "  SKIPPED $id: its terms changed since 1 Dec, not touched\n";
+		continue;
+	}
 	if ( 'dry' !== $mode ) {
 		wp_set_object_terms( $id, array_map( 'intval', $to ), $tax, false );
 	}
 }
 if ( 'apply' === $mode ) {
 	foreach ( array_keys( $terms ) as $t ) {
+		global $wpdb;
 		$left = get_term( $t, $tax );
-		if ( $left && ! is_wp_error( $left ) && 0 === (int) $left->count ) {
+		$used = $left && ! is_wp_error( $left ) ? (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->term_relationships} WHERE term_taxonomy_id = %d", $left->term_taxonomy_id ) ) : 1; // every status, not the published-only count
+		if ( $left && ! is_wp_error( $left ) && 0 === $used ) {
 			wp_delete_term( $t, $tax );
 			echo "removed term $t\n";
 		} else {

@@ -31,6 +31,9 @@ const PLANWEB_TAXONOMIES = array(
  */
 function planweb_tax( string $list ): string {
 	$old = 'planweb_' . $list;
+	if ( did_action( 'init' ) && taxonomy_exists( 'kits_plan_' . $list ) ) {
+		return 'kits_plan_' . $list; // SCF's Local JSON registered the new key: use it, so a list is never registered twice on one REST route
+	}
 	if ( function_exists( 'kits_taxonomy_current' ) ) {
 		$now = kits_taxonomy_current( $old );
 		if ( is_string( $now ) && '' !== $now ) {
@@ -74,7 +77,7 @@ add_action(
 		}
 		foreach ( array_keys( PLANWEB_TAXONOMIES ) as $old_tax ) {
 			$tax = planweb_tax( substr( $old_tax, 8 ) );
-			if ( taxonomy_exists( $tax ) ) {
+			if ( taxonomy_exists( $tax ) || taxonomy_exists( $old_tax ) || taxonomy_exists( 'kits_plan_' . substr( $old_tax, 8 ) ) ) {
 				continue; // SCF's Local JSON (acf-json/taxonomy_kits_plan_*.json) registered it first.
 			}
 			register_taxonomy(

@@ -368,7 +368,11 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 		 */
 		function ( $args, $assoc_args = array() ) {
 			$action = (string) ( $args[0] ?? 'status' );
-			$marker = 'plan' === ( $assoc_args['group'] ?? 'campaign' ) ? 'kits_taxonomy_rename_plan' : 'kits_taxonomy_rename';
+			$group  = (string) ( $assoc_args['group'] ?? 'campaign' );
+			if ( ! in_array( $group, array( 'campaign', 'plan' ), true ) ) {
+				WP_CLI::error( 'Unknown --group. Use campaign or plan.' );
+			}
+			$marker = 'plan' === $group ? 'kits_taxonomy_rename_plan' : 'kits_taxonomy_rename';
 			$res    = array();
 			if ( 'run' === $action ) {
 				if ( kits_taxonomy_renamed( $marker ) ) {
