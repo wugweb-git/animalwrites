@@ -10,6 +10,10 @@ if ( ! function_exists( 'add_action' ) ) {
 	function add_action() {}
 }
 require dirname( __DIR__ ) . '/includes/media-types.php';
+/** Print a test line (command line only). */
+function t_out( $line ) {
+	echo $line; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- test output on the command line, never a web request
+}
 $fail  = 0;
 $cases = array(
 	'a.JPG'  => 'Image', 'b.jpeg' => 'Image', 'c.avif' => 'Image', 'd.webp' => 'Image',
@@ -19,17 +23,17 @@ $cases = array(
 foreach ( $cases as $file => $want ) {
 	$got = kits_media_type_for( $file );
 	if ( $got !== $want ) {
-		echo "FAIL $file: $got, want $want\n";
+		t_out( "FAIL $file: $got, want $want\n" );
 		++$fail;
 	} else {
-		echo "ok   $file => $got\n";
+		t_out( "ok   $file => $got\n" );
 	}
 }
 $names = kits_media_type_names();
 foreach ( kits_media_type_map() as $ext => $name ) {
 	if ( ! in_array( $name, $names, true ) ) {
-		echo "FAIL $ext maps to unlisted $name\n";
+		t_out( "FAIL $ext maps to unlisted $name\n" );
 		++$fail;
 	}
 }
-echo $fail ? "FAILED\n" : "all passed\n";
+t_out( $fail ? "FAILED\n" : "all passed\n" );
