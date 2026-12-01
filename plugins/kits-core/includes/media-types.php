@@ -141,14 +141,13 @@ add_action( 'add_attachment', 'kits_media_type_assign', 25 );
  * @param int $limit    Files per batch.
  * @param int $after_id Continue after this attachment ID.
  * @param bool $dry_run Count only.
- * @return array{done:int,last_id:int,left:int,by_type:array<string,int>}
+ * @return array{done:int,last_id:int,by_type:array<string,int>}
  */
 function kits_media_type_backfill( $limit = 200, $after_id = 0, $dry_run = false ) {
 	global $wpdb;
 	$out = array(
 		'done'    => 0,
 		'last_id' => (int) $after_id,
-		'left'    => 0,
 		'by_type' => array(),
 	);
 	if ( ! taxonomy_exists( KITS_MEDIA_TYPE ) ) {

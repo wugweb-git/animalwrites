@@ -9,6 +9,11 @@
  * active name comes from the marker option kits_taxonomy_rename ('1' = moved; anything else = not moved), so code and
  * data never disagree. KITS_CAMPAIGN_LINK and KITS_MEDIA_GROUP hold the active names; callers use them.
  *
+ * A second group (PlanWeb: planweb_type, planweb_channel, planweb_owner → kits_plan_type, kits_plan_channel,
+ * kits_plan_owner) has its own marker, kits_taxonomy_rename_plan, its own button and --group=plan on the command line.
+ * SCF's Local JSON always registers the new names; until a group has run, kits_taxonomy_drop_scf_copy() and PlanWeb's
+ * init 6 step drop that copy, so a list is never registered twice.
+ *
  * What the rename moves (and Undo moves back, from the option kits_taxonomy_rename_backup, saved before each change):
  * - term_taxonomy rows under the old names;
  * - menu items that point at one of the taxonomies (post meta _menu_item_object);
@@ -88,6 +93,19 @@ function kits_taxonomy_current( $taxonomy ) {
 		}
 	}
 	return $taxonomy;
+}
+
+/**
+ * Until a group's rename has run, the data sits under the old name and the code registers the old name. SCF's Local JSON
+ * always registers the new name; drop that copy so a list is never registered twice. After the rename it stays.
+ *
+ * @param string $new New taxonomy name (the key of the SCF definition).
+ */
+function kits_taxonomy_drop_scf_copy( $new ) {
+	$new = (string) $new;
+	if ( kits_taxonomy_current( $new ) !== $new && taxonomy_exists( $new ) ) {
+		unregister_taxonomy( $new );
+	}
 }
 
 if ( ! defined( 'KITS_CAMPAIGN_LINK' ) ) {

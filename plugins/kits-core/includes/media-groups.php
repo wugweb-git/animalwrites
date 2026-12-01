@@ -26,6 +26,7 @@ function kits_media_group_taxonomy() {
 
 /** Register the Media group taxonomy for attachments. */
 function kits_media_group_register() {
+	kits_taxonomy_drop_scf_copy( 'kits_media_group' );
 	if ( taxonomy_exists( kits_media_group_taxonomy() ) ) {
 		return; // SCF's Local JSON (acf-json/taxonomy_kits_media_group.json) registered it first.
 	}

@@ -31,9 +31,6 @@ const PLANWEB_TAXONOMIES = array(
  */
 function planweb_tax( string $list ): string {
 	$old = 'planweb_' . $list;
-	if ( did_action( 'init' ) && taxonomy_exists( 'kits_plan_' . $list ) ) {
-		return 'kits_plan_' . $list; // SCF's Local JSON registered the new key: use it, so a list is never registered twice on one REST route
-	}
 	if ( function_exists( 'kits_taxonomy_current' ) ) {
 		$now = kits_taxonomy_current( $old );
 		if ( is_string( $now ) && '' !== $now ) {
@@ -47,6 +44,21 @@ function planweb_tax( string $list ): string {
  * The switch acts around SCF: when PlanWeb is Off, anything SCF's Local JSON registered at init 5 (the entry type and the
  * three lists) is unregistered at init 6, so Off means no type, no rewrite rules and no REST route, as without SCF.
  */
+/** Until the PlanWeb rename has run the terms sit under the old names: drop SCF's copy under the new ones, so a list is never registered twice on one REST route. */
+add_action(
+	'init',
+	function () {
+		foreach ( array_keys( PLANWEB_TAXONOMIES ) as $old_tax ) {
+			$list = substr( $old_tax, 8 );
+			$new  = 'kits_plan_' . $list;
+			if ( planweb_tax( $list ) !== $new && taxonomy_exists( $new ) ) {
+				unregister_taxonomy( $new );
+			}
+		}
+	},
+	6
+);
+
 add_action(
 	'init',
 	function () {

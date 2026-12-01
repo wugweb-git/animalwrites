@@ -25,6 +25,7 @@ const KITS_CAMPAIGN_LINK_TYPES = array( 'aw_news', 'aw_legal', 'post', 'aw_press
 add_action(
 	'init',
 	function () {
+		kits_taxonomy_drop_scf_copy( 'kits_campaign_link' );
 		if ( taxonomy_exists( KITS_CAMPAIGN_LINK ) ) {
 			return; // SCF's Local JSON (init 5) registered it first.
 		}
