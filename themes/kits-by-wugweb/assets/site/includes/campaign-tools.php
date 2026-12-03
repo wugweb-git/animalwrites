@@ -700,7 +700,7 @@ add_action(
 	function () {
 		$id   = aw_camp_id( get_queried_object_id() );
 		$band = is_front_page() && function_exists( 'aw_home_hero_is_campaign' ) && aw_home_hero_is_campaign(); // the home hero is the campaign's, open or closed (home.php)
-		$page = is_singular( 'aw_campaign' ) && $id && get_post_meta( $id, 'aw_campaign_close', true );
+		$page = is_singular( 'aw_campaign' ) && $id && ( get_post_meta( $id, 'aw_campaign_close', true ) || get_post_meta( $id, 'aw_campaign_styled', true ) ); // a close date, or the 'aw_campaign_styled' flag for a campaign page that has no date (Animal rights in India, owner, 3 Dec 2026)
 		$sc   = ! is_front_page() && is_singular() && has_shortcode( (string) get_post_field( 'post_content', get_queried_object_id() ), 'aw_campaign_band' ); // a band in a page's own content
 		$v    = fn( $f ) => (string) filemtime( kits_site_path( 'campaign/' . $f ) );
 		$url  = fn( $f ) => kits_site_uri( 'campaign/css/' . $f );
