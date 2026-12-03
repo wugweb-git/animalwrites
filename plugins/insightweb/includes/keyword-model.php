@@ -84,8 +84,8 @@ function aw_si_reset_sql( $keep ) {
 	return implode( ', ', $out );
 }
 
-// Brand searches: Animal Writes in any spelling, the old animalrights.in name, and its "... in website" forms (owner, 28 Nov 2026). The bare concept "animal rights" is not a brand search.
-const AW_SI_BRAND = '/animal\s*-?\s*writ|animalwrit|animal\s*-?\s*rights?\s*\.\s*in|animalrights?\.in|animal\s*-?\s*rights?\s+in\s+website|india\s*writes/i';
+// Brand searches: Animal Writes in any spelling, and the mistyped old name animalrights.in in every form seen in Search Console (owner, 28 Nov and 3 Dec 2026): animal(s) right(s) followed by .in, . in, .info, " in" (only as the whole phrase), " in website", " in letter", " website(s)" (only as the whole phrase). The bare concept "animal rights" and phrases that merely continue it ("animal rights in india", "animal rights complaint") are not brand searches.
+const AW_SI_BRAND = '/animal\s*-?\s*writ|animalwrit|india\s*writes|animals?\s*-?\s*rights?\s*(?:\.\s*(?:info\b|in)|\s+in\s+(?:website|letter)|\s+in\s*$|\s+websites?\s*$)/i';
 
 // Words ending in s that are not plurals: never folded ("news" must not become "new").
 const AW_SI_NOT_PLURAL = array( 'news', 'rabies', 'species', 'series', 'scabies', 'diabetes', 'herpes', 'mumps', 'measles', 'always', 'perhaps', 'whereas', 'christmas' );
