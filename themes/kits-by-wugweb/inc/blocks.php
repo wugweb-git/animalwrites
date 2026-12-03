@@ -10,11 +10,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Pattern categories (Editor → Patterns): Kits: Components and Kits: Lists.
+ * Pattern categories (Editor → Patterns): Kits: Components, Kits: Lists and Kits: Staging drafts.
  */
 function kits_pattern_categories() {
 	register_block_pattern_category( 'kits-components', array( 'label' => __( 'Kits: Components', 'kits-by-wugweb' ) ) );
 	register_block_pattern_category( 'kits-lists', array( 'label' => __( 'Kits: Lists', 'kits-by-wugweb' ) ) );
+	register_block_pattern_category( 'kits-staging-drafts', array( 'label' => __( 'Kits: Staging drafts', 'kits-by-wugweb' ), 'description' => __( 'Designs made on staging on 29 Nov 2026: literal colours and sizes, demo wording. Review before use.', 'kits-by-wugweb' ) ) );
 }
 add_action( 'init', 'kits_pattern_categories' );
 
