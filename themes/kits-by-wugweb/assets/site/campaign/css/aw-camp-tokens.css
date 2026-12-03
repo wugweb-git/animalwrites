@@ -58,3 +58,16 @@
 	--camp-cream: #fbeee7; /* the photo's own sky, so its edge meets the band with no line */
 	--kit-btn-brand-bg: var(--camp-primary); --kit-btn-brand-fg: var(--camp-primary-ink);
 }
+/* Animal rights in India (2026): forest green on paper, a deep green dark band (owner, 3 Dec 2026). White on green 7.5:1, meta on white 7.7:1. */
+.aw-camp--animal-rights {
+	--camp-primary: #1f5f4a;
+	--camp-primary-ink: #ffffff;
+	--camp-surface: var(--kit-color-bg);
+	--camp-accent: #143d30;
+	--camp-mark: var(--camp-primary);
+	--camp-on-mark: #ffffff;
+	--camp-deep: var(--camp-accent);
+	--camp-dark: #10241d;
+	--camp-meta: #46574f;
+	--kit-btn-brand-bg: var(--camp-primary); --kit-btn-brand-fg: var(--camp-primary-ink);
+}
