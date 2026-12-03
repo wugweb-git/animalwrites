@@ -706,4 +706,22 @@ insightweb_keys_copy( true );
 iw_check( 'new-clarity' === $GLOBALS['iw_options']['insightweb_keys']['AW_CLARITY_TOKEN'], 'keys copy: a key already set in InsightWeb is never overwritten by the old one' );
 iw_check( ! in_array( 'old-clarity', array_map( 'strval', array_values( $res ) ), true ), 'keys copy: the result carries names and words, never a value' );
 
+/* ---------- 10. Brand searches: the mistyped old name in every form seen, and nothing that only continues "animal rights" ---------- */
+
+require_once dirname( __DIR__ ) . '/includes/keyword-model.php';
+$brand_yes = array( 'animal rights.in', 'animalright in website', 'animalrights.in', 'animalright.in', 'animal rights .in', 'animal rights. in', 'animal rights in', 'animals rights.in', 'animalrights in letter', 'animalrights.info', 'animal rights websites', 'animal right.in', 'animal rights website', 'animals right.in', 'animal writes', 'animalwrites.in', 'india writes for its community dogs' );
+$brand_no  = array( 'animal rights', 'animal rights in india', 'animal rights complaint', 'animal rights helpline number', 'animal rights number', 'animal rights commission', 'animal rights activists in india', 'animal rights fund', 'is it right', 'is this right?', 'any open right now', 'where is anant ambani right now', 'my dog was attacked by another dog, what are my rights', 'peta animal rights', 'animal testing rights', 'international animal rights day 2026' );
+$brand_bad = array();
+foreach ( $brand_yes as $q ) {
+	if ( ! aw_si_is_brand( $q ) ) {
+		$brand_bad[] = 'missed: ' . $q;
+	}
+}
+foreach ( $brand_no as $q ) {
+	if ( aw_si_is_brand( $q ) ) {
+		$brand_bad[] = 'swallowed: ' . $q;
+	}
+}
+iw_check( array() === $brand_bad, 'brand: every observed animalrights.in form is brand, and no generic "animal rights" phrase is' . ( $brand_bad ? ' (' . implode( '; ', $brand_bad ) . ')' : '' ) );
+
 exit( $GLOBALS['iw_fail'] );
