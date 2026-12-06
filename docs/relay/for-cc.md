@@ -1300,3 +1300,36 @@ The deployed `campaign.css` contains **0** matches for `kit-actions` and **0** f
 **Then verify on the served page and report:** the volunteer button has no yellow ring; the hero secondary is solid white; "Find help near you", "Read the law" and the Sources links carry the campaign colour; the share band is `--camp-dark`; hover and focus unchanged everywhere.
 
 **Confirmed live already, no action:** `card-water-bowl-for-a-street-dog.webp`, `find-help-neighbourhood-street.webp` and `law-stack-of-bound-volumes.webp` are all on the page. Item 598 is done.
+
+613. **New hero for the animal-rights campaign — the owner supplied a reference and approved a recreation. Build it.**
+
+**Working recreation:** `docs/relay/hero-animal-rights/index.html` — open it in a browser. It renders the desktop and phone treatments side by side with the tokens and build notes. Also published at **https://claude.ai/artifact/C8NkJzz3e77LFAQjscwn3E** (private to the owner; use the repo copy).
+
+**Photograph — this replaces the current single-dog hero.** Two crops are import-ready in `image/ready/`:
+- `hero-animal-rights-wide.webp` (1677×938) — desktop
+- `hero-animal-rights-tall.webp` (1086×1448) — phone
+
+Alt text for both: *A dog, cat, cow, goat, pigeon and monkey resting together in the shade of a tree on an Indian street.* Media Library fields follow item 599's rules. The subject matters: the live hero shows one street dog, which reads as "street dogs"; six species together is what "animal rights in India" actually means.
+
+**Tokens — four values carry the whole treatment:**
+
+| Token | Value | Used for |
+|---|---|---|
+| `--camp-dark` | `#16281F` | The field, and the share band |
+| `--camp-accent` | `#FFC62B` | Rule, emphasis line, primary button fill |
+| `--camp-on-accent` | `#1A1205` | Label on the yellow button |
+| `--camp-on-dark` | `#FFFFFF` | Headline, ghost button border and label |
+
+Contrast: white on `#16281F` ≈ 14:1; `#1A1205` on `#FFC62B` ≈ 12:1. Both AAA. **Measure and report both after building.**
+
+**Structure:** yellow rule (62×6, pill) · H1 with the emphasis clause as a block-level `<em>` so it always breaks onto its own line · one paragraph at ~44ch · two buttons.
+
+**Gradient:** one `::after` at 100deg — solid to 26%, then four stops out to 72%. The photo sits at `object-position: 62% 50%` so the dog's head stays clear of the text. On phone the gradient rotates to 170deg and falls from the top, buttons go full width and stack with `justify-content: space-between`.
+
+**Headline:** 800 weight, `clamp(2.1rem, 4.6vw, 3.5rem)`, line-height 1.04, letter-spacing −.03em. **Use the theme's existing display face** — do not add a webfont for this.
+
+**Buttons:** 48px min height desktop, 44px phone. Primary filled; secondary a 2px outline on transparent, **never a second fill**. Hover and focus stay theme-generic, per 601.
+
+**One decision for the owner before you build.** The reference puts the **Animal Writes yellow** on the primary button, while the standing rule is that campaign pages take the campaign colour on buttons. Yellow reads correctly here because the field behind it is campaign green, so the page is still that campaign's. If the rule holds without exception, the primary becomes `#1f5f4a` on the dark field and yellow is kept for the rule and the emphasis line only. **Ask the owner, build neither until he answers.**
+
+**Note on `--camp-dark`:** this hero's `#16281F` is darker than the animal-rights `--camp-primary` of `#1f5f4a`. Check whether the existing `.aw-camp--animal-rights` block already defines a dark token; if so reuse it rather than minting a second one, and tell the owner if the two values disagree.
