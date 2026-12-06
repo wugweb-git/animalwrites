@@ -2030,3 +2030,50 @@ Heading counts: `curl` of the page with `Cache-Control: no-cache` and a cache-bu
 The relay docs must survive — they are the whole record of this work — and the images include both hero crops.
 
 **I have not pushed and will not. The owner decides.**
+
+633. **Corrected baseline, 7 Dec. All three pages at 375, 768 and 1200, cache-busted fetches and a fresh browser throughout. This supersedes every count in 630 and 631 — those used the methods that turned out to be wrong.**
+
+## Clean everywhere
+
+`kits-check-page.mjs`: **0 findings on all three pages.** One h1 each. **No horizontal scroll at any width on any page.** **Zero images missing `width`/`height`** — 103 images across the three.
+
+## Measured
+
+| | Home | Animal rights | Rabies |
+|---|---|---|---|
+| Height @375 | 9,071 | **18,781** | 13,277 |
+| Height @1200 | 6,298 | 12,232 | 10,096 |
+| Images | 24 | 45 | 34 |
+| **Empty alts** | **0** | **11** | **0** |
+| `kit-card-metarow` | 10 | 16 | 14 |
+| **Card titles clamped** | **9/12** | **4/20** | **3/17** |
+| **Lines over the 35-60 measure @1200** | 9 | **27** | **32** |
+| Tap targets under 44px @1200 | **1** | 23 | 4 |
+
+## Three corrections to what I previously reported
+
+**1. Animal-rights empty alts are 11, not 2.** My "2" came from a `grep` of the page source, which counts one rendering only. The browser sees **11 across 45 images**. The browser figure is the real one.
+
+**2. The clamp shipped for Latest and did not reach the campaign pages.** Home clamps **9 of 12** card titles; animal rights **4 of 20**, rabies **3 of 17**. I had been treating 617 as done or not done — it is partial. Apply `h4.kit-card-title` / `.kit-card-title` clamping to the campaign-page cards too.
+
+**3. Rabies has worse line length than animal rights, not better.** 32 elements over the measure at 1200 against 27. I had that the wrong way round.
+
+## Open — five, plus two theme-level
+
+**O1. Mobile menu scroll restore** — 1200 → open 0 → close 0 at 375. **Home's only remaining blocker.** Also worth testing whether closing by Escape or by a link restores where the close button does not; if so the fault is in one handler, not the lock.
+
+**O2. 11 empty alts on animal rights.** Article thumbnails take the post title. Only genuinely decorative images keep `alt=""`, and per `label-alt-always` those are also hidden from assistive tech. **Home and rabies both run zero**, so the pattern is already right on two of three pages.
+
+**O3. Doubled headings on rabies** — "Exposure categories" x2, "Approved vaccine schedules" x2, confirmed with `Cache-Control: no-cache` and a cache-busting query. The h3 should be the only occurrence.
+
+**O4. Two bare sections on rabies** — "Find help near you" (the specified file `/wp-content/uploads/2026/10/1962-helpline-mobile-veterinary-units-cover.avif` is already in the Media Library) and "Why this matters in India", which carried an image on 6 Dec and does not now. The FAQ and the share band are correctly bare.
+
+**O5. Card title clamp on the campaign pages** — 4/20 and 3/17, per correction 2 above.
+
+**T1. Line length.** 32 over at 1200 on rabies, 27 on animal rights, 9 on Home; 28 and 11 at 768. Zero at 375 on all three, so the fault is in the wide branches only.
+
+**T2. Tap targets under 44px.** 23 on animal rights at 1200, 13 at 375. Home is down to **1**, which shows the fix is straightforward where it has been applied.
+
+## Confirmed done, do not revisit
+
+`.aw-camp--rabies` in `aw-camp-tokens.css` (619) · the 2-line clamp on Latest (617) · `campaign.css` deployed at 147,801 bytes · `kit-card-metarow` live on all three pages, rendering relative dates with a source chip · zero empty alts on Home and rabies · zero missing image dimensions site-wide · the rabies hero · the People bento at two columns · the duplicate chip removed · the bespoke `kit-pb-*` classes gone.
