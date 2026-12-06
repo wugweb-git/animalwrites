@@ -24,8 +24,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <!-- wp:group {"metadata":{"name":"Helpline strip"},"className":"aw-hero-strip","layout":{"type":"default"}} -->
 <div class="wp-block-group aw-hero-strip"><!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-kits-brand"} -->
-<div class="wp-block-button is-style-kits-brand"><a class="wp-block-button__link wp-element-button" href="tel:112" aria-label="Call 112, emergency">Emergency · 112</a></div>
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-kits-secondary"} -->
+<div class="wp-block-button is-style-kits-secondary"><a class="wp-block-button__link wp-element-button" href="tel:112" aria-label="Call 112, emergency">Emergency · 112</a></div>
 <!-- /wp:button -->
 
 <!-- wp:button {"className":"is-style-kits-secondary"} -->
