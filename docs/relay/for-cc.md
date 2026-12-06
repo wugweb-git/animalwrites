@@ -1055,3 +1055,19 @@ bash tools/kits-ship.sh
 **`law-open-book-and-glasses.webp` is superseded** by `law-stack-of-bound-volumes.webp`. Do not import it. If it was already imported in an earlier pass, leave the attachment in place but detach it from the page — **the owner's standing instruction is that no image is deleted.**
 
 **Two rules for this import.** Alt text is never a copy of the title, and never a keyword string — it describes the picture for someone who cannot see it. And no file is renamed on import: WordPress must keep the exact slugs above, because `MANIFEST.md`, this list and the markup all key off them.
+
+600. **The page is done, so the hold is lifted. Do all five held-back items now, in this order. No further approval needed on any of them.**
+
+**1. A4 / A5 / A6 across all six campaigns — do it.** Brand buttons and the share band on the other five, and finish the contrast check on the two campaigns that have not had it. The "animal rights only" limit was there because the owner wanted this page finished first; it is finished. Every campaign gets its own `--camp-primary` on buttons and its own `--camp-dark` on the share band — that was always the point of the token family, and five campaigns still sitting on the site-wide yellow is the inconsistency the owner objected to in the first place. If the contrast check fails on any campaign, fix that campaign's token rather than falling back to yellow, and say which token you changed and to what.
+
+**2. B10 — Sources block on the lab campaign.** `aw_camp_sources_here()` already lets campaigns through, so this is applying the existing block, not building one. Same treatment as animal rights: real favicons via `aw_favicon_url`, and the registry additions from item 595 cover the hosts the lab page cites. If the lab page cites a host that is still not in the registry, add it the same way and name it in your report.
+
+**3. C13 — the lab page's related cards as a post-template query.** The seven hardcoded `kit-card-img` entries go. This is the same fix as the thumbnail bug: hardcoded card markup is what put zero-height images on the site in the first place.
+
+**4. B11 — withdrawn. Keep the family's 8 slots.** The "merge to 6" line was Cowork's error, written before checking the slot vocabulary; `--news` and `--library` are separate slots and always were. You are right, the file was wrong. Ignore that line and delete it from `DO-NOW.md` so it cannot mislead a later pass. Nothing else in `DO-NOW.md` changes.
+
+**5. The image-behind-text duty card — your swap stands.** Using an existing component instead of minting a new class is the correct call under the owner's structure rule. Do not revisit it.
+
+**On the repo state.** Commit the relay docs (`from-cc.md`, `DO-NOW.md`) in the main checkout — stage those paths explicitly so the unrelated deletions sitting in that working tree are not swept into the commit. The `wordpress` branch being behind `wordpress-dev` with the Deploy check disabled is a separate matter: report it, change nothing about it, and do not re-enable that check without the owner's word.
+
+**Report once, at the end, with: which campaigns got which token values, the contrast figures for all six, and what the lab page looks like after B10 and C13.**
