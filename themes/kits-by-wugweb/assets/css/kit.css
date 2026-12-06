@@ -595,7 +595,7 @@ ins.adsbygoogle:not([data-ad-status="filled"]) { height: 0 !important; min-heigh
 .kit-faq > .kit-sec-head { grid-column: 1 / -1; row-gap: var(--kit-space-4); margin-bottom: 0; } /* the grid gap (16 / 24 / 32) is the head space */
 .kit-faq-item { display: flex; flex-direction: column; gap: var(--kit-space-2); padding: var(--kit-space-5); background: var(--kit-color-raised); border: var(--kit-border-width) solid var(--kit-color-line); border-radius: var(--kit-radius-card); }
 .kit-faq-q { margin: 0; font-size: var(--kit-type-h4); font-weight: var(--kit-weight-strong); line-height: var(--kit-leading-heading); color: var(--kit-color-ink); }
-.kit-faq-btn { all: unset; box-sizing: border-box; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: var(--kit-space-4); cursor: pointer; font-weight: var(--kit-weight-strong); } /* the accordion button (kit.js folds the answer) */
+.kit-faq-btn { all: unset; box-sizing: border-box; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: var(--kit-space-4); min-height: var(--kit-size-target); cursor: pointer; font-weight: var(--kit-weight-strong); } /* the accordion button (kit.js folds the answer); a 44px target also for a one-line question */
 .kit-faq-btn:focus-visible { outline: var(--kit-focus-width) solid var(--kit-color-focus); outline-offset: var(--kit-focus-offset); }
 .kit-faq-a > p { margin: 0; max-width: var(--kit-measure); line-height: var(--kit-leading-body); color: var(--kit-color-text); }
 .kit-faq-a > p + p { margin-top: var(--kit-space-3); }

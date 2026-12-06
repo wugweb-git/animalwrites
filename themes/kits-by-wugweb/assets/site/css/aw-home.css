@@ -99,6 +99,7 @@
 .aw-latest-col .wp-block-query { margin: 0; }
 .aw-latest-list { display: grid; gap: var(--kit-space-3); margin: 0; padding: 0; list-style: none; }
 .aw-latest-foot { margin: 0; font-weight: var(--kit-weight-strong); }
+.aw-latest-foot a { display: inline-flex; align-items: center; min-height: var(--kit-size-target); } /* "All news" and its siblings: a 44px target */
 .aw-latest-foot a::after { content: " \2192"; content: " \2192" / ""; }
 @media (min-width: 768px) { .aw-latest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1200px) { .aw-latest-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
