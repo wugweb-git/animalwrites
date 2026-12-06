@@ -1,0 +1,240 @@
+{
+ "keyphrases": [
+  {
+   "post": 7602,
+   "old": "feeding community animals,what to feed stray dogs,feeding stray cats",
+   "new": "feeding community animals,what to feed stray dogs,feeding stray cats,feeding community dogs"
+  },
+  {
+   "post": 127,
+   "old": "report animal cruelty,fir for animal cruelty,animal cruelty complaint,file a police complaint for animal cruelty",
+   "new": "report animal cruelty,fir for animal cruelty,animal cruelty complaint,file a police complaint for animal cruelty,animal cruelty complaint india"
+  },
+  {
+   "post": 13842,
+   "old": "supreme court stray dog orders,city hounded by strays",
+   "new": "supreme court stray dog orders,stray dogs supreme court order,street dogs law,can community dogs be removed,community dogs relocation"
+  },
+  {
+   "post": 7601,
+   "old": "adopting a dog,adopt a dog or cat,adopt a cat,indie dog adoption",
+   "new": "adopting a dog,adopt a dog or cat,adopt a cat,indie dog adoption,adopt indie dog"
+  },
+  {
+   "post": 8965,
+   "old": "volunteer,register as a volunteer",
+   "new": "volunteer,register as a volunteer,animal welfare volunteer,animal welfare internship,animal welfare jobs india"
+  },
+  {
+   "post": 12489,
+   "old": "animal welfare law",
+   "new": "animal welfare law,animal laws in india"
+  },
+  {
+   "post": 129,
+   "old": "caring for community dogs,community dog caregiver,stray dog vaccination",
+   "new": "caring for community dogs,community dog caregiver,stray dog vaccination,community dog caregivers"
+  },
+  {
+   "post": 29333,
+   "old": "rabies injection time period,rabies injection cost,does rabies have a cure,can rat bite cause rabies,does every dog have rabies",
+   "new": "rabies injection time period,rabies injection cost,does rabies have a cure,what to do after dog bite,does every dog have rabies"
+  },
+  {
+   "post": 57,
+   "old": "animal welfare in india, animal writes",
+   "new": "animal welfare in india, animal writes, animal rights.in, animalright in website, animalrights.in"
+  },
+  {
+   "post": 23215,
+   "old": "who regulates animal welfare in india, state animal welfare board, spca",
+   "new": "who regulates animal welfare in india, state animal welfare board, spca, animal rights commission"
+  },
+  {
+   "post": 127,
+   "old": "report animal cruelty,fir for animal cruelty,animal cruelty complaint,file a police complaint for animal cruelty,animal cruelty complaint india",
+   "new": "report animal cruelty,fir for animal cruelty,animal cruelty complaint,file a police complaint for animal cruelty,animal rights complaint"
+  },
+  {
+   "post": 9031,
+   "old": "animal ambulance number,veterinary ambulance number,dog ambulance number,vet ambulance number,pet ambulance number",
+   "new": "animal ambulance number,veterinary ambulance number,dog ambulance number,vet ambulance number,animal rights number"
+  },
+  {
+   "post": 13798,
+   "old": "1962 helpline number,1962 helpline number timing,veterinary helpline number,1962 animal helpline number near me,1962 toll free number",
+   "new": "1962 helpline number,1962 helpline number timing,veterinary helpline number,1962 animal helpline number near me,animal rights helpline number"
+  },
+  {
+   "post": 9029,
+   "old": "feeding stray dogs law india,is feeding stray dogs legal,is feeding stray dogs illegal in india,rwa stray dog feeding,society stopping feeding dogs",
+   "new": "feeding stray dogs law india,is feeding stray dogs legal,is feeding stray dogs illegal in india,feeding stray dogs law,stray dog feeders liable"
+  },
+  {
+   "post": 29392,
+   "old": "animal cruelty law india,pca act 1960,section 11 punishment,section 325 bns animals,animal cruelty",
+   "new": "animal cruelty law india,pca act 1960,section 11 punishment,animal cruelty,pca act rules"
+  },
+  {
+   "post": 128,
+   "old": "animal birth control,abc law,abc in dogs,abc rules,abc rules 2023",
+   "new": "animal birth control,abc rules 2023,what is animal birth control,stray dog vaccination,dog sterilisation india"
+  },
+  {
+   "post": 13800,
+   "old": "animal welfare board of india, awbi, awbi recognition, animal welfare board, animal welfare board of india headquarters",
+   "new": "animal welfare board of india,awbi,animal welfare board of india headquarters,awbi circulars and advisories,awbi stray dog circular"
+  },
+  {
+   "post": 126,
+   "old": "injured animal,injured dog help,injured street dog,dog rescue free,injured animal helpline number",
+   "new": "injured animal,injured street dog,injured animal helpline number,injured animal help,injured dog first aid"
+  },
+  {
+   "post": 13843,
+   "old": "bird helpline number,bird helpline number mumbai,bird rescue helpline number,bird helpline number near me,birds helpline number delhi",
+   "new": "bird helpline number,bird helpline number near me,injured bird help,injured bird helpline delhi,injured bird helpline mumbai"
+  },
+  {
+   "post": 17308,
+   "old": "ngo darpan, darpan id, ngo darpan registration, darpan unique id, ngo darpan search by name",
+   "new": "ngo darpan,darpan id,darpan unique id,ngo darpan search by name,ngo darpan registration guide"
+  },
+  {
+   "post": 7601,
+   "old": "adopting a dog,adopt a dog or cat,adopt a cat,indie dog adoption,adopt indie dog",
+   "new": "adopting a dog,adopt a dog or cat,adopt a cat,indie dog adoption,foster animals"
+  },
+  {
+   "post": 12489,
+   "old": "animal welfare law,animal laws in india",
+   "new": "animal welfare law,animal laws in india,animal rights in india,animal rights"
+  }
+ ],
+ "untracked": [
+  {
+   "label": "animal welfare categories",
+   "id": 41,
+   "roles_before": 6
+  },
+  {
+   "label": "animal welfare guides",
+   "id": 9,
+   "roles_before": 6
+  },
+  {
+   "label": "types of animal welfare",
+   "id": 42,
+   "roles_before": 6
+  },
+  {
+   "label": "animal writes campaign",
+   "id": 201,
+   "roles_before": 14
+  },
+  {
+   "label": "animal writes directory",
+   "id": 197,
+   "roles_before": 12
+  },
+  {
+   "label": "animal writes in the news",
+   "id": 25,
+   "roles_before": 14
+  },
+  {
+   "label": "animal writes india",
+   "id": 196,
+   "roles_before": 12
+  },
+  {
+   "label": "animal writes news",
+   "id": 198,
+   "roles_before": 12
+  },
+  {
+   "label": "india writes for its community dogs",
+   "id": 199,
+   "roles_before": 12
+  },
+  {
+   "label": "bezubaan saathi",
+   "id": 262,
+   "roles_before": 5
+  },
+  {
+   "label": "vedanshu srivastava",
+   "id": 15717,
+   "roles_before": 4
+  },
+  {
+   "label": "petition campaign",
+   "id": 183,
+   "roles_before": 6
+  },
+  {
+   "label": "citizen letter campaign",
+   "id": 126,
+   "roles_before": 6
+  },
+  {
+   "label": "letter petition supreme court",
+   "id": 23,
+   "roles_before": 4
+  },
+  {
+   "label": "stray dog petition india",
+   "id": 185,
+   "roles_before": 6
+  },
+  {
+   "label": "kab manaya jata hai",
+   "id": 173,
+   "roles_before": 4
+  },
+  {
+   "label": "rule 20",
+   "id": 177,
+   "roles_before": 4
+  },
+  {
+   "label": "next hearing",
+   "id": 158,
+   "roles_before": 4
+  }
+ ],
+ "terms": [
+  {
+   "term": 1031,
+   "taxonomy": "post_tag",
+   "slug": "rule",
+   "key": "rank_math_focus_keyword",
+   "old": "rule,animal welfare rules india,animal protection rules",
+   "new": "(deleted)",
+   "note": "RESTORED 3 Dec ~08:30 IST after Cowork withdrew the /tag/rule/ instruction"
+  }
+ ],
+ "titles": [
+  {
+   "post": 28162,
+   "key": "rank_math_title",
+   "old": "Help an animal now \u2013 Animal Writes",
+   "new": "Animal help in India: who to call now \u2013 Animal Writes"
+  },
+  {
+   "post": 24379,
+   "key": "rank_math_title",
+   "old": "Animal Welfare Board of India term extended \u2013 Animal Writes",
+   "new": "Animal Welfare Board of India term extended"
+  }
+ ],
+ "hub_20303": {
+  "note": "Original content saved on the server at /tmp/hub-backup-20303.html was removed with the script; revert via the post revision made on 3 Dec ~10:50 IST (WordPress revisions, post 20303).",
+  "faq_before": "...World Animal Day (4 October) and National Dolphin Day (5 October)."
+ },
+ "new_post": {
+  "id": 38068,
+  "url": "https://animalwrites.in/resources/international-animal-rights-day/",
+  "undo": "move to trash in WordPress, and put animal rights in india / animal rights back on post 12489 if wanted"
+ }
+}

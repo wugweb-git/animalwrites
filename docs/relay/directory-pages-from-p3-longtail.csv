@@ -1,0 +1,1328 @@
+rank,page,keywords_pos4_20,impressions_28d,clicks_28d,best_position,url_inspection_state,indexed,level
+1,/directory/uttar-pradesh/,107,1159,18,3.3,"not inspected",unknown,state
+2,/directory/karnataka/bengaluru-urban/,42,520,16,4,"not inspected",unknown,district
+3,/directory/madhya-pradesh/gwalior/,31,267,14,3.6,"not inspected",unknown,district
+4,/directory/bihar/patna/,103,936,10,3.3,"not inspected",unknown,district
+5,/directory/delhi/new-delhi/,36,463,10,4.6,"not inspected",unknown,district
+6,/directory/uttar-pradesh/meerut/,31,248,10,3.6,"not inspected",unknown,district
+7,/directory/chhattisgarh/bilaspur-chhattisgarh/,15,178,9,3.5,"not inspected",unknown,district
+8,/directory/haryana/faridabad/,35,298,7,3.7,"not inspected",unknown,district
+9,/directory/uttar-pradesh/bareilly/,16,229,7,4,"not inspected",unknown,district
+10,/directory/tamil-nadu/madurai/,21,197,7,3.5,"not inspected",unknown,district
+11,/directory/gujarat/valsad/,10,162,7,5,"not inspected",unknown,district
+12,/directory/gujarat/ahmedabad/veterinary-hospital/,82,564,6,3.5,"not inspected",unknown,service/org
+13,/directory/madhya-pradesh/,53,349,6,3.5,"not inspected",unknown,state
+14,/directory/bhopal/,30,348,6,3.3,"not inspected",unknown,state
+15,/directory/chhattisgarh/raipur/,39,304,6,4.4,"not inspected",unknown,district
+16,/directory/tamil-nadu/chennai/rescue-group/,27,278,6,3.3,"not inspected",unknown,service/org
+17,/directory/agra/,30,220,6,3.9,"not inspected",unknown,state
+18,/directory/andhra-pradesh/sri-potti-sriramulu-nellore/,8,80,6,3.5,"not inspected",unknown,district
+19,/directory/rajasthan/,64,562,5,3.7,"not inspected",unknown,state
+20,/directory/punjab/ludhiana/,38,480,5,3.3,"not inspected",unknown,district
+21,/directory/maharashtra/pune/,21,239,5,4.7,"not inspected",unknown,district
+22,/directory/maharashtra/mumbai/,23,234,5,5.1,"not inspected",unknown,district
+23,/directory/andhra-pradesh/,26,362,4,3.1,"not inspected",unknown,state
+24,/directory/jammu-and-kashmir/jammu/,41,290,4,3.6,"not inspected",unknown,district
+25,/directory/tamil-nadu/coimbatore/,32,288,4,4.8,"not inspected",unknown,district
+26,/directory/uttar-pradesh/gorakhpur/,29,207,4,4.2,"not inspected",unknown,district
+27,/directory/tamil-nadu/erode/,17,108,4,5,"not inspected",unknown,district
+28,/directory/bihar/darbhanga/,6,50,4,3.6,"not inspected",unknown,district
+29,/directory/uttar-pradesh/jaunpur/,3,35,4,3.3,"not inspected",unknown,district
+30,/directory/uttar-pradesh/sultanpur/,3,30,4,3.8,"not inspected",unknown,district
+31,/directory/uttar-pradesh/mirzapur/,3,29,4,4,"not inspected",unknown,district
+32,/directory/gandhinagar/,14,235,3,5.1,"not inspected",unknown,state
+33,/directory/uttar-pradesh/prayagraj/,14,206,3,3.9,"not inspected",unknown,district
+34,/directory/org/bombay-spca/,32,201,3,3.5,"Submitted and indexed",yes,org
+35,/directory/odisha/kataka/animal-shelter/,17,159,3,4.3,"not inspected",unknown,service/org
+36,/directory/maharashtra/nagpur/animal-shelter/,13,155,3,4.6,"not inspected",unknown,service/org
+37,/directory/,20,152,3,3.2,"Submitted and indexed",yes,state
+38,/directory/uttar-pradesh/mathura/,9,144,3,5.6,"not inspected",unknown,district
+39,/directory/haryana/ambala/,15,142,3,4,"not inspected",unknown,district
+40,/directory/tamil-nadu/kancheepuram/,11,134,3,4.9,"not inspected",unknown,district
+41,/directory/andhra-pradesh/tirupati/,17,121,3,4.7,"not inspected",unknown,district
+42,/directory/chhattisgarh/durg/,9,120,3,4.7,"not inspected",unknown,district
+43,/directory/maharashtra/thane/,10,111,3,4.8,"not inspected",unknown,district
+44,/directory/org/district-legal-services-authority-ernakulam/,11,106,3,6,"Submitted and indexed",yes,org
+45,/directory/uttarakhand/haridwar/,6,77,3,5,"not inspected",unknown,district
+46,/directory/org/blue-cross-animals-environmental-welfare-society/,3,71,3,6,"Submitted and indexed",yes,org
+47,/directory/rajasthan/alwar/rescue-group/,4,66,3,4.9,"not inspected",unknown,service/org
+48,/directory/org/friends-of-animals-madurai-foam/,7,61,3,4.6,"Submitted and indexed",yes,org
+49,/directory/org/environmental-forum-of-india-baramati/,1,57,3,7.1,"Submitted and indexed",yes,org
+50,/directory/kerala/kottayam/,4,54,3,4,"not inspected",unknown,district
+51,/directory/telangana/warangal/,4,52,3,4,"not inspected",unknown,district
+52,/directory/org/chardikala-animal-shelter/,8,46,3,4,"Submitted and indexed",yes,org
+53,/directory/org/people-for-animals-moradabad/,4,33,3,4.7,"Submitted and indexed",yes,org
+54,/directory/org/snake-rescuer/,13,319,2,4,"Submitted and indexed",yes,org
+55,/directory/uttar-pradesh/lucknow/,33,283,2,4,"not inspected",unknown,district
+56,/directory/gujarat/,40,246,2,4,"not inspected",unknown,state
+57,/directory/west-bengal/kolkata/,32,245,2,5,"not inspected",unknown,district
+58,/directory/west-bengal/kolkata/rescue-group/,16,243,2,4,"not inspected",unknown,service/org
+59,/directory/haryana/gurugram/,30,201,2,4,"not inspected",unknown,district
+60,/directory/karnataka/mysuru/,15,192,2,4.5,"not inspected",unknown,district
+61,/directory/org/veterinary-hospital-mobile-chengannur/,7,164,2,4.2,"Submitted and indexed",yes,org
+62,/directory/goa/north-goa/,13,163,2,6,"not inspected",unknown,district
+63,/directory/jammu-and-kashmir/srinagar/,11,163,2,4.5,"not inspected",unknown,district
+64,/directory/uttarakhand/dehradun/animal-shelter/,13,146,2,5.9,"not inspected",unknown,service/org
+65,/directory/andhra-pradesh/guntur/,17,130,2,4,"not inspected",unknown,district
+66,/directory/org/coimbatore-snake-rescuer/,4,113,2,4.2,"Submitted and indexed",yes,org
+67,/directory/org/kapilapark-goshala/,3,109,2,4.2,"Submitted and indexed",yes,org
+68,/directory/uttarakhand/,14,107,2,4,"not inspected",unknown,state
+69,/directory/haryana/karnal/,17,105,2,4,"not inspected",unknown,district
+70,/directory/rajasthan/jaipur/animal-ambulance/,7,103,2,5,"not inspected",unknown,service/org
+71,/directory/tamil-nadu/tiruchirappalli/,12,97,2,4,"not inspected",unknown,district
+72,/directory/org/chief-veterinary-officers-office-ghaziabad/,8,92,2,4,"Submitted and indexed",yes,org
+73,/directory/kerala/kottayam/animal-shelter/,5,87,2,5.7,"not inspected",unknown,service/org
+74,/directory/org/veterinary-dispensary-lakkidi-perur/,2,84,2,6,"Submitted and indexed",yes,org
+75,/directory/maharashtra/solapur/,13,82,2,4.2,"not inspected",unknown,district
+76,/directory/kerala/alappuzha/,7,75,2,4.5,"not inspected",unknown,district
+77,/directory/karnataka/dharwad/,7,70,2,4.5,"not inspected",unknown,district
+78,/directory/gujarat/morbi/,3,67,2,7.8,"not inspected",unknown,district
+79,/directory/org/hope-animal-trust/,10,60,2,5,"Submitted and indexed",yes,org
+80,/directory/himachal-pradesh/shimla/,16,59,2,3.2,"not inspected",unknown,district
+81,/directory/uttar-pradesh/azamgarh/,7,58,2,4,"not inspected",unknown,district
+82,/directory/himachal-pradesh/,5,55,2,4.5,"not inspected",unknown,state
+83,/directory/org/people-for-animals-bareilly/,4,49,2,5.9,"Submitted and indexed",yes,org
+84,/directory/andhra-pradesh/chittoor/,6,46,2,6.3,"not inspected",unknown,district
+85,/directory/uttar-pradesh/ayodhya/,5,33,2,4,"not inspected",unknown,district
+86,/directory/karnataka/bengaluru-urban/animal-ambulance/,7,31,2,4.1,"not inspected",unknown,service/org
+87,/directory/org/1962-mobile-veterinary-unit-haryana/,3,28,2,3.5,"Submitted and indexed",yes,org
+88,/directory/kerala/malappuram/,2,26,2,6.2,"not inspected",unknown,district
+89,/directory/org/bombay-animal-rights-bar/,2,25,2,7.4,"Submitted and indexed",yes,org
+90,/directory/telangana/khammam/legal-aid/,1,17,2,7.3,"not inspected",unknown,service/org
+91,/directory/tamil-nadu/madurai/animal-welfare-organisation/,1,14,2,5.3,"not inspected",unknown,service/org
+92,/directory/haryana/sirsa/,2,13,2,5.4,"not inspected",unknown,district
+93,/directory/org/sanathan-gau-sewa-samiti/,4,385,1,4,"Submitted and indexed",yes,org
+94,/directory/west-bengal/kolkata/animal-shelter/,34,299,1,5,"not inspected",unknown,service/org
+95,/directory/uttar-pradesh/ghaziabad/animal-shelter/,16,215,1,5.7,"not inspected",unknown,service/org
+96,/directory/org/blue-cross-society-of-pondicherry/,6,187,1,5.2,"Submitted and indexed",yes,org
+97,/directory/madhya-pradesh/jabalpur/,16,185,1,4,"not inspected",unknown,district
+98,/directory/haryana/rohtak/animal-shelter/,10,168,1,5.8,"not inspected",unknown,service/org
+99,/directory/punjab/patiala/,16,165,1,5.5,"not inspected",unknown,district
+100,/directory/karnataka/,17,163,1,5,"not inspected",unknown,state
+101,/directory/madhya-pradesh/bhopal/animal-welfare-organisation/,22,159,1,4.6,"not inspected",unknown,service/org
+102,/directory/kerala/thiruvananthapuram/,21,153,1,4,"not inspected",unknown,district
+103,/directory/uttar-pradesh/kanpur-nagar/animal-shelter/,12,144,1,4.3,"not inspected",unknown,service/org
+104,/directory/uttar-pradesh/prayagraj/animal-shelter/,23,133,1,3.5,"not inspected",unknown,service/org
+105,/directory/org/snake-catcher/,19,130,1,5,"Submitted and indexed",yes,org
+106,/directory/org/pawsome-agartala-registered-ngo/,6,122,1,3.7,"Submitted and indexed",yes,org
+107,/directory/delhi/,15,119,1,6.5,"not inspected",unknown,state
+108,/directory/uttarakhand/dehradun/,16,111,1,4.8,"not inspected",unknown,district
+109,/directory/gujarat/bhavnagar/animal-shelter/,11,110,1,8,"not inspected",unknown,service/org
+110,/directory/gujarat/ahmedabad/rescue-group/,13,110,1,6.2,"not inspected",unknown,service/org
+111,/directory/rajasthan/kota/,10,104,1,5.9,"not inspected",unknown,district
+112,/directory/andhra-pradesh/kurnool/veterinary-hospital/,12,104,1,5,"not inspected",unknown,service/org
+113,/directory/maharashtra/mumbai-suburban/,9,103,1,5.8,"not inspected",unknown,district
+114,/directory/west-bengal/howrah/animal-welfare-organisation/,9,97,1,6,"not inspected",unknown,service/org
+115,/directory/nagpur/,20,95,1,3.3,"not inspected",unknown,state
+116,/directory/tamil-nadu/salem/,15,93,1,7.5,"not inspected",unknown,district
+117,/directory/uttar-pradesh/moradabad/rescue-group/,4,92,1,7.9,"not inspected",unknown,service/org
+118,/directory/assam/,11,91,1,4,"not inspected",unknown,state
+119,/directory/org/treat-on-street-bharatpur/,5,91,1,5.9,"Submitted and indexed",yes,org
+120,/directory/delhi/south/,9,89,1,5.7,"not inspected",unknown,district
+121,/directory/org/street-animal-welfare-guwahati/,11,86,1,4,"Submitted and indexed",yes,org
+122,/directory/jammu-and-kashmir/jammu/animal-shelter/,8,85,1,3.7,"not inspected",unknown,service/org
+123,/directory/telangana/,13,85,1,5,"not inspected",unknown,state
+124,/directory/punjab/jalandhar/animal-shelter/,8,83,1,6.3,"not inspected",unknown,service/org
+125,/directory/kerala/ernakulam/animal-shelter/,6,83,1,6,"not inspected",unknown,service/org
+126,/directory/gujarat/gandhinagar/,5,83,1,3.8,"not inspected",unknown,district
+127,/directory/uttar-pradesh/agra/,13,77,1,5,"not inspected",unknown,district
+128,/directory/org/district-legal-services-authority-kottayam/,5,74,1,4.4,"Submitted and indexed",yes,org
+129,/directory/tamil-nadu/chennai/animal-shelter/,7,74,1,5,"not inspected",unknown,service/org
+130,/directory/haryana/panchkula/animal-shelter/,5,71,1,6.6,"not inspected",unknown,service/org
+131,/directory/haryana/hisar/animal-shelter/,10,70,1,4,"not inspected",unknown,service/org
+132,/directory/gujarat/jamnagar/animal-welfare-organisation/,9,70,1,8,"not inspected",unknown,service/org
+133,/directory/org/1962-mobile-veterinary-unit-arunachal-pradesh/,4,68,1,5.6,"Submitted and indexed",yes,org
+134,/directory/kerala/palakkad/animal-welfare-organisation/,8,67,1,8.5,"not inspected",unknown,service/org
+135,/directory/west-bengal/kolkata/animal-ambulance/,6,65,1,5.4,"not inspected",unknown,service/org
+136,/directory/bihar/gaya/,13,65,1,4,"not inspected",unknown,district
+137,/directory/org/chief-veterinary-officers-office-etawah/,2,62,1,4,"Submitted and indexed",yes,org
+138,/directory/kerala/thrissur/rescue-group/,4,62,1,9.1,"not inspected",unknown,service/org
+139,/directory/rajasthan/ajmer/,6,61,1,4.4,"not inspected",unknown,district
+140,/directory/chandigarh-ut/chandigarh/animal-shelter/,5,61,1,8.2,"not inspected",unknown,service/org
+141,/directory/gujarat/amreli/,4,59,1,5.7,"not inspected",unknown,district
+142,/directory/org/society-for-the-prevention-of-cruelty-to-animals-chennai/,12,58,1,4,"Submitted and indexed",yes,org
+143,/directory/tamil-nadu/thanjavur/rescue-group/,3,57,1,8,"not inspected",unknown,service/org
+144,/directory/haryana/yamunanagar/rescue-group/,2,57,1,7.3,"not inspected",unknown,service/org
+145,/directory/haryana/hisar/animal-welfare-organisation/,3,57,1,6.9,"not inspected",unknown,service/org
+146,/directory/karnataka/belagavi/,9,56,1,3.3,"not inspected",unknown,district
+147,/directory/punjab/bathinda/,5,56,1,4.5,"not inspected",unknown,district
+148,/directory/org/snake-rescue-centre-friends-of-snakes/,11,54,1,6,"Submitted and indexed",yes,org
+149,/directory/org/spca-chennai/,4,54,1,5.4,"URL is unknown to Google",no,org
+150,/directory/org/vatika-animal-sanctuary/,4,54,1,9.3,"Submitted and indexed",yes,org
+151,/directory/bihar/,9,51,1,3.7,"not inspected",unknown,state
+152,/directory/maharashtra/kolhapur/,6,49,1,5.9,"not inspected",unknown,district
+153,/directory/org/dog-home-foundation/,12,47,1,6,"Submitted and indexed",yes,org
+154,/directory/madhya-pradesh/gwalior/gaushala/,4,47,1,4.5,"not inspected",unknown,service/org
+155,/directory/org/people-for-animals-lucknow-ii/,2,47,1,10.1,"Submitted and indexed",yes,org
+156,/directory/org/karuna-animal-welfare-association-of-karnataka/,3,45,1,7.6,"Submitted and indexed",yes,org
+157,/directory/uttar-pradesh/hardoi/,3,42,1,6.9,"not inspected",unknown,district
+158,/directory/kerala/kozhikode/,11,42,1,3.5,"not inspected",unknown,district
+159,/directory/org/maa-medical-aid-for-birds-andheri-area-only/,1,41,1,7.2,"Submitted and indexed",yes,org
+160,/directory/haryana/,8,41,1,6.1,"not inspected",unknown,state
+161,/directory/org/gaushala-sabha-roorkee/,2,39,1,6.4,"Submitted and indexed",yes,org
+162,/directory/org/veterinary-dispensary-mullassery/,2,39,1,4.6,"Submitted and indexed",yes,org
+163,/directory/uttar-pradesh/muzaffarnagar/,8,38,1,5,"not inspected",unknown,district
+164,/directory/org/saahas-for-animals/,9,38,1,7.5,"Submitted and indexed",yes,org
+165,/directory/org/jeev-basera/,2,38,1,7,"Submitted and indexed",yes,org
+166,/directory/org/tails-of-compassion/,2,38,1,8,"Submitted and indexed",yes,org
+167,/directory/maharashtra/kolhapur/animal-shelter/,1,37,1,10.5,"not inspected",unknown,service/org
+168,/directory/tamil-nadu/chennai/veterinary-hospital/,8,37,1,6,"not inspected",unknown,service/org
+169,/directory/haryana/page/3/,2,37,1,5.7,"not inspected",unknown,service/org
+170,/directory/maharashtra/nashik/rescue-group/,4,36,1,4,"not inspected",unknown,service/org
+171,/directory/maharashtra/jalgaon/veterinary-hospital/,8,36,1,5,"not inspected",unknown,service/org
+172,/directory/rajasthan/sikar/rescue-group/,6,36,1,5,"not inspected",unknown,service/org
+173,/directory/org/district-legal-services-authority-rajkot/,4,35,1,3.9,"Submitted and indexed",yes,org
+174,/directory/jharkhand/dumka/animal-welfare-organisation/,1,35,1,5.8,"not inspected",unknown,service/org
+175,/directory/uttar-pradesh/meerut/veterinary-office/,6,34,1,5.5,"not inspected",unknown,service/org
+176,/directory/org/brahmaji-nelluri-charitable-trust/,2,34,1,7,"Submitted and indexed",yes,org
+177,/directory/org/prayas-team-environment-charitable-trust/,4,33,1,6.9,"Submitted and indexed",yes,org
+178,/directory/andhra-pradesh/kurnool/animal-ambulance/,2,33,1,7.8,"not inspected",unknown,service/org
+179,/directory/haryana/jind/rescue-group/,4,32,1,7,"not inspected",unknown,service/org
+180,/directory/tamil-nadu/chennai/abc-centre/,8,31,1,5.9,"not inspected",unknown,service/org
+181,/directory/telangana/warangal/rescue-group/,1,31,1,7.9,"not inspected",unknown,service/org
+182,/directory/uttar-pradesh/saharanpur/rescue-group/,3,30,1,8.4,"not inspected",unknown,service/org
+183,/directory/bihar/muzaffarpur/animal-welfare-organisation/,6,29,1,5,"not inspected",unknown,service/org
+184,/directory/nagaland/kohima/animal-shelter/,3,29,1,5.7,"not inspected",unknown,service/org
+185,/directory/kerala/kannur/rescue-group/,4,29,1,7.1,"not inspected",unknown,service/org
+186,/directory/madhya-pradesh/gwalior/animal-welfare-organisation/,5,29,1,5.6,"not inspected",unknown,service/org
+187,/directory/puducherry-ut/,4,28,1,4.4,"not inspected",unknown,state
+188,/directory/jharkhand/bokaro/,3,27,1,4,"not inspected",unknown,district
+189,/directory/org/snake-rescue-team-uttar-pradesh/,6,27,1,5.4,"Submitted and indexed",yes,org
+190,/directory/kerala/,9,25,1,6,"not inspected",unknown,state
+191,/directory/delhi/south/abc-centre/,1,25,1,6.7,"not inspected",unknown,service/org
+192,/directory/telangana/mancherial/,1,25,1,4.9,"not inspected",unknown,district
+193,/directory/haryana/hisar/animal-ambulance/,4,24,1,3.7,"not inspected",unknown,service/org
+194,/directory/org/neelavara-gaushala-pejavara-matha/,3,24,1,4.4,"Submitted and indexed",yes,org
+195,/directory/org/shimoga-animal-rescue-club/,2,24,1,6.3,"Submitted and indexed",yes,org
+196,/directory/gujarat/gir-somnath/,3,24,1,7.4,"not inspected",unknown,district
+197,/directory/org/district-legal-services-authority-pathanamthitta/,3,23,1,5.8,"Submitted and indexed",yes,org
+198,/directory/org/arrc/,3,23,1,7,"Submitted and indexed",yes,org
+199,/directory/rajasthan/ganganagar/,11,23,1,4,"not inspected",unknown,district
+200,/directory/org/district-animal-resources-development-office-murshidabad/,8,22,1,4,"Submitted and indexed",yes,org
+201,/directory/haryana/palwal/,2,21,1,4,"not inspected",unknown,district
+202,/directory/org/animal-welfare-and-care-service-foundation-reg/,5,21,1,3.5,"Submitted and indexed",yes,org
+203,/directory/rajasthan/kota/legal-aid/,1,17,1,7.5,"not inspected",unknown,service/org
+204,/directory/uttarakhand/haridwar/gaushala/,3,16,1,9,"not inspected",unknown,service/org
+205,/directory/org/karuna-2/,2,16,1,5.1,"Submitted and indexed",yes,org
+206,/directory/haryana/jhajjar/gaushala/,6,16,1,5.2,"not inspected",unknown,service/org
+207,/directory/punjab/,6,15,1,5.7,"not inspected",unknown,state
+208,/directory/org/animal-welfare-help-society-awhs/,4,13,1,4,"Submitted and indexed",yes,org
+209,/directory/org/animal-welfare-trust-ekamra/,1,13,1,4.9,"Submitted and indexed",yes,org
+210,/directory/org/hakhoo-street-animals-foundation-trust/,2,13,1,5,"Submitted and indexed",yes,org
+211,/directory/org/jamshedpur-animal-welfare-society-jaws/,3,13,1,8,"Submitted and indexed",yes,org
+212,/directory/rajasthan/jodhpur/animal-ambulance/,4,13,1,5.3,"not inspected",unknown,service/org
+213,/directory/karnataka/bidar/gaushala/,2,13,1,4.8,"not inspected",unknown,service/org
+214,/directory/jharkhand/,4,13,1,3.5,"not inspected",unknown,state
+215,/directory/org/love-n-care-for-animals/,7,12,1,5,"Submitted and indexed",yes,org
+216,/directory/org/deputy-director-animal-husbandry-and-veterinary-services-kalaburgi/,2,12,1,5,"Submitted and indexed",yes,org
+217,/directory/org/dog-cat-adoption-centre-shelter-in-chennai-yahshua-animal-trust/,2,12,1,9,"Submitted and indexed",yes,org
+218,/directory/org/1962-mobile-veterinary-unit-kerala/,1,11,1,6.3,"Submitted and indexed",yes,org
+219,/directory/tamil-nadu/namakkal/rescue-group/,1,11,1,7.3,"not inspected",unknown,service/org
+220,/directory/org/indian-institute-of-animal-welfare/,2,10,1,3.9,"Submitted and indexed",yes,org
+221,/directory/org/wings-for-paws/,2,10,1,3.3,"Submitted and indexed",yes,org
+222,/directory/org/friends-of-animals-kottayam/,1,9,1,5.3,"Submitted and indexed",yes,org
+223,/directory/org/district-animal-resources-development-office-paschim-medinipur-west-medinipur/,6,9,1,4,"Submitted and indexed",yes,org
+224,/directory/org/district-legal-services-authority-chhatrapati-sambhajinagar/,3,8,1,4,"Submitted and indexed",yes,org
+225,/directory/karnataka/dharwad/veterinary-office/,1,8,1,3.8,"not inspected",unknown,service/org
+226,/directory/org/blue-cross-of-hyderabad/,6,8,1,6.5,"Submitted and indexed",yes,org
+227,/directory/org/chief-veterinary-officers-office-fatehpur/,4,8,1,4,"Submitted and indexed",yes,org
+228,/directory/org/people-for-animals-haldwani/,2,7,1,6.8,"Submitted and indexed",yes,org
+229,/directory/org/district-animal-resources-development-office-jhargram/,3,6,1,4.5,"Submitted and indexed",yes,org
+230,/directory/uttar-pradesh/shamli/veterinary-office/,1,5,1,5.4,"not inspected",unknown,service/org
+231,/directory/org/shri-krishna-govardhandhari-gaushala/,1,5,1,7,"Submitted and indexed",yes,org
+232,/directory/org/veterinary-hospital-thanur/,2,5,1,8,"Submitted and indexed",yes,org
+233,/directory/odisha/balangir/gaushala/,1,5,1,5.6,"not inspected",unknown,service/org
+234,/directory/himachal-pradesh/shimla/gaushala/,1,4,1,5.3,"not inspected",unknown,service/org
+235,/directory/andhra-pradesh/guntur/gaushala/,2,3,1,3.5,"not inspected",unknown,service/org
+236,/directory/org/district-spca-raichur/,2,3,1,5,"Submitted and indexed",yes,org
+237,/directory/uttar-pradesh/prayagraj/animal-ambulance/,1,2,1,7,"not inspected",unknown,service/org
+238,/directory/chhattisgarh/rajnandgaon/,1,1,1,5,"not inspected",unknown,district
+239,/directory/org/chief-veterinary-officers-office-balia/,1,1,1,9,"Submitted and indexed",yes,org
+240,/directory/gujarat/junagadh/,16,174,0,4.5,"not inspected",unknown,district
+241,/directory/org/shri-murarilalji-tiwari-smriti-gaushala/,1,164,0,6.6,"Submitted and indexed",yes,org
+242,/directory/rajasthan/nagaur/gaushala/,13,127,0,5,"not inspected",unknown,service/org
+243,/directory/maharashtra/pune/wildlife-rescue/,13,117,0,3.5,"not inspected",unknown,service/org
+244,/directory/anand/,7,115,0,3.8,"not inspected",unknown,state
+245,/directory/org/gau-seva-sangh/,2,112,0,7.5,"Submitted and indexed",yes,org
+246,/directory/rajasthan/jodhpur/veterinary-hospital/,15,111,0,4.9,"not inspected",unknown,service/org
+247,/directory/delhi/west/,7,102,0,7.2,"not inspected",unknown,district
+248,/directory/org/cupa-compassion-unlimited-plus-action/,14,101,0,5,"Submitted and indexed",yes,org
+249,/directory/maharashtra/pune/veterinary-office/,4,98,0,8.6,"not inspected",unknown,service/org
+250,/directory/org/waheguru-animal-welfare-group-of-environmentalst/,13,97,0,3.5,"Submitted and indexed",yes,org
+251,/directory/org/charitable-birds-hospital-navin-shahdara/,8,95,0,6,"Submitted and indexed",yes,org
+252,/directory/chandigarh-ut/chandigarh/rescue-group/,9,89,0,5,"not inspected",unknown,service/org
+253,/directory/jammu-and-kashmir/,14,89,0,3.5,"not inspected",unknown,state
+254,/directory/maharashtra/chandrapur/veterinary-hospital/,15,86,0,4,"not inspected",unknown,service/org
+255,/directory/punjab/amritsar/rescue-group/,10,84,0,5.4,"not inspected",unknown,service/org
+256,/directory/uttar-pradesh/kanpur-nagar/,11,83,0,6,"not inspected",unknown,district
+257,/directory/maharashtra/mumbai/animal-shelter/,12,81,0,5.3,"not inspected",unknown,service/org
+258,/directory/tamil-nadu/,9,77,0,5,"not inspected",unknown,state
+259,/directory/maharashtra/chhatrapati-sambhajinagar/,11,76,0,4,"not inspected",unknown,district
+260,/directory/rajasthan/jaipur/rescue-group/,8,75,0,6.3,"not inspected",unknown,service/org
+261,/directory/org/animal-rights-fund/,3,75,0,5,"Submitted and indexed",yes,org
+262,/directory/bihar/muzaffarpur/,14,74,0,4,"not inspected",unknown,district
+263,/directory/jharkhand/dhanbad/rescue-group/,4,73,0,7.8,"not inspected",unknown,service/org
+264,/directory/org/faridabad-voice-of-voiceless-foundation/,7,73,0,5,"Submitted and indexed",yes,org
+265,/directory/org/shri-surat-panjarapole/,4,71,0,3.4,"Submitted and indexed",yes,org
+266,/directory/gujarat/surat/bird-hospital/,13,69,0,4,"not inspected",unknown,service/org
+267,/directory/org/monkey-catcher-safe-rescue-team/,5,68,0,6.5,"Submitted and indexed",yes,org
+268,/directory/rajasthan/nagaur/animal-ambulance/,2,67,0,6.9,"not inspected",unknown,service/org
+269,/directory/org/animal-rescue-davangere-bhagwan-mahaveer-goshala/,9,67,0,4.4,"Submitted and indexed",yes,org
+270,/directory/haryana/panchkula/rescue-group/,4,66,0,6.5,"not inspected",unknown,service/org
+271,/directory/maharashtra/nagpur/,15,64,0,4,"not inspected",unknown,district
+272,/directory/haryana/sonipat/rescue-group/,3,64,0,6.9,"not inspected",unknown,service/org
+273,/directory/jharkhand/ranchi/rescue-group/,7,63,0,4.2,"not inspected",unknown,service/org
+274,/directory/tripura/,5,62,0,5,"not inspected",unknown,state
+275,/directory/assam/kamrup/,6,61,0,4,"not inspected",unknown,district
+276,/directory/org/district-spca-chittoor/,2,61,0,7.8,"Submitted and indexed",yes,org
+277,/directory/org/spca-noida/,7,60,0,4.8,"Submitted and indexed",yes,org
+278,/directory/gujarat/mahesana/animal-shelter/,4,60,0,6.9,"not inspected",unknown,service/org
+279,/directory/org/chief-veterinary-officers-office-shahjhanpur/,6,59,0,4,"Submitted and indexed",yes,org
+280,/directory/chhattisgarh/raipur/animal-shelter/,2,55,0,6.4,"not inspected",unknown,service/org
+281,/directory/org/animal-care-trust-4/,10,55,0,7.1,"Submitted and indexed",yes,org
+282,/directory/org/krupa-loving-animals/,12,55,0,4.5,"Submitted and indexed",yes,org
+283,/directory/uttar-pradesh/lucknow/rescue-group/,10,55,0,4.7,"not inspected",unknown,service/org
+284,/directory/tamil-nadu/chennai/animal-welfare-organisation/,9,53,0,4,"not inspected",unknown,service/org
+285,/directory/gujarat/vadodara/rescue-group/,4,52,0,4.5,"not inspected",unknown,service/org
+286,/directory/org/pashuholic-foundation/,1,52,0,7.9,"Submitted and indexed",yes,org
+287,/directory/haryana/panipat/animal-shelter/,7,51,0,5,"not inspected",unknown,service/org
+288,/directory/west-bengal/cooch-behar/,7,50,0,5,"not inspected",unknown,district
+289,/directory/org/animal-protection-foundation/,4,50,0,4,"Submitted and indexed",yes,org
+290,/directory/maharashtra/nashik/animal-welfare-organisation/,4,50,0,5,"not inspected",unknown,service/org
+291,/directory/jharkhand/hazaribagh/rescue-group/,3,49,0,5,"not inspected",unknown,service/org
+292,/directory/org/freedom-farm-citizens-for-animal-protection-foundation/,7,47,0,4,"Submitted and indexed",yes,org
+293,/directory/telangana/mancherial/veterinary-office/,3,46,0,3.5,"not inspected",unknown,service/org
+294,/directory/org/karuna-society-for-animals-and-nature/,2,46,0,5.3,"Submitted and indexed",yes,org
+295,/directory/punjab/jalandhar/rescue-group/,6,46,0,6.6,"not inspected",unknown,service/org
+296,/directory/karnataka/davanagere/veterinary-office/,6,45,0,4,"not inspected",unknown,service/org
+297,/directory/madhya-pradesh/indore/animal-welfare-organisation/,5,45,0,6,"not inspected",unknown,service/org
+298,/directory/maharashtra/pune/animal-welfare-organisation/,8,44,0,8.6,"not inspected",unknown,service/org
+299,/directory/delhi/north/,2,44,0,11,"not inspected",unknown,district
+300,/directory/org/safe-home-foundation/,2,44,0,10.7,"Submitted and indexed",yes,org
+301,/directory/rajasthan/udaipur/animal-shelter/,3,44,0,8.6,"not inspected",unknown,service/org
+302,/directory/uttar-pradesh/kanpur-dehat/,3,44,0,7.3,"not inspected",unknown,district
+303,/directory/org/life-for-strays/,1,44,0,6.9,"Submitted and indexed",yes,org
+304,/directory/org/wildlife-rescue-rehabilitation-centre/,12,43,0,4.5,"Submitted and indexed",yes,org
+305,/directory/karur/,4,42,0,6.7,"not inspected",unknown,state
+306,/directory/org/k-a-r-e-rescue-center/,3,42,0,8.9,"Submitted and indexed",yes,org
+307,/directory/org/dhyan-foundation/,5,42,0,3.6,"Submitted and indexed",yes,org
+308,/directory/org/chief-veterinary-officers-office-ghazipur/,16,42,0,4,"Submitted and indexed",yes,org
+309,/directory/pratapgarh-uttar-pradesh/,5,42,0,5,"not inspected",unknown,state
+310,/directory/gujarat/surat/animal-welfare-organisation/,6,42,0,4.2,"not inspected",unknown,service/org
+311,/directory/org/blue-cross-society-of-pune/,15,42,0,5.9,"Submitted and indexed",yes,org
+312,/directory/org/devashraya-animal-hospital/,4,42,0,9.2,"Submitted and indexed",yes,org
+313,/directory/tamil-nadu/madurai/animal-shelter/,2,41,0,6,"not inspected",unknown,service/org
+314,/directory/andhra-pradesh/kakinada/rescue-group/,3,41,0,7.3,"not inspected",unknown,service/org
+315,/directory/madhya-pradesh/gwalior/veterinary-hospital/,5,41,0,8.7,"not inspected",unknown,service/org
+316,/directory/org/chief-veterinary-officers-office-auraiya/,5,41,0,4,"Submitted and indexed",yes,org
+317,/directory/tamil-nadu/salem/rescue-group/,5,41,0,4.7,"not inspected",unknown,service/org
+318,/directory/tamil-nadu/madurai/veterinary-hospital/,8,41,0,6.8,"not inspected",unknown,service/org
+319,/directory/uttar-pradesh/ballia/,3,41,0,4.1,"not inspected",unknown,district
+320,/directory/org/k9-animal-rescue-centre/,1,40,0,4.3,"Submitted and indexed",yes,org
+321,/directory/gujarat/mahesana/rescue-group/,1,40,0,7.6,"not inspected",unknown,service/org
+322,/directory/org/make-new-life/,2,40,0,7.8,"Submitted and indexed",yes,org
+323,/directory/uttar-pradesh/agra/animal-shelter/,4,39,0,10,"not inspected",unknown,service/org
+324,/directory/org/gorakshak/,1,39,0,9.9,"Submitted and indexed",yes,org
+325,/directory/org/people-for-animals-gurgaon/,6,39,0,6,"Submitted and indexed",yes,org
+326,/directory/org/gspca-wsos/,4,38,0,4,"Submitted and indexed",yes,org
+327,/directory/org/deputy-director-animal-husbandry-and-veterinary-services-dharwad/,1,38,0,7.8,"Submitted and indexed",yes,org
+328,/directory/gujarat/navsari/,7,38,0,4,"not inspected",unknown,district
+329,/directory/org/people-for-animals-guwahati/,5,38,0,6.7,"Submitted and indexed",yes,org
+330,/directory/chhattisgarh/raipur/animal-welfare-organisation/,3,38,0,7.3,"not inspected",unknown,service/org
+331,/directory/org/peta-india-mumbai-suburban/,10,38,0,5,"Submitted and indexed",yes,org
+332,/directory/punjab/s-a-s-nagar/,4,38,0,4.4,"not inspected",unknown,district
+333,/directory/west-bengal/,11,38,0,5.5,"not inspected",unknown,state
+334,/directory/rajasthan/jaipur/veterinary-hospital/,4,38,0,7.3,"not inspected",unknown,service/org
+335,/directory/org/people-for-animals-ponda/,4,37,0,5.8,"Submitted and indexed",yes,org
+336,/directory/gujarat/anand/,4,37,0,6,"not inspected",unknown,district
+337,/directory/kerala/ernakulam/rescue-group/,1,37,0,7.6,"not inspected",unknown,service/org
+338,/directory/haryana/panchkula/animal-welfare-organisation/,8,37,0,3.5,"not inspected",unknown,service/org
+339,/directory/org/k-nine-tripura/,3,37,0,6.5,"Submitted and indexed",yes,org
+340,/directory/org/animal-warriors-conservation-society/,4,36,0,7.7,"Submitted and indexed",yes,org
+341,/directory/delhi/old-delhi/bird-hospital/,6,36,0,8.7,"not inspected",unknown,service/org
+342,/directory/org/chief-veterinary-officers-office-aligarh/,15,36,0,3.3,"Submitted and indexed",yes,org
+343,/directory/org/veterinary-dispensary-kumily/,1,36,0,7.1,"Submitted and indexed",yes,org
+344,/directory/org/support-strays-udaipur/,3,36,0,4,"Submitted and indexed",yes,org
+345,/directory/karnataka/bengaluru-south/animal-welfare-organisation/,4,35,0,10,"not inspected",unknown,service/org
+346,/directory/gujarat/dahod/rescue-group/,1,35,0,6.7,"not inspected",unknown,service/org
+347,/directory/org/chief-veterinary-officers-office-unnao/,5,35,0,5,"Submitted and indexed",yes,org
+348,/directory/org/resq-charitable-trust/,3,35,0,9.5,"Submitted and indexed",yes,org
+349,/directory/org/angaja-foundation/,2,35,0,7.1,"Submitted and indexed",yes,org
+350,/directory/org/chief-veterinary-officers-office-jhansi/,8,35,0,4,"Submitted and indexed",yes,org
+351,/directory/org/district-legal-services-authority-kannur/,6,34,0,6,"Submitted and indexed",yes,org
+352,/directory/uttar-pradesh/bareilly/veterinary-office/,1,34,0,8.9,"not inspected",unknown,service/org
+353,/directory/haryana/sonipat/,4,34,0,4.3,"not inspected",unknown,district
+354,/directory/org/tails-n-trees/,2,33,0,6.8,"Submitted and indexed",yes,org
+355,/directory/org/haven-animal-welfare-trust/,3,33,0,5,"Submitted and indexed",yes,org
+356,/directory/haryana/faridabad/rescue-group/,3,33,0,8.4,"not inspected",unknown,service/org
+357,/directory/uttar-pradesh/kanpur-nagar/rescue-group/,6,33,0,7.8,"not inspected",unknown,service/org
+358,/directory/org/district-legal-services-authority-rohtak/,3,33,0,5,"Submitted and indexed",yes,org
+359,/directory/org/aashray-for-animals/,11,32,0,5.7,"Submitted and indexed",yes,org
+360,/directory/maharashtra/,9,32,0,6.3,"not inspected",unknown,state
+361,/directory/uttar-pradesh/aligarh/rescue-group/,2,32,0,7.9,"not inspected",unknown,service/org
+362,/directory/org/help-animals-and-birds-hospital/,1,32,0,9,"Submitted and indexed",yes,org
+363,/directory/org/jeev-welfare-trust-jalandhar/,4,32,0,7.8,"Submitted and indexed",yes,org
+364,/directory/org/district-legal-services-authority-howrah/,4,32,0,7,"Submitted and indexed",yes,org
+365,/directory/org/jasraj-animal-shelter/,6,32,0,4.5,"Submitted and indexed",yes,org
+366,/directory/org/sans-animal-welfare-trust/,5,32,0,7.2,"Submitted and indexed",yes,org
+367,/directory/tripura/west-tripura/,3,32,0,7,"not inspected",unknown,district
+368,/directory/org/animal-welfare-protection-trust/,4,31,0,9,"Submitted and indexed",yes,org
+369,/directory/tamil-nadu/dindigul/rescue-group/,2,31,0,6.5,"not inspected",unknown,service/org
+370,/directory/org/chief-veterinary-officers-office-barabanki/,3,31,0,4.5,"Submitted and indexed",yes,org
+371,/directory/org/om-sevashram-trust-gaushala/,3,31,0,3.3,"Submitted and indexed",yes,org
+372,/directory/bihar/saharsa/,5,31,0,6,"not inspected",unknown,district
+373,/directory/tamil-nadu/thanjavur/,4,31,0,5.5,"not inspected",unknown,district
+374,/directory/kerala/thrissur/,7,31,0,7,"not inspected",unknown,district
+375,/directory/org/shree-danev-foundation/,2,30,0,10.8,"Submitted and indexed",yes,org
+376,/directory/goa/north-goa/animal-shelter/,4,30,0,9.4,"not inspected",unknown,service/org
+377,/directory/org/people-for-animals-shillong/,7,30,0,5,"Submitted and indexed",yes,org
+378,/directory/telangana/khammam/,7,30,0,5,"not inspected",unknown,district
+379,/directory/maharashtra/chandrapur/veterinary-office/,2,30,0,4.9,"not inspected",unknown,service/org
+380,/directory/andhra-pradesh/east-godavari/,1,29,0,7,"not inspected",unknown,district
+381,/directory/madhya-pradesh/jabalpur/rescue-group/,4,29,0,8.7,"not inspected",unknown,service/org
+382,/directory/org/shree-veeralayam-jain-ahinsa-tirth/,3,29,0,6.4,"Submitted and indexed",yes,org
+383,/directory/org/chief-veterinary-officers-office-deoria/,4,29,0,3.8,"Submitted and indexed",yes,org
+384,/directory/jharkhand/dhanbad/animal-welfare-organisation/,1,29,0,10.7,"not inspected",unknown,service/org
+385,/directory/rajasthan/alwar/legal-aid/,1,29,0,6.9,"not inspected",unknown,service/org
+386,/directory/org/monkey-catcher-in-gurugram-safe-rescue-team/,3,29,0,8.5,"Submitted and indexed",yes,org
+387,/directory/maharashtra/mumbai/animal-welfare-organisation/,7,29,0,6.9,"not inspected",unknown,service/org
+388,/directory/org/pawsome-foundation-lucknow/,3,28,0,5.4,"Submitted and indexed",yes,org
+389,/directory/org/wwa-india-wildlife-welfare-association/,4,28,0,6.5,"Submitted and indexed",yes,org
+390,/directory/org/snake-kiran-mangalore/,6,28,0,3.8,"Submitted and indexed",yes,org
+391,/directory/odisha/kataka/veterinary-hospital/,5,28,0,4.7,"not inspected",unknown,service/org
+392,/directory/org/second-chance-sanctuary/,9,28,0,7,"Submitted and indexed",yes,org
+393,/directory/jharkhand/bokaro/rescue-group/,3,28,0,7.7,"not inspected",unknown,service/org
+394,/directory/kerala/kannur/,3,27,0,7,"not inspected",unknown,district
+395,/directory/uttar-pradesh/mainpuri/rescue-group/,2,27,0,7,"not inspected",unknown,service/org
+396,/directory/org/4leg-rescue-foundation/,3,26,0,7,"Submitted and indexed",yes,org
+397,/directory/org/chief-veterinary-officers-office-hapur/,1,26,0,6.8,"Submitted and indexed",yes,org
+398,/directory/org/coimbatore-spca/,1,26,0,7.8,"Submitted and indexed",yes,org
+399,/directory/gujarat/ahmedabad/animal-welfare-organisation/,6,26,0,5.5,"not inspected",unknown,service/org
+400,/directory/org/humane-animal-society-street-dog-sterlisation-centre/,2,26,0,3.7,"Submitted and indexed",yes,org
+401,/directory/andhra-pradesh/tirupati/rescue-group/,1,26,0,7.5,"not inspected",unknown,service/org
+402,/directory/chhattisgarh/durg/rescue-group/,2,26,0,5.6,"not inspected",unknown,service/org
+403,/directory/org/people-for-cattle-in-india-pfci/,1,26,0,7.6,"Submitted and indexed",yes,org
+404,/directory/banda/animal-welfare-organisation/,2,25,0,11,"not inspected",unknown,district
+405,/directory/org/chief-veterinary-officers-office-basti/,5,25,0,4,"Submitted and indexed",yes,org
+406,/directory/org/dr-paws-pet-clinic/,6,25,0,5.8,"Submitted and indexed",yes,org
+407,/directory/org/visakhapatnam-spca/,5,25,0,9.6,"Submitted and indexed",yes,org
+408,/directory/org/anath-gau-ashram/,2,24,0,7,"Submitted and indexed",yes,org
+409,/directory/org/animal-shelter-agonda/,1,24,0,10.4,"Submitted and indexed",yes,org
+410,/directory/org/care-charlies-animal-rescue-centre/,7,24,0,8,"Submitted and indexed",yes,org
+411,/directory/maharashtra/jalgaon/animal-welfare-organisation/,1,24,0,6.7,"not inspected",unknown,service/org
+412,/directory/gujarat/surat/animal-shelter/,6,24,0,7,"not inspected",unknown,service/org
+413,/directory/kerala/kollam/rescue-group/,2,24,0,8.1,"not inspected",unknown,service/org
+414,/directory/org/bharatiya-prani-mitra-sangh-2/,4,23,0,4.8,"Submitted and indexed",yes,org
+415,/directory/madhya-pradesh/ujjain/animal-welfare-organisation/,1,23,0,8,"not inspected",unknown,service/org
+416,/directory/maharashtra/nagpur/rescue-group/,1,23,0,9,"not inspected",unknown,service/org
+417,/directory/org/shree-gauhati-gaushala-kamrup/,2,23,0,5.9,"Submitted and indexed",yes,org
+418,/directory/org/healing-saathi-dehradun/,3,23,0,8.7,"Submitted and indexed",yes,org
+419,/directory/org/go-sadan-krishi-goseva-trust-gou-sadan/,1,23,0,5.8,"Submitted and indexed",yes,org
+420,/directory/org/people-for-animals-chennai/,3,23,0,8.5,"Submitted and indexed",yes,org
+421,/directory/org/akshay-kp-snake-and-animal-conservationist-mlmerds-rescues/,2,23,0,7.8,"Submitted and indexed",yes,org
+422,/directory/haryana/sonipat/animal-welfare-organisation/,3,23,0,4.8,"not inspected",unknown,service/org
+423,/directory/org/aras-foundation-animal-rescue-shelter-foundation/,4,23,0,4,"Submitted and indexed",yes,org
+424,/directory/tamil-nadu/chennai/gaushala/,7,23,0,4,"not inspected",unknown,service/org
+425,/directory/org/govansh-chikitsa-kendra/,3,22,0,6.3,"Submitted and indexed",yes,org
+426,/directory/org/gau-grass-sewa-samiti/,2,22,0,6,"Submitted and indexed",yes,org
+427,/directory/org/the-friendicoes-seca/,7,22,0,7.9,"Submitted and indexed",yes,org
+428,/directory/org/akhila-karnataka-prani-daya-sangha/,3,22,0,9.7,"Submitted and indexed",yes,org
+429,/directory/karnataka/udupi/rescue-group/,2,22,0,9.3,"not inspected",unknown,service/org
+430,/directory/moradabad/animal-welfare-organisation/,2,22,0,5.8,"not inspected",unknown,district
+431,/directory/org/animal-care-india/,2,22,0,7.1,"Submitted and indexed",yes,org
+432,/directory/org/care-of-animals/,3,21,0,7,"Submitted and indexed",yes,org
+433,/directory/karnataka/mysuru/animal-welfare-organisation/,3,21,0,5.8,"not inspected",unknown,service/org
+434,/directory/org/markandeshwar-gaushala-social-welfare-society/,2,21,0,5.7,"Submitted and indexed",yes,org
+435,/directory/org/goal-foundation/,2,21,0,5.5,"Submitted and indexed",yes,org
+436,/directory/org/krishna-ashram/,1,21,0,11,"Submitted and indexed",yes,org
+437,/directory/org/gau-gyan-foundation/,1,21,0,11.3,"Submitted and indexed",yes,org
+438,/directory/gujarat/rajkot/animal-shelter/,2,21,0,8.9,"not inspected",unknown,service/org
+439,/directory/org/karuna-trust-virar/,4,21,0,5.9,"Submitted and indexed",yes,org
+440,/directory/jammu-and-kashmir/jammu/gaushala/,2,20,0,4,"not inspected",unknown,service/org
+441,/directory/madhya-pradesh/tikamgarh/,2,20,0,6.5,"not inspected",unknown,district
+442,/directory/org/snake-rescue-helpline/,9,20,0,7,"Submitted and indexed",yes,org
+443,/directory/madhya-pradesh/ujjain/,5,20,0,5,"not inspected",unknown,district
+444,/directory/haryana/kurukshetra/legal-aid/,1,20,0,8.4,"not inspected",unknown,service/org
+445,/directory/org/govanithashraya-trust/,2,20,0,7.1,"Submitted and indexed",yes,org
+446,/directory/org/holy-mariam-animal-shelter-foundation-hmasf/,2,20,0,4,"Submitted and indexed",yes,org
+447,/directory/org/nishabd-noida/,3,20,0,5.5,"Submitted and indexed",yes,org
+448,/directory/org/hope-and-beyond-wildlife-rescue-jaipur/,5,20,0,5.5,"Submitted and indexed",yes,org
+449,/directory/indore/animal-welfare-organisation/,3,20,0,5.5,"not inspected",unknown,district
+450,/directory/telangana/hyderabad/animal-shelter/,7,20,0,5,"not inspected",unknown,service/org
+451,/directory/rajasthan/dausa/rescue-group/,2,20,0,7.5,"not inspected",unknown,service/org
+452,/directory/org/district-animal-resources-development-office-purba-burdwan-bardhaman/,3,20,0,7,"Submitted and indexed",yes,org
+453,/directory/org/animal-care-center-trust/,2,20,0,5.8,"Submitted and indexed",yes,org
+454,/directory/panchkula/animal-welfare-organisation/,2,20,0,9.2,"not inspected",unknown,district
+455,/directory/org/veterinary-hospital-nalanchira/,3,20,0,3.1,"Submitted and indexed",yes,org
+456,/directory/odisha/kendrapada/,3,20,0,5.3,"not inspected",unknown,district
+457,/directory/madhya-pradesh/rewa/animal-ambulance/,2,20,0,4,"not inspected",unknown,service/org
+458,/directory/org/chief-veterinary-officers-office-bahraich/,5,19,0,4,"Submitted and indexed",yes,org
+459,/directory/org/animal-shelter-kanpurfor-all-animals/,4,19,0,5,"Submitted and indexed",yes,org
+460,/directory/org/district-legal-services-authority-mathura/,3,19,0,7.8,"Submitted and indexed",yes,org
+461,/directory/org/pet-adoption-bangalore-trust/,1,19,0,7.8,"Submitted and indexed",yes,org
+462,/directory/delhi/new-delhi/animal-welfare-organisation/,5,19,0,5,"not inspected",unknown,service/org
+463,/directory/org/veterinary-hospital-mundur/,2,19,0,5.7,"Submitted and indexed",yes,org
+464,/directory/org/chief-veterinary-officers-office-firozabad/,3,19,0,4.1,"Submitted and indexed",yes,org
+465,/directory/uttar-pradesh/aligarh/animal-shelter/,8,19,0,6,"not inspected",unknown,service/org
+466,/directory/org/jeevashram-foundation/,2,18,0,8.1,"Submitted and indexed",yes,org
+467,/directory/org/shri-gopal-gaushala-samiti-2/,2,18,0,10.9,"Submitted and indexed",yes,org
+468,/directory/uttar-pradesh/ghazipur/veterinary-office/,4,18,0,7,"not inspected",unknown,service/org
+469,/directory/org/aasra-association-for-animal-shelter-and-rescue-aid/,3,18,0,10,"Submitted and indexed",yes,org
+470,/directory/andhra-pradesh/visakhapatnam/animal-shelter/,4,18,0,6,"not inspected",unknown,service/org
+471,/directory/org/sarvoham-animal-foundation/,5,18,0,10,"Submitted and indexed",yes,org
+472,/directory/org/probably-paradise-shelter/,2,18,0,8.9,"Submitted and indexed",yes,org
+473,/directory/org/goa-spca/,1,18,0,6.2,"Submitted and indexed",yes,org
+474,/directory/org/pyaar-petanity-and-animal-rehabilitators-foundation-chandrapur/,4,18,0,6,"Submitted and indexed",yes,org
+475,/directory/org/shri-jee-gau-sadan/,5,18,0,6.4,"Submitted and indexed",yes,org
+476,/directory/org/eluru-gosamrakshana-samiti/,2,18,0,6,"Submitted and indexed",yes,org
+477,/directory/org/chief-veterinary-officers-office-jaunpur/,10,17,0,4,"Submitted and indexed",yes,org
+478,/directory/org/district-legal-services-authority-north-24-parganas/,5,17,0,4,"Submitted and indexed",yes,org
+479,/directory/org/district-deputy-commissioner-of-animal-husbandry-kolhapur/,3,17,0,5,"Submitted and indexed",yes,org
+480,/directory/org/animal-welfare-society-aws/,1,17,0,8,"URL is unknown to Google",no,org
+481,/directory/gujarat/navsari/gaushala/,3,17,0,5.4,"not inspected",unknown,service/org
+482,/directory/karnataka/hassan/veterinary-office/,2,17,0,10.5,"not inspected",unknown,service/org
+483,/directory/org/bharat-sewa-sansthan-2/,2,17,0,7.1,"Submitted and indexed",yes,org
+484,/directory/org/besant-memorial-animal-dispensary/,4,17,0,8,"Submitted and indexed",yes,org
+485,/directory/uttar-pradesh/deoria/,6,17,0,3.3,"not inspected",unknown,district
+486,/directory/uttar-pradesh/banda/,4,17,0,4.4,"not inspected",unknown,district
+487,/directory/org/noble-integrated-canine-and-environmental-reserve-foundations/,1,17,0,6.6,"Submitted and indexed",yes,org
+488,/directory/gujarat/vadodara/veterinary-hospital/,6,17,0,9,"not inspected",unknown,service/org
+489,/directory/org/chief-veterinary-officers-office-azamgarh/,6,17,0,4,"Submitted and indexed",yes,org
+490,/directory/punjab/moga/,2,16,0,7,"not inspected",unknown,district
+491,/directory/gujarat/dahod/,4,16,0,5,"not inspected",unknown,district
+492,/directory/org/pranimal-foundation/,1,16,0,6.1,"Submitted and indexed",yes,org
+493,/directory/uttar-pradesh/deoria/rescue-group/,1,16,0,6.9,"not inspected",unknown,service/org
+494,/directory/org/dharamsala-animal-rescue/,4,16,0,4,"Submitted and indexed",yes,org
+495,/directory/himachal-pradesh/kangra/,3,16,0,7,"not inspected",unknown,district
+496,/directory/tamil-nadu/coimbatore/rescue-group/,2,16,0,6,"not inspected",unknown,service/org
+497,/directory/puducherry-ut/puducherry/rescue-group/,2,16,0,8.2,"not inspected",unknown,service/org
+498,/directory/bihar/jehanabad/,1,16,0,11.6,"not inspected",unknown,district
+499,/directory/org/nagendra-snake-catcher-and-rescue-services/,4,16,0,4.5,"Submitted and indexed",yes,org
+500,/directory/org/sharan-education-and-welfare-society/,6,16,0,8.3,"Submitted and indexed",yes,org
+501,/directory/maharashtra/latur/veterinary-hospital/,3,16,0,3.8,"not inspected",unknown,service/org
+502,/directory/org/humanity-for-animals/,2,15,0,6.2,"Submitted and indexed",yes,org
+503,/directory/org/chief-veterinary-officers-office-kushi-nagar/,6,15,0,4.1,"Submitted and indexed",yes,org
+504,/directory/org/the-himadri-foundation/,3,15,0,8,"Submitted and indexed",yes,org
+505,/directory/rajasthan/udaipur/rescue-group/,3,15,0,5.7,"not inspected",unknown,service/org
+506,/directory/bihar/madhepura/,3,15,0,11.6,"not inspected",unknown,district
+507,/directory/telangana/hyderabad/rescue-group/,7,15,0,5,"not inspected",unknown,service/org
+508,/directory/org/paramjeev-seva-foundation/,1,15,0,8.2,"Submitted and indexed",yes,org
+509,/directory/org/bella-foundation/,1,15,0,6.8,"Submitted and indexed",yes,org
+510,/directory/org/posh-foundation/,1,15,0,18.1,"Submitted and indexed",yes,org
+511,/directory/rajasthan/banswara/rescue-group/,1,15,0,7.8,"not inspected",unknown,service/org
+512,/directory/bihar/gaya/rescue-group/,2,15,0,5.7,"not inspected",unknown,service/org
+513,/directory/rajasthan/hanumangarh/,3,15,0,5,"not inspected",unknown,district
+514,/directory/org/shri-ram-krishna-gaushala-samiti/,4,15,0,8.5,"Submitted and indexed",yes,org
+515,/directory/org/karuna-charitable-trust/,3,15,0,11,"Submitted and indexed",yes,org
+516,/directory/org/world-for-nature/,1,14,0,4.5,"Submitted and indexed",yes,org
+517,/directory/maharashtra/akola/animal-shelter/,2,14,0,8,"not inspected",unknown,service/org
+518,/directory/karnataka/hassan/,4,14,0,3.3,"not inspected",unknown,district
+519,/directory/org/scan-foundation/,4,14,0,4,"URL is unknown to Google",no,org
+520,/directory/org/gaushala-banganga-tirthdham/,5,14,0,8,"Submitted and indexed",yes,org
+521,/directory/org/jamshedpur-red-paws-rescue-foundation/,6,14,0,7,"Submitted and indexed",yes,org
+522,/directory/uttar-pradesh/hathras/rescue-group/,3,14,0,6,"not inspected",unknown,service/org
+523,/directory/jharkhand/deoghar/rescue-group/,2,14,0,5,"not inspected",unknown,service/org
+524,/directory/org/shri-gokulesh-gaushala-and-veterinary-hospital/,3,14,0,8.9,"Submitted and indexed",yes,org
+525,/directory/karnataka/ballari/rescue-group/,2,14,0,7,"not inspected",unknown,service/org
+526,/directory/org/yash-domestic-research-centre/,1,14,0,7.1,"Submitted and indexed",yes,org
+527,/directory/gujarat/jamnagar/gaushala/,3,14,0,4.3,"not inspected",unknown,service/org
+528,/directory/org/district-spca-kalaburagi/,1,14,0,7.6,"Submitted and indexed",yes,org
+529,/directory/org/rehabitat-stray-animal-welfare-rescue-adoptions/,5,14,0,3.3,"Submitted and indexed",yes,org
+530,/directory/madhya-pradesh/guna/,4,13,0,5.8,"not inspected",unknown,district
+531,/directory/maharashtra/amravati/animal-welfare-organisation/,4,13,0,8.3,"not inspected",unknown,service/org
+532,/directory/uttar-pradesh/jhansi/,4,13,0,4,"not inspected",unknown,district
+533,/directory/org/animal-welfare-charitable-trust/,2,13,0,9.3,"Submitted and indexed",yes,org
+534,/directory/org/shri-gopal-gaushala-28/,2,13,0,9.5,"Submitted and indexed",yes,org
+535,/directory/org/sarpmitra-%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%AA%E0%A4%AE%E0%A4%BF%E0%A4%A4%E0%A5%8D%E0%A4%B0-suraj-bansode/,4,13,0,4,"not inspected",unknown,org
+536,/directory/org/snake-rescue-team-jamshedpur/,5,13,0,7.8,"Submitted and indexed",yes,org
+537,/directory/org/paws-thane/,5,13,0,5,"Submitted and indexed",yes,org
+538,/directory/org/people-for-animals-pfa/,4,13,0,4,"Submitted and indexed",yes,org
+539,/directory/org/dog-rescue-organisation-uttar-pradesh/,3,13,0,5,"Submitted and indexed",yes,org
+540,/directory/org/cupa-trauma-rescue-centre/,6,13,0,6,"Submitted and indexed",yes,org
+541,/directory/org/go-nirvana-foundation/,2,12,0,12,"Submitted and indexed",yes,org
+542,/directory/org/rroaming-paws-foundation/,2,12,0,4,"Submitted and indexed",yes,org
+543,/directory/org/district-legal-services-authority-bengaluru-urban/,3,12,0,9,"Submitted and indexed",yes,org
+544,/directory/bihar/munger/,3,12,0,5.6,"not inspected",unknown,district
+545,/directory/org/shri-sihori-panjrapole-trust/,2,12,0,9.3,"Submitted and indexed",yes,org
+546,/directory/org/shri-gaushala-trust/,1,12,0,6.8,"Submitted and indexed",yes,org
+547,/directory/org/district-veterinary-and-animal-husbandry-office-nizamabad/,6,12,0,3.3,"Submitted and indexed",yes,org
+548,/directory/rajasthan/sirohi/,4,12,0,4,"not inspected",unknown,district
+549,/directory/org/assan/,2,12,0,6.7,"Submitted and indexed",yes,org
+550,/directory/haryana/kaithal/animal-welfare-organisation/,1,12,0,5.8,"not inspected",unknown,service/org
+551,/directory/odisha/mayurbhanj/,2,12,0,7.7,"not inspected",unknown,district
+552,/directory/org/chief-veterinary-officers-office-hathras/,3,12,0,3.3,"Submitted and indexed",yes,org
+553,/directory/org/shakuntala-society-for-welfare-of-animals-and-nature-swan-2/,2,12,0,7.7,"Submitted and indexed",yes,org
+554,/directory/org/animal-welfare-organisation/,3,12,0,3.5,"Submitted and indexed",yes,org
+555,/directory/org/district-spca-ghaziabad/,6,12,0,4,"Submitted and indexed",yes,org
+556,/directory/org/nandu-animal-welfare-society/,3,12,0,4,"Submitted and indexed",yes,org
+557,/directory/rajasthan/bikaner/rescue-group/,1,12,0,7.4,"not inspected",unknown,service/org
+558,/directory/assam/jorhat/,2,12,0,5.5,"not inspected",unknown,district
+559,/directory/org/people-for-animals-siliguri/,4,12,0,8.2,"Submitted and indexed",yes,org
+560,/directory/org/nanda-snake-saver/,3,12,0,3.5,"Submitted and indexed",yes,org
+561,/directory/org/hands-for-paws/,3,11,0,5.5,"Submitted and indexed",yes,org
+562,/directory/bihar/patna/animal-shelter/,2,11,0,9.8,"not inspected",unknown,service/org
+563,/directory/org/shri-govind-gaushala-samiti-3/,1,11,0,8.1,"Submitted and indexed",yes,org
+564,/directory/org/people-for-animals-ludhiana/,2,11,0,8.7,"Submitted and indexed",yes,org
+565,/directory/org/shri-gadhada-jivdaya-jankalyan-trust/,2,11,0,7.5,"Submitted and indexed",yes,org
+566,/directory/org/district-spca-godda/,1,11,0,6.3,"Submitted and indexed",yes,org
+567,/directory/org/district-legal-services-authority-vadodara/,3,11,0,4,"Submitted and indexed",yes,org
+568,/directory/org/veterinary-hospital-ayroor/,3,11,0,8,"Submitted and indexed",yes,org
+569,/directory/punjab/faridkot/gaushala/,1,11,0,7.4,"not inspected",unknown,service/org
+570,/directory/org/happy-tails/,3,11,0,4,"Submitted and indexed",yes,org
+571,/directory/tamil-nadu/karur/,6,11,0,7,"not inspected",unknown,district
+572,/directory/org/yoda-youth-organization-in-defence-of-animals/,8,11,0,10,"Discovered - currently not indexed",no,org
+573,/directory/org/gau-sewa-sansthan/,3,11,0,7.1,"Submitted and indexed",yes,org
+574,/directory/karnataka/bagalkote/,2,11,0,6.7,"not inspected",unknown,district
+575,/directory/org/district-legal-services-authority-south-24-parganas/,3,11,0,5,"Submitted and indexed",yes,org
+576,/directory/org/people-for-animals-orissa/,2,11,0,7.5,"Submitted and indexed",yes,org
+577,/directory/org/animal-care-land/,1,11,0,6.8,"Submitted and indexed",yes,org
+578,/directory/org/heaven-for-animals-kitchen-new-avadi-road/,4,11,0,5,"Submitted and indexed",yes,org
+579,/directory/org/maruthy-dog-shelter/,1,11,0,7.3,"Submitted and indexed",yes,org
+580,/directory/org/bezubaan-animal-welfare/,3,11,0,5,"Submitted and indexed",yes,org
+581,/directory/org/shri-krishan-gaushala-samiti-hussain-nagar/,2,11,0,10.6,"Submitted and indexed",yes,org
+582,/directory/org/snake-catcher-ravi-rathod-modasa-arvalli-district-gujarat/,2,11,0,10,"Submitted and indexed",yes,org
+583,/directory/tamil-nadu/namakkal/,4,10,0,7.6,"not inspected",unknown,district
+584,/directory/gujarat/anand/animal-shelter/,8,10,0,6,"not inspected",unknown,service/org
+585,/directory/org/bhairavar-charitable-trust/,3,10,0,3.3,"Submitted and indexed",yes,org
+586,/directory/org/chief-veterinary-officers-office-lalitpur/,4,10,0,4,"Submitted and indexed",yes,org
+587,/directory/org/friends-of-animals-tiruppur/,5,10,0,7.5,"Submitted and indexed",yes,org
+588,/directory/west-bengal/kalimpong/animal-shelter/,3,10,0,7,"not inspected",unknown,service/org
+589,/directory/org/people-for-animals-tambaram/,2,10,0,8.8,"Submitted and indexed",yes,org
+590,/directory/west-bengal/murshidabad/,5,10,0,4,"not inspected",unknown,district
+591,/directory/delhi/east/,5,10,0,7,"not inspected",unknown,district
+592,/directory/org/ahimsa-integrated-animal-welfare-trust/,2,10,0,8.9,"Submitted and indexed",yes,org
+593,/directory/maharashtra/mumbai/animal-ambulance/,4,10,0,5,"not inspected",unknown,service/org
+594,/directory/org/district-legal-services-authority-ahmedabad/,5,10,0,8,"Submitted and indexed",yes,org
+595,/directory/goa/south-goa/,4,10,0,4,"not inspected",unknown,district
+596,/directory/org/chief-veterinary-officers-office-bulandshahar/,7,10,0,4,"Submitted and indexed",yes,org
+597,/directory/gujarat/tapi/,2,10,0,5,"not inspected",unknown,district
+598,/directory/org/chief-veterinary-officers-office-g-b-nagar/,6,10,0,4,"Submitted and indexed",yes,org
+599,/directory/org/district-legal-services-authority-jaipur-metro-ii/,2,10,0,9,"Submitted and indexed",yes,org
+600,/directory/org/people-for-animal/,2,10,0,12.9,"Submitted and indexed",yes,org
+601,/directory/org/society-for-animal-safety-sas-india/,1,10,0,16.6,"Submitted and indexed",yes,org
+602,/directory/org/sophie-memorial-animal-relief-trust-smart-sanctuary-noida/,2,10,0,5.8,"Submitted and indexed",yes,org
+603,/directory/org/chief-veterinary-officers-office-meerut/,5,10,0,3.6,"Submitted and indexed",yes,org
+604,/directory/org/aashray-for-animals-durgapur/,6,10,0,4,"Submitted and indexed",yes,org
+605,/directory/org/daya-animal-welfare-organisation/,3,10,0,7,"Submitted and indexed",yes,org
+606,/directory/org/chief-veterinary-officers-office-gorakhpur/,4,10,0,4.5,"Submitted and indexed",yes,org
+607,/directory/madhya-pradesh/katni/rescue-group/,2,10,0,5,"not inspected",unknown,service/org
+608,/directory/org/blue-cross-society-of-srikakulam/,1,10,0,3.8,"Submitted and indexed",yes,org
+609,/directory/org/shri-bhabhar-pragati-yuvak-mandal-gaushala/,2,10,0,8,"Submitted and indexed",yes,org
+610,/directory/org/district-veterinary-and-animal-husbandry-office-adilabad/,3,10,0,5,"Submitted and indexed",yes,org
+611,/directory/org/eco-echo-foundation-wildlife-rescue/,4,10,0,4.5,"Submitted and indexed",yes,org
+612,/directory/goa/,3,10,0,9,"not inspected",unknown,state
+613,/directory/org/veterinary-hospital-kunnikode/,3,10,0,6,"Submitted and indexed",yes,org
+614,/directory/chhattisgarh/korba/,3,10,0,3.7,"not inspected",unknown,district
+615,/directory/bihar/bhagalpur/,3,10,0,3.7,"not inspected",unknown,district
+616,/directory/org/animal-shelter-kanpur/,2,9,0,7,"Submitted and indexed",yes,org
+617,/directory/org/sinhagad-animal-welfare-charitable-trust/,2,9,0,8,"Submitted and indexed",yes,org
+618,/directory/org/district-deputy-commissioner-of-animal-husbandry-pune/,3,9,0,5.5,"Submitted and indexed",yes,org
+619,/directory/org/sunshine-sumitra-foundation/,4,9,0,6,"Submitted and indexed",yes,org
+620,/directory/org/speak-for-animals-sfa-needs-to-be-crosschecked/,3,9,0,10.3,"Submitted and indexed",yes,org
+621,/directory/org/pancha-mitra-seva-samiti/,2,9,0,8.6,"Submitted and indexed",yes,org
+622,/directory/org/balasore-dist-spca/,2,9,0,9.9,"Submitted and indexed",yes,org
+623,/directory/org/animal-matter-to-me/,2,9,0,11,"Submitted and indexed",yes,org
+624,/directory/madhya-pradesh/bhopal/,5,9,0,4,"not inspected",unknown,district
+625,/directory/jharkhand/koderma/,2,9,0,3.8,"not inspected",unknown,district
+626,/directory/org/citizens-for-animals/,1,9,0,9,"Submitted and indexed",yes,org
+627,/directory/rewari/abc-centre/,1,9,0,16.2,"not inspected",unknown,district
+628,/directory/org/chain-bihari-ashray-foundation-mathura/,1,9,0,8,"Submitted and indexed",yes,org
+629,/directory/org/shri-krishan-madhuvan-gaushala-central-jail/,1,9,0,9.3,"Submitted and indexed",yes,org
+630,/directory/org/world-sankirtan-tour-trust/,1,9,0,9.2,"Submitted and indexed",yes,org
+631,/directory/org/district-legal-services-authority-purba-bardhaman/,3,9,0,7,"Submitted and indexed",yes,org
+632,/directory/andhra-pradesh/ntr/,2,9,0,7,"not inspected",unknown,district
+633,/directory/rajasthan/bhilwara/rescue-group/,1,9,0,6.3,"not inspected",unknown,service/org
+634,/directory/org/gopal-gau-sadan-harewali/,2,9,0,5.3,"Submitted and indexed",yes,org
+635,/directory/org/district-legal-services-authority-malappuram/,5,9,0,8,"Submitted and indexed",yes,org
+636,/directory/karnataka/chikkamagaluru/veterinary-office/,2,9,0,9,"not inspected",unknown,service/org
+637,/directory/org/district-legal-services-authority-mysuru/,2,9,0,10,"Submitted and indexed",yes,org
+638,/directory/org/animal-friends-welfare-public-society/,2,9,0,6,"Submitted and indexed",yes,org
+639,/directory/org/chief-veterinary-officers-office-faizabad/,3,9,0,3.9,"Submitted and indexed",yes,org
+640,/directory/org/syeraa-animal-rescue-centre/,1,9,0,6,"Submitted and indexed",yes,org
+641,/directory/org/the-donkey-sanctuary-india/,4,9,0,6,"Submitted and indexed",yes,org
+642,/directory/org/people-for-animals-15/,3,8,0,7.5,"Submitted and indexed",yes,org
+643,/directory/org/jeev-jantu-krurata-nivran-samiti-hathras-spca-hathras/,1,8,0,9.6,"Submitted and indexed",yes,org
+644,/directory/org/jhansi-catholic-sewa-samaj/,1,8,0,8.4,"Submitted and indexed",yes,org
+645,/directory/org/pfa-trust-faridabad/,2,8,0,9.3,"Submitted and indexed",yes,org
+646,/directory/org/avishkar-ngo/,2,8,0,5.3,"Submitted and indexed",yes,org
+647,/directory/uttar-pradesh/ghaziabad/rescue-group/,4,8,0,4,"not inspected",unknown,service/org
+648,/directory/org/bisalgarh-animal-welfare-organisation/,1,8,0,10.5,"Submitted and indexed",yes,org
+649,/directory/haryana/gurugram/gaushala/,1,8,0,8.8,"not inspected",unknown,service/org
+650,/directory/org/pfa-wildlife-rescue-conservation-centre/,3,8,0,7,"Submitted and indexed",yes,org
+651,/directory/org/wings-and-tails-foundation/,1,8,0,9.9,"Submitted and indexed",yes,org
+652,/directory/org/snake-rescuer-ahmedabad/,4,8,0,7,"Submitted and indexed",yes,org
+653,/directory/uttar-pradesh/shahjahanpur/rescue-group/,1,8,0,5.4,"not inspected",unknown,service/org
+654,/directory/jharkhand/koderma/rescue-group/,1,8,0,5.6,"not inspected",unknown,service/org
+655,/directory/bihar/bhagalpur/rescue-group/,1,8,0,7.9,"not inspected",unknown,service/org
+656,/directory/kerala/pathanamthitta/rescue-group/,1,8,0,9.8,"not inspected",unknown,service/org
+657,/directory/org/deputy-director-animal-husbandry-and-veterinary-services-bangalore-rural/,4,8,0,6,"Submitted and indexed",yes,org
+658,/directory/org/adarsh-gaushala-gurukul/,1,8,0,9,"Submitted and indexed",yes,org
+659,/directory/org/kamadhenu-gowshala-and-foundation/,2,8,0,5,"Submitted and indexed",yes,org
+660,/directory/uttar-pradesh/gorakhpur/rescue-group/,1,8,0,9.9,"not inspected",unknown,service/org
+661,/directory/org/shri-geethadham-gaushala-samiti/,1,8,0,7.9,"Submitted and indexed",yes,org
+662,/directory/org/animal-rescue-kashmir-ark/,2,8,0,8,"Submitted and indexed",yes,org
+663,/directory/org/animal-rescue-and-care/,4,8,0,3.5,"Submitted and indexed",yes,org
+664,/directory/org/om-pet-shop-aquarium/,2,8,0,5,"Submitted and indexed",yes,org
+665,/directory/rajasthan/jaisalmer/,4,8,0,4.3,"not inspected",unknown,district
+666,/directory/madhya-pradesh/chhatarpur/,3,8,0,7,"not inspected",unknown,district
+667,/directory/odisha/dhenkanal/animal-shelter/,3,8,0,4,"not inspected",unknown,service/org
+668,/directory/org/vatika-sanctuary-raipur/,1,8,0,11.1,"Submitted and indexed",yes,org
+669,/directory/org/chief-veterinary-officers-office-jalaun/,3,8,0,4,"Submitted and indexed",yes,org
+670,/directory/org/chief-veterinary-officers-office-kannauj/,4,8,0,3.8,"Submitted and indexed",yes,org
+671,/directory/org/deputy-director-animal-husbandry-and-veterinary-services-tumkur/,2,7,0,5.5,"Submitted and indexed",yes,org
+672,/directory/org/district-legal-services-authority-cachar/,1,7,0,6.7,"Submitted and indexed",yes,org
+673,/directory/org/allahabad-spca/,2,7,0,7.5,"Submitted and indexed",yes,org
+674,/directory/org/dog-home-foundation-jodhpur/,5,7,0,5,"Submitted and indexed",yes,org
+675,/directory/andhra-pradesh/ananthapuramu/animal-welfare-organisation/,2,7,0,5,"not inspected",unknown,service/org
+676,/directory/org/ratanlal-c-bafna-foundation-trust/,1,7,0,7.9,"Submitted and indexed",yes,org
+677,/directory/org/care-for-animals-cfa-mysore/,1,7,0,15.7,"Submitted and indexed",yes,org
+678,/directory/org/shri-kamadhenu-gaushala/,1,7,0,6.7,"Submitted and indexed",yes,org
+679,/directory/punjab/moga/gaushala/,1,7,0,9.4,"not inspected",unknown,service/org
+680,/directory/org/animal-hospital-and-shelter-noida/,3,7,0,10,"Submitted and indexed",yes,org
+681,/directory/madhya-pradesh/chhindwara/animal-shelter/,1,7,0,3.9,"not inspected",unknown,service/org
+682,/directory/org/parvati-seva-kendra/,1,7,0,9.3,"Submitted and indexed",yes,org
+683,/directory/org/veterinary-dispensary-thuvoor/,1,7,0,13.6,"Submitted and indexed",yes,org
+684,/directory/org/animal-care-and-welfare-trust/,3,7,0,6.3,"Submitted and indexed",yes,org
+685,/directory/org/shri-108-footia-shri-hanuman-gaushala-vikas-samiti/,1,7,0,11.4,"Submitted and indexed",yes,org
+686,/directory/org/1962-mobile-veterinary-unit-bihar/,2,7,0,4,"Submitted and indexed",yes,org
+687,/directory/org/shri-madhav-gaushala-2/,2,7,0,7.8,"Submitted and indexed",yes,org
+688,/directory/org/arunachal-dog-and-cat-rescue/,2,7,0,5,"Submitted and indexed",yes,org
+689,/directory/org/district-legal-services-authority-belagavi/,1,7,0,11.1,"Submitted and indexed",yes,org
+690,/directory/maharashtra/parbhani/,4,7,0,4,"not inspected",unknown,district
+691,/directory/rajasthan/udaipur/veterinary-hospital/,1,7,0,10,"not inspected",unknown,service/org
+692,/directory/andhra-pradesh/srikakulam/,2,7,0,5,"not inspected",unknown,district
+693,/directory/uttar-pradesh/meerut/animal-shelter/,3,7,0,5,"not inspected",unknown,service/org
+694,/directory/org/swapna/,1,7,0,17.4,"Submitted and indexed",yes,org
+695,/directory/tripura/west-tripura/rescue-group/,1,7,0,8.4,"not inspected",unknown,service/org
+696,/directory/org/varuneeswar-mahadev-gaushala-trust/,1,7,0,7,"Submitted and indexed",yes,org
+697,/directory/org/district-legal-services-authority-porbandar/,1,7,0,12,"Submitted and indexed",yes,org
+698,/directory/org/chief-veterinary-officers-office-muzaffar-nagar/,4,7,0,4,"Submitted and indexed",yes,org
+699,/directory/org/gaumata-sewa-samiti-kikarwali/,2,7,0,18,"Submitted and indexed",yes,org
+700,/directory/org/sarvangin-vikas-samiti/,2,7,0,4,"Submitted and indexed",yes,org
+701,/directory/tamil-nadu/cuddalore/rescue-group/,5,7,0,4,"not inspected",unknown,service/org
+702,/directory/org/society-for-nature-and-protection-s-n-a-p/,2,7,0,8.2,"Submitted and indexed",yes,org
+703,/directory/org/district-legal-services-authority-kurnool/,2,7,0,7.8,"Submitted and indexed",yes,org
+704,/directory/org/udaan/,1,7,0,5.7,"Submitted and indexed",yes,org
+705,/directory/uttar-pradesh/muzaffarnagar/gaushala/,1,7,0,5.1,"not inspected",unknown,service/org
+706,/directory/org/society-for-welfare-social-research-swsr/,1,7,0,3.3,"Submitted and indexed",yes,org
+707,/directory/bathinda/,2,6,0,4.8,"not inspected",unknown,state
+708,/directory/madhya-pradesh/sagar/rescue-group/,4,6,0,5,"not inspected",unknown,service/org
+709,/directory/org/shri-baba-ramdev-gaushala-samiti/,1,6,0,10.2,"Submitted and indexed",yes,org
+710,/directory/new-delhi/animal-welfare-organisation/,2,6,0,7,"not inspected",unknown,district
+711,/directory/rajasthan/bhilwara/,4,6,0,5.7,"not inspected",unknown,district
+712,/directory/tamil-nadu/vellore/gaushala/,1,6,0,9.7,"not inspected",unknown,service/org
+713,/directory/org/veterinary-hospital-vengode/,1,6,0,11.8,"Submitted and indexed",yes,org
+714,/directory/org/district-deputy-commissioner-of-animal-husbandry-amravati/,4,6,0,7,"Submitted and indexed",yes,org
+715,/directory/org/pet-lifeline-foundation/,2,6,0,8.3,"Submitted and indexed",yes,org
+716,/directory/org/save-a-stray-noida/,1,6,0,8.3,"Submitted and indexed",yes,org
+717,/directory/karnataka/bidar/veterinary-office/,1,6,0,10.3,"not inspected",unknown,service/org
+718,/directory/madhya-pradesh/sehore/,4,6,0,7,"not inspected",unknown,district
+719,/directory/org/district-deputy-commissioner-of-animal-husbandry-chandrapur/,3,6,0,3.5,"Submitted and indexed",yes,org
+720,/directory/maharashtra/nanded/rescue-group/,1,6,0,8.3,"not inspected",unknown,service/org
+721,/directory/telangana/ranga-reddy/,2,6,0,9.5,"not inspected",unknown,district
+722,/directory/org/amans-animal-rehabilitation-foundation-juchandra/,2,6,0,6,"Submitted and indexed",yes,org
+723,/directory/org/chaitanya-animal-paradise-environment-health-foundation/,1,6,0,5,"Submitted and indexed",yes,org
+724,/directory/org/dabar-hare-krishna-gaushala/,1,6,0,4.7,"Submitted and indexed",yes,org
+725,/directory/org/dog-care/,2,6,0,6,"Submitted and indexed",yes,org
+726,/directory/org/chief-veterinary-officers-office-farrukhabad/,3,6,0,4,"Submitted and indexed",yes,org
+727,/directory/org/arunachala-animal-sanctuary-rescue-shelter/,2,6,0,10,"Submitted and indexed",yes,org
+728,/directory/org/initiative-for-symbiosis-between-humans-animals-isha/,1,6,0,8.5,"Submitted and indexed",yes,org
+729,/directory/org/v_care-foundation-satara/,2,6,0,5,"Submitted and indexed",yes,org
+730,/directory/org/mukul-madhav-foundation/,4,6,0,5,"Submitted and indexed",yes,org
+731,/directory/org/shri-gayatri-kamdhenu-gaushala-samiti/,2,6,0,10.5,"Submitted and indexed",yes,org
+732,/directory/org/gaushala-gau-sadan/,1,6,0,9.5,"Submitted and indexed",yes,org
+733,/directory/west-bengal/paschim-medinipur/,4,6,0,4,"not inspected",unknown,district
+734,/directory/uttar-pradesh/bijnor/,3,6,0,5,"not inspected",unknown,district
+735,/directory/org/veterinary-hospital-kalanjoor/,2,6,0,3.5,"Submitted and indexed",yes,org
+736,/directory/karnataka/chitradurga/,2,6,0,4.5,"not inspected",unknown,district
+737,/directory/org/astithya/,1,6,0,6.3,"Submitted and indexed",yes,org
+738,/directory/org/sriman-niranjan-jagadguru-shri-duradundeshwar-math-gaushala/,2,6,0,9,"Submitted and indexed",yes,org
+739,/directory/org/shregopalgosalagoseva-dham-angul/,2,6,0,6,"Submitted and indexed",yes,org
+740,/directory/odisha/jharsuguda/rescue-group/,1,6,0,7.2,"not inspected",unknown,service/org
+741,/directory/punjab/moga/animal-ambulance/,2,6,0,7.5,"not inspected",unknown,service/org
+742,/directory/west-bengal/page/3/,1,5,0,12.6,"not inspected",unknown,service/org
+743,/directory/gujarat/junagadh/animal-shelter/,1,5,0,5,"not inspected",unknown,service/org
+744,/directory/karnataka/gadag/veterinary-office/,1,5,0,8.6,"not inspected",unknown,service/org
+745,/directory/org/district-deputy-commissioner-of-animal-husbandry-thane/,2,5,0,7.3,"Submitted and indexed",yes,org
+746,/directory/org/paws-heaven-shelter-for-animals/,3,5,0,3.5,"Submitted and indexed",yes,org
+747,/directory/org/save-street-animals-animals-shelter/,2,5,0,10,"Submitted and indexed",yes,org
+748,/directory/org/veterinary-dispensary-mulleriya/,1,5,0,12,"Submitted and indexed",yes,org
+749,/directory/org/district-legal-services-authority-hardoi/,2,5,0,4,"Submitted and indexed",yes,org
+750,/directory/chhattisgarh/durg/animal-shelter/,2,5,0,7.5,"not inspected",unknown,service/org
+751,/directory/haryana/kurukshetra/animal-welfare-organisation/,3,5,0,6.5,"not inspected",unknown,service/org
+752,/directory/delhi/central/,2,5,0,15,"not inspected",unknown,district
+753,/directory/uttar-pradesh/amroha/veterinary-office/,2,5,0,8.3,"not inspected",unknown,service/org
+754,/directory/org/rrsaindia/,2,5,0,10,"Submitted and indexed",yes,org
+755,/directory/org/garia-niramoy-foundation/,5,5,0,8,"Submitted and indexed",yes,org
+756,/directory/org/udaipur-animal-feed-ngo/,2,5,0,8,"Submitted and indexed",yes,org
+757,/directory/org/aacharya-shri-hira-laxmi-guru-jain-gaushala-sansthan/,1,5,0,10.6,"Submitted and indexed",yes,org
+758,/directory/org/district-legal-services-authority-nainital/,2,5,0,9.3,"Submitted and indexed",yes,org
+759,/directory/org/shri-dharmarth-gaushala-sisana/,2,5,0,4,"Submitted and indexed",yes,org
+760,/directory/org/sawo-stray-animal-welfare-organization/,2,5,0,9,"Submitted and indexed",yes,org
+761,/directory/org/pondicherry-forest-animal-rehabilitation-centre/,2,5,0,8.3,"Submitted and indexed",yes,org
+762,/directory/org/kodaikanal-spca/,1,5,0,8.8,"Submitted and indexed",yes,org
+763,/directory/rajasthan/alwar/animal-ambulance/,3,5,0,4,"not inspected",unknown,service/org
+764,/directory/org/chennai-pets-world/,2,5,0,14.8,"Submitted and indexed",yes,org
+765,/directory/org/veterinary-dispensary-padne/,1,5,0,9,"Submitted and indexed",yes,org
+766,/directory/org/hope-animal-aurangabad/,2,5,0,7,"Submitted and indexed",yes,org
+767,/directory/buldhana/animal-welfare-organisation/,1,5,0,4,"not inspected",unknown,district
+768,/directory/uttar-pradesh/lalitpur/,3,5,0,5,"not inspected",unknown,district
+769,/directory/uttar-pradesh/fatehpur/rescue-group/,1,5,0,5.6,"not inspected",unknown,service/org
+770,/directory/org/district-veterinary-and-animal-husbandry-office-medchal/,1,5,0,9.6,"Submitted and indexed",yes,org
+771,/directory/org/shri-krishna-gaushala-evam-jivaraksha-kendra/,1,5,0,9.8,"Submitted and indexed",yes,org
+772,/directory/org/district-legal-services-authority-prayagraj/,1,5,0,5.2,"Submitted and indexed",yes,org
+773,/directory/org/tolfa-animal-hospital/,1,5,0,12,"Submitted and indexed",yes,org
+774,/directory/org/vadodara-spca/,2,5,0,8.5,"Submitted and indexed",yes,org
+775,/directory/org/district-legal-services-authority-prakasam/,1,5,0,10.6,"Submitted and indexed",yes,org
+776,/directory/uttar-pradesh/prayagraj/gaushala/,2,5,0,5,"not inspected",unknown,service/org
+777,/directory/kurnool/,1,5,0,4.6,"not inspected",unknown,state
+778,/directory/org/chief-veterinary-officers-office-prayagraj/,2,5,0,4,"Submitted and indexed",yes,org
+779,/directory/org/gitaben-rambhia-smriti-ahimsa-trust/,1,5,0,7.2,"Submitted and indexed",yes,org
+780,/directory/andhra-pradesh/kurnool/animal-shelter/,4,5,0,5,"not inspected",unknown,service/org
+781,/directory/org/district-deputy-commissioner-of-animal-husbandry-nandurbar/,1,5,0,4.6,"Submitted and indexed",yes,org
+782,/directory/org/akhil-karnataka-prani-daya-sangh-gaushala/,2,5,0,10,"Submitted and indexed",yes,org
+783,/directory/org/psf-pet-shelter-foundation/,3,5,0,6,"Submitted and indexed",yes,org
+784,/directory/rajasthan/ajmer/rescue-group/,1,5,0,8.4,"not inspected",unknown,service/org
+785,/directory/org/karnataka-govardana-animal-charitable-trust/,1,5,0,9.8,"Submitted and indexed",yes,org
+786,/directory/gujarat/patan/,4,5,0,5,"not inspected",unknown,district
+787,/directory/org/chief-veterinary-officers-office-barielly/,5,5,0,4,"Submitted and indexed",yes,org
+788,/directory/org/district-legal-services-authority-rudraprayag/,1,4,0,10,"Submitted and indexed",yes,org
+789,/directory/bihar/vaishali/,3,4,0,5,"not inspected",unknown,district
+790,/directory/karnataka/bidar/,2,4,0,6,"not inspected",unknown,district
+791,/directory/madhya-pradesh/barwani/,3,4,0,9,"not inspected",unknown,district
+792,/directory/org/shri-sadguru-gau-sewa-kendra/,1,4,0,5.5,"Submitted and indexed",yes,org
+793,/directory/org/veterinary-hospital-mooleplackal/,2,4,0,10.5,"Submitted and indexed",yes,org
+794,/directory/assam/tinsukia/,1,4,0,10.3,"not inspected",unknown,district
+795,/directory/org/paws-thrissur-charitable-trust/,2,4,0,9,"Submitted and indexed",yes,org
+796,/directory/org/caspers-home-trust/,1,4,0,11,"Submitted and indexed",yes,org
+797,/directory/org/traffic-india/,2,4,0,6,"Submitted and indexed",yes,org
+798,/directory/org/prani-mithran/,1,4,0,8.8,"Submitted and indexed",yes,org
+799,/directory/org/charry-animal-welfare-raebareli/,1,4,0,10.8,"Submitted and indexed",yes,org
+800,/directory/org/my-pal-club/,2,4,0,6.5,"Discovered - currently not indexed",no,org
+801,/directory/org/animotel-care-trust/,1,4,0,13,"Submitted and indexed",yes,org
+802,/directory/org/hab-help-animals-birds/,1,4,0,14.5,"Submitted and indexed",yes,org
+803,/directory/org/hari-om-baba-gaushala-ashram-trust/,2,4,0,8,"Submitted and indexed",yes,org
+804,/directory/kozhikode/animal-welfare-organisation/,1,4,0,11,"not inspected",unknown,district
+805,/directory/org/shri-krishan-kamdhenu-gaushala-sewa-samiti/,1,4,0,10.5,"Submitted and indexed",yes,org
+806,/directory/bihar/kishanganj/,2,4,0,5,"not inspected",unknown,district
+807,/directory/org/district-legal-services-authority-faridabad/,3,4,0,5,"Submitted and indexed",yes,org
+808,/directory/org/mylos-rescue/,2,4,0,10.7,"Submitted and indexed",yes,org
+809,/directory/org/veterinary-dispensary-edakkara/,1,4,0,11,"Submitted and indexed",yes,org
+810,/directory/org/shri-kamadhenu-gaushala-pashu-sarvajanik-trust/,1,4,0,9.3,"Submitted and indexed",yes,org
+811,/directory/org/chief-veterinary-officers-office-j-p-nagar/,4,4,0,4,"Submitted and indexed",yes,org
+812,/directory/org/animal-matter-to-me-amtm-animal-hospital/,2,4,0,11.3,"Submitted and indexed",yes,org
+813,/directory/org/veterinary-dispensary-aruvikkara/,1,4,0,9.8,"Submitted and indexed",yes,org
+814,/directory/org/kalote-animal-trust-mokashi-raigad/,1,4,0,11,"Submitted and indexed",yes,org
+815,/directory/madhya-pradesh/singrauli/,3,4,0,5,"not inspected",unknown,district
+816,/directory/org/apna-home-animal-shelter-raigad/,2,4,0,5,"Submitted and indexed",yes,org
+817,/directory/madhya-pradesh/betul/,2,4,0,7,"not inspected",unknown,district
+818,/directory/odisha/jajpur/gaushala/,1,4,0,9.3,"not inspected",unknown,service/org
+819,/directory/delhi/south-west/animal-shelter/,1,4,0,10,"not inspected",unknown,service/org
+820,/directory/org/animal-help-foundation/,1,4,0,6.3,"Submitted and indexed",yes,org
+821,/directory/org/district-legal-services-authority-akola/,3,4,0,6,"Submitted and indexed",yes,org
+822,/directory/uttar-pradesh/ghaziabad/veterinary-office/,1,4,0,6.3,"not inspected",unknown,service/org
+823,/directory/org/shri-govardhan-gaushala-4/,1,4,0,10.3,"Submitted and indexed",yes,org
+824,/directory/himachal-pradesh/solan/,3,4,0,5,"not inspected",unknown,district
+825,/directory/uttar-pradesh/unnao/,3,4,0,4,"not inspected",unknown,district
+826,/directory/org/indian-vety-association/,1,4,0,12,"Submitted and indexed",yes,org
+827,/directory/org/darjeeling-goodwill-shelter-for-animals/,1,4,0,10.8,"Submitted and indexed",yes,org
+828,/directory/org/animal-rehabilitation-and-protection-front/,1,4,0,3.5,"Submitted and indexed",yes,org
+829,/directory/org/district-spca-mulugu/,1,4,0,8.5,"Submitted and indexed",yes,org
+830,/directory/org/abc-centre-balussery/,1,4,0,9.3,"Submitted and indexed",yes,org
+831,/directory/tamil-nadu/theni/,1,4,0,6,"not inspected",unknown,district
+832,/directory/org/animal-care-charitable-trust/,1,4,0,12,"Submitted and indexed",yes,org
+833,/directory/org/district-spca-bhadradri-kothagudem/,1,4,0,4.8,"Submitted and indexed",yes,org
+834,/directory/org/late-dilip-paresh-ashokchand-shah-sarvajanik-panjrapole/,2,4,0,10.3,"Submitted and indexed",yes,org
+835,/directory/nadia/,4,4,0,4,"not inspected",unknown,state
+836,/directory/uttar-pradesh/jhansi/rescue-group/,2,4,0,5,"not inspected",unknown,service/org
+837,/directory/haryana/rewari/abc-centre/,1,4,0,14.3,"not inspected",unknown,service/org
+838,/directory/manipur/,2,4,0,4,"not inspected",unknown,state
+839,/directory/gujarat/anand/emergency-rescue/,1,4,0,8.3,"not inspected",unknown,service/org
+840,/directory/org/fiapo-federation-of-indian-animal-protection-organisations/,1,4,0,12.3,"Submitted and indexed",yes,org
+841,/directory/org/society-for-prevention-of-cruelty-of-animals/,1,4,0,8.8,"Submitted and indexed",yes,org
+842,/directory/org/district-animal-resources-development-office-nadia/,3,4,0,4.5,"Submitted and indexed",yes,org
+843,/directory/maharashtra/nanded/,3,4,0,4,"not inspected",unknown,district
+844,/directory/org/shri-krishan-parnami-gaushala-v-nandishala/,1,4,0,7,"Submitted and indexed",yes,org
+845,/directory/uttar-pradesh/farrukhabad/animal-welfare-organisation/,2,4,0,6,"not inspected",unknown,service/org
+846,/directory/org/compassion-for-animal-welfare-association/,1,4,0,7.8,"Submitted and indexed",yes,org
+847,/directory/org/deputy-director-animal-husbandry-and-veterinary-services-davangere/,1,4,0,10.3,"Submitted and indexed",yes,org
+848,/directory/org/jaws-paws-whiskers-jpw/,2,4,0,6.5,"Submitted and indexed",yes,org
+849,/directory/org/utkarsh-star-mitra-mandal-n-g-o/,2,4,0,9,"Submitted and indexed",yes,org
+850,/directory/andhra-pradesh/visakhapatnam/rescue-group/,2,4,0,8,"not inspected",unknown,service/org
+851,/directory/punjab/hoshiarpur/,2,4,0,6.3,"not inspected",unknown,district
+852,/directory/bihar/gaya/animal-shelter/,2,4,0,7.7,"not inspected",unknown,service/org
+853,/directory/org/jb-foundation-jbfthis-ngo-is-present-in-6-districts-of-mizoram-providing-rescue-services-and-treatment-facilities-in-following-districts-aizwal-only-this-district-has-shelter-kolasib-champhailung/,1,4,0,5.3,"Submitted and indexed",yes,org
+854,/directory/org/go-seva-sadan/,2,4,0,9,"Submitted and indexed",yes,org
+855,/directory/org/chennai-snake-park-trust/,1,4,0,7.5,"URL is unknown to Google",no,org
+856,/directory/madhya-pradesh/gwalior/animal-ambulance/,3,4,0,5,"not inspected",unknown,service/org
+857,/directory/chhattisgarh/raigarh/,1,4,0,6.5,"not inspected",unknown,district
+858,/directory/madhya-pradesh/seoni/rescue-group/,1,4,0,5.3,"not inspected",unknown,service/org
+859,/directory/org/chief-veterinary-officers-office-etah/,2,4,0,5.3,"Submitted and indexed",yes,org
+860,/directory/org/shri-radheyshyam-gaushala-trust/,3,4,0,6,"Submitted and indexed",yes,org
+861,/directory/punjab/bathinda/animal-shelter/,1,4,0,6.8,"not inspected",unknown,service/org
+862,/directory/org/pashu-kalyan-mandal-spca/,1,3,0,11.7,"Submitted and indexed",yes,org
+863,/directory/org/veterinary-dispensary-ala/,1,3,0,5.3,"Submitted and indexed",yes,org
+864,/directory/madhya-pradesh/jabalpur/abc-centre/,1,3,0,6.3,"not inspected",unknown,service/org
+865,/directory/org/aadarsh-kamdhenu-sanshodhan-sanstha/,1,3,0,8.3,"Submitted and indexed",yes,org
+866,/directory/org/achal-welfare-foundation/,1,3,0,10.3,"URL is unknown to Google",no,org
+867,/directory/org/people-for-animals-calicut/,1,3,0,3.3,"Submitted and indexed",yes,org
+868,/directory/org/animal-rescue-center-by-sudheendra-aithal/,1,3,0,8.7,"Submitted and indexed",yes,org
+869,/directory/gujarat/sabar-kantha/rescue-group/,1,3,0,9.3,"not inspected",unknown,service/org
+870,/directory/uttar-pradesh/etawah/,2,3,0,4.5,"not inspected",unknown,district
+871,/directory/uttar-pradesh/agra/rescue-group/,2,3,0,11,"not inspected",unknown,service/org
+872,/directory/uttar-pradesh/firozabad/animal-welfare-organisation/,1,3,0,11.3,"not inspected",unknown,service/org
+873,/directory/org/chief-veterinary-officers-office-chitrakoot/,3,3,0,5,"Submitted and indexed",yes,org
+874,/directory/gujarat/anand/animal-ambulance/,2,3,0,8,"not inspected",unknown,service/org
+875,/directory/org/district-legal-services-authority-gautam-buddha-nagar/,3,3,0,6,"Submitted and indexed",yes,org
+876,/directory/org/nature-mates-nature-club/,1,3,0,8,"Submitted and indexed",yes,org
+877,/directory/org/animal-care-trust-3/,1,3,0,12.3,"Submitted and indexed",yes,org
+878,/directory/karnataka/dharwad/gaushala/,2,3,0,8.5,"not inspected",unknown,service/org
+879,/directory/org/district-legal-services-authority-kota/,1,3,0,10,"Submitted and indexed",yes,org
+880,/directory/org/animal-saviour/,2,3,0,3.5,"Submitted and indexed",yes,org
+881,/directory/org/jeevraksha-animal-shelter/,2,3,0,4,"Submitted and indexed",yes,org
+882,/directory/org/pashu-anuhar/,2,3,0,16.5,"Submitted and indexed",yes,org
+883,/directory/org/district-legal-services-authority-khammam/,2,3,0,5,"Submitted and indexed",yes,org
+884,/directory/madhya-pradesh/anuppur/,2,3,0,6,"not inspected",unknown,district
+885,/directory/nagaland/kohima/animal-welfare-organisation/,3,3,0,4,"not inspected",unknown,service/org
+886,/directory/org/gau-samrakshana-seva-samiti/,2,3,0,4.5,"Submitted and indexed",yes,org
+887,/directory/nagaland/dimapur/,2,3,0,8.5,"not inspected",unknown,district
+888,/directory/bihar/nalanda/,2,3,0,3.5,"not inspected",unknown,district
+889,/directory/org/shri-krishnayan-desi-gauraksha-evam-gaulok-dham-sewa-samiti/,3,3,0,8,"Submitted and indexed",yes,org
+890,/directory/org/jammu-kashmir-gau-raksha-samiti/,2,3,0,5,"Submitted and indexed",yes,org
+891,/directory/gujarat/kachchh/,2,3,0,11,"not inspected",unknown,district
+892,/directory/org/chief-veterinary-officers-office-chandauli/,2,3,0,4,"Submitted and indexed",yes,org
+893,/directory/bihar/gaya/veterinary-hospital/,2,3,0,5,"not inspected",unknown,service/org
+894,/directory/org/district-legal-services-authority-ahilyanagar/,3,3,0,4,"Submitted and indexed",yes,org
+895,/directory/org/panjim-animal-welfare-society/,1,3,0,12,"Submitted and indexed",yes,org
+896,/directory/org/think-wildlife-foundation/,1,3,0,10.3,"Submitted and indexed",yes,org
+897,/directory/org/district-legal-services-authority-kulgam/,1,3,0,7.3,"Submitted and indexed",yes,org
+898,/directory/gujarat/gandhinagar/gaushala/,1,3,0,9.3,"not inspected",unknown,service/org
+899,/directory/madhya-pradesh/sehore/rescue-group/,1,3,0,7.3,"not inspected",unknown,service/org
+900,/directory/hingoli/,2,3,0,6,"not inspected",unknown,state
+901,/directory/org/district-legal-services-authority-jaipur/,1,3,0,10.3,"Submitted and indexed",yes,org
+902,/directory/org/chief-veterinary-officers-office-kaushambi/,3,3,0,5,"Submitted and indexed",yes,org
+903,/directory/uttar-pradesh/bhadohi/,2,3,0,4,"not inspected",unknown,district
+904,/directory/org/chitwal-kisan-vikas-samiti-shankar-market-jairaj/,1,3,0,5.7,"Submitted and indexed",yes,org
+905,/directory/rajasthan/chittorgarh/,3,3,0,4,"not inspected",unknown,district
+906,/directory/himachal-pradesh/una/rescue-group/,1,3,0,8.3,"not inspected",unknown,service/org
+907,/directory/org/district-deputy-commissioner-of-animal-husbandry-latur/,2,3,0,5,"Submitted and indexed",yes,org
+908,/directory/org/shri-bamdev-shri-krishna-gaushala/,2,3,0,5.5,"Submitted and indexed",yes,org
+909,/directory/karnataka/bengaluru-south/veterinary-office/,2,3,0,5.5,"not inspected",unknown,service/org
+910,/directory/org/district-legal-services-authority-rampur/,3,3,0,4,"Submitted and indexed",yes,org
+911,/directory/haryana/jind/gaushala/,1,3,0,9,"not inspected",unknown,service/org
+912,/directory/org/ape-life-sanctuary-mathura/,1,3,0,9,"Submitted and indexed",yes,org
+913,/directory/org/rajkot-mahajans-panjrapole/,2,3,0,7,"Submitted and indexed",yes,org
+914,/directory/org/jivdaya-gaushala-cheritable-trust/,1,3,0,9.7,"Submitted and indexed",yes,org
+915,/directory/andhra-pradesh/kurnool/,2,3,0,4,"not inspected",unknown,district
+916,/directory/kishanganj/,2,3,0,3.5,"not inspected",unknown,state
+917,/directory/org/mata-ramkali-kamdhenu-gaushala-samiti/,1,3,0,9.7,"Submitted and indexed",yes,org
+918,/directory/bihar/gopalganj/,2,3,0,4,"not inspected",unknown,district
+919,/directory/uttar-pradesh/mahoba/animal-welfare-organisation/,1,3,0,4.3,"not inspected",unknown,service/org
+920,/directory/org/shri-balaji-ashram-gaushala-samiti/,1,3,0,11,"Submitted and indexed",yes,org
+921,/directory/org/chief-veterinary-officers-office-shamli/,2,3,0,4,"Submitted and indexed",yes,org
+922,/directory/muzaffarpur/,2,3,0,5.5,"not inspected",unknown,state
+923,/directory/org/mukteshwari-gaushala-samiti/,2,3,0,11,"Submitted and indexed",yes,org
+924,/directory/org/district-spca-banka/,1,3,0,9.7,"Submitted and indexed",yes,org
+925,/directory/org/the-green-cross-wildlife-rescue-squad-goa/,1,3,0,10,"Submitted and indexed",yes,org
+926,/directory/org/aaranyak/,2,3,0,17.5,"Submitted and indexed",yes,org
+927,/directory/uttar-pradesh/mahoba/,3,3,0,4,"not inspected",unknown,district
+928,/directory/tamil-nadu/sivaganga/,2,3,0,4.5,"not inspected",unknown,district
+929,/directory/org/district-veterinary-and-animal-husbandry-office-bhadradri-kothagudem/,1,3,0,5.3,"Submitted and indexed",yes,org
+930,/directory/karnataka/bengaluru-urban/animal-shelter/,2,3,0,7,"not inspected",unknown,service/org
+931,/directory/org/veterinary-dispensary-vengappally/,1,3,0,10.3,"Submitted and indexed",yes,org
+932,/directory/madhya-pradesh/ratlam/,1,3,0,6.7,"not inspected",unknown,district
+933,/directory/maharashtra/sindhudurg/,1,3,0,5.7,"not inspected",unknown,district
+934,/directory/org/chief-veterinary-officers-office-maharajganj/,3,3,0,4,"Submitted and indexed",yes,org
+935,/directory/org/aaishree-khodiyar-gaushal-trust-kadvasan/,1,3,0,19.7,"Submitted and indexed",yes,org
+936,/directory/org/people-for-animals-virudhunagar/,2,3,0,5,"Submitted and indexed",yes,org
+937,/directory/karnataka/bengaluru-urban/rescue-group/,1,3,0,11,"not inspected",unknown,service/org
+938,/directory/assam/jorhat/gaushala/,1,3,0,9,"not inspected",unknown,service/org
+939,/directory/org/doon-animal-welfare/,1,3,0,12,"Submitted and indexed",yes,org
+940,/directory/org/keh-animal-rescue/,1,3,0,3.7,"Submitted and indexed",yes,org
+941,/directory/telangana/kumuram-bheem-asifabad/veterinary-office/,1,3,0,4.3,"not inspected",unknown,service/org
+942,/directory/org/mysore-snake-rescue-and-relocator/,3,3,0,9,"Submitted and indexed",yes,org
+943,/directory/org/animal-home-society/,2,3,0,16.5,"Submitted and indexed",yes,org
+944,/directory/maharashtra/amravati/gaushala/,2,3,0,5.5,"not inspected",unknown,service/org
+945,/directory/org/animals-water-bowl-project-awbp-trust/,2,3,0,6,"Submitted and indexed",yes,org
+946,/directory/tamil-nadu/krishnagiri/,3,3,0,5,"not inspected",unknown,district
+947,/directory/rajasthan/kota/gaushala/,2,3,0,3.5,"not inspected",unknown,service/org
+948,/directory/org/shri-gopal-gaushala-nyas/,2,3,0,8,"Submitted and indexed",yes,org
+949,/directory/org/salawas-gaushala-sewa-samiti/,2,3,0,4,"Submitted and indexed",yes,org
+950,/directory/rajasthan/sawai-madhopur/,2,3,0,4.5,"not inspected",unknown,district
+951,/directory/org/nature-conservation-fund/,1,3,0,7,"Submitted and indexed",yes,org
+952,/directory/org/the-paws-pack-resq-charitable-trust/,1,2,0,4.5,"Submitted and indexed",yes,org
+953,/directory/org/vanya-jiv-jantu-sewa-sansthan-samiti/,1,2,0,10.5,"Submitted and indexed",yes,org
+954,/directory/telangana/hyderabad/legal-aid/,1,2,0,8,"not inspected",unknown,service/org
+955,/directory/org/district-legal-services-authority-gandhinagar/,1,2,0,6,"Submitted and indexed",yes,org
+956,/directory/org/nature-environment-and-wildlife-society-news/,1,2,0,7.5,"Submitted and indexed",yes,org
+957,/directory/org/spca-udgir/,1,2,0,9.5,"Submitted and indexed",yes,org
+958,/directory/org/gau-jivdaya-ashram-people-protection-trust/,1,2,0,12,"Submitted and indexed",yes,org
+959,/directory/org/district-spca-east-khasi-hills/,1,2,0,11,"Submitted and indexed",yes,org
+960,/directory/org/district-legal-services-authority-sitapur/,2,2,0,5,"Submitted and indexed",yes,org
+961,/directory/west-bengal/nadia/,2,2,0,8,"not inspected",unknown,district
+962,/directory/org/veterinary-dispensary-ezhupunna/,1,2,0,9,"Submitted and indexed",yes,org
+963,/directory/telangana/hanumakonda/,1,2,0,4,"not inspected",unknown,district
+964,/directory/org/auroville-dog-shelter-puducherry/,1,2,0,12,"Submitted and indexed",yes,org
+965,/directory/uttar-pradesh/deoria/animal-shelter/,1,2,0,8.5,"not inspected",unknown,service/org
+966,/directory/maharashtra/bhandara/,1,2,0,7,"not inspected",unknown,district
+967,/directory/org/shri-krishna-gaushala-samiti-14/,2,2,0,9,"Submitted and indexed",yes,org
+968,/directory/org/ichhpuran-balaji-goa-seva-samiti/,1,2,0,12,"Submitted and indexed",yes,org
+969,/directory/org/telangana-goshala-federation/,1,2,0,11.5,"Submitted and indexed",yes,org
+970,/directory/org/deputy-director-animal-husbandry-and-veterinary-services-bidar/,2,2,0,4,"Submitted and indexed",yes,org
+971,/directory/delhi/south/sanctuary/,1,2,0,7,"not inspected",unknown,service/org
+972,/directory/rajasthan/rajsamand/,2,2,0,5,"not inspected",unknown,district
+973,/directory/rajasthan/jaipur/legal-aid/,1,2,0,9.5,"not inspected",unknown,service/org
+974,/directory/org/cobra-kumar/,1,2,0,7.5,"Submitted and indexed",yes,org
+975,/directory/rajasthan/bundi/,2,2,0,6,"not inspected",unknown,district
+976,/directory/org/aacharya-vidhyasagar-dayoday-goushala-sanrakshad-sansthan/,1,2,0,13,"Submitted and indexed",yes,org
+977,/directory/uttar-pradesh/kaushambi/,2,2,0,5,"not inspected",unknown,district
+978,/directory/org/gosewa-sankalp/,1,2,0,10,"Submitted and indexed",yes,org
+979,/directory/org/people-for-animals-kumbakonam-charitable-trust/,2,2,0,6,"URL is unknown to Google",no,org
+980,/directory/uttar-pradesh/varanasi/animal-ambulance/,2,2,0,5,"not inspected",unknown,service/org
+981,/directory/org/spca-kolkata/,2,2,0,7,"Submitted and indexed",yes,org
+982,/directory/org/district-spca-udupi/,2,2,0,4,"Submitted and indexed",yes,org
+983,/directory/org/karan-puri-foundation/,1,2,0,13,"Submitted and indexed",yes,org
+984,/directory/org/shri-ram-barausa-jan-kalyan-evam-gaushala-sewa-samiti/,1,2,0,8,"Submitted and indexed",yes,org
+985,/directory/org/veterinary-dispensary-pongummodu/,1,2,0,8,"Submitted and indexed",yes,org
+986,/directory/odisha/dhenkanal/,1,2,0,9.5,"not inspected",unknown,district
+987,/directory/org/district-legal-services-authority-una/,2,2,0,5,"Submitted and indexed",yes,org
+988,/directory/org/deputy-director-animal-husbandry-and-veterinary-services-belagaavi/,2,2,0,4,"Submitted and indexed",yes,org
+989,/directory/org/breath/,1,2,0,8,"Submitted and indexed",yes,org
+990,/directory/org/animal-cure-and-care/,2,2,0,11,"Submitted and indexed",yes,org
+991,/directory/telangana/karimnagar/rescue-group/,1,2,0,8.5,"not inspected",unknown,service/org
+992,/directory/org/aashray-for-sick-and-helpless-animals/,1,2,0,10.5,"Submitted and indexed",yes,org
+993,/directory/org/veterinary-dispensary-parappanangadi/,2,2,0,6,"Submitted and indexed",yes,org
+994,/directory/uttar-pradesh/muzaffarnagar/rescue-group/,1,2,0,10,"not inspected",unknown,service/org
+995,/directory/org/people-for-animals-kozhikode/,2,2,0,5,"Submitted and indexed",yes,org
+996,/directory/madhya-pradesh/vidisha/,1,2,0,9.5,"not inspected",unknown,district
+997,/directory/org/veterinary-hospital-oachira/,2,2,0,5,"Submitted and indexed",yes,org
+998,/directory/org/zariya-for-strays/,2,2,0,4,"Submitted and indexed",yes,org
+999,/directory/org/veterinary-hospital-kidangoor/,2,2,0,5,"Submitted and indexed",yes,org
+1000,/directory/org/district-spca-karauli/,1,2,0,3.5,"Submitted and indexed",yes,org
+1001,/directory/uttar-pradesh/mahrajganj/,1,2,0,3.5,"not inspected",unknown,district
+1002,/directory/org/arunachal-ashram/,1,2,0,11.5,"Submitted and indexed",yes,org
+1003,/directory/org/people-for-animals-suratgarh/,2,2,0,4,"Submitted and indexed",yes,org
+1004,/directory/tamil-nadu/theni/rescue-group/,2,2,0,4,"not inspected",unknown,service/org
+1005,/directory/karnataka/chikkamagaluru/,1,2,0,5.5,"not inspected",unknown,district
+1006,/directory/uttarakhand/nainital/animal-shelter/,1,2,0,7.5,"not inspected",unknown,service/org
+1007,/directory/org/chief-veterinary-officers-office-kheri/,1,2,0,7.5,"Submitted and indexed",yes,org
+1008,/directory/org/shri-lokmanya-roop-rajat-gaushala-samiti/,1,2,0,8.5,"Submitted and indexed",yes,org
+1009,/directory/rajasthan/churu/rescue-group/,2,2,0,5,"not inspected",unknown,service/org
+1010,/directory/org/venu-menon-animal-allies-foundation/,1,2,0,8,"Submitted and indexed",yes,org
+1011,/directory/org/district-spca-tumakuru/,2,2,0,4,"Submitted and indexed",yes,org
+1012,/directory/rajasthan/tonk/rescue-group/,1,2,0,8,"not inspected",unknown,service/org
+1013,/directory/tamil-nadu/chengalpattu/rescue-group/,1,2,0,11.5,"not inspected",unknown,service/org
+1014,/directory/org/district-legal-services-authority-shimla/,2,2,0,9,"Submitted and indexed",yes,org
+1015,/directory/org/animal-aid-foundation/,1,2,0,8.5,"Submitted and indexed",yes,org
+1016,/directory/org/krishan-priya-gaushala/,2,2,0,4,"Submitted and indexed",yes,org
+1017,/directory/org/district-veterinary-and-animal-husbandry-office-mulugu/,1,2,0,5.5,"Submitted and indexed",yes,org
+1018,/directory/jamnagar/gaushala/,1,2,0,19.5,"not inspected",unknown,district
+1019,/directory/org/people-for-animals-deharadun/,2,2,0,4,"Submitted and indexed",yes,org
+1020,/directory/odisha/bhadrak/rescue-group/,1,2,0,5.5,"not inspected",unknown,service/org
+1021,/directory/org/society-for-wildlife-conservation-education-and-research/,2,2,0,9,"Submitted and indexed",yes,org
+1022,/directory/madhya-pradesh/neemuch/rescue-group/,2,2,0,8,"not inspected",unknown,service/org
+1023,/directory/org/maru-khetriya-gau-sewa-sansthan/,1,2,0,11,"Submitted and indexed",yes,org
+1024,/directory/org/dogs-saranalayam-chennai/,1,2,0,7,"Submitted and indexed",yes,org
+1025,/directory/org/wwf-india/,1,2,0,10.5,"Submitted and indexed",yes,org
+1026,/directory/org/akhil-bhartiya-shri-govansh-samrakshan-samiti-vaishya-ashram/,2,2,0,12,"Submitted and indexed",yes,org
+1027,/directory/org/jaipur-animal-welfare-association/,1,2,0,11,"Submitted and indexed",yes,org
+1028,/directory/org/calcutta-spca/,1,2,0,5,"Submitted and indexed",yes,org
+1029,/directory/org/om-animal-welfare-foundation-rescue/,1,2,0,9,"Submitted and indexed",yes,org
+1030,/directory/org/district-legal-services-authority-kurukshetra/,2,2,0,4,"Submitted and indexed",yes,org
+1031,/directory/org/braj-animal-care-mathura/,1,2,0,10,"Submitted and indexed",yes,org
+1032,/directory/org/jan-jagriti-sewa-samiti/,1,2,0,10.5,"Submitted and indexed",yes,org
+1033,/directory/org/hope-for-animals/,2,2,0,8,"Submitted and indexed",yes,org
+1034,/directory/org/veterinary-dispensary-ambalavayal/,2,2,0,12,"Submitted and indexed",yes,org
+1035,/directory/punjab/gurdaspur/,2,2,0,5,"not inspected",unknown,district
+1036,/directory/org/animal-bird-welfare-society-2/,1,2,0,4.5,"Submitted and indexed",yes,org
+1037,/directory/org/people-for-animals-sambalpur/,1,2,0,11,"Submitted and indexed",yes,org
+1038,/directory/org/district-spca-bhind/,1,2,0,3.5,"Submitted and indexed",yes,org
+1039,/directory/org/there-for-u-foundation/,2,2,0,4,"Submitted and indexed",yes,org
+1040,/directory/rajasthan/churu/animal-shelter/,1,2,0,8.5,"not inspected",unknown,service/org
+1041,/directory/org/district-legal-services-authority-jind/,1,2,0,11,"Submitted and indexed",yes,org
+1042,/directory/org/shri-ahilyamata-gaushala-jivdaya-mandal/,2,2,0,9,"Submitted and indexed",yes,org
+1043,/directory/org/milaap/,2,2,0,8,"Submitted and indexed",yes,org
+1044,/directory/org/barkville-foundation/,1,2,0,7,"Submitted and indexed",yes,org
+1045,/directory/org/district-legal-services-authority-dimapur/,1,2,0,7,"Submitted and indexed",yes,org
+1046,/directory/uttarakhand/udham-singh-nagar/animal-welfare-organisation/,2,2,0,5,"not inspected",unknown,service/org
+1047,/directory/bihar/madhubani/rescue-group/,2,2,0,4,"not inspected",unknown,service/org
+1048,/directory/org/animal-bird-welfare-society/,1,2,0,7.5,"Submitted and indexed",yes,org
+1049,/directory/org/snake-rescue-team-bangalore/,1,2,0,8,"Submitted and indexed",yes,org
+1050,/directory/org/people-for-animals-gwalior/,1,2,0,7.5,"Submitted and indexed",yes,org
+1051,/directory/org/jiv-daya-samiti-trust-gaushala/,1,2,0,9.5,"Submitted and indexed",yes,org
+1052,/directory/org/chief-veterinary-officers-office-badaun/,2,2,0,10,"Submitted and indexed",yes,org
+1053,/directory/goa/north-goa/wildlife-rescue/,2,2,0,8,"not inspected",unknown,service/org
+1054,/directory/uttar-pradesh/ghaziabad/veterinary-hospital/,1,2,0,11,"not inspected",unknown,service/org
+1055,/directory/andhra-pradesh/guntur/rescue-group/,1,2,0,10.5,"not inspected",unknown,service/org
+1056,/directory/org/friendship-for-animal/,2,2,0,6,"Submitted and indexed",yes,org
+1057,/directory/west-bengal/jalpaiguri/rescue-group/,1,2,0,7.5,"not inspected",unknown,service/org
+1058,/directory/andhra-pradesh/bapatla/,1,2,0,5,"not inspected",unknown,district
+1059,/directory/manipur/imphal-west/animal-welfare-organisation/,2,2,0,6,"not inspected",unknown,service/org
+1060,/directory/org/jampa-ling-society-for-animals/,1,2,0,8.5,"Submitted and indexed",yes,org
+1061,/directory/org/pfa-thiruvananthapuram/,2,2,0,6,"Submitted and indexed",yes,org
+1062,/directory/org/district-animal-resources-development-office-uttar-dinajpur-north-dinajpur/,2,2,0,5,"Submitted and indexed",yes,org
+1063,/directory/rajasthan/dungarpur/,1,2,0,6,"not inspected",unknown,district
+1064,/directory/org/district-legal-services-authority-gorakhpur/,1,2,0,10,"Submitted and indexed",yes,org
+1065,/directory/org/charitable-welfare-society-for-humankind-and-animals/,2,2,0,4,"Submitted and indexed",yes,org
+1066,/directory/rajasthan/rajsamand/rescue-group/,1,2,0,6.5,"not inspected",unknown,service/org
+1067,/directory/chhattisgarh/uttar-bastar-kanker/animal-welfare-organisation/,1,2,0,4.5,"not inspected",unknown,service/org
+1068,/directory/org/shivam-manav-arogya-seva-trust/,1,2,0,5,"Submitted and indexed",yes,org
+1069,/directory/org/chief-veterinary-officers-office-kashganj/,1,2,0,4.5,"Submitted and indexed",yes,org
+1070,/directory/org/district-animal-resources-development-office-cooch-behar/,1,2,0,3.5,"Submitted and indexed",yes,org
+1071,/directory/madhya-pradesh/sidhi/animal-shelter/,1,2,0,7.5,"not inspected",unknown,service/org
+1072,/directory/org/pashu-pakshi-sanrakshan-sanstha/,1,2,0,7,"Submitted and indexed",yes,org
+1073,/directory/the-dadra-and-nagar-haveli-and-daman-and-diu/,1,2,0,8,"not inspected",unknown,state
+1074,/directory/uttar-pradesh/pratapgarh-uttar-pradesh/,2,2,0,4,"not inspected",unknown,district
+1075,/directory/uttar-pradesh/moradabad/animal-welfare-organisation/,1,2,0,5,"not inspected",unknown,service/org
+1076,/directory/org/street-souls/,1,2,0,6,"Submitted and indexed",yes,org
+1077,/directory/org/district-spca-jhunjhunu/,1,2,0,10,"Submitted and indexed",yes,org
+1078,/directory/karnataka/chikkaballapura/,2,2,0,4,"not inspected",unknown,district
+1079,/directory/karnataka/mysuru/gaushala/,1,2,0,9.5,"not inspected",unknown,service/org
+1080,/directory/org/1962-mobile-veterinary-unit-sikkim/,1,2,0,8,"Submitted and indexed",yes,org
+1081,/directory/rajasthan/pali/rescue-group/,1,2,0,14.5,"not inspected",unknown,service/org
+1082,/directory/org/veterinary-hospital-pallickal/,2,2,0,10,"Submitted and indexed",yes,org
+1083,/directory/org/akhil-bharatiya-maharishi-dayanand-gaushala/,2,2,0,5,"Submitted and indexed",yes,org
+1084,/directory/himachal-pradesh/bilaspur-himachal-pradesh/gaushala/,1,2,0,8,"not inspected",unknown,service/org
+1085,/directory/org/district-legal-services-authority-chikkaballapura/,2,2,0,6,"Submitted and indexed",yes,org
+1086,/directory/org/veterinary-dispensary-arattupuzha/,1,2,0,9,"Submitted and indexed",yes,org
+1087,/directory/delhi/south/rescue-group/,1,2,0,11,"not inspected",unknown,service/org
+1088,/directory/rajasthan/dausa/animal-welfare-organisation/,1,2,0,5,"not inspected",unknown,service/org
+1089,/directory/dimapur/,1,2,0,12,"not inspected",unknown,state
+1090,/directory/uttar-pradesh/sambhal/animal-welfare-organisation/,1,2,0,6,"not inspected",unknown,service/org
+1091,/directory/maharashtra/parbhani/veterinary-office/,1,2,0,8,"not inspected",unknown,service/org
+1092,/directory/org/wildlife-protection-society/,1,2,0,11,"Submitted and indexed",yes,org
+1093,/directory/org/chief-veterinary-officers-office-rampur/,2,2,0,8,"Submitted and indexed",yes,org
+1094,/directory/assam/golaghat/,2,2,0,6,"not inspected",unknown,district
+1095,/directory/org/district-legal-services-authority-new-delhi/,1,2,0,11,"Submitted and indexed",yes,org
+1096,/directory/org/care-of-voiceless-animals-trust/,1,2,0,4.5,"Submitted and indexed",yes,org
+1097,/directory/org/animal-welfare-association/,2,2,0,8,"Submitted and indexed",yes,org
+1098,/directory/assam/lakhimpur/,1,2,0,5,"not inspected",unknown,district
+1099,/directory/madhya-pradesh/jabalpur/animal-welfare-organisation/,2,2,0,5,"not inspected",unknown,service/org
+1100,/directory/org/1962-mobile-veterinary-unit-assam/,1,2,0,12,"Submitted and indexed",yes,org
+1101,/directory/org/animal-lovers-association-society-alas/,1,2,0,7,"Submitted and indexed",yes,org
+1102,/directory/org/shri-agrasen-goseva-sadan/,1,1,0,15,"Submitted and indexed",yes,org
+1103,/directory/uttar-pradesh/etah/rescue-group/,1,1,0,10,"not inspected",unknown,service/org
+1104,/directory/org/care-for-animals/,1,1,0,12,"Submitted and indexed",yes,org
+1105,/directory/org/district-legal-services-authority-junagadh/,1,1,0,6,"Submitted and indexed",yes,org
+1106,/directory/org/district-deputy-commissioner-of-animal-husbandry-gadchiroli/,1,1,0,5,"Submitted and indexed",yes,org
+1107,/directory/org/people-for-animals-2/,1,1,0,4,"Submitted and indexed",yes,org
+1108,/directory/kerala/kasaragod/legal-aid/,1,1,0,13,"not inspected",unknown,service/org
+1109,/directory/org/surabhi-shodh-sansthan-shri-krishan-go-shala/,1,1,0,11,"Submitted and indexed",yes,org
+1110,/directory/org/kashmir-spca/,1,1,0,6,"Submitted and indexed",yes,org
+1111,/directory/telangana/peddapalli/,1,1,0,4,"not inspected",unknown,district
+1112,/directory/org/shri-radhanpur-khodadar-panjrapole-sanstha/,1,1,0,5,"Submitted and indexed",yes,org
+1113,/directory/madhya-pradesh/dhar/rescue-group/,1,1,0,8,"not inspected",unknown,service/org
+1114,/directory/org/reform-social-welfare-foundation/,1,1,0,7,"Submitted and indexed",yes,org
+1115,/directory/maharashtra/hingoli/,1,1,0,7,"not inspected",unknown,district
+1116,/directory/org/animal-welfare-and-development-health-aid-resources-awadhar/,1,1,0,9,"Submitted and indexed",yes,org
+1117,/directory/org/shri-nasik-panchavati-gaushala/,1,1,0,6,"Submitted and indexed",yes,org
+1118,/directory/gujarat/valsad/animal-shelter/,1,1,0,6,"not inspected",unknown,service/org
+1119,/directory/org/gau-samrakshan-evam-rakshan-prani-sudhar-kendra/,1,1,0,13,"Submitted and indexed",yes,org
+1120,/directory/rajasthan/barmer/animal-welfare-organisation/,1,1,0,8,"not inspected",unknown,service/org
+1121,/directory/meghalaya/,1,1,0,6,"not inspected",unknown,state
+1122,/directory/bhilwara/,1,1,0,6,"not inspected",unknown,state
+1123,/directory/org/india-animal-fund/,1,1,0,6,"Submitted and indexed",yes,org
+1124,/directory/haryana/jhajjar/animal-shelter/,1,1,0,6,"not inspected",unknown,service/org
+1125,/directory/org/natures-beckon-dhubri/,1,1,0,7,"Submitted and indexed",yes,org
+1126,/directory/org/district-legal-services-authority-chitrakoot/,1,1,0,8,"Submitted and indexed",yes,org
+1127,/directory/jharkhand/giridih/rescue-group/,1,1,0,8,"not inspected",unknown,service/org
+1128,/directory/madhya-pradesh/datia/rescue-group/,1,1,0,12,"not inspected",unknown,service/org
+1129,/directory/org/animal-citizen/,1,1,0,10,"Submitted and indexed",yes,org
+1130,/directory/bihar/siwan/rescue-group/,1,1,0,5,"not inspected",unknown,service/org
+1131,/directory/west-bengal/page/2/,1,1,0,13,"not inspected",unknown,service/org
+1132,/directory/org/shri-bhagwati-gau-sewa-samiti/,1,1,0,8,"Submitted and indexed",yes,org
+1133,/directory/org/district-legal-services-authority-jaunpur/,1,1,0,6,"Submitted and indexed",yes,org
+1134,/directory/odisha/jajpur/rescue-group/,1,1,0,4,"not inspected",unknown,service/org
+1135,/directory/org/wildlife-research-conservation-society/,1,1,0,10,"Submitted and indexed",yes,org
+1136,/directory/org/ropar-spca/,1,1,0,4,"Submitted and indexed",yes,org
+1137,/directory/delhi/page/6/,1,1,0,8,"not inspected",unknown,service/org
+1138,/directory/delhi/south-west/animal-welfare-organisation/,1,1,0,6,"not inspected",unknown,service/org
+1139,/directory/org/shri-ashok-baba-agasthidham-goshala/,1,1,0,18,"Submitted and indexed",yes,org
+1140,/directory/org/district-animal-resources-development-office-south-24-parganas/,1,1,0,6,"Submitted and indexed",yes,org
+1141,/directory/tamil-nadu/thoothukkudi/rescue-group/,1,1,0,7,"not inspected",unknown,service/org
+1142,/directory/rajasthan/kotputli-behror/,1,1,0,4,"not inspected",unknown,district
+1143,/directory/org/shri-karneshwar-mahadev-prani-seva-samiti/,1,1,0,12,"Submitted and indexed",yes,org
+1144,/directory/org/ashtha-foundationpatnapashu-seva-kendra-patna/,1,1,0,6,"Submitted and indexed",yes,org
+1145,/directory/org/veterinary-dispensary-kalthotty/,1,1,0,11,"Submitted and indexed",yes,org
+1146,/directory/org/shimla-spca/,1,1,0,8,"Submitted and indexed",yes,org
+1147,/directory/org/district-legal-services-authority-kokrajhar/,1,1,0,15,"Submitted and indexed",yes,org
+1148,/directory/org/spca-bhuj/,1,1,0,12,"Submitted and indexed",yes,org
+1149,/directory/bihar/samastipur/animal-welfare-organisation/,1,1,0,7,"not inspected",unknown,service/org
+1150,/directory/org/district-legal-services-authority-ambedkar-nagar/,1,1,0,4,"Submitted and indexed",yes,org
+1151,/directory/org/girish/,1,1,0,9,"Submitted and indexed",yes,org
+1152,/directory/org/aakriti-seva-samiti/,1,1,0,6,"Submitted and indexed",yes,org
+1153,/directory/org/district-animal-resources-development-office-jalpaiguri/,1,1,0,6,"Submitted and indexed",yes,org
+1154,/directory/org/gau-suraksha-samiti/,1,1,0,7,"Submitted and indexed",yes,org
+1155,/directory/rajasthan/beawar/,1,1,0,10,"not inspected",unknown,district
+1156,/directory/org/district-veterinary-and-animal-husbandry-office-jayashankar-bhupalpally/,1,1,0,4,"Submitted and indexed",yes,org
+1157,/directory/org/people-for-animals-patna/,1,1,0,12,"Submitted and indexed",yes,org
+1158,/directory/org/district-animal-resources-development-office-bankura/,1,1,0,6,"Submitted and indexed",yes,org
+1159,/directory/org/stray-animals-help-and-rescue-angels-sahara/,1,1,0,8,"Submitted and indexed",yes,org
+1160,/directory/org/maitri-charitable-trust/,1,1,0,11,"Submitted and indexed",yes,org
+1161,/directory/org/agra-spca/,1,1,0,7,"Submitted and indexed",yes,org
+1162,/directory/org/pets-india-palace/,1,1,0,4,"Submitted and indexed",yes,org
+1163,/directory/org/district-deputy-commissioner-of-animal-husbandry-beed/,1,1,0,4,"Submitted and indexed",yes,org
+1164,/directory/madhya-pradesh/shajapur/,1,1,0,5,"not inspected",unknown,district
+1165,/directory/bihar/buxar/rescue-group/,1,1,0,8,"not inspected",unknown,service/org
+1166,/directory/org/district-legal-services-authority-moradabad/,1,1,0,6,"Submitted and indexed",yes,org
+1167,/directory/org/paw-saviour-foundation/,1,1,0,14,"Submitted and indexed",yes,org
+1168,/directory/madhya-pradesh/balaghat/rescue-group/,1,1,0,7,"not inspected",unknown,service/org
+1169,/directory/org/animal-rescuer/,1,1,0,9,"Submitted and indexed",yes,org
+1170,/directory/uttar-pradesh/deoria/veterinary-office/,1,1,0,11,"not inspected",unknown,service/org
+1171,/directory/org/aashray-for-animals-west-bengal/,1,1,0,5,"Submitted and indexed",yes,org
+1172,/directory/karnataka/koppal/,1,1,0,5,"not inspected",unknown,district
+1173,/directory/org/district-legal-services-authority-haridwar/,1,1,0,10,"Submitted and indexed",yes,org
+1174,/directory/uttar-pradesh/mau/rescue-group/,1,1,0,6,"not inspected",unknown,service/org
+1175,/directory/org/kamadhenu-gau-dham-trust/,1,1,0,10,"Submitted and indexed",yes,org
+1176,/directory/kaithal/animal-welfare-organisation/,1,1,0,5,"not inspected",unknown,district
+1177,/directory/telangana/narayanpet/animal-welfare-organisation/,1,1,0,19,"not inspected",unknown,service/org
+1178,/directory/org/1962-mobile-veterinary-unit-manipur/,1,1,0,5,"Submitted and indexed",yes,org
+1179,/directory/kerala/thrissur/abc-centre/,1,1,0,7,"not inspected",unknown,service/org
+1180,/directory/org/district-legal-services-authority-mahesana/,1,1,0,7,"Submitted and indexed",yes,org
+1181,/directory/bihar/khagaria/,1,1,0,10,"not inspected",unknown,district
+1182,/directory/org/karnataka-vety-association/,1,1,0,13,"Submitted and indexed",yes,org
+1183,/directory/org/shri-narayanam-gaushala/,1,1,0,10,"Submitted and indexed",yes,org
+1184,/directory/org/veterinary-dispensary-mampad/,1,1,0,4,"Submitted and indexed",yes,org
+1185,/directory/karnataka/kolar/animal-welfare-organisation/,1,1,0,10,"not inspected",unknown,service/org
+1186,/directory/org/royal-pet-clinic-basti/,1,1,0,5,"Submitted and indexed",yes,org
+1187,/directory/uttarakhand/udham-singh-nagar/,1,1,0,7,"not inspected",unknown,district
+1188,/directory/uttar-pradesh/hathras/,1,1,0,6,"not inspected",unknown,district
+1189,/directory/uttar-pradesh/chandauli/rescue-group/,1,1,0,8,"not inspected",unknown,service/org
+1190,/directory/org/dayodai-pashu-sewa-kendra-2/,1,1,0,6,"Submitted and indexed",yes,org
+1191,/directory/org/district-spca-ranchi/,1,1,0,13,"Submitted and indexed",yes,org
+1192,/directory/telangana/yadadri-bhuvanagiri/,1,1,0,6,"not inspected",unknown,district
+1193,/directory/uttar-pradesh/sonbhadra/,1,1,0,9,"not inspected",unknown,district
+1194,/directory/org/uday-karavadra-charitable-and-animal-welfare-trust/,1,1,0,8,"Submitted and indexed",yes,org
+1195,/directory/uttar-pradesh/chandauli/,1,1,0,5,"not inspected",unknown,district
+1196,/directory/uttar-pradesh/mathura/rescue-group/,1,1,0,10,"not inspected",unknown,service/org
+1197,/directory/org/1962-mobile-veterinary-unit-uttar-pradesh/,1,1,0,4,"Submitted and indexed",yes,org
+1198,/directory/uttar-pradesh/farrukhabad/rescue-group/,1,1,0,6,"not inspected",unknown,service/org
+1199,/directory/gaya/animal-welfare-organisation/,1,1,0,9,"not inspected",unknown,district
+1200,/directory/aizawl/animal-welfare-organisation/,1,1,0,12,"not inspected",unknown,district
+1201,/directory/jharkhand/chatra/rescue-group/,1,1,0,4,"not inspected",unknown,service/org
+1202,/directory/org/district-legal-services-authority-kachchh/,1,1,0,8,"Submitted and indexed",yes,org
+1203,/directory/telangana/nalgonda/animal-welfare-organisation/,1,1,0,4,"not inspected",unknown,service/org
+1204,/directory/rajasthan/jaipur/sanctuary/,1,1,0,11,"not inspected",unknown,service/org
+1205,/directory/org/district-legal-services-authority-central-ii-rouse-avenue/,1,1,0,8,"Submitted and indexed",yes,org
+1206,/directory/org/veterinary-dispensary-thenhipalam/,1,1,0,5,"Submitted and indexed",yes,org
+1207,/directory/org/neighbourhood-woof/,1,1,0,5,"Submitted and indexed",yes,org
+1208,/directory/org/people-for-animals-gurugram-sadhana/,1,1,0,13,"Submitted and indexed",yes,org
+1209,/directory/org/spca-pondicherry/,1,1,0,10,"Submitted and indexed",yes,org
+1210,/directory/chhattisgarh/bilaspur-chhattisgarh/animal-welfare-organisation/,1,1,0,9,"not inspected",unknown,service/org
+1211,/directory/madhya-pradesh/shajapur/rescue-group/,1,1,0,6,"not inspected",unknown,service/org
+1212,/directory/org/samarpan/,1,1,0,6,"Submitted and indexed",yes,org
+1213,/directory/org/bharat-gosevak-samaj/,1,1,0,20,"Submitted and indexed",yes,org
+1214,/directory/org/district-legal-services-authority-shivamogga/,1,1,0,7,"Submitted and indexed",yes,org
+1215,/directory/org/district-legal-services-authority-chandrapur/,1,1,0,4,"Submitted and indexed",yes,org
+1216,/directory/uttar-pradesh/meerut/rescue-group/,1,1,0,12,"not inspected",unknown,service/org
+1217,/directory/org/district-legal-services-authority-nirmal/,1,1,0,6,"Submitted and indexed",yes,org
+1218,/directory/org/canine-control-and-care-trust/,1,1,0,12,"Submitted and indexed",yes,org
+1219,/directory/org/animal-welfare-and-anti-harassment-society/,1,1,0,18,"Submitted and indexed",yes,org
+1220,/directory/org/shvan-development-foundation/,1,1,0,11,"Submitted and indexed",yes,org
+1221,/directory/etawah/,1,1,0,5,"not inspected",unknown,state
+1222,/directory/org/international-trust-of-peace/,1,1,0,6,"Submitted and indexed",yes,org
+1223,/directory/org/district-spca-ballia/,1,1,0,20,"Submitted and indexed",yes,org
+1224,/directory/org/apna-foundation-patna/,1,1,0,4,"Submitted and indexed",yes,org
+1225,/directory/org/shri-gurukripa-gau-suraksha-samiti/,1,1,0,9,"Submitted and indexed",yes,org
+1226,/directory/org/1962-mobile-veterinary-unit-meghalaya/,1,1,0,12,"Submitted and indexed",yes,org
+1227,/directory/bihar/kaimur-bhabua/animal-welfare-organisation/,1,1,0,5,"not inspected",unknown,service/org
+1228,/directory/org/shree-agersen-jeev-jantu-jan-kalyan-gau-seva-samiti/,1,1,0,7,"Submitted and indexed",yes,org
+1229,/directory/org/jeev-daya-paryavaran-samrakshan-sanstha/,1,1,0,11,"Submitted and indexed",yes,org
+1230,/directory/delhi/south-west/,1,1,0,8,"not inspected",unknown,district
+1231,/directory/gujarat/botad/,1,1,0,8,"not inspected",unknown,district
+1232,/directory/org/district-spca-chittorgarh/,1,1,0,6,"Submitted and indexed",yes,org
+1233,/directory/uttar-pradesh/gautam-buddha-nagar/animal-shelter/,1,1,0,10,"not inspected",unknown,service/org
+1234,/directory/org/forrest/,1,1,0,13,"Submitted and indexed",yes,org
+1235,/directory/madhya-pradesh/narmadapuram/rescue-group/,1,1,0,4,"not inspected",unknown,service/org
+1236,/directory/org/rrsa-foundation/,1,1,0,11,"Submitted and indexed",yes,org
+1237,/directory/andhra-pradesh/srikakulam/animal-welfare-organisation/,1,1,0,7,"not inspected",unknown,service/org
+1238,/directory/org/animal-welfare-council-of-india/,1,1,0,9,"Submitted and indexed",yes,org
+1239,/directory/madhya-pradesh/vidisha/animal-welfare-organisation/,1,1,0,5,"not inspected",unknown,service/org
+1240,/directory/west-bengal/murshidabad/animal-welfare-organisation/,1,1,0,4,"not inspected",unknown,service/org
+1241,/directory/org/district-legal-services-authority-chittoor/,1,1,0,6,"Submitted and indexed",yes,org
+1242,/directory/org/andhra-pradesh-jeeva-raksha-sangham/,1,1,0,4,"Submitted and indexed",yes,org
+1243,/directory/chhattisgarh/korba/gaushala/,1,1,0,8,"not inspected",unknown,service/org
+1244,/directory/uttar-pradesh/rae-bareli/gaushala/,1,1,0,4,"not inspected",unknown,service/org
+1245,/directory/org/district-legal-services-authority-medchal-malkajgiri/,1,1,0,6,"Submitted and indexed",yes,org
+1246,/directory/maharashtra/gondia/animal-welfare-organisation/,1,1,0,8,"not inspected",unknown,service/org
+1247,/directory/org/dayoday-pashu-sewa-sadan-goushala-mandla/,1,1,0,19,"Submitted and indexed",yes,org
+1248,/directory/org/gyan-ganga-gau-seva-sansthan/,1,1,0,7,"Submitted and indexed",yes,org
+1249,/directory/uttarakhand/rudraprayag/,1,1,0,6,"not inspected",unknown,district
+1250,/directory/org/district-legal-services-authority-jayashankar-bhupalapally/,1,1,0,6,"Submitted and indexed",yes,org
+1251,/directory/sirohi/gaushala/,1,1,0,4,"not inspected",unknown,district
+1252,/directory/org/asha-foundation/,1,1,0,7,"Submitted and indexed",yes,org
+1253,/directory/org/district-legal-services-authority-bhavnagar/,1,1,0,4,"Submitted and indexed",yes,org
+1254,/directory/meghalaya/east-jaintia-hills/,1,1,0,13,"not inspected",unknown,district
+1255,/directory/org/tiruvannamalai-dist-animals-protection-welfare-development-society/,1,1,0,5,"Submitted and indexed",yes,org
+1256,/directory/org/nature-conservation-foundation-ncf-india/,1,1,0,10,"Submitted and indexed",yes,org
+1257,/directory/tamil-nadu/tirunelveli/rescue-group/,1,1,0,11,"not inspected",unknown,service/org
+1258,/directory/org/district-legal-services-authority-chikkamagaluru/,1,1,0,11,"Submitted and indexed",yes,org
+1259,/directory/rajasthan/hanumangarh/animal-shelter/,1,1,0,8,"not inspected",unknown,service/org
+1260,/directory/org/district-legal-services-authority-jammu/,1,1,0,6,"Submitted and indexed",yes,org
+1261,/directory/org/chief-veterinary-officers-office-banda/,1,1,0,7,"Submitted and indexed",yes,org
+1262,/directory/org/1962-mobile-veterinary-unit-puducherry/,1,1,0,8,"Submitted and indexed",yes,org
+1263,/directory/karnataka/kalaburagi/animal-welfare-organisation/,1,1,0,8,"not inspected",unknown,service/org
+1264,/directory/org/district-legal-services-authority-upper-siang/,1,1,0,5,"Submitted and indexed",yes,org
+1265,/directory/org/aanandeshwar-mahadev-sanatan-gau-seva-gramodyog-samvardhan-nyas/,1,1,0,10,"Submitted and indexed",yes,org
+1266,/directory/org/veterinary-dispensary-naimarmoola/,1,1,0,9,"Submitted and indexed",yes,org
+1267,/directory/org/maitri-club-has-another-branch-in-bhatapada/,1,1,0,9,"Submitted and indexed",yes,org
+1268,/directory/mizoram/aizawl/animal-welfare-organisation/,1,1,0,7,"not inspected",unknown,service/org
+1269,/directory/odisha/khordha/animal-shelter/,1,1,0,8,"not inspected",unknown,service/org
+1270,/directory/bhojpur/,1,1,0,4,"not inspected",unknown,state
+1271,/directory/org/district-deputy-commissioner-of-animal-husbandry-bhandara/,1,1,0,6,"Submitted and indexed",yes,org
+1272,/directory/org/gau-vansh-pashu-varg-chikitsa-sewa-samiti/,1,1,0,7,"Submitted and indexed",yes,org
+1273,/directory/org/veterinary-dispensary-ashtamichira/,1,1,0,5,"Submitted and indexed",yes,org
+1274,/directory/madhya-pradesh/mandla/rescue-group/,1,1,0,5,"not inspected",unknown,service/org
+1275,/directory/bihar/gaya/animal-welfare-organisation/,1,1,0,4,"not inspected",unknown,service/org
+1276,/directory/org/animal-protection-and-welfare-society/,1,1,0,10,"Submitted and indexed",yes,org
+1277,/directory/org/shri-ram-gau-raksha-samiti/,1,1,0,10,"Submitted and indexed",yes,org
+1278,/directory/bihar/banka/,1,1,0,6,"not inspected",unknown,district
+1279,/directory/org/one-for-all-adda/,1,1,0,8,"Submitted and indexed",yes,org
+1280,/directory/org/shiv-satsang-vikas-sewa-samiti/,1,1,0,12,"Submitted and indexed",yes,org
+1281,/directory/madhya-pradesh/bhind/,1,1,0,11,"not inspected",unknown,district
+1282,/directory/org/people-for-animals-kalimpong/,1,1,0,9,"Submitted and indexed",yes,org
+1283,/directory/org/shri-mahavir-jain-gaushala/,1,1,0,5,"Submitted and indexed",yes,org
+1284,/directory/org/nawabi-tails-rescue/,1,1,0,9,"Submitted and indexed",yes,org
+1285,/directory/org/district-spca-narayanpet/,1,1,0,5,"Submitted and indexed",yes,org
+1286,/directory/org/veterinary-hospital-melattur/,1,1,0,9,"Submitted and indexed",yes,org
+1287,/directory/uttar-pradesh/banda/veterinary-office/,1,1,0,10,"not inspected",unknown,service/org
+1288,/directory/org/district-legal-services-authority-amravati/,1,1,0,7,"Submitted and indexed",yes,org
+1289,/directory/org/manav-seva-samaj/,1,1,0,6,"Submitted and indexed",yes,org
+1290,/directory/rajasthan/jhunjhunu/animal-ambulance/,1,1,0,4,"not inspected",unknown,service/org
+1291,/directory/org/dog-care-home/,1,1,0,7,"Submitted and indexed",yes,org
+1292,/directory/manipur/imphal-east/animal-shelter/,1,1,0,4,"not inspected",unknown,service/org
+1293,/directory/telangana/karimnagar/,1,1,0,5,"not inspected",unknown,district
+1294,/directory/org/coorg-wildlife-society/,1,1,0,18,"Submitted and indexed",yes,org
+1295,/directory/delhi/south-west/abc-centre/,1,1,0,12,"not inspected",unknown,service/org
+1296,/directory/org/noble-nashik/,1,1,0,12,"Submitted and indexed",yes,org
+1297,/directory/org/jeev-daya-social-welfare-society/,1,1,0,18,"Submitted and indexed",yes,org
+1298,/directory/org/district-legal-services-authority-panipat/,1,1,0,10,"Submitted and indexed",yes,org
+1299,/directory/org/1962-mobile-veterinary-unit-madhya-pradesh/,1,1,0,10,"Submitted and indexed",yes,org
+1300,/directory/jharkhand/garhwa/rescue-group/,1,1,0,4,"not inspected",unknown,service/org
+1301,/directory/org/district-spca-muzaffarnagar/,1,1,0,4,"Submitted and indexed",yes,org
+1302,/directory/org/anand-dham-gaushala-trust/,1,1,0,10,"Submitted and indexed",yes,org
+1303,/directory/bhagalpur/,1,1,0,11,"not inspected",unknown,state
+1304,/directory/org/shri-marudhar-kesari-jain-gaushala-trust/,1,1,0,8,"Submitted and indexed",yes,org
+1305,/directory/punjab/mansa/,1,1,0,8,"not inspected",unknown,district
+1306,/directory/uttarakhand/champawat/rescue-group/,1,1,0,12,"not inspected",unknown,service/org
+1307,/directory/org/chief-veterinary-officers-office-bhadohi/,1,1,0,4,"Submitted and indexed",yes,org
+1308,/directory/org/sarvathikari-dharmarth-nyas-kalpataru-adarsh-gaushala/,1,1,0,11,"Submitted and indexed",yes,org
+1309,/directory/bihar/saran/animal-welfare-organisation/,1,1,0,10,"not inspected",unknown,service/org
+1310,/directory/org/avdhoot-surbhi-shala/,1,1,0,10,"Submitted and indexed",yes,org
+1311,/directory/org/shree-jivdaya-parivar-charitable-trust-mumbai/,1,1,0,9,"Submitted and indexed",yes,org
+1312,/directory/chhattisgarh/raigarh/gaushala/,1,1,0,11,"not inspected",unknown,service/org
+1313,/directory/himachal-pradesh/kullu/animal-shelter/,1,1,0,5,"not inspected",unknown,service/org
+1314,/directory/uttar-pradesh/hathras/veterinary-office/,1,1,0,4,"not inspected",unknown,service/org
+1315,/directory/org/shri-sai-dhwarakamayi-charitable-trust/,1,1,0,8,"Submitted and indexed",yes,org
+1316,/directory/org/street-dog-watch-association/,1,1,0,19,"Submitted and indexed",yes,org
+1317,/directory/assam/hojai/,1,1,0,7,"not inspected",unknown,district
+1318,/directory/telangana/medak/,1,1,0,8,"not inspected",unknown,district
+1319,/directory/org/district-legal-services-authority-bageshwar/,1,1,0,8,"Submitted and indexed",yes,org
+1320,/directory/uttar-pradesh/auraiya/,1,1,0,4,"not inspected",unknown,district
+1321,/directory/org/wildlife-sos-uttar-pradesh/,1,1,0,10,"Submitted and indexed",yes,org
+1322,/directory/org/mata-manta-devi-gaushala-samiti/,1,1,0,7,"Submitted and indexed",yes,org
+1323,/directory/uttar-pradesh/lalitpur/animal-welfare-organisation/,1,1,0,10,"not inspected",unknown,service/org
+1324,/directory/odisha/baleshwar/rescue-group/,1,1,0,10,"not inspected",unknown,service/org
+1325,/directory/org/pawsome-life-foundation/,1,1,0,7,"Submitted and indexed",yes,org
+1326,/directory/telangana/peddapalli/rescue-group/,1,1,0,9,"not inspected",unknown,service/org
+1327,/directory/org/vets-club-ludhiana/,1,1,0,5,"Submitted and indexed",yes,org
