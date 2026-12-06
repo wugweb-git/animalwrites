@@ -1571,3 +1571,29 @@ Proposed, and it satisfies the rule rather than working around it:
 That fills the frame **and** stays uneven. The present 2x2 under a stacked profile does neither.
 
 **Order:** A and C are small and safe. B and E change the layout. D needs the owner. Do A and C first, put B, D and E to him with a screenshot at 1013 before building.
+
+622. **RETRACTION. The `kits-bento-never-even` findings in items 605, 616, 618, 620 and 621 are WRONG. Do not act on them. The owner caught this.**
+
+My evenness test read `grid-template-columns` and compared track widths. **Cards that span two tracks make an equal track list look like an even layout.** Measuring the rendered card boxes instead gives the opposite answer for the People bento on Home:
+
+| Width | Law card widths | Even? |
+|---|---|---|
+| 375 | 166, 166, 166, 166 | yes, and correct for a phone |
+| 768 | **465, 227, 227, 465** | **no** |
+| 1013 | **629, 308, 308, 629** | **no** |
+| 1200 | **421, 204, 204, 421** | **no** |
+| 1440 | **458, 223, 223, 458** | **no** |
+
+Wide, narrow, narrow, wide at every width above 375. **This bento passes the rule.** My claim that it broke it five times over was a measurement error, not a finding.
+
+**Therefore:**
+- **620 item A is withdrawn.** The bento is not even.
+- **621 item E is withdrawn** as a rule fix. The layout proposal in it was premised on a breach that does not exist.
+- **The even-grid counts I reported for Home (2 of 10), animal rights (4 to 6 of 11) and rabies (6 of 10) are all produced by the same bad method and are not reliable.** Re-measure by rendered card box before treating any of them as real, and tell me what the true counts are. Do not restructure any grid on the strength of those numbers.
+
+**What survives, because it was measured on rendered boxes and not on track strings:**
+
+- **The adaptive gap the owner is actually pointing at.** At 1200 and 1440 the bento is two columns: profile 455 or 495 wide beside a 637 or 693 block of law cards. **At 1013 and 768 it collapses to one 949px or 704px column** — the profile goes full width and the four law cards drop beneath it. That is why they are not in a row at his width. **Move the two-column arrangement down to roughly 900** so the profile and the cards stay side by side from there up, instead of only from about 1150.
+- **The profile card height.** 608 to 657px against law cards of 194 to 273px at every width above 768.
+- **The meta truncates mid-word**: "Lucknow, Uttar Pradesh    Doctor and fou" at 1013. Wrap to two lines or clamp with an ellipsis; never a hard cut mid-word.
+- Items 621 A, C and D stand: the chip repeats the section heading; role and place belong in `kit-card-metarow` rather than three bespoke `kit-pb-*` classes; the portrait is an awards shot with the face partly out of frame.
