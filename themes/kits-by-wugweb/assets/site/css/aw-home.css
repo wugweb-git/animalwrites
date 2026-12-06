@@ -81,6 +81,19 @@
 	.aw-content-actions { flex-direction: row; }
 	.aw-content-actions .kit-btn { flex: 1 1 auto; width: auto; }
 }
+/* Campaigns row (pattern campaigns-row; owner, 6 Dec 2026): a 12-column grid, the large card spans 6 and each medium card 3 (once the row is 900px wide); stacked under 768px. */
+.aw-camps { --aw-camps-card-h: 460px; }
+.aw-camps-grid { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--kit-space-grid); }
+.aw-camps-grid > .aw-side-camp { box-sizing: border-box; min-height: var(--aw-camps-card-h); margin: 0; }
+@media (min-width: 768px) {
+	.aw-camps-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+	.aw-camps-grid > .aw-side-camp--lg { grid-column: span 12; } /* 768 up to a 900px row: the large card across, the two medium cards side by side (three columns would be under 200px each) */
+	.aw-camps-grid > .aw-side-camp--md { grid-column: span 6; }
+}
+@container (min-width: 900px) {
+	.aw-camps-grid > .aw-side-camp--lg { grid-column: span 6; }
+	.aw-camps-grid > .aw-side-camp--md { grid-column: span 3; }
+}
 .aw-pair { --aw-pair-card-h: 500px; }
 .aw-pair-grid { display: grid; gap: var(--kit-space-grid); }
 .aw-pair-grid > * { box-sizing: border-box; min-height: var(--aw-pair-card-h); }

@@ -1058,7 +1058,7 @@ function aw_block_current_campaign( $a = array(), $id = 0 ) {
 	$days  = aw_camp_days_left( $c );
 	$close = aw_camp_close_ts( $c );
 	$wait  = $close && time() >= $close;
-	$img   = get_the_post_thumbnail( $c, 'medium_large', array( 'alt' => '', 'loading' => 'lazy' ) );
+	$img   = get_the_post_thumbnail( $c, 'medium_large', array( 'loading' => 'lazy' ) ); // the library's alt text (owner, 6 Dec 2026: no picture without alt)
 	$hid   = 'aw-side-camp-' . $c;
 	$title = trim( (string) get_post_meta( $c, 'aw_campaign_card_title', true ) );
 	$title = '' !== $title ? $title : get_the_title( $c );
@@ -1075,11 +1075,49 @@ function aw_block_current_campaign( $a = array(), $id = 0 ) {
 	// The size (owner, 6 Dec 2026): sm (default, as before), md or lg, on the theme's card states (kit-card--block-*); aw-side-camp--{size} is spacing only.
 	$size  = in_array( (string) ( $a['size'] ?? '' ), array( 'sm', 'md', 'lg' ), true ) ? (string) $a['size'] : 'sm';
 	$class = 'kit-card aw-side-camp' . ( '' !== $theme ? ' aw-camp aw-camp--' . $theme : '' ) . ( $wait ? ' aw-side-camp--wait' : '' ) . ' kit-card--block-' . $size . ' aw-side-camp--' . $size;
+	$lvl   = in_array( (int) ( $a['level'] ?? 2 ), array( 2, 3, 4 ), true ) ? (int) $a['level'] : 2; // the heading level: H3 when the card sits in a section that has its own H2 (Home's Campaigns)
+	$line  = has_excerpt( $c ) ? '<p class="aw-side-camp-line">' . esc_html( wp_strip_all_tags( get_the_excerpt( $c ) ) ) . '</p>' : '';
+	if ( 'sm' !== $size ) {
+		// Home's Campaigns row (owner, 6 Dec 2026). md: picture, title, one line, one text link. lg: picture, state chip, title, two lines,
+		// the button and one text link. The words are the campaign's hero words (aw_campaign_hero_btn1, _btn2 and their anchors), so the card and the Home hero say the same.
+		$w      = function_exists( 'aw_home_hero_words' ) ? aw_home_hero_words( $c ) : array();
+		$sfx    = $wait ? '_wait' : '';
+		$word   = function ( $k ) use ( $w, $sfx, $url ) {
+			$label = trim( (string) ( $w[ 'btn' . $k . $sfx ] ?? '' ) );
+			$an    = trim( (string) ( $w[ 'btn' . $k . '_anchor' . $sfx ] ?? '' ) );
+			return '' === $label ? null : array( $label, $url . ( 0 === strpos( $an, '#' ) ? $an : '' ) );
+		};
+		$one    = $word( 1 ) ?: array( __( 'Take part', 'kits-by-wugweb' ), $url );
+		$two    = $word( 2 );
+		$open   = aw_camp_open_ts( $c );
+		if ( 'pre' === aw_camp_state( $c ) && $open ) {
+			/* translators: %s: the opening date. */
+			$chip = sprintf( __( 'Opens %s', 'kits-by-wugweb' ), wp_date( 'j M', $open, new DateTimeZone( 'Asia/Kolkata' ) ) );
+		} elseif ( $wait ) {
+			$chip = __( 'Decision awaited', 'kits-by-wugweb' );
+		} elseif ( $close && $days ) {
+			$chip = $left;
+		} else {
+			$chip = __( 'Ongoing', 'kits-by-wugweb' );
+		}
+		$link   = function ( $x ) {
+			return '<a class="aw-side-camp-link" href="' . esc_url( $x[1] ) . '">' . esc_html( $x[0] ) . '</a>';
+		};
+		$meta_h = 'lg' === $size ? '<p class="aw-side-camp-meta kit-meta-row"><span class="aw-side-camp-chip">' . esc_html( $chip ) . '</span></p>' : '';
+		$btns   = 'lg' === $size
+			? '<div class="aw-side-camp-btns"><a class="kit-btn aw-side-camp-btn" href="' . esc_url( $one[1] ) . '">' . esc_html( $one[0] ) . '</a>' . ( $two ? $link( $two ) : '' ) . '</div>'
+			: $link( $one );
+		return '<section class="' . esc_attr( $class ) . '" aria-labelledby="' . esc_attr( $hid ) . '">'
+			. ( $img ? '<div class="aw-side-camp-media">' . $img . '</div>' : '' )
+			. '<div class="aw-side-camp-body">' . $meta_h
+			. '<h' . $lvl . ' class="aw-side-camp-title" id="' . esc_attr( $hid ) . '"><a href="' . esc_url( $url ) . '">' . esc_html( $title ) . '</a></h' . $lvl . '>'
+			. $line . $btns . '</div></section>';
+	}
 	return '<section class="' . esc_attr( $class ) . '" aria-labelledby="' . esc_attr( $hid ) . '">'
 		. ( $img ? '<div class="aw-side-camp-media">' . $img . '</div>' : '' )
 		. '<div class="aw-side-camp-body"><p class="aw-side-camp-meta kit-meta-row">' . $meta . '</p>'
-		. '<h2 class="aw-side-camp-title" id="' . esc_attr( $hid ) . '"><a href="' . esc_url( $url ) . '">' . esc_html( $title ) . '</a></h2>'
-		. ( has_excerpt( $c ) ? '<p class="aw-side-camp-line">' . esc_html( wp_strip_all_tags( get_the_excerpt( $c ) ) ) . '</p>' : '' )
+		. '<h' . $lvl . ' class="aw-side-camp-title" id="' . esc_attr( $hid ) . '"><a href="' . esc_url( $url ) . '">' . esc_html( $title ) . '</a></h' . $lvl . '>'
+		. $line
 		. $btns . '</div></section>';
 }
 }

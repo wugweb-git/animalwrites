@@ -664,21 +664,75 @@
       "name": "Profile page",
       "type": "component",
       "status": "live",
-      "classes": ["aw-profile", "aw-evidence"],
-      "states": ["default", "no photo", "no evidence rows (section not printed)"],
-      "tokens": ["--kit-size-target", "--kit-space-3", "--kit-space-5", "--kit-radius-card", "--kit-color-raised", "--kit-color-line"],
-      "a11y": {"element": "<section> with H2; evidence is an <ol> of cards with H3 claims; At a glance is a <dl>", "aria": "aria-labelledby on each section", "keyboard": "Tab", "focus": "3px ring in --kit-color-focus (:focus-visible)", "target": "44px", "motion": "none", "sr": "visible text; \"(opens in a new tab)\" on external links"},
-      "seo": {"heading": "H1 in the title block; H2 per section; H3 per evidence claim", "link": "sources: nofollow, new tab, with an archive copy link", "alt": "photo alt from the media library; none for text", "schema": "Article with the Person under about (rankweb schema.php)"}
+      "classes": [
+        "aw-profile",
+        "aw-evidence"
+      ],
+      "states": [
+        "default",
+        "no photo",
+        "no evidence rows (section not printed)"
+      ],
+      "tokens": [
+        "--kit-size-target",
+        "--kit-space-3",
+        "--kit-space-5",
+        "--kit-radius-card",
+        "--kit-color-raised",
+        "--kit-color-line"
+      ],
+      "a11y": {
+        "element": "<section> with H2; evidence is an <ol> of cards with H3 claims; At a glance is a <dl>",
+        "aria": "aria-labelledby on each section",
+        "keyboard": "Tab",
+        "focus": "3px ring in --kit-color-focus (:focus-visible)",
+        "target": "44px",
+        "motion": "none",
+        "sr": "visible text; \"(opens in a new tab)\" on external links"
+      },
+      "seo": {
+        "heading": "H1 in the title block; H2 per section; H3 per evidence claim",
+        "link": "sources: nofollow, new tab, with an archive copy link",
+        "alt": "photo alt from the media library; none for text",
+        "schema": "Article with the Person under about (rankweb schema.php)"
+      }
     },
     {
       "name": "Profile page",
       "type": "component",
       "status": "live",
-      "classes": ["kit-profile", "kit-evidence"],
-      "states": ["default", "no photo", "no evidence rows (section not printed)"],
-      "tokens": ["--kit-size-target", "--kit-space-3", "--kit-space-5", "--kit-radius-card", "--kit-color-raised", "--kit-color-line"],
-      "a11y": {"element": "<section> with H2; evidence is an <ol> of cards with H3 claims; At a glance is a <dl>", "aria": "aria-labelledby on each section", "keyboard": "Tab", "focus": "3px ring in --kit-color-focus (:focus-visible)", "target": "44px", "motion": "none", "sr": "visible text; \"(opens in a new tab)\" on external links"},
-      "seo": {"heading": "H1 in the title block; H2 per section; H3 per evidence claim", "link": "sources: nofollow, new tab, with an archive copy link", "alt": "photo alt from the media library; none for text", "schema": "Article with the Person under about (rankweb schema.php)"}
+      "classes": [
+        "kit-profile",
+        "kit-evidence"
+      ],
+      "states": [
+        "default",
+        "no photo",
+        "no evidence rows (section not printed)"
+      ],
+      "tokens": [
+        "--kit-size-target",
+        "--kit-space-3",
+        "--kit-space-5",
+        "--kit-radius-card",
+        "--kit-color-raised",
+        "--kit-color-line"
+      ],
+      "a11y": {
+        "element": "<section> with H2; evidence is an <ol> of cards with H3 claims; At a glance is a <dl>",
+        "aria": "aria-labelledby on each section",
+        "keyboard": "Tab",
+        "focus": "3px ring in --kit-color-focus (:focus-visible)",
+        "target": "44px",
+        "motion": "none",
+        "sr": "visible text; \"(opens in a new tab)\" on external links"
+      },
+      "seo": {
+        "heading": "H1 in the title block; H2 per section; H3 per evidence claim",
+        "link": "sources: nofollow, new tab, with an archive copy link",
+        "alt": "photo alt from the media library; none for text",
+        "schema": "Article with the Person under about (rankweb schema.php)"
+      }
     },
     {
       "name": "Item page rows",
@@ -1674,7 +1728,7 @@
         "aw-pair"
       ],
       "states": [
-        "default: canvas band with the Supreme Court campaign (photograph overlay) and Rabies card (words on an ink band at the top) cards, then the Animal Writes card, each its own design; stacked on phones, two equal columns of equal height from 768; same padding and radius"
+        "not on Home since 6 Dec 2026 (the Campaigns row took its place): default: canvas band with the Supreme Court campaign (photograph overlay) and Rabies card (words on an ink band at the top) cards, then the Animal Writes card, each its own design; stacked on phones, two equal columns of equal height from 768; same padding and radius"
       ],
       "tokens": [],
       "a11y": {
@@ -1693,6 +1747,38 @@
         "schema": "none"
       },
       "block": "animal-writes/aw-pair"
+    },
+    {
+      "name": "Campaigns row",
+      "type": "pattern",
+      "status": "live",
+      "classes": [
+        "aw-camps",
+        "aw-camps-grid",
+        "aw-side-camp",
+        "kit-card--block-md",
+        "kit-card--block-lg"
+      ],
+      "states": [
+        "default: the Home Campaigns section (S4, between Find help and the People row): the title Campaigns with All campaigns at the right, then a 12-column row; the large card spans 6 (picture, state chip, H3, two lines, the campaign's button and one text link), each medium card spans 3 (picture, H3, one line, one text link); each card is the Current campaign block (size lg or md, level 3) with a campaign set, today Animal rights in India, Supreme Court stray dogs and Rabies awareness; the button and link words are the campaign's hero words (aw_campaign_hero_btn1, btn2 and their anchors); stacked under 768px; from 768 to 1023 the large card runs across and the two medium cards sit side by side"
+      ],
+      "tokens": [],
+      "a11y": {
+        "element": "pattern (Editor \u2192 Patterns, \"Animal Writes\")",
+        "aria": "each card a section labelled by its H3 (the section's H2 is Campaigns); picture alt from the Media Library",
+        "keyboard": "Tab to each card's title link, button and text link",
+        "focus": "3px ring in each card's focus colour, 2px offset (:focus-visible)",
+        "target": "44px buttons",
+        "motion": "none",
+        "sr": "visible text"
+      },
+      "seo": {
+        "heading": "H2 Campaigns, H3 per card",
+        "link": "each campaign page (the hero anchors for the button and link)",
+        "alt": "the picture's Media Library alt text",
+        "schema": "none"
+      },
+      "block": "animal-writes/campaigns-row"
     },
     {
       "name": "Need help now",
@@ -3150,22 +3236,22 @@
         "kit-card--block-lg"
       ],
       "states": [
-        "default (block animal-writes/current-campaign, size \"md\"): any campaign's card in its own colours (its aw-camp--{name} tokens): as small, with more room and the campaign's line; no chip and no days for a campaign with no close date; empty on that campaign's own page"
+        "default (block animal-writes/current-campaign, size \"md\"): any campaign's card in its own colours (its aw-camp--{name} tokens): the picture, the title (H2, or H3 with level 3), the campaign's line cut to one line and one text link (the campaign's first hero button); no chip; empty on that campaign's own page"
       ],
       "tokens": [],
       "a11y": {
         "element": "pattern (Editor \u2192 Patterns, \"Animal Writes\")",
         "aria": "section aria-labelledby its heading",
-        "keyboard": "Tab to the buttons",
+        "keyboard": "Tab to the title and the link",
         "focus": "theme focus ring (:focus-visible)",
-        "target": "44px buttons",
+        "target": "44px link",
         "motion": "none",
-        "sr": "Current campaign, days left, title, Take part"
+        "sr": "title, line, link"
       },
       "seo": {
-        "heading": "H2",
+        "heading": "H2, or H3 with level 3",
         "link": "the campaign page",
-        "alt": "decorative",
+        "alt": "the picture's Media Library alt text",
         "schema": "none"
       },
       "block": "animal-writes/campaign-card-md"
@@ -3181,7 +3267,7 @@
         "kit-card--block-lg"
       ],
       "states": [
-        "default (block animal-writes/current-campaign, size \"lg\"): any campaign's card in its own colours (its aw-camp--{name} tokens): as medium, with the most room and a larger title; no chip and no days for a campaign with no close date; empty on that campaign's own page"
+        "default (block animal-writes/current-campaign, size \"lg\"): any campaign's card in its own colours (its aw-camp--{name} tokens): the picture, a state chip (N days left, Decision awaited, Opens {date} or Ongoing), the title (H2, or H3 with level 3), the campaign's line cut to two lines, the campaign's first hero button and its second as a text link; empty on that campaign's own page"
       ],
       "tokens": [],
       "a11y": {
@@ -3191,12 +3277,12 @@
         "focus": "theme focus ring (:focus-visible)",
         "target": "44px buttons",
         "motion": "none",
-        "sr": "Current campaign, days left, title, Take part"
+        "sr": "state, title, line, button, link"
       },
       "seo": {
-        "heading": "H2",
+        "heading": "H2, or H3 with level 3",
         "link": "the campaign page",
-        "alt": "decorative",
+        "alt": "the picture's Media Library alt text",
         "schema": "none"
       },
       "block": "animal-writes/campaign-card-lg"
