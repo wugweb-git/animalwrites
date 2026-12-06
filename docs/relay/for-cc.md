@@ -1551,3 +1551,23 @@ This also changes item 614: the teal is to move from `#0b5c7a` to `#2BC4D4` **in
 **F. Save the profile card as a block.** The owner wants section 3 kept. Register it as a pattern in `assets/site/patterns/`, `Categories: animal-writes`, header format as `aw-lab.php`, placing the existing person component — **do not mint a new one**. Per `reuse-promotion-ladder`, promote what exists. Propose the slug and title to the owner before committing.
 
 **G. Photograph.** The portrait is an awards photo: the subject holds a trophy and her face sits partly out of frame at the top of the crop. Ask the owner for a portrait crop, or adjust `object-position` so the face is in frame. Do not replace the image without his word.
+
+621. **People bento — the owner asked for a design verdict on the profile card, not just a defect list. This is it. Build after he approves; 620 holds the measurements.**
+
+**A. The card repeats the section's own heading.** The chip reads "People who make a difference". The section H2 reads "People who make a difference, and the law". The same words twice, inches apart, in one section. The section already carries its accessible name, so the chip adds nothing. **Remove it.**
+
+**B. It spends 649px on four lines.** Name, role, place, button — in a frame two to three times its neighbours (657px against 194 to 273px at 1024). That is not hierarchy, it is one giant beside four smalls with nothing relating the sizes. **Cap the profile at roughly 1.5x the law cards, not 3x.**
+
+**C. The meta is bespoke where a component exists.** `kit-pb-label`, `kit-pb-name`, `kit-pb-role` are three invented classes doing the job of `kit-card-metarow` — which, per item 617, is used **zero times on Home**. Under `reuse-collapse-duplicates-with-a-survivor`, role and place move into `kit-card-metarow` with the person card as a **variant** of it, not a fourth class set. Report what you deleted.
+
+**D. The photograph is a prize-giving shot** with the subject's face partly out of frame at the top of the crop. A profile card needs a portrait. Ask the owner for a crop or adjust `object-position`; do not swap the image without his word.
+
+**E. The layout the bento should have.** Current: even at all five widths and three columns from 768 to 1440 — four breakpoints, one arrangement, `kits-bento-never-even` broken five times.
+
+Proposed, and it satisfies the rule rather than working around it:
+- **Profile spans two rows in column 1**; the four law cards fill columns 2 and 3.
+- **Law cards: 1 across at 375, 2 at 768, 4 in a row from about 900 up** — the owner asked for them in a row at roughly 1013, where they currently sit as a 2x2 beneath a full-width profile.
+
+That fills the frame **and** stays uneven. The present 2x2 under a stacked profile does neither.
+
+**Order:** A and C are small and safe. B and E change the layout. D needs the owner. Do A and C first, put B, D and E to him with a screenshot at 1013 before building.
