@@ -1272,3 +1272,7 @@
 	.aw-camp--animal-rights .aw-camp-slot--how-to-help .aw-camp-white .aw-camp-grid > :is(:nth-child(1), :nth-child(4), :nth-child(5)) { grid-column: span 2; }
 	.aw-camp--animal-rights .aw-camp-ladder { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1.5fr); }
 }
+
+/* Rabies hero (7 Dec 2026, item 614 D): "It's preventable." is a block-level em so it always breaks onto its own line; the three steps sit in one row from 768. */
+.aw-camp--rabies .aw-camp-hero h1 em { display: block; font-style: normal; }
+@media (min-width: 768px) { .aw-camp--rabies .kit-hero .aw-hero-tips { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
