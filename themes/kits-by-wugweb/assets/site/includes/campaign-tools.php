@@ -1837,12 +1837,23 @@ add_filter(
 );
 
 /* Decorative images in a block (alt="") are hidden from assistive technology outright (7 Dec 2026 audit: label-alt-always). The ladder art on the Animal rights page is saved in the page as core image blocks with an empty alt. */
-add_filter( 'render_block_core/image', function ( $html ) {
-	if ( is_string( $html ) && false !== strpos( $html, 'alt=""' ) && false === strpos( $html, 'aria-hidden' ) ) {
-		$html = preg_replace( '/<img\b(?=[^>]*\salt="")/', '<img aria-hidden="true"', $html, 1 );
+if ( ! function_exists( 'aw_hide_decorative_imgs' ) ) {
+	/** Adds aria-hidden to every <img alt=""> that lacks it (7 Dec 2026, item 616.2: the four ladder pictures sit inside a block that already holds other aria-hidden marks, so a whole-block test skipped them). */
+	function aw_hide_decorative_imgs( $html ) {
+		if ( ! is_string( $html ) || false === strpos( $html, 'alt=""' ) ) {
+			return $html;
+		}
+		return preg_replace_callback(
+			'/<img\b[^>]*>/',
+			static function ( $m ) {
+				return ( false !== strpos( $m[0], ' alt=""' ) && false === strpos( $m[0], 'aria-hidden' ) ) ? preg_replace( '/^<img\b/', '<img aria-hidden="true"', $m[0] ) : $m[0];
+			},
+			$html
+		);
 	}
-	return $html;
-} );
+}
+add_filter( 'render_block_core/image', 'aw_hide_decorative_imgs' );
+add_filter( 'the_content', 'aw_hide_decorative_imgs', 99 );
 
 /* Home's Campaigns row: the three cards are list items in a list, not three sections beside Campaigns (7 Dec 2026 audit, label-lists-are-lists). The card block still
    renders a section (it is used alone elsewhere); inside the aw-camps-grid group the group becomes a ul and each card an li, classes and ids kept. */
