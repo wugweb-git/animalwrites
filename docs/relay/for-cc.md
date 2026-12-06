@@ -1500,3 +1500,54 @@ Section 2 table ("What to do immediately after a bite or scratch"): 1. Wash (15 
 - **Option 2** — the hero drops its bullet list entirely, keeping headline, line and the two buttons, and section 2 carries all four steps.
 
 The new hero in `docs/relay/hero-rabies/index.html` already cuts the hero to **three** steps and moves ABC Rules into the body, which narrows the overlap but does not remove it. **Option 1 is the smaller change and keeps the hero useful on its own.** Ask the owner; build neither until he answers.
+
+619. **Correction to 618A. `.aw-camp--rabies` IS defined — it is in the wrong file. The owner was right to challenge the earlier claim.**
+
+Measured on `/campaigns/rabies-awareness-india/`, the root wrapper resolves:
+
+```
+--camp-primary: #0b5c7a
+--camp-dark:    #0b2330
+```
+
+and the rule is defined in **`campaign-record.css`**, not in `aw-camp-tokens.css`:
+
+```
+campaign-record.css  .aw-camp--rabies
+campaign-record.css  .aw-camp--rabies .kit-actions
+campaign-record.css  .aw-camp--rabies .wp-block-button:not(...)
+```
+
+`aw-camp-tokens.css` holds exactly four blocks — `animal-rights`, `diwali`, `lab-rules`, `sc-stray-dogs`. **Rabies is not among them.**
+
+`campaign-record.css` is generated ("record-used. Do not edit by hand"), so it is emitted for the page that uses those styles. It loads on the rabies page, which is why that page is correctly teal, and it does **not** load on Home, which is why the rabies card there falls back to `#141414` for both tokens while animal-rights and lab-rules resolve properly from the shared file.
+
+**So the fault is placement, not absence.** My line in 618 saying the token block was missing was wrong; disregard it.
+
+**Fix:** move the `.aw-camp--rabies` token block into `aw-camp-tokens.css` beside the other four, so any page that shows a rabies card gets it. Leave the generated record alone — it is generated. **Check `community-dogs` for the same fault**: it also appears to be defined in `campaign-record.css` rather than the tokens file, which would mean its card is unbranded anywhere outside its own page too.
+
+This also changes item 614: the teal is to move from `#0b5c7a` to `#2BC4D4` **in `aw-camp-tokens.css`**, not by adding a new block.
+
+620. **People bento — the owner wants the law cards in a row at mid widths, and the profile card enhanced. Measured at five widths.**
+
+**A. The bento is even at every single breakpoint**, which breaches `kits-bento-never-even`:
+
+| Width | Columns | Column widths | Even |
+|---|---|---|---|
+| 375 | 2 | 166, 166 | yes |
+| 768 | 3 | 227, 227, 227 | yes |
+| 1024 | 3 | 312, 312, 312 | yes |
+| 1200 | 3 | 204, 204, 204 | yes |
+| 1440 | 3 | 223, 223, 223 | yes |
+
+**B. The layout stops adapting after 768.** It is 3 columns from 768 all the way to 1440 — four breakpoints, one arrangement. At 1013 the outer bento computes `grid-template-columns: 949px` with `grid-template-rows: 649.33px 426.41px`: a single column of two rows, the profile on top and the four law cards below in a 2x2. **The owner wants those four in one row at this width.** Give the law cards their own column count that responds: 2 at 375, **4 in a row from about 900 up**, with the profile beside or above them rather than stacked at full width.
+
+**C. Card heights are wildly unequal.** At 1024 the profile is **657px** against law cards of 220, 220, 194, 194. At 1200 it is **608px** against 273 each. The profile is two to three times the height of its neighbours at every width above 768.
+
+**D. The profile meta line truncates.** At the owner's width (about 1013) the meta renders place and role on one line and the role is cut mid-word: "Lucknow, Uttar Pradesh    Doctor and fou". Reproduce at 1013 and fix: either wrap the meta to two lines or clamp with an ellipsis, never a hard cut mid-word.
+
+**E. Not a fault, for the record.** "Acts and Rules" appears blue in the owner's screenshot, but its title computes `rgb(20, 20, 20)` like the other three. That blue is the hover or visited state under the cursor, not a styling bug. Do not "fix" it.
+
+**F. Save the profile card as a block.** The owner wants section 3 kept. Register it as a pattern in `assets/site/patterns/`, `Categories: animal-writes`, header format as `aw-lab.php`, placing the existing person component — **do not mint a new one**. Per `reuse-promotion-ladder`, promote what exists. Propose the slug and title to the owner before committing.
+
+**G. Photograph.** The portrait is an awards photo: the subject holds a trophy and her face sits partly out of frame at the top of the crop. Ask the owner for a portrait crop, or adjust `object-position` so the face is in frame. Do not replace the image without his word.
