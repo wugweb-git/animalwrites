@@ -707,7 +707,7 @@ function kits_people_bento_html() {
 	$first = kits_profile_first( $f );
 	/* translators: %s: first name. */
 	$cta = '' !== $first ? sprintf( __( 'Read %s’s story', 'kits-by-wugweb' ), $first ) : __( 'Read the story', 'kits-by-wugweb' );
-	$out = '<section class="kit-people-bento" aria-labelledby="kit-pb-h"><h2 id="kit-pb-h" class="screen-reader-text">' . esc_html__( 'People who make a difference, and the law', 'kits-by-wugweb' ) . '</h2>';
+	$out = '<div class="kit-people-bento-box"><section class="kit-people-bento" aria-labelledby="kit-pb-h"><h2 id="kit-pb-h" class="screen-reader-text">' . esc_html__( 'People who make a difference, and the law', 'kits-by-wugweb' ) . '</h2>';
 	$pic  = has_post_thumbnail( $id ) ? get_the_post_thumbnail( $id, 'large', array( 'class' => 'kit-pb-img', 'alt' => '' !== $name ? sprintf( /* translators: %s: person's name. */ __( 'Portrait of %s', 'kits-by-wugweb' ), $name ) : '', 'loading' => 'lazy', 'decoding' => 'async' ) ) : ''; // the profile's own picture; its alt names the person (7 Dec 2026 audit: label-alt-always).
 	$out .= '<a class="kit-pb kit-pb--photo' . ( '' !== $pic ? ' has-photo' : '' ) . '" href="' . esc_url( get_permalink( $id ) ) . '">' . $pic; // a grey box when the profile has no picture
 	$row   = ( '' !== $f['place'] ? '<span class="kit-meta-item"><span class="kit-ico kit-ico--map-pin" aria-hidden="true"></span>' . esc_html( $f['place'] ) . '</span>' : '' ) . ( '' !== $f['role'] ? '<span class="kit-meta-item">' . esc_html( $f['role'] ) . '</span>' : '' );
@@ -725,7 +725,7 @@ function kits_people_bento_html() {
 	foreach ( $tiles as $t ) {
 		$out .= '<a class="kit-pb kit-pb--' . esc_attr( $t[0] ) . '" href="' . esc_url( home_url( $t[2] ) ) . '"><span class="kit-ico kit-ico--' . esc_attr( $t[1] ) . '" aria-hidden="true"></span><span class="kit-ico kit-ico--arrow-right" aria-hidden="true"></span><span class="kit-pb-body"><strong>' . esc_html( $t[3] ) . '</strong><span>' . esc_html( $t[4] ) . '</span></span></a>';
 	}
-	return $out . '</div></section>';
+	return $out . '</div></section></div>';
 }
 }
 

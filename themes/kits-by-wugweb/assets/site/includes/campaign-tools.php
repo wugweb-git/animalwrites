@@ -284,7 +284,7 @@ add_filter(
 				return '';
 			}
 		}
-		if ( preg_match( '/\baw-camp-if-filled\b/', $cls ) && '' === trim( wp_strip_all_tags( do_shortcode( $html ) ) ) && false === strpos( $html, '<img' ) ) { // shortcodes run after blocks: test what they print
+		if ( preg_match( '/\baw-camp-(if-filled|slot--people)\b/', $cls ) && '' === trim( wp_strip_all_tags( do_shortcode( $html ) ) ) && false === strpos( $html, '<img' ) ) { // shortcodes run after blocks: test what they print; the people slot (social posts) is empty while there are none, and left a 192px blank band (7 Dec 2026, item 614 A3)
 			return '';
 		}
 		if ( preg_match( '/\baw-camp-if-items\b/', $cls ) && false === strpos( $html, 'wp-block-post ' ) ) { // a list section with no items yet (e.g. no press coverage)

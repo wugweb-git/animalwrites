@@ -332,6 +332,9 @@
 .kit-pb-label { align-self: flex-start; font-size: var(--kit-type-sm); font-weight: var(--kit-weight-strong); padding: var(--kit-space-1) var(--kit-space-3); border-radius: var(--kit-radius-pill); background: var(--kit-color-raised); color: var(--kit-color-ink); }
 .kit-pb--photo .kit-pb-name { font-size: var(--kit-type-h2); font-weight: var(--kit-weight-strong); letter-spacing: var(--kit-tracking-heading); line-height: 1.1; }
 .kit-pb--photo .kit-card-metarow { max-width: 100%; color: var(--kit-color-muted); }
+/* 7 Dec 2026 (coordinator 620 D): `.kit-pb-body span` (32ch, base size) was also capping the meta spans, so the role was cut mid-word at 1013 ("Doctor and fou"). The meta keeps its own size and width, and place and role stack, each on its own line, so the role is read in full. */
+.kit-pb-body .kit-card-metarow :is(.kit-card-meta, .kit-meta-item) { max-width: none; font-size: var(--kit-meta-size); }
+.kit-pb--photo .kit-card-metarow > .kit-card-meta { flex-direction: column; align-items: flex-start; gap: var(--kit-space-1); }
 /* With her picture: the photograph fills the tile under a dark shade at the foot, the words in white (6 Dec 2026). */
 .kit-pb--photo.has-photo { color: var(--kit-color-on-ink); background: var(--kit-color-ink); border-color: var(--kit-color-ink); }
 .kit-pb--photo.has-photo > .kit-pb-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
@@ -346,7 +349,9 @@
 	.kit-pb-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 	.kit-pb-tiles > :is(:nth-child(1), :nth-child(4)) { grid-column: span 2; }
 }
-@media (min-width: 1200px) {
+/* Profile beside the law tiles from about 900 (a container of 850; coordinator 622: it stacked until 1200, so at 1013 the four tiles sat under a 649px profile). */
+.kit-people-bento-box { container-type: inline-size; container-name: aw-people; }
+@container aw-people (min-width: 850px) {
 	.kit-people-bento { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 	.kit-pb-tiles { grid-auto-rows: 1fr; }
 	.kit-pb--photo { aspect-ratio: auto; min-block-size: 100%; }
