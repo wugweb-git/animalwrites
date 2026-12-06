@@ -343,10 +343,11 @@
 .kit-pb-cta { align-self: flex-start; display: inline-flex; align-items: center; gap: var(--kit-space-2); min-height: var(--kit-size-target); margin-top: var(--kit-space-3); padding-inline: var(--kit-space-5); border-radius: var(--kit-radius-pill); background: var(--kit-color-on-ink); color: var(--kit-color-ink); font-weight: var(--kit-weight-strong); font-size: var(--kit-type-sm); }
 .kit-pb-body .kit-pb-cta .kit-ico { --kit-ico-size: 1.125rem; position: static; }
 @media (max-width: 767px) { .kit-pb-tiles .kit-pb { gap: var(--kit-space-4); } .kit-pb-tiles .kit-pb-body strong { font-size: var(--kit-type-h4); } .kit-pb-tiles .kit-pb-body span { font-size: var(--kit-type-sm); } }
-/* The four law tiles are a bento, never an even grid (owner's audit, 7 Dec 2026): three columns, the first and the last two wide (2+1 over 1+2). */
+/* The four law tiles are a bento, never an even grid (owner's audit, 7 Dec 2026): five columns, the first and the last wide (3+2 over 2+3). */
 @media (min-width: 768px) {
-	.kit-pb-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-	.kit-pb-tiles > :is(:nth-child(1), :nth-child(4)) { grid-column: span 2; }
+	.kit-pb-tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); } /* wide 3 of 5, narrow 2 of 5: the narrow tiles are 180px at 1013, not 148 (owner, 7 Dec 2026), and still never even */
+	.kit-pb-tiles > :is(:nth-child(1), :nth-child(4)) { grid-column: span 3; }
+	.kit-pb-tiles > :is(:nth-child(2), :nth-child(3)) { grid-column: span 2; }
 }
 /* Profile beside the law tiles from about 900 (a container of 850; coordinator 622: it stacked until 1200, so at 1013 the four tiles sat under a 649px profile). */
 .kit-people-bento-box { container-type: inline-size; container-name: aw-people; }
