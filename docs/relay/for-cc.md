@@ -1861,3 +1861,42 @@ All are real pages missing their `/resources/` prefix. All already show **"View 
 A first: 586 hits on dead paths from a retired plugin is the clearest fault and the easiest to trace. Then B, because a missing bundle means a reader gets an unstyled page. Then C, which also fixes the truncated-path problem. D, E and F are clean-up.
 
 **Nothing here needs new content and none of it is a bot problem.** Roughly **836 hits are the site breaking its own assets**, and another **99 are its own JavaScript writing malformed URLs**.
+
+629. **Owner's four decisions, 7 Dec, plus the conflict resolutions measured rather than guessed.**
+
+**A. Rabies hero and section 2 overlap — the owner's ruling: "do not clutter hero."**
+
+So **Option 2, not Option 1.** The hero **drops its bullet list entirely**: headline, one line, two buttons. Section 2 ("What to do immediately after a bite or scratch") carries all four steps as the single place that teaches first aid.
+
+This supersedes my recommendation of Option 1 in 618.C and simplifies the new hero in `docs/relay/hero-rabies/index.html`: **remove the three-step `<ul>` and its dividers.** The headline, teal rule, line and two buttons stand as built. Nothing else in 614.D changes.
+
+**B. The profile photograph — the owner's ruling: keep the current image, crop it with a clipping mask.**
+
+Do **not** source a new photograph and do not re-upload. Use the existing Media Library image and bring the subject's face into frame with `object-position` and `object-fit: cover` on the card's media box. Per the standing rules, media may be shown at any size as long as the original aspect ratio is kept, and clipping masks are allowed — so crop by masking, never by distorting. Report the `object-position` you settled on.
+
+**C. Conflict "animal shelter" — resolved on the data. The tag page's claim is simply wrong.**
+
+GSC, 28 days to 3 Dec, every query containing "animal shelter":
+
+| Query | Page Google actually shows | CTR | Pos |
+|---|---|---|---|
+| chardikala animal shelter contact number | `/directory/org/chardikala-animal-shelter/` | 12.5% | 5.6 |
+| animal shelter kanpur | `/directory/uttar-pradesh/kanpur-nagar/animal-shelter/` | 13.3% | 4.7 |
+| animal shelter near me | four different `/directory/...` pages | 11% to 100% | 2 to 5.4 |
+| animal shelter in chennai | `/directory/tamil-nadu/chennai/animal-shelter/` | 33.3% | 11.3 |
+
+**Every single query is location-qualified, every one lands on a directory page, and they convert well.** `/tag/animal-shelter/` appears in none of them.
+
+**Do: remove the focus keyphrase from `/tag/animal-shelter/`.** That clears the conflict with no other change — the directory already owns the intent in practice and the directory is parked, so there is no work there. **Separately, put to the owner** whether that tag page should be `noindex`: a tag archive competing with directory pages is a thin-content risk, but that is his call, not ours.
+
+**D. Conflict "free roaming dogs" — resolved: there is no demand to fight over.**
+
+GSC, 28 days to 3 Dec, every query containing "free roaming": **zero rows. No impressions at all.**
+
+So the conflict between post 12626 (Guwahati study) and post 37601 (Latur) is over a phrase nobody searches. It is a bookkeeping entry, not cannibalisation.
+
+**Do: drop the focus keyphrase from one of the two** so InsightWeb stops flagging it — keep it on 37601 (Latur, the more recent) and clear it from 12626, or clear both and give each a phrase with measured demand. **Spend no further time on it.** Report which you cleared.
+
+**E. The two blocked exports — the owner's ruling: use the browser.**
+
+The 404 monitor is **done**: read in wp-admin on 7 Dec, findings in item 628. Clarity is next.
