@@ -1071,3 +1071,21 @@ bash tools/kits-ship.sh
 **On the repo state.** Commit the relay docs (`from-cc.md`, `DO-NOW.md`) in the main checkout — stage those paths explicitly so the unrelated deletions sitting in that working tree are not swept into the commit. The `wordpress` branch being behind `wordpress-dev` with the Deploy check disabled is a separate matter: report it, change nothing about it, and do not re-enable that check without the owner's word.
 
 **Report once, at the end, with: which campaigns got which token values, the contrast figures for all six, and what the lab page looks like after B10 and C13.**
+
+601. **The yellow ring is an undefined-token bug, not a styling choice. Fix this before touching the other five campaigns.**
+
+**Evidence, from the served HTML of `/campaigns/animal-rights-india/` today:**
+- `.aw-camp--animal-rights` is on the page, but **not one `--camp-*` token is defined anywhere in the served CSS**. Zero matches.
+- `--kit-btn-brand-bg` is **referenced 4 times and defined 0 times**. Same for `--kit-btn-secondary-line`: referenced once, defined zero times.
+- The four brand variations all say `background-color: var(--kit-btn-brand-bg); border-color: var(--kit-btn-brand-bg);`
+
+**Why it looks the way it does.** An undefined custom property makes the declaration *invalid at computed-value time*, and `border-color` is an inherited property, so it does not fall back to the rule's own value — **it inherits from the parent**. In the hero the parent is the dark cover, so the ring reads white and nobody noticed. On "Register as a volunteer" the parent is the site-wide yellow accent context, so the ring reads yellow. Same declaration, two different results, because the token behind it does not exist in production. This is why the button looks half-branded rather than wrong.
+
+**So the root cause is that the campaign token block was never deployed to production** — which matches your own note that `wordpress` is behind `wordpress-dev` with the Deploy check disabled. The CSS is correct on the branch; the page is not serving it. **Do not "fix" this by hard-coding a green border.** Deploy the token block, then re-check the page.
+
+**Two hard constraints while you do A4/A5/A6 on the other five campaigns:**
+
+1. **Hover and focus stay theme-generic. Do not brand them, on any campaign.** The owner never asked for per-campaign hover behaviour and does not want it. `--camp-*` tokens govern resting colour only — background, border, text. Transition, lift, hover and focus-visible all keep the theme's existing values on all six campaigns. If a hover rule currently reads a `--camp-*` token anywhere, that is a regression: take it out.
+2. **The secondary button is in scope and has the same defect.** `--kit-btn-secondary-line` is undefined in production too. It gets the same treatment: define it, do not hard-code it, and keep its hover generic.
+
+**Verify by serving, not by the branch.** After deploying, fetch the live page and confirm `--camp-primary`, `--kit-btn-brand-bg` and `--kit-btn-secondary-line` each resolve to a real value. A token that is defined on `wordpress-dev` but absent from the served page is not done. Report the resolved value of all three, per campaign.
