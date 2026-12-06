@@ -151,6 +151,61 @@ function aw_camp_days_left( $id ) {
 }
 
 
+/**
+ * Home's campaigns (owner, 6 Dec 2026). Only Active campaigns are on Home (aw_camp_state: pre never, post fall to /campaigns/), and not one marked
+ * "Hide from Home" (meta aw_campaign_hide_home, e.g. Diwali).
+ *   lg   the Active campaign the editor features (meta aw_campaign_featured, the box "Feature on Home"); none featured: the
+ *        Active one with a live deadline, else the newest Active one;
+ *   md   the next two Active campaigns, by recency (publish date, newest first), after the lg one.
+ * The Home hero's ribbon is the lg campaign. Cached for the request.
+ *
+ * @return array{lg:int, md:int[], pool:int[]}
+ */
+if ( ! function_exists( 'aw_home_campaigns' ) ) {
+function aw_home_campaigns() {
+	static $out = null;
+	if ( null !== $out ) {
+		return $out;
+	}
+	$pool = array();
+	foreach ( (array) get_posts( array( 'post_type' => 'aw_campaign', 'post_status' => 'publish', 'numberposts' => -1, 'fields' => 'ids', 'orderby' => 'date', 'order' => 'DESC', 'no_found_rows' => true ) ) as $c ) {
+		if ( 'active' === aw_camp_state( (int) $c ) && '1' !== (string) get_post_meta( (int) $c, 'aw_campaign_hide_home', true ) ) { // "Hide from Home": off Home only, its own page is unchanged
+			$pool[] = (int) $c;
+		}
+	}
+	$lg = 0;
+	foreach ( $pool as $c ) {
+		if ( '1' === (string) get_post_meta( $c, 'aw_campaign_featured', true ) ) {
+			$lg = $c;
+			break;
+		}
+	}
+	if ( ! $lg ) {
+		foreach ( $pool as $c ) {
+			if ( aw_camp_close_ts( $c ) > time() ) {
+				$lg = $c;
+				break;
+			}
+		}
+	}
+	$lg  = $lg ? $lg : (int) ( $pool[0] ?? 0 );
+	$md  = array_slice( array_values( array_diff( $pool, array( $lg ) ) ), 0, 2 );
+	$out = array( 'lg' => $lg, 'md' => $md, 'pool' => $pool );
+	return $out;
+}
+}
+
+
+/** The Active campaign with a live deadline (its close day not past) that takes the Home hero's place as a full band; 0 when none. */
+if ( ! function_exists( 'aw_home_open_campaign' ) ) {
+function aw_home_open_campaign() {
+	$h    = aw_home_campaigns();
+	$live = array_values( array_filter( $h['pool'], fn( $c ) => aw_camp_close_ts( $c ) > time() ) );
+	return in_array( $h['lg'], $live, true ) ? $h['lg'] : (int) ( $live[0] ?? 0 );
+}
+}
+
+
 /*
  * Preview the other state (admins and editors only): ?aw_camp_preview=closed or =open on a campaign page or the home
  * page. Logged-in views are not cached, so visitors never see it.
@@ -701,7 +756,7 @@ add_action(
 	'wp_enqueue_scripts',
 	function () {
 		$id   = aw_camp_id( get_queried_object_id() );
-		$band = is_front_page() && function_exists( 'aw_home_hero_is_campaign' ) && aw_home_hero_is_campaign(); // the home hero is the campaign's, open or closed (home.php)
+		$band = is_front_page() && function_exists( 'aw_home_open_campaign' ) && AW_HOME_CAMPAIGN === aw_home_open_campaign(); // the Home hero is the lab campaign's band (home.php) while it is Active with a live deadline
 		$page = is_singular( 'aw_campaign' ) && $id && ( get_post_meta( $id, 'aw_campaign_close', true ) || get_post_meta( $id, 'aw_campaign_styled', true ) ); // a close date, or the 'aw_campaign_styled' flag for a campaign page that has no date (Animal rights in India, owner, 3 Dec 2026)
 		$sc   = ! is_front_page() && is_singular() && has_shortcode( (string) get_post_field( 'post_content', get_queried_object_id() ), 'aw_campaign_band' ); // a band in a page's own content
 		$v    = fn( $f ) => (string) filemtime( kits_site_path( 'campaign/' . $f ) );
@@ -897,6 +952,9 @@ function aw_camp_dates_box( $post ) {
 		echo '<option value="' . esc_attr( $k ) . '"' . selected( $m( 'aw_campaign_state_override' ), $k, false ) . '>' . esc_html( $l ) . '</option>';
 	}
 	echo '</select><br><label for="aw-camp-override-note">Reason (required for an override)</label><input type="text" id="aw-camp-override-note" name="aw_campaign_override_note" value="' . esc_attr( $m( 'aw_campaign_override_note' ) ) . '" class="widefat"></p>';
+	echo '<p><label><input type="checkbox" name="aw_campaign_featured" value="1"' . checked( $m( 'aw_campaign_featured' ), '1', false ) . '> <strong>Feature on Home</strong></label><br><span class="description">The large card in Home\'s Campaigns row and the ribbon under the hero (an Active campaign only).</span></p>';
+	echo '<p><label><input type="checkbox" name="aw_campaign_hide_home" value="1"' . checked( $m( 'aw_campaign_hide_home' ), '1', false ) . '> <strong>Hide from Home</strong></label><br><span class="description">Keeps it out of Home\'s Campaigns row and ribbon; its own page and /campaigns/ are unchanged.</span></p>';
+	echo '<p><label for="aw-camp-ribbon"><strong>Home ribbon line</strong></label><br><input type="text" id="aw-camp-ribbon" name="aw_campaign_ribbon" value="' . esc_attr( $m( 'aw_campaign_ribbon' ) ) . '" class="widefat" maxlength="80"><span class="description">After the campaign\'s name in the ribbon, e.g. what the law actually protects.</span></p>';
 }
 }
 
@@ -977,6 +1035,9 @@ add_action(
 		$over = sanitize_key( wp_unslash( $_POST['aw_campaign_state_override'] ?? '' ) );
 		update_post_meta( $id, 'aw_campaign_state_override', $note && in_array( $over, array( 'pre', 'active', 'post' ), true ) ? $over : '' ); // no reason, no override
 		update_post_meta( $id, 'aw_campaign_override_note', $note );
+		update_post_meta( $id, 'aw_campaign_hide_home', ! empty( $_POST['aw_campaign_hide_home'] ) ? '1' : '' );
+		update_post_meta( $id, 'aw_campaign_featured', ! empty( $_POST['aw_campaign_featured'] ) ? '1' : '' );
+		update_post_meta( $id, 'aw_campaign_ribbon', mb_substr( sanitize_text_field( wp_unslash( $_POST['aw_campaign_ribbon'] ?? '' ) ), 0, 80 ) );
 		update_post_meta( $id, 'aw_campaign_metric_min', (string) absint( $_POST['aw_campaign_metric_min'] ?? 100 ) );
 		update_post_meta( $id, 'aw_campaign_metric_stale', (string) max( 1, absint( $_POST['aw_campaign_metric_stale'] ?? 1 ) ) );
 		update_post_meta( $id, 'aw_campaign_share_text', sanitize_text_field( wp_unslash( $_POST['aw_campaign_share_text'] ?? '' ) ) );
@@ -1040,8 +1101,14 @@ function aw_block_current_campaign( $a = array(), $id = 0 ) {
 	// sm, the campaign's small card (owner, 13 Nov 2026: every campaign in four sizes, lg, md, sm and share). The block's
 	// "campaign" attribute (a campaign's slug, e.g. diwali) shows that campaign; without it, the open campaign closing soonest.
 	$slug = sanitize_title( (string) ( $a['campaign'] ?? '' ) );
-	$pick = '' !== $slug ? get_page_by_path( $slug, OBJECT, 'aw_campaign' ) : null;
-	$c    = '' !== $slug ? ( $pick && 'publish' === $pick->post_status ? (int) $pick->ID : 0 ) : aw_current_campaign_id();
+	if ( in_array( $slug, array( 'featured', 'next-1', 'next-2' ), true ) ) { // Home's Campaigns row: the slot, not a fixed campaign (aw_home_campaigns)
+		$h  = aw_home_campaigns();
+		$c  = 'featured' === $slug ? $h['lg'] : (int) ( $h['md'][ 'next-1' === $slug ? 0 : 1 ] ?? 0 );
+		$pick = $c ? get_post( $c ) : null;
+	} else {
+		$pick = '' !== $slug ? get_page_by_path( $slug, OBJECT, 'aw_campaign' ) : null;
+		$c    = '' !== $slug ? ( $pick && 'publish' === $pick->post_status ? (int) $pick->ID : 0 ) : aw_current_campaign_id();
+	}
 	if ( ! $c && '' === $slug ) {
 		return aw_side_default_card();
 	}
@@ -1078,8 +1145,8 @@ function aw_block_current_campaign( $a = array(), $id = 0 ) {
 	$lvl   = in_array( (int) ( $a['level'] ?? 2 ), array( 2, 3, 4 ), true ) ? (int) $a['level'] : 2; // the heading level: H3 when the card sits in a section that has its own H2 (Home's Campaigns)
 	$line  = has_excerpt( $c ) ? '<p class="aw-side-camp-line">' . esc_html( wp_strip_all_tags( get_the_excerpt( $c ) ) ) . '</p>' : '';
 	if ( 'sm' !== $size ) {
-		// Home's Campaigns row (owner, 6 Dec 2026). md: picture, title, one line, one text link. lg: picture, state chip, title, two lines,
-		// the button and one text link. The words are the campaign's hero words (aw_campaign_hero_btn1, _btn2 and their anchors), so the card and the Home hero say the same.
+		// Home's Campaigns row (owner, 6 Dec 2026). md: picture, title, one line, one text link. lg: picture, title, two lines
+		// and one button. No chip: a card shows no campaign state (owner, 6 Dec 2026). The words are the campaign's hero words (aw_campaign_hero_btn1, _btn2 and their anchors), so the card and the Home hero say the same.
 		$w      = function_exists( 'aw_home_hero_words' ) ? aw_home_hero_words( $c ) : array();
 		$sfx    = $wait ? '_wait' : '';
 		$word   = function ( $k ) use ( $w, $sfx, $url ) {
@@ -1088,28 +1155,15 @@ function aw_block_current_campaign( $a = array(), $id = 0 ) {
 			return '' === $label ? null : array( $label, $url . ( 0 === strpos( $an, '#' ) ? $an : '' ) );
 		};
 		$one    = $word( 1 ) ?: array( __( 'Take part', 'kits-by-wugweb' ), $url );
-		$two    = $word( 2 );
-		$open   = aw_camp_open_ts( $c );
-		if ( 'pre' === aw_camp_state( $c ) && $open ) {
-			/* translators: %s: the opening date. */
-			$chip = sprintf( __( 'Opens %s', 'kits-by-wugweb' ), wp_date( 'j M', $open, new DateTimeZone( 'Asia/Kolkata' ) ) );
-		} elseif ( $wait ) {
-			$chip = __( 'Decision awaited', 'kits-by-wugweb' );
-		} elseif ( $close && $days ) {
-			$chip = $left;
-		} else {
-			$chip = __( 'Ongoing', 'kits-by-wugweb' );
-		}
 		$link   = function ( $x ) {
 			return '<a class="aw-side-camp-link" href="' . esc_url( $x[1] ) . '">' . esc_html( $x[0] ) . '</a>';
 		};
-		$meta_h = 'lg' === $size ? '<p class="aw-side-camp-meta kit-meta-row"><span class="aw-side-camp-chip">' . esc_html( $chip ) . '</span></p>' : '';
 		$btns   = 'lg' === $size
-			? '<div class="aw-side-camp-btns"><a class="kit-btn aw-side-camp-btn" href="' . esc_url( $one[1] ) . '">' . esc_html( $one[0] ) . '</a>' . ( $two ? $link( $two ) : '' ) . '</div>'
+			? '<div class="aw-side-camp-btns"><a class="kit-btn aw-side-camp-btn" href="' . esc_url( $one[1] ) . '">' . esc_html( $one[0] ) . '</a></div>'
 			: $link( $one );
 		return '<section class="' . esc_attr( $class ) . '" aria-labelledby="' . esc_attr( $hid ) . '">'
 			. ( $img ? '<div class="aw-side-camp-media">' . $img . '</div>' : '' )
-			. '<div class="aw-side-camp-body">' . $meta_h
+			. '<div class="aw-side-camp-body">'
 			. '<h' . $lvl . ' class="aw-side-camp-title" id="' . esc_attr( $hid ) . '"><a href="' . esc_url( $url ) . '">' . esc_html( $title ) . '</a></h' . $lvl . '>'
 			. $line . $btns . '</div></section>';
 	}

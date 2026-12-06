@@ -242,12 +242,11 @@ function kits_site_hero_preload() {
 	if ( ! is_front_page() || ( function_exists( 'aw_home_hero_is_campaign' ) && aw_home_hero_is_campaign() ) ) { // The campaign hero has its own artwork.
 		return;
 	}
-	$base = '/wp-content/uploads/2026/10/aw1-im5-';
-	$set  = implode( ', ', array_map( fn( $s ) => esc_url( home_url( $base . $s[0] . '.jpeg' ) ) . ' ' . $s[1] . 'w', array( array( '768x433', 768 ), array( '1024x578', 1024 ), array( '1536x866', 1536 ), array( '2048x1155', 2048 ) ) ) );
-	// With Optimization Detective on, it already preloads the hero for the widths it has measured (up to 480px
-	// and over 600px), so this one covers only the widths in between.
-	$media = function_exists( 'od_get_breakpoint_max_widths' ) ? ' media="screen and (480px &lt; width) and (width &lt;= 600px)"' : '';
-	echo '<link rel="preload" as="image" href="' . esc_url( home_url( $base . '1536x866.jpeg' ) ) . '" imagesrcset="' . esc_attr( $set ) . '" imagesizes="100vw" fetchpriority="high"' . $media . '>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+	// The default hero's photograph (pattern home-hero-default, Media 8747).
+	$src = wp_get_attachment_image_url( 8747, 'full' );
+	if ( $src ) {
+		echo '<link rel="preload" as="image" href="' . esc_url( $src ) . '" fetchpriority="high">' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+	}
 }
 }
 

@@ -17,7 +17,7 @@ if ( ! function_exists( 'kits_profiles_exist' ) || ! kits_profiles_exist() ) {
 	return;
 }
 ?>
-<!-- wp:group {"tagName":"section","metadata":{"name":"People and the law"},"align":"full","className":"is-style-kits-section kit-section kit-ed-people","layout":{"type":"constrained","contentSize":"1200px"}} -->
+<!-- wp:group {"tagName":"section","metadata":{"name":"S5 People and the law"},"align":"full","className":"is-style-kits-section kit-section kit-ed-people","layout":{"type":"constrained","contentSize":"1200px"}} -->
 <section class="wp-block-group alignfull is-style-kits-section kit-section kit-ed-people"><!-- wp:html -->
 <?php echo kits_people_bento_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup built and escaped in includes/profile.php ?>
 <!-- /wp:html --></section>

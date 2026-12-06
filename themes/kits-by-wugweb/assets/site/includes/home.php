@@ -57,7 +57,7 @@ if ( ! function_exists( 'aw_home_hero_is_campaign' ) ) {
 function aw_home_hero_is_campaign() {
 	static $on = null;
 	if ( null === $on ) {
-		$on = function_exists( 'aw_camp_open_ts' ) && 'publish' === get_post_status( AW_HOME_CAMPAIGN );
+		$on = function_exists( 'aw_home_open_campaign' ) && aw_home_open_campaign() > 0; // a campaign Active with a live deadline (owner, 6 Dec 2026)
 	}
 	return $on;
 }
@@ -144,6 +144,42 @@ function aw_home_hero_words( $id ) {
 
 
 /**
+ * The Home default hero (S1, owner, 6 Dec 2026): pattern home-hero-default, with the live count of vets, shelters and rescue groups
+ * and the states they are in, and the ribbon: the featured campaign (aw_home_campaigns, lg) in one line with its state dot. No
+ * countdown, no timeline, no dates. The two tel: links are plain links, so the site-wide click handler (kits-core analytics.js)
+ * fires call_click for them as it does for S2's cards. The Hero pattern (animal-writes/hero) is kept but is no longer the default.
+ *
+ * @return string
+ */
+if ( ! function_exists( 'aw_home_default_hero' ) ) {
+function aw_home_default_hero() {
+	aw_use_component_style( 'aw-home' );
+	$total  = function_exists( 'aw_listing_public_count' ) ? (int) aw_listing_public_count() : 0;
+	$states = 0;
+	foreach ( function_exists( 'aw_place_states' ) ? (array) aw_place_states() : array() as $st ) {
+		$states += ( function_exists( 'aw_state_count' ) ? aw_state_count( $st ) : aw_place_count( $st ) ) > 0 ? 1 : 0;
+	}
+	$html = do_blocks( '<!-- wp:pattern {"slug":"animal-writes/home-hero-default"} /-->' );
+	$html = $total && $states ? str_replace( array( '{{count}}', '{{states}}' ), array( number_format_i18n( $total ), number_format_i18n( $states ) ), $html )
+		: str_replace( '{{count}} vets, shelters and rescue groups across {{states}} states, and the law in plain words.', 'Helplines, vets and rescue groups near you, and the law in plain words.', $html );
+	$c      = aw_home_campaigns()['lg'];
+	$ribbon = '';
+	if ( $c ) {
+		$theme = preg_match( '/\baw-camp--([a-z0-9-]+)/', (string) get_post_field( 'post_content', $c ), $tm ) ? sanitize_html_class( $tm[1] ) : '';
+		if ( '' !== $theme ) {
+			wp_enqueue_style( 'aw-camp-tokens', kits_site_uri( 'campaign/css/aw-camp-tokens.css' ), array(), (string) filemtime( kits_site_path( 'campaign/css/aw-camp-tokens.css' ) ) );
+		}
+		$name   = trim( (string) get_post_meta( $c, 'aw_campaign_card_title', true ) );
+		$name   = '' !== $name ? $name : get_the_title( $c );
+		$line   = trim( (string) get_post_meta( $c, 'aw_campaign_ribbon', true ) );
+		$ribbon = '<a class="aw-hero-ribbon' . ( '' !== $theme ? ' aw-camp aw-camp--' . $theme : '' ) . '" data-track="home_campaign_click" href="' . esc_url( get_permalink( $c ) ) . '"><span class="aw-hero-ribbon-dot" aria-hidden="true"></span><span class="aw-hero-ribbon-text"><strong>' . esc_html( $name ) . '</strong>' . ( '' !== $line ? ' — ' . esc_html( $line ) : '' ) . '</span><span class="aw-hero-ribbon-arrow" aria-hidden="true">→</span></a>';
+	}
+	return '' !== $ribbon ? str_replace( '{{ribbon}}', $ribbon, $html ) : preg_replace( '~<p class="aw-hero-ribbon-row">\{\{ribbon\}\}</p>~', '', $html );
+}
+}
+
+
+/**
  * Home: hero block (animal-writes/home-hero). The campaign's hero: the campaign band's design, the page's H1, the countdown
  * and the buttons. The campaign is the block's "campaign" attribute (a campaign's slug), else the Home campaign
  * (AW_HOME_CAMPAIGN) while it is published, open or closed (no automatic switch when it closes). Its colours come from its
@@ -161,9 +197,9 @@ function aw_block_home_hero( $a = array() ) {
 	if ( $pick && 'publish' === $pick->post_status ) {
 		$id = (int) $pick->ID;
 	} elseif ( aw_home_hero_is_campaign() ) {
-		$id = AW_HOME_CAMPAIGN;
+		$id = aw_home_open_campaign();
 	} else {
-		return do_blocks( '<!-- wp:pattern {"slug":"animal-writes/hero"} /-->' );
+		return aw_home_default_hero();
 	}
 	$home  = AW_HOME_CAMPAIGN === $id;
 	aw_use_component_style( 'aw-camp-band-aw' ); // the band's Animal Writes overrides
@@ -496,6 +532,20 @@ add_filter(
 	},
 	20,
 	2
+);
+
+// Latest (pattern latest, S6): a thumbnail whose Media Library entry has no alt text takes the post's title (owner, 6 Dec 2026).
+add_filter(
+	'render_block_core/post-featured-image',
+	function ( $html, $block, $instance ) {
+		if ( ! is_front_page() || ! in_array( (int) ( $instance->context['queryId'] ?? 0 ), array( 41, AW_HOME_GUIDES_QUERY, AW_HOME_LIBRARY_QUERY ), true ) ) {
+			return $html;
+		}
+		$id = (int) ( $instance->context['postId'] ?? 0 );
+		return $id ? (string) preg_replace( '/\balt=""/', 'alt="' . esc_attr( wp_strip_all_tags( get_the_title( $id ) ) ) . '"', (string) $html, 1 ) : $html;
+	},
+	10,
+	3
 );
 
 // Block templates run shortcodes before patterns are expanded, so a Shortcode block inside a home pattern (Find help near

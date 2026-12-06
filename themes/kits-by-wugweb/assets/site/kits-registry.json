@@ -1760,7 +1760,7 @@
         "kit-card--block-lg"
       ],
       "states": [
-        "default: the Home Campaigns section (S4, between Find help and the People row): the title Campaigns with All campaigns at the right, then a 12-column row; the large card spans 6 (picture, state chip, H3, two lines, the campaign's button and one text link), each medium card spans 3 (picture, H3, one line, one text link); each card is the Current campaign block (size lg or md, level 3) with a campaign set, today Animal rights in India, Supreme Court stray dogs and Rabies awareness; the button and link words are the campaign's hero words (aw_campaign_hero_btn1, btn2 and their anchors); stacked under 768px; from 768 to 1023 the large card runs across and the two medium cards sit side by side"
+        "default: the Home Campaigns section (S4, between Find help and the People row): the title Campaigns with All campaigns at the right, then a 12-column row; the large card spans 6 (picture, H3, two lines, the campaign's one button), each medium card spans 3 (picture, H3, one line, one text link); each card is the Current campaign block (size lg or md, level 3) with a campaign set, the slots are featured (the Active campaign the editor features), next-1 and next-2 (the next two Active campaigns by recency); the button and link words are the campaign's hero words (aw_campaign_hero_btn1, btn2 and their anchors); stacked under 768px; from 768 to 1023 the large card runs across and the two medium cards sit side by side"
       ],
       "tokens": [],
       "a11y": {
@@ -1779,6 +1779,105 @@
         "schema": "none"
       },
       "block": "animal-writes/campaigns-row"
+    },
+    {
+      "name": "Latest",
+      "type": "pattern",
+      "status": "live",
+      "classes": [
+        "aw-ed-latest",
+        "aw-latest-grid",
+        "aw-latest-col",
+        "aw-latest-list",
+        "aw-latest-foot",
+        "kit-card--stacked-sm"
+      ],
+      "states": [
+        "default: the Home Latest section (S6): the title Latest, three equal columns, each a heading and three small stacked cards (thumbnail, title, date; no excerpt) and a foot link: News (3 latest news, All news), Guides (3 latest guides, All guides), The law, in plain words (3 latest Library items, All law); three columns from 1200px, two from 768px, one below; a thumbnail with no alt text in the Media Library takes the post title"
+      ],
+      "tokens": [],
+      "a11y": {
+        "element": "pattern (Editor \u2192 Patterns, \"Animal Writes\")",
+        "aria": "sections labelled by their H2, columns by their H3, cards by their H4",
+        "keyboard": "Tab to each card title and each foot link",
+        "focus": "3px ring in each card's focus colour, 2px offset (:focus-visible)",
+        "target": "44px links",
+        "motion": "none",
+        "sr": "visible text"
+      },
+      "seo": {
+        "heading": "H2 Latest, H3 per column, H4 per card",
+        "link": "each item, and /news/, /resources/?tag=guide, /library/",
+        "alt": "the Media Library alt, else the post title",
+        "schema": "none"
+      },
+      "block": "animal-writes/latest"
+    },
+    {
+      "name": "Home hero (default)",
+      "type": "pattern",
+      "status": "live",
+      "classes": [
+        "aw-hero-strip",
+        "aw-hero-strip-note",
+        "aw-hero-ribbon",
+        "aw-hero-ribbon-row",
+        "aw-hero-ribbon-dot",
+        "aw-hero-ribbon-text",
+        "aw-hero-ribbon-arrow",
+        "kit-hero"
+      ],
+      "states": [
+        "default (block animal-writes/home-hero, no campaign Active with a live deadline): the street dog photograph on an ink overlay, the H1 Help for India\u2019s animals, in one place., the line with the live count of vets, shelters and rescue groups and of states, a strip of two tel: links (Emergency 112, Animal helpline 1962) and the note Mobile vet units, and the ribbon: the featured campaign\u2019s name and its ribbon line with its dot, linking to the campaign; no countdown, timeline or dates; both tel: links fire call_click (kits-core analytics.js); a campaign Active with a live deadline replaces the whole hero with its band"
+      ],
+      "tokens": [],
+      "a11y": {
+        "element": "pattern (Editor \u2192 Patterns, \"Animal Writes\")",
+        "aria": "H1 is the page heading; the tel: links carry an aria-label with the number and what it is; the dot is decorative",
+        "keyboard": "Tab to 112, 1962 and the ribbon link",
+        "focus": "3px ring in each card's focus colour, 2px offset (:focus-visible)",
+        "target": "44px links",
+        "motion": "none",
+        "sr": "H1, line, Call 112 emergency, Call 1962 animal helpline"
+      },
+      "seo": {
+        "heading": "H1 (only on Home)",
+        "link": "tel:112, tel:1962, the featured campaign page",
+        "alt": "the photograph is described",
+        "schema": "none"
+      },
+      "block": "animal-writes/home-hero-default"
+    },
+    {
+      "name": "Take part covers",
+      "type": "pattern",
+      "status": "live",
+      "classes": [
+        "aw-take-part",
+        "aw-take-part--two",
+        "aw-take-part-card",
+        "kit-action-card"
+      ],
+      "states": [
+        "default: the two Take part cards, Volunteer and Run an organisation?; the Home Take part section (S7) is these two in two columns; the sidebar adds Get updates (pattern take-part-cards)"
+      ],
+      "tokens": [],
+      "a11y": {
+        "element": "pattern (Editor \u2192 Patterns, \"Animal Writes\")",
+        "aria": "each card an H2 and one button",
+        "keyboard": "Tab to each button",
+        "focus": "3px ring in each card's focus colour, 2px offset (:focus-visible)",
+        "target": "44px buttons",
+        "motion": "none",
+        "sr": "visible text"
+      },
+      "seo": {
+        "heading": "H2 per card",
+        "link": "/volunteer/, /claim/",
+        "alt": "the photographs are described",
+        "schema": "none"
+      },
+      "block": "animal-writes/take-part-covers"
     },
     {
       "name": "Need help now",
@@ -3267,7 +3366,7 @@
         "kit-card--block-lg"
       ],
       "states": [
-        "default (block animal-writes/current-campaign, size \"lg\"): any campaign's card in its own colours (its aw-camp--{name} tokens): the picture, a state chip (N days left, Decision awaited, Opens {date} or Ongoing), the title (H2, or H3 with level 3), the campaign's line cut to two lines, the campaign's first hero button and its second as a text link; empty on that campaign's own page"
+        "default (block animal-writes/current-campaign, size \"lg\"): any campaign's card in its own colours (its aw-camp--{name} tokens): the picture, the title (H2, or H3 with level 3), the campaign's line cut to two lines and the campaign's first hero button; campaign \"featured\", \"next-1\" or \"next-2\" take the Home slots; empty on that campaign's own page"
       ],
       "tokens": [],
       "a11y": {
@@ -3277,7 +3376,7 @@
         "focus": "theme focus ring (:focus-visible)",
         "target": "44px buttons",
         "motion": "none",
-        "sr": "state, title, line, button, link"
+        "sr": "title, line, button"
       },
       "seo": {
         "heading": "H2, or H3 with level 3",

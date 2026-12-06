@@ -81,6 +81,29 @@
 	.aw-content-actions { flex-direction: row; }
 	.aw-content-actions .kit-btn { flex: 1 1 auto; width: auto; }
 }
+/* Home hero, default (pattern home-hero-default; owner, 6 Dec 2026): the helpline strip and the campaign ribbon under the line. */
+.aw-hero-strip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--kit-space-3) var(--kit-space-5); margin-block-start: var(--kit-space-6); }
+.aw-hero-strip .wp-block-buttons { gap: var(--kit-space-3); }
+.aw-hero-strip-note { margin: 0; color: var(--kit-color-on-ink); font-weight: var(--kit-weight-strong); }
+.aw-hero-ribbon-row { margin: var(--kit-space-6) 0 0; }
+.aw-hero-ribbon { display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--kit-space-2) var(--kit-space-3); min-height: var(--kit-size-target, 44px); max-width: 100%; box-sizing: border-box; padding: var(--kit-space-2) var(--kit-space-4); border: 1px solid rgb(255 255 255 / 0.35); border-radius: var(--kit-radius-pill); background: rgb(20 20 20 / 0.55); color: var(--kit-color-on-ink); text-decoration: none; font-size: var(--kit-type-sm); line-height: 1.4; }
+.aw-hero-ribbon-dot { flex: none; width: var(--kit-space-3); height: var(--kit-space-3); border-radius: 50%; background: var(--camp-light, var(--camp-mark, var(--kit-color-accent))); animation: aw-hero-ribbon-pulse 1.6s var(--kit-motion-ease, ease) 3; }
+.aw-hero-ribbon-text strong { font-weight: var(--kit-weight-bold); }
+.aw-hero-ribbon:focus-visible { outline: var(--kit-focus-width) solid var(--kit-color-on-ink); outline-offset: var(--kit-focus-offset); }
+@keyframes aw-hero-ribbon-pulse { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .aw-hero-ribbon-dot { animation: none; } }
+/* Latest (pattern latest, S6): three columns from 1200px, two from 768px, one below; each a heading, three small stacked cards and a foot link. */
+.aw-latest-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--kit-space-grid); }
+.aw-latest-col { display: flex; flex-direction: column; gap: var(--kit-space-4); min-width: 0; }
+.aw-latest-col > h3 { margin: 0; }
+.aw-latest-col .wp-block-query { margin: 0; }
+.aw-latest-list { display: grid; gap: var(--kit-space-3); margin: 0; padding: 0; list-style: none; }
+.aw-latest-foot { margin: 0; font-weight: var(--kit-weight-strong); }
+.aw-latest-foot a::after { content: " \2192"; content: " \2192" / ""; }
+@media (min-width: 768px) { .aw-latest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .aw-latest-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Take part on Home (S7): two covers, two columns. */
+@media (min-width: 768px) { .kit-actions.aw-take-part--two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* Campaigns row (pattern campaigns-row; owner, 6 Dec 2026): a 12-column grid, the large card spans 6 and each medium card 3 (once the row is 900px wide); stacked under 768px. */
 .aw-camps { --aw-camps-card-h: 460px; }
 .aw-camps-grid { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--kit-space-grid); }

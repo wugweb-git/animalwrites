@@ -13,4 +13,4 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
-<!-- wp:animal-writes/share {"heading":"Share Animal Writes","line":"Send it to someone who may need a vet, a rescue group or the law for an animal near them."} /-->
+<!-- wp:animal-writes/share {"metadata":{"name":"S9 Share"},"heading":"Share Animal Writes","line":"Send it to someone who may need a vet, a rescue group or the law for an animal near them."} /-->
