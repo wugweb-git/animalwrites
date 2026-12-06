@@ -1805,3 +1805,59 @@ So the fault is in the tail, not in the head, and the current title — "Exotic 
 **The common instruction:** GSC's default sort is clicks descending, which hides exactly the rows that matter here — high impressions, zero clicks. Sort or filter by impressions, and paginate. A page's top-by-clicks list is not its demand.
 
 **Nothing in this item is approved for a content change.** All three are query pulls and SERP checks, reported back. Per `wugweb-seo`, titles and descriptions come to the owner as current to proposed and he approves before anything reaches Rank Math.
+
+628. **404 monitor read in wp-admin (browser, 7 Dec). 2,225 logged URLs. The list is not mostly bots — the site is 404ing its own assets, roughly 836 hits of them, and emitting malformed URLs from its own JavaScript.**
+
+Source: `/wp-admin/admin.php?page=rank-math-404-monitor`, sorted by hits descending, top 60 read. **2,225 items, 23 pages.**
+
+## A. The site requests assets from retired paths — about 586 hits
+
+| Hits | URL | Note |
+|---|---|---|
+| **269** | `wp-content/plugins/animal-writes-core/assets/css/aw-camp-tokens.css` | **The retired Animal Writes Core plugin path.** |
+| **127** | `wp-content/themes/animal-writes/assets/css/aw.css` | Old theme path |
+| 60 | `.../animal-writes-core/theme/assets/wordmark-light.svg` | |
+| 56 | `.../animal-writes-core/assets/css/dir-map.css` | |
+| 37 | `wp-content/themes/animal-writes/assets/css/tokens.css` | |
+| 21 | `.../animal-writes-core/theme/assets/img/campaigns/supreme-court-stray-dog-phone.webp` | |
+| 16 | `wp-content/themes/animal-writes/assets/wordmark-light.svg` | |
+
+**`animal-writes-core` was retired into Kits Core and the theme moved to `kits-by-wugweb`, but something still emits the old paths.** The current `aw-camp-tokens.css` at the `kits-by-wugweb` path returns 200, so this is a second, dead reference — and it is the single most-requested broken asset on the site. **Find what still points at `animal-writes-core` and `themes/animal-writes`.** Last hits are 3 and 6 Dec, so it is live, not historical.
+
+## B. The hashed CSS bundle 404s after every rebuild — about 250 hits
+
+Twelve distinct missing bundles: `kits-dc31baa47370.css` (36), `kits-9c0e98a2f95d` (36), `kits-e531fd5b158e` (35), `kits-8b494ef3c622` (22), `kits-f875533e6522` (22), `kits-116c991f7f65` (15), `kits-7fb9324775c2` (13), plus five `parts/ed642cb561-*.css` (31, 31, 19, 14, 13).
+
+Every rebuild changes the hash; anyone holding a cached page then requests a bundle that no longer exists and **gets an unstyled page**. Latest hits are 6 Dec. **Either keep the previous bundle for a grace period, or serve a fallback instead of a 404.** This is a user-facing fault, not a log entry.
+
+## C. Our own JavaScript is writing broken URLs — about 99 hits
+
+| Hits | URL |
+|---|---|
+| **32** | `wp-admin/[object HTMLInputElement]` |
+| 25 | `https://animalwrites.in` requested as a path |
+| 16 | `null` |
+| 14 | `contact/undefined` |
+| 12 | `campaigns/supreme-court-stray-dogs/null` |
+
+`[object HTMLInputElement]` is a DOM node concatenated into a string in wp-admin. `undefined` and `null` in paths are unguarded values in link construction. **These also explain the truncated paths in `URL-CLEANUP-404s.md` (`/campaigns/la`, the Library slug cut at "mahara") — same class of fault. Find the source rather than redirecting the symptoms.**
+
+## D. Bare slugs missing their section prefix — 13 to 16 hits each
+
+`exotic-pets-law-india`, `kukur-tihar`, `animal-cruelty-law-india`, `rabies-after-a-bite-india`, `stray-dog-complaint-municipal-corporation`, `animal-cruelty-complaint-ladakh` / `-mizoram` / `-goa`.
+
+All are real pages missing their `/resources/` prefix. All already show **"View Redirection"**, so a rule exists and they are still being logged — **check whether those redirects actually fire.** Then find what emits prefix-less links.
+
+## E. News slugs, roughly 40 of them, 12 to 22 hits each
+
+`news/nauheed-cyrusi-...`, `news/surat-latest-news-today-...`, `news/asim-riaz-...`, `news/hemsworth-gives-rare-look-...` and many more. Several are plainly off-topic for this site (Bollywood, politics, a Russia-Ukraine item). **Determine whether these were published and removed, or were never ours.** If removed deliberately, 410. If they were never ours, no rule at all.
+
+## F. Genuine bot noise — leave alone, create no rules
+
+`.well-known/traffic-advice` (327, a Chrome privacy probe), `_static`, `meta.json`, `ai.txt`, `apple-touch-icon-*` (17 each), `aab9` / `aaa9` / `getcmd`, and a block of affiliate probes — `afiliados`, `affiliate`, `affiliates`, `affiliate-program`, `programa-de-afiliados`, `partner-program`, `referral` — all 16 hits, all logged within eight seconds of each other, so one scanner. **410 at most; do not add redirect rules for these.** Hundreds of junk rules slow every request and bury the real ones.
+
+## Order
+
+A first: 586 hits on dead paths from a retired plugin is the clearest fault and the easiest to trace. Then B, because a missing bundle means a reader gets an unstyled page. Then C, which also fixes the truncated-path problem. D, E and F are clean-up.
+
+**Nothing here needs new content and none of it is a bot problem.** Roughly **836 hits are the site breaking its own assets**, and another **99 are its own JavaScript writing malformed URLs**.
