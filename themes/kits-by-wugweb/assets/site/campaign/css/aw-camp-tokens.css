@@ -1,6 +1,6 @@
 /* aw-camp-tokens.css: the campaign tokens, one source per campaign (Campaign Content Standard F1). Loaded before
    campaign.css on campaign pages and before aw-camp-band.css wherever the campaign band is printed (campaign-tools.php).
-   The Lab rules page keeps its own frozen copy in campaign-lab.css (owner). Community dogs' tokens are in
+   The Lab rules page keeps its own frozen copy in campaign-lab.css (owner). Rabies and community dogs moved here (7 Dec 2026); community dogs' page rules are in
    campaign-record.css. */
 
 .aw-camp {
@@ -71,5 +71,33 @@
 	--camp-field: #16281f; /* the hero field: white on it 14:1 */
 	--camp-flag: #ffc62b; /* the hero rule and its emphasis line: 11:1 on the field */
 	--camp-meta: #46574f;
+	--kit-btn-brand-bg: var(--camp-primary); --kit-btn-brand-fg: var(--camp-primary-ink);
+}
+/* Rabies awareness in India (2026): deep teal on paper, a night-teal dark band. The block moved here from campaign-record.css (7 Dec 2026, item 619) so
+   any page that shows a rabies card (Home, news, guides) gets the campaign colour, not the site near-black. Values as live; white on teal 7.4:1. */
+.aw-camp--rabies {
+	--camp-primary: #0b5c7a;
+	--camp-primary-ink: #ffffff;
+	--camp-surface: var(--kit-color-bg);
+	--camp-accent: #083f55;
+	--camp-mark: var(--camp-primary);
+	--camp-on-mark: #ffffff;
+	--camp-deep: var(--camp-accent);
+	--camp-dark: #0b2330;
+	--camp-meta: #46606b;
+	--camp-share-rgb: 11 35 48;
+	--kit-btn-brand-bg: var(--camp-primary); --kit-btn-brand-fg: var(--camp-primary-ink);
+}
+/* India Writes for Its Community Dogs: amber with dark ink. Moved here from campaign-record.css for the same reason (7 Dec 2026, item 619). */
+.aw-camp--community-dogs {
+	--camp-primary: #ffa500;
+	--camp-primary-ink: #16130e;
+	--camp-surface: #fff5e6;
+	--camp-accent: #9a5b00;
+	--camp-mark: var(--camp-accent);
+	--camp-on-mark: #ffffff;
+	--camp-deep: #6b3f00;
+	--camp-dark: #16130e;
+	--camp-meta: #5c4a33;
 	--kit-btn-brand-bg: var(--camp-primary); --kit-btn-brand-fg: var(--camp-primary-ink);
 }

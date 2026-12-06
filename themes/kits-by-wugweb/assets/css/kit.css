@@ -1360,6 +1360,11 @@ header.wp-block-template-part.kit-header-hidden { transform: translateY(calc(-10
 .kit-card--stacked-sm:not(:has(> .kit-card-media)) { align-items: center !important; gap: var(--kit-space-3) !important; }
 .kit-card--stacked-sm:not(:has(> .kit-card-media)) .kit-card-title { font-size: var(--kit-type-sm) !important; }
 .kit-card--stacked-sm > .kit-card-body { gap: var(--kit-space-1); }
+/* 7 Dec 2026 (coordinator 617): a list card's title is two lines at most, so the cards of a column stay near one height (the full title stays in the link text); the picture fills the card's height instead of sitting in a fixed 96px at the top. */
+.kit-card--stacked-sm .kit-card-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.kit-card--stacked-sm > .kit-card-media { position: relative; align-self: stretch; }
+.kit-card--stacked-sm > .kit-card-media :is(a, img) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.kit-card--stacked-sm > .kit-card-media img { object-fit: cover; }
 .kit-card--stacked-sm::before { content: ""; flex: none; width: 1.5rem; height: 1.5rem; background: var(--kit-card-icon-color, var(--kit-color-ink)); -webkit-mask: var(--kit-card-icon, var(--kit-ico-file, none)) center / contain no-repeat; mask: var(--kit-card-icon, var(--kit-ico-file, none)) center / contain no-repeat; }
 .kit-card--stacked-sm:has(> .kit-card-media)::before { content: none; }
 

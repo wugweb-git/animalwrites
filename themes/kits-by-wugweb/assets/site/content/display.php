@@ -113,6 +113,20 @@ add_filter(
 	fn( $html ) => preg_replace( array( '/<h3\b/', '/<\/h3>/' ), array( '<h2', '</h2>' ), $html )
 );
 
+// A Library item's title in a card or list drops the date fragment a gazette file name carries at its end ("…directions.-(20 to 07 18)"); the stored title and the item's own page are untouched (7 Dec 2026, coordinator 617).
+add_filter(
+	'render_block_core/post-title',
+	function ( $html, $block, $instance ) {
+		$id = (int) ( $instance->context['postId'] ?? 0 );
+		if ( ! $id || 'aw_legal' !== get_post_type( $id ) || ( is_singular( 'aw_legal' ) && get_queried_object_id() === $id ) ) {
+			return $html;
+		}
+		return preg_replace( '#[\s.\-–]*\(\s*\d{1,2}\s+to\s+\d{1,2}\s+\d{2,4}\s*\)\s*(</a>|</h\d>)#u', '$1', (string) $html, 1 );
+	},
+	10,
+	3
+);
+
 // Search results list items under the page h1: their titles are h2 (the parent template uses h3).
 add_filter(
 	'render_block_core/post-title',

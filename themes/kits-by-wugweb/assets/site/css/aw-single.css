@@ -100,8 +100,9 @@
 .aw-side-camp.aw-camp :is(.aw-side-camp-title, .aw-side-camp-line) { color: var(--kit-color-on-ink); }
 .aw-side-camp.aw-camp .aw-side-camp-title { margin: 0 0 var(--kit-space-4); }
 .aw-side-camp.aw-camp.aw-side-camp--sm .aw-side-camp-title { font-size: var(--kit-type-lg, 1.125rem); font-weight: var(--kit-weight-bold); line-height: 1.25; } /* md and lg take the theme's card title (kit-card-title: H3 size, strong weight, heading leading) */
+.aw-side-camp.aw-camp:is(.aw-side-camp--md, .aw-side-camp--lg) .aw-side-camp-title { margin-bottom: var(--kit-space-2); } /* the anchor is a 44px target, so a one-line title already has air above the line */
 .aw-side-camp.aw-camp .aw-side-camp-title a { color: var(--kit-color-on-ink) !important; } /* main h2 a sets ink with !important (aw.css) */
-.aw-side-camp.aw-camp .aw-side-camp-line { display: block; overflow: visible; -webkit-line-clamp: none; margin: calc(-1 * var(--kit-space-2)) 0 var(--kit-space-4); color: rgb(255 255 255 / 0.8); }
+.aw-side-camp.aw-camp .aw-side-camp-line { display: block; overflow: visible; -webkit-line-clamp: none; margin: 0 0 var(--kit-space-4); color: rgb(255 255 255 / 0.8); } /* one owner for the title-to-line gap: the title's margin-bottom (no negative margin, 7 Dec 2026) */
 .aw-side-camp.aw-camp:not(.aw-side-camp--default) .aw-side-camp-line { display: none; } /* sm: the status line is the one line */
 .aw-side-camp.aw-camp .aw-side-camp-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--kit-space-2) var(--kit-space-3); margin: 0 0 var(--kit-space-2); }
 .aw-side-camp.aw-camp :is(.aw-side-camp-meta, .aw-side-camp-meta .kit-meta-item) { color: rgb(255 255 255 / 0.8); }
