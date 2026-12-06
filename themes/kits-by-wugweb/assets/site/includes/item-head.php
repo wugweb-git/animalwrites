@@ -407,14 +407,22 @@ function aw_sources_add_icons( $html ) {
 				break;
 			}
 		}
-		if ( ! $a ) {
-			continue;
+		$icon = '';
+		$host = '';
+		$name = trim( $a ? $a->textContent : $li->textContent );
+		if ( $a ) {
+			$url  = $a->getAttribute( 'href' );
+			$url  = 0 === strpos( $url, '/' ) && 0 !== strpos( $url, '//' ) ? home_url( $url ) : $url;
+			$host = function_exists( 'aw_host' ) ? aw_host( $url ) : (string) wp_parse_url( $url, PHP_URL_HOST );
+			if ( $host && function_exists( 'aw_host' ) && aw_host( home_url() ) === $host ) {
+				$icon = (string) get_site_icon_url( 64 ); // our own page: the site's mark
+			} elseif ( $host ) { // the publisher icon, else the one SourceWeb fetched for the host (both kept in the media library)
+				$icon = function_exists( 'aw_src_icon_url' ) ? aw_src_icon_url( $host ) : ( function_exists( 'aw_favicon_url' ) ? aw_favicon_url( $host ) : '' );
+			}
 		}
-		$url  = $a->getAttribute( 'href' );
-		$url  = 0 === strpos( $url, '/' ) && 0 !== strpos( $url, '//' ) ? home_url( $url ) : $url;
-		$host = function_exists( 'aw_host' ) ? aw_host( $url ) : (string) wp_parse_url( $url, PHP_URL_HOST );
-		$icon = $host && function_exists( 'aw_favicon_url' ) ? aw_favicon_url( $host ) : '';
-		$name = trim( $a->textContent );
+		if ( $host && preg_match( '#^https?://#i', $name ) ) { // a bare address as the link text: the host's first letter, not the "h" of https
+			$name = preg_replace( '#^www\.#', '', $host );
+		}
 		$mark = $doc->createDocumentFragment();
 		$mark->appendXML( $icon
 			? '<img class="kit-src-icon aw-src-icon" src="' . esc_url( $icon ) . '" alt="" width="16" height="16" loading="lazy" decoding="async"/>'
