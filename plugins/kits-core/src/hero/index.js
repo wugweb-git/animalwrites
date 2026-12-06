@@ -1,6 +1,6 @@
 /**
  * Kits Hero (kits/hero): a container whose look is block supports (blocks/hero/block.json), plus two optional layers
- * for a photo hero: a picture picked from the Media Library (its alt text comes from the library) and an overlay
+ * for a photo hero: a picture picked from the Media Library (its alt text is copied from the library when picked) and an overlay
  * (a theme colour at an opacity) that keeps the heading readable. With neither set the saved markup is exactly the
  * old one, so heroes already in content stay valid. Built by wp-scripts to build/hero/.
  */
@@ -20,6 +20,7 @@ import {
 	RangeControl,
 	ColorPalette,
 	TextareaControl,
+	Notice,
 } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 
@@ -125,6 +126,7 @@ registerBlockType( 'kits/hero', {
 										mediaUrl:
 											media.sizes?.full?.url || media.url,
 										mediaAlt: media.alt || '',
+										focalPoint: undefined,
 									} )
 								}
 								render={ ( { open } ) => (
@@ -158,10 +160,18 @@ registerBlockType( 'kits/hero', {
 								>
 									{ __( 'Remove picture', 'kits-core' ) }
 								</Button>
+								{ ! mediaAlt && (
+									<Notice status="warning" isDismissible={ false }>
+										{ __(
+											'This picture has no alt text. Add it in the Media Library, or here; an empty alt marks it as decorative.',
+											'kits-core'
+										) }
+									</Notice>
+								) }
 								<TextareaControl
 									label={ __( 'Alt text', 'kits-core' ) }
 									help={ __(
-										'Copied from the Media Library when you pick the picture. Leave empty only for a purely decorative picture.',
+										'Copied from the Media Library when you pick the picture; later changes there are not picked up. Leave empty only for a purely decorative picture.',
 										'kits-core'
 									) }
 									value={ mediaAlt || '' }
@@ -194,6 +204,10 @@ registerBlockType( 'kits/hero', {
 									overlayColor: palette?.find(
 										( c ) => c.color === color
 									)?.slug,
+									overlayOpacity:
+										color && ! attributes.overlayOpacity
+											? 50
+											: attributes.overlayOpacity,
 								} )
 							}
 							clearable

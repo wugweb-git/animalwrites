@@ -4,8 +4,8 @@
 .wp-block-kits-hero { box-sizing: border-box; }
 .wp-block-kits-hero.is-layout-constrained { display: flex; flex-direction: column; justify-content: flex-end; }
 
-/* Optional picture and overlay layers (Picture and Overlay panels). Both fill the hero behind the content; the
-   content is lifted above them. Only heroes that set a picture or overlay get these classes. */
+/* Optional picture and overlay layers (Picture and Overlay panels). Both fill the hero behind the content; they
+   sit at z-index -1 inside the hero's own stacking context, so the content paints above them. Only heroes that set a picture or overlay get these classes. */
 .wp-block-kits-hero.has-hero-media,
 .wp-block-kits-hero.has-hero-overlay { position: relative; isolation: isolate; overflow: hidden; }
 .wp-block-kits-hero > .kit-hero__media,

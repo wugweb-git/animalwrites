@@ -5,12 +5,7 @@
 	"title": "Hero",
 	"category": "design",
 	"description": "The page hero: a full-width band that holds the page's H1, one line and its actions. Its height, colours, padding, border and shadow are block supports, so they are set in Styles (Blocks > Hero) for every hero, or on one hero in the editor. An optional picture (from the Media Library, alt text kept) and an overlay colour and opacity sit behind the content.",
-	"keywords": [
-		"hero",
-		"banner",
-		"page head",
-		"kits"
-	],
+	"keywords": [ "hero", "banner", "page head", "kits" ],
 	"textdomain": "kits-core",
 	"attributes": {
 		"align": {
@@ -38,10 +33,7 @@
 		}
 	},
 	"supports": {
-		"align": [
-			"wide",
-			"full"
-		],
+		"align": [ "wide", "full" ],
 		"anchor": true,
 		"html": false,
 		"color": {
@@ -56,10 +48,7 @@
 		},
 		"spacing": {
 			"padding": true,
-			"margin": [
-				"top",
-				"bottom"
-			],
+			"margin": [ "top", "bottom" ],
 			"blockGap": true
 		},
 		"dimensions": {
