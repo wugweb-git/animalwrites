@@ -133,7 +133,8 @@ function directoryweb_state_helplines_row() {
 	/* translators: %s: state. */
 	$label = sprintf( __( 'Animal helpline numbers in %s', 'directoryweb' ), $s->name );
 	return '<section class="directoryweb-state-call" aria-label="' . esc_attr( $label ) . '"><p><strong>' . esc_html( $label ) . ':</strong> '
-		. esc_html__( 'call 1962 for a sick or injured animal, or contact a local shelter or rescue group below.', 'directoryweb' ) . '</p>'
+		. esc_html__( 'call 1962 for a sick or injured animal, or contact a local shelter or rescue group below.', 'directoryweb' ) . ' '
+		. esc_html__( 'Not sure which number?', 'directoryweb' ) . ' <a href="' . esc_url( home_url( '/resources/who-to-call-for-an-animal-emergency-in-india-112-1962-local-groups/' ) ) . '">' . esc_html__( 'Who to call in an animal emergency', 'directoryweb' ) . '</a>.</p>' // The one page that owns "what number do I call" (626.1, 7 Dec 2026): state pages point at it instead of competing for it.
 		. '<a class="kit-btn" href="tel:1962">' . esc_html__( 'Call 1962', 'directoryweb' ) . '</a></section>';
 }
 
