@@ -53,6 +53,7 @@
 .aw-sources-refs { margin: var(--kit-space-3) 0; }
 .aw-sources-refs :is(ul, ol) { margin: 0; padding-left: var(--kit-space-5); }
 .aw-sources-refs li + li { margin-top: var(--kit-space-1); }
+.aw-sources-refs li > .aw-src-icon { margin-inline-end: var(--kit-space-2); vertical-align: middle; }
 /* A lifted Sources list (guides and campaigns) keeps the arrow the profile rendering draws by hand, so every source
    reads the same across the site. External only: these lists also carry links to our own pages, and an outbound arrow
    on an internal link is a lie (owner, 6 Dec 2026). */

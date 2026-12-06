@@ -378,6 +378,57 @@ add_filter(
 
 /* ---------- 6. Sources ---------- */
 
+/**
+ * Gives every row of a lifted Sources list its source mark: the host's favicon through aw_favicon_url(), or the first
+ * letter of the link text where the host has none. Same markup and classes as also-reported.php, so the existing CSS styles it.
+ *
+ * @param string $html Rendered list HTML.
+ * @return string
+ */
+if ( ! function_exists( 'aw_sources_add_icons' ) ) {
+function aw_sources_add_icons( $html ) {
+	if ( '' === trim( $html ) || false === strpos( $html, '<li' ) || ! class_exists( 'DOMDocument' ) ) {
+		return $html;
+	}
+	$prev = libxml_use_internal_errors( true );
+	$doc  = new DOMDocument();
+	$doc->loadHTML( '<?xml encoding="utf-8" ?><div id="aw-src-root">' . $html . '</div>', LIBXML_HTML_NODEFDTD | LIBXML_HTML_NOIMPLIED );
+	libxml_clear_errors();
+	libxml_use_internal_errors( $prev );
+	$root = $doc->getElementById( 'aw-src-root' );
+	if ( ! $root ) {
+		return $html;
+	}
+	foreach ( iterator_to_array( $root->getElementsByTagName( 'li' ) ) as $li ) {
+		$a = null;
+		foreach ( $li->getElementsByTagName( 'a' ) as $cand ) {
+			if ( '' !== $cand->getAttribute( 'href' ) ) {
+				$a = $cand;
+				break;
+			}
+		}
+		if ( ! $a ) {
+			continue;
+		}
+		$url  = $a->getAttribute( 'href' );
+		$url  = 0 === strpos( $url, '/' ) && 0 !== strpos( $url, '//' ) ? home_url( $url ) : $url;
+		$host = function_exists( 'aw_host' ) ? aw_host( $url ) : (string) wp_parse_url( $url, PHP_URL_HOST );
+		$icon = $host && function_exists( 'aw_favicon_url' ) ? aw_favicon_url( $host ) : '';
+		$name = trim( $a->textContent );
+		$mark = $doc->createDocumentFragment();
+		$mark->appendXML( $icon
+			? '<img class="kit-src-icon aw-src-icon" src="' . esc_url( $icon ) . '" alt="" width="16" height="16" loading="lazy" decoding="async"/>'
+			: '<span class="kit-src-icon kit-src-icon--letter aw-src-icon aw-src-icon--letter" aria-hidden="true">' . esc_html( mb_strtoupper( mb_substr( '' !== $name ? $name : $host, 0, 1 ) ) ) . '</span>' );
+		$li->insertBefore( $mark, $li->firstChild );
+	}
+	$out = '';
+	foreach ( $root->childNodes as $n ) {
+		$out .= $doc->saveHTML( $n );
+	}
+	return $out;
+}
+}
+
 if ( ! function_exists( 'aw_block_item_sources' ) ) {
 function aw_block_item_sources( $a, $id ) {
 	if ( ! aw_item_here( $id ) && ! aw_camp_sources_here( $id ) ) {
@@ -465,7 +516,7 @@ function aw_block_item_sources( $a, $id ) {
 	$out  = '<section class="aw-sources' . ( 'profile' === $kind ? ' aw-sources--profile' : '' ) . '" aria-labelledby="' . esc_attr( $hid ) . '"><h2 class="aw-sources-head has-x-large-font-size" id="' . esc_attr( $hid ) . '">' . esc_html__( 'Sources', 'kits-by-wugweb' ) . '</h2>';
 	$out .= '' !== $credit ? '<div class="aw-sources-credit">' . $credit . '</div>' : '';
 	$out .= '' !== $read . $note ? '<p class="aw-sources-note">' . $read . $note . '</p>' : '';
-	$out .= '' !== $refs ? '<div class="aw-sources-refs">' . do_blocks( $refs ) . '</div>' : '';
+	$out .= '' !== $refs ? '<div class="aw-sources-refs">' . ( in_array( $kind, array( 'guide', 'campaign' ), true ) ? aw_sources_add_icons( do_blocks( $refs ) ) : do_blocks( $refs ) ) . '</div>' : '';
 	$out .= $links;
 	return $out . '</section>';
 }
