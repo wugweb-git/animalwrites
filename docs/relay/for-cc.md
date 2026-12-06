@@ -1457,3 +1457,46 @@ Keep the full title in the accessible name (the link text or `aria-label`) so no
 **Do not** solve the height spread by setting a fixed card height and letting text overflow, and do not shorten the titles in the database.
 
 **Report:** computed `-webkit-line-clamp` on the card title, the min and max card height per column at 1200 and 375 before and after, and confirmation the full title is still the accessible name.
+
+618. **Three faults the owner found on the Home campaign row and the rabies page. All measured.**
+
+**A. The rabies card has no campaign colour because the token block is missing from the tokens file.**
+
+`aw-camp-tokens.css` as deployed contains exactly four blocks:
+
+```
+.aw-camp--animal-rights
+.aw-camp--diwali
+.aw-camp--lab-rules
+.aw-camp--sc-stray-dogs
+```
+
+**`.aw-camp--rabies` is not in it.** Measured on Home's campaign row:
+
+| Card | `--camp-primary` | `--camp-dark` | Background |
+|---|---|---|---|
+| animal-rights | `#1f5f4a` | `#10241d` | rgb(16,36,29) |
+| **rabies** | **`#141414`** | **`#141414`** | **rgb(20,20,20)** |
+| lab-rules | `#a3122f` | `#1d1418` | rgb(29,20,24) |
+
+Both rabies tokens fall back to the site's near-black, which is why that card renders charcoal instead of teal. **The rabies page itself looks correct because it gets its teal from page-level CSS, not from the tokens file** — so the campaign reads as branded on its own page and unbranded everywhere else it appears. Add `.aw-camp--rabies` to `aw-camp-tokens.css` with the values from item 614 (`--camp-dark: #10293A`, `--camp-primary: #2BC4D4`, `--camp-on-accent: #04222A`), and remove the page-level duplicate so one definition serves both. Check whether any other campaign is in the same state.
+
+**B. The gap between card title and excerpt is masked by a negative-margin hack.**
+
+Measured on the rabies card: title font-size **22px**, line-height **26.4px**, but the title's **box is 44px tall** — about 18px of height the text does not use. The card then sets `margin-bottom: 16px` on the title and `margin-top: -8px` on the line to pull it back, giving a measured 8px gap but a visual gap closer to 26px.
+
+Fix the title box rather than the margins: drop the stray height, set the title's `margin-bottom` to the spacing token you actually want, and **delete the `-8px` negative margin**. A negative margin fighting a positive one is two owners for the same spacing, which `kits-tokens-only` and `component-no-outside-in-restyling` both rule out.
+
+**C. The rabies hero and section 2 say the same thing, and that is my error.**
+
+Hero bullets: wash any bite with soap under running water for 15 minutes · start the anti-rabies vaccine the same day, free at government hospitals · ask for RIG for every bleeding bite · vaccinate and sterilise community dogs under ABC Rules.
+
+Section 2 table ("What to do immediately after a bite or scratch"): 1. Wash (15 min) · 2. Leave open · 3. Same-day PEP, ARV and RIG for Category III · 4. Complete doses.
+
+**Three of the four hero items repeat in the table immediately below it.** I recommended moving `how-to-help` to position 2 without checking what the hero already carried, so the reader now gets the same first-aid instructions twice in a row. The owner never agreed to that and is right to object.
+
+**Resolve it one way, and put the choice to the owner before building:**
+- **Option 1** — the hero keeps the three steps as a summary and section 2 becomes the detail only: the "what not to do" column (no chillies, turmeric, oil; do not stitch; do not wait ten days to watch the dog), the category table, and who to call. No repetition of the three headline actions.
+- **Option 2** — the hero drops its bullet list entirely, keeping headline, line and the two buttons, and section 2 carries all four steps.
+
+The new hero in `docs/relay/hero-rabies/index.html` already cuts the hero to **three** steps and moves ABC Rules into the body, which narrows the overlap but does not remove it. **Option 1 is the smaller change and keeps the hero useful on its own.** Ask the owner; build neither until he answers.
