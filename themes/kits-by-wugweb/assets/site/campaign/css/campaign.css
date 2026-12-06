@@ -1139,6 +1139,10 @@
 .aw-camp--animal-rights .wp-block-button:is(.is-style-outline, .is-style-kits-secondary) > .wp-block-button__link:not(:hover, :focus-visible) { background-color: transparent; border-color: var(--camp-primary); box-shadow: none; color: var(--camp-dark); }
 .aw-camp--animal-rights :is(.wp-block-cover.is-dark, .aw-camp-dark) .wp-block-button.is-style-kits-secondary > .wp-block-button__link:not(:hover, :focus-visible) { background-color: var(--kit-color-on-ink); border-color: var(--kit-color-on-ink); color: var(--camp-dark); }
 
+/* Section links take the campaign colour (this page): Find help near you, the "more" links, Sources links. Resting colour only; hover and focus stay the theme's. */
+.aw-camp--animal-rights :is(.aw-findhelp, .kit-more, .kit-ed-more, .aw-sources-links) a:not(:hover, :focus-visible), .aw-camp--animal-rights .kit-ed-more:not(:hover, :focus-visible) { color: var(--camp-primary); }
+.aw-camp--animal-rights .aw-findhelp .kit-count { color: var(--camp-dark); }
+
 /* The table already takes the theme's own .wp-block-table rules (kit.css 559-570: hairlines, head tint, padding), so
    only what a campaign adds goes here: the head in the campaign colour instead of the neutral surface, the card
    containment the rest of the page has, and a number that never breaks mid-number. */
