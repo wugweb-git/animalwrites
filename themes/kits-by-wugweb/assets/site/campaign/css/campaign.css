@@ -1259,3 +1259,9 @@
    sources row links (Editorial policy, Report a mistake) are 44px targets. */
 .aw-camp--animal-rights .wp-block-table td:first-child a[href^="tel:"] { white-space: nowrap; min-width: var(--kit-size-target); }
 .aw-camp--animal-rights .aw-sources-links a { display: inline-flex; align-items: center; min-height: var(--kit-size-target); }
+
+/* 6 Dec 2026 audit: "Read the law" put a heading and one line beside a 345px picture. From 768 the picture is a 3:1 band, so the
+   row is as tall as its text and the figure is cropped, never stretched. */
+@media (min-width: 768px) {
+	.aw-camp--animal-rights .aw-camp-slot--library .aw-camp-art { aspect-ratio: 3 / 1; }
+}

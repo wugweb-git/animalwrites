@@ -98,8 +98,8 @@ function directoryweb_find_help_render( $attributes = array() ) {
 			. '<a class="kit-btn kit-btn--ghost kit-btn--ico-map-pin aw-findhelp-near" href="' . esc_url( $dir ) . '#near-me">' . esc_html__( 'Use my location', 'directoryweb' ) . '</a>'
 			. '</form><p class="aw-findhelp-status" role="status" aria-live="polite"></p></div>'
 			. ( $pills ? '<div class="aw-findhelp-filters"><p class="aw-findhelp-label" id="aw-findhelp-filters-h">' . esc_html__( 'Quick filters', 'directoryweb' ) . '</p><ul class="aw-findhelp-types" aria-labelledby="aw-findhelp-filters-h">' . $pills . '</ul></div>' : '' )
-			. '<div class="aw-findhelp-actions"><a class="kit-btn kit-btn--brand aw-findhelp-claim" href="' . esc_url( home_url( '/claim/' ) ) . '">' . esc_html__( 'Claim or update your listing', 'directoryweb' ) . '</a>'
-			. '<a class="kit-btn kit-btn--secondary aw-findhelp-browse" href="' . esc_url( $dir ) . '#aw-browse-states-h">' . esc_html__( 'Browse all states', 'directoryweb' ) . '</a></div>';
+			. '<div class="aw-findhelp-actions"><a class="kit-btn kit-btn--brand aw-findhelp-browse" href="' . esc_url( $dir ) . '#aw-browse-states-h">' . esc_html__( 'Browse all states', 'directoryweb' ) . '</a>' // the lead is what most visitors want; the listing owner's link is the secondary (6 Dec 2026)
+			. '<a class="kit-btn kit-btn--secondary aw-findhelp-claim" href="' . esc_url( home_url( '/claim/' ) ) . '">' . esc_html__( 'Claim or update your listing', 'directoryweb' ) . '</a></div>';
 	}
 
 	return '<div class="aw-findhelp-full"><form class="aw-ed-search" role="search" method="get" action="' . esc_url( $dir ) . '">'

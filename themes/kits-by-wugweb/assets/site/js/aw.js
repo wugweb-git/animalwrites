@@ -368,14 +368,14 @@
 	});
 })();
 
-/* Need help now and Take part: the bento tiles and the Take part cards fade up one after another (112 first) when their
-   grid scrolls into view (the browser's own animations, element.animate; GSAP removed, owner, 2 Nov 2026). A grid already
+/* Take part: the cards fade up one after another when their
+   grid scrolls into view (the browser's own animations, element.animate; GSAP removed, owner, 2 Nov 2026). Need help now no longer animates (6 Dec 2026: someone in a crisis must see 112 at once, never blank cards). A grid already
    on screen when the page loads is left as it is; nothing moves under prefers-reduced-motion. The tiles are never hidden
    ahead of time: only a running animation fades them, so a jump past the grid (an anchor link such as #newsletter) or a
    page that stops drawing never leaves them invisible. */
 (function () {
 	if (!('IntersectionObserver' in window) || !Element.prototype.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-	[['.aw-bento', '.aw-bento-tile'], ['.aw-take-part', '.aw-take-part-card']].forEach(function (pair) {
+	[['.aw-take-part', '.aw-take-part-card']].forEach(function (pair) {
 		Array.prototype.forEach.call(document.querySelectorAll(pair[0]), function (grid) {
 			if (grid.getBoundingClientRect().top < window.innerHeight) return;
 			var tiles = Array.prototype.slice.call(grid.querySelectorAll(pair[1]));
