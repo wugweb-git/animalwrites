@@ -1032,3 +1032,26 @@ bash tools/kits-ship.sh
 596. **BNSS and Nagaraja links — leave as they are.** No Library copy exists, so originals are correct, and Indian Kanoon stands for Nagaraja until a verified `sci.gov.in` URL turns up. Article 51A(g) pointing at the Library copy is right; the "original" label Cowork wrote there was wrong — Library first is the rule.
 597. **Hero proposal — approved.** Move all six campaign heroes onto `kits/hero` so every hero carries the same supports and the per-page overrides go away. Do the whole set, not just animal-rights.
 598. **Three requested images are in, plus four spares.** `image/ready/` now has `card-water-bowl-for-a-street-dog.webp` (second cover card in "Why it matters" — the slot that had no art), `find-help-neighbourhood-street.webp` ("Find help near you"), and `law-stack-of-bound-volumes.webp` ("Read the law" — **this replaces `law-open-book-and-glasses.webp`**, which was the stand-in). Four `spare-*.webp` files go to the Media Library unplaced. Alt text and placement for every file are in `image/ready/MANIFEST.md` — import from there, not from the PNGs in `image/`.
+
+599. **WP Media Library fields — fill these in on import, do not let WordPress derive them from the filename.** Every file in `image/ready/` is already named descriptively; the filename is the slug, not the metadata. For each file set **Title**, **Alt text**, **Caption** and **Description** exactly as below. Caption renders on the page, so it is deliberately empty for everything except the two cover cards; Description is internal and says where the file is used so nobody re-imports a duplicate later.
+
+| File | Title | Alt text | Caption | Description |
+|---|---|---|---|---|
+| `hero-street-dog-morning-light.webp` | Street dog in morning light | A street dog resting on paving in the shade of a tree on an Indian street in morning light | *(empty)* | Hero cover, /campaigns/animal-rights-india/ |
+| `card-duty-dog-against-sunlit-wall.webp` | Street dog against a sunlit wall | A street dog lying against a sunlit wall beside a potted plant | *(empty)* | "Why it matters" cover card 1, animal-rights campaign |
+| `card-water-bowl-for-a-street-dog.webp` | Water bowl for a street dog | Two people setting down a steel bowl of water on a kerb as a street dog walks towards it | *(empty)* | "Why it matters" cover card 2, animal-rights campaign |
+| `law-stack-of-bound-volumes.webp` | Stack of bound law volumes | Three cloth-bound volumes stacked on a weathered stone ledge in dappled shade | *(empty)* | "Read the law" section art, animal-rights campaign |
+| `find-help-neighbourhood-street.webp` | Neighbourhood street in India | A quiet tree-lined neighbourhood street in India with shuttered shopfronts in morning light | *(empty)* | "Find help near you" section art, animal-rights campaign |
+| `tier-1-call-phone-in-hand.webp` | Phone in hand on a street | A hand holding a mobile phone on a tree-lined street | *(empty)* | Bento tier 1 "Call", animal-rights campaign. **Markup uses `alt=""`** — the alt text above is for the Library only |
+| `tier-2-written-complaint.webp` | Handwritten complaint and pen | A handwritten page and a pen on a wooden table | *(empty)* | Bento tier 2 "Complain in writing". **Markup uses `alt=""`** |
+| `tier-3-envelopes-and-file.webp` | Envelopes and a tied file | Two envelopes beside a paper file tied with string | *(empty)* | Bento tier 3 "Escalate". **Markup uses `alt=""`** |
+| `tier-4-stone-colonnade.webp` | Stone colonnade opening onto trees | An empty stone colonnade opening onto trees | *(empty)* | Bento tier 4 "Go outside the police". **Markup uses `alt=""`** |
+| `share-animal-rights-india-1200x628.webp` | Animal rights in India — share image | Animal rights in India | *(empty)* | Share image, post 38079. Set as `rank_math_facebook_image`; never placed in page content |
+| `spare-five-animals-together.webp` | Five animals resting together | A dog, cow, cat, monkey and pigeon resting together on stone steps under trees | *(empty)* | Spare, not placed. Fallback if a slot above is rejected |
+| `spare-cows-and-dog-in-a-lane.webp` | Cattle and a dog in a lane | Cattle and a street dog lying in the sun in a narrow Indian lane | *(empty)* | Spare, not placed |
+| `spare-dog-resting-on-a-wall.webp` | Dog resting on a garden wall | A tan street dog lying along the top of a low green garden wall | *(empty)* | Spare, not placed |
+| `spare-dog-at-a-green-door.webp` | Dog at a carved turquoise door | A black-and-white street dog standing on a stone step before a carved turquoise door | *(empty)* | Spare, not placed |
+
+**`law-open-book-and-glasses.webp` is superseded** by `law-stack-of-bound-volumes.webp`. Do not import it. If it was already imported in an earlier pass, leave the attachment in place but detach it from the page — **the owner's standing instruction is that no image is deleted.**
+
+**Two rules for this import.** Alt text is never a copy of the title, and never a keyword string — it describes the picture for someone who cannot see it. And no file is renamed on import: WordPress must keep the exact slugs above, because `MANIFEST.md`, this list and the markup all key off them.
