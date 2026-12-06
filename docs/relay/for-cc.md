@@ -1121,3 +1121,15 @@ Hover stays theme-generic on both, per 601.
 **P6. Secondary button spec** per item 602 — unfilled, never converging on primary, white line on the dark hero.
 
 **Confirmed already live, do not redo:** FAQ accordion (6 question buttons with `aria-expanded`), hero + 4 tier images + duty-dog card, "Related campaigns" removed, two-column news and guides.
+
+604. **Owner's decision, supersedes 602 for the dark hero: the secondary button there is a SOLID WHITE button, not an outline.**
+
+On a **dark cover** (the hero pair, "What you can do" / "Who to call"):
+- **Primary:** filled `--camp-primary`, light label.
+- **Secondary:** **filled white** — `background-color: #fff` (or the theme's existing white/on-dark surface token if one exists; use the token, not a raw hex, if it is already defined). Label in the campaign's dark text token `--camp-dark`, falling back to the theme's darkest text token. Border the same white as the fill, so no ring shows.
+
+Both are solid shapes on the hero. The pair is distinguished by **brand green against white**, which is the owner's call and is legible on a dark cover. Do not render the hero secondary as a transparent outline.
+
+On a **light background**, the secondary stays as 602 describes — transparent, campaign-coloured line and label — because a white fill would vanish there.
+
+Everything else in 602 stands: the secondary never takes `--camp-primary` as its background, and hover and focus stay theme-generic on both buttons, per 601. Show the owner the hero pair side by side after the change.
