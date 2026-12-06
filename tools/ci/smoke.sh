@@ -28,6 +28,9 @@ wp plugin activate directoryweb --quiet
 # Rank Math is the site's SEO system; RankWeb adds what it cannot do (it does nothing without Rank Math).
 wp plugin install seo-by-rank-math --version=1.0.280 --activate --quiet
 wp plugin activate rankweb --quiet
+# The first activation straight after the Rank Math install does not always take (RankWeb requires it); once more, then fail loudly.
+wp plugin is-active rankweb || wp plugin activate rankweb --quiet
+wp plugin is-active rankweb
 # Mailweb: all site mail (inbox, webhook /wp-json/mailweb/v1/mail-in, SMTP sending, daily limit, signatures).
 wp plugin activate mailweb --quiet
 # InsightWeb and SourceWeb: active on the live site; animal-writes-core used to load them from their folders (retired 19 Nov 2026).
@@ -199,12 +202,7 @@ if [ -z "$gone" ]; then echo "ok   every setting kept with its value ($(wc -l </
 # PlanWeb is on for this part, off after.
 echo "-- menus: the Wugweb block"
 wp plugin activate planweb --quiet
-echo "DBG rankweb activate: $(wp plugin activate rankweb 2>&1 | tr '\n' ' ')"
-echo "DBG rankweb status: $(wp plugin list --name=rankweb --fields=name,status,version 2>&1 | tr '\n' ' ') WP=$(wp core version)"
-echo "DBG plugins: $(wp plugin list --status=active --field=name | tr '\n' ' ')"
-echo "DBG admin caps: $(wp cap list administrator | grep -c rankweb) rankweb; option rankweb_caps=$(wp option get rankweb_caps 2>&1)"
-wp eval 'global $submenu; echo "DBG menus: " . implode( ",", array_keys( (array) $submenu ) ) . "\n"; echo "DBG RANKWEB_CAP=" . ( defined( "RANKWEB_CAP" ) ? RANKWEB_CAP : "undef" ) . " AW_SEO_MENU=" . ( defined( "AW_SEO_MENU" ) ? AW_SEO_MENU : "undef" ) . "\n";'
-wp user create ci-editor ci-editor@example.invalid --role=editor --user_pass=ci-editor-only --quiet
+wp eval 'global $submenu; wp user create ci-editor ci-editor@example.invalid --role=editor --user_pass=ci-editor-only --quiet
 EJAR=/tmp/ci-cookies-editor.txt; rm -f "$EJAR"
 curl -s -o /dev/null -c "$EJAR" http://127.0.0.1:8080/wp-login.php
 curl -s -o /dev/null -b "$EJAR" -c "$EJAR" --data-urlencode log=ci-editor --data-urlencode pwd=ci-editor-only --data-urlencode testcookie=1 --data-urlencode redirect_to=http://127.0.0.1:8080/wp-admin/ http://127.0.0.1:8080/wp-login.php
