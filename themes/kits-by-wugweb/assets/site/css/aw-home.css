@@ -351,10 +351,13 @@
 }
 /* Profile beside the law tiles from about 900 (a container of 850; coordinator 622: it stacked until 1200, so at 1013 the four tiles sat under a 649px profile). */
 .kit-people-bento-box { container-type: inline-size; container-name: aw-people; }
+/* Owner, 7 Dec 2026: the two columns are always the same height, and column 1 is never narrower than column 2. The photo was content-box, so its 100% minimum plus padding made it 50px taller than the tiles. */
 @container aw-people (min-width: 850px) {
-	.kit-people-bento { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+	.kit-people-bento { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
 	.kit-pb-tiles { grid-auto-rows: 1fr; }
-	.kit-pb--photo { aspect-ratio: auto; min-block-size: 100%; }
+	.kit-pb--photo { box-sizing: border-box; aspect-ratio: auto; min-block-size: 100%; }
+	.kit-pb-tiles .kit-pb { gap: var(--kit-space-4); } /* the tile column is half the width now: tighter gap and small text keep the tiles from growing tall */
+	.kit-pb-tiles .kit-pb-body span { font-size: var(--kit-type-sm); }
 }
 
 /* About band, people (owner, 28 Nov 2026): four slots. A profile is a 4:3 picture over its words; an empty slot is a grey box
