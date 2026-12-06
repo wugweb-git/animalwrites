@@ -1253,3 +1253,29 @@ My line in 606 calling this "six doors into three rooms" was built on the broken
 The chip is the status pill at the top of a campaign card ("Decision awaited" on the lab card, hardcoded in `aw_block_home_lab()`). Animal rights has no equivalent status: nothing is awaiting a decision, there is no deadline, and the owner's standing instruction for this page is **no date furniture — no timer, nothing event-shaped**. A chip here would have to invent a status, which is worse than none.
 
 So in `animal-writes/campaign-card`: when the chip meta field is empty, **render no chip element at all** — no default string, no empty pill holding space. The lab and Supreme Court cards keep their chips unchanged via the field. Do not ask the owner again on this.
+
+611. **Correction to 608. Do NOT build a new `campaign-card` block. The block already exists — extend it.**
+
+`animal-writes/current-campaign` (`aw_block_current_campaign` → `aw_side_camp_card()`, `includes/campaign-tools.php` ~1040) already does what the owner asked for:
+
+- takes a **`campaign` slug attribute**, falls back to the current campaign, returns empty when unpublished or when viewing that campaign's own page;
+- title from `aw_campaign_card_title` meta, falling back to the post title;
+- line from the excerpt, image from the **featured image** (no hardcoded attachment id);
+- reads the campaign's theme by matching `aw-camp--([a-z0-9-]+)` in its post_content and enqueues `aw-camp-tokens.css`, so **each card is branded by its own campaign with no per-campaign CSS**;
+- renders `kit-card aw-side-camp aw-camp aw-camp--{theme}`.
+
+It is already the generic, data-driven card 608 asked for. **The only thing it lacks is a size.** Item 608's "build one generic block" instruction is withdrawn — building it would duplicate this.
+
+**What to actually do:**
+
+1. **Add a `size` attribute** to the `current-campaign` registration: enum `sm` | `md` | `lg`, default `sm` so every existing placement renders exactly as it does today. Pass it into `aw_side_camp_card()`.
+2. **Map size to the existing card classes** — `kit-card--block-sm` / `--block-md` / `--block-lg` are already in the theme (7, 14 and 17 uses). Add `aw-side-camp--{size}` alongside for any spacing the block needs. **Mint no new vocabulary.**
+3. **Four patterns** in `assets/site/patterns/`, `Categories: animal-writes`, headers in the same format as `aw-lab.php`, each body a single block comment:
+   - `campaign-card-sm.php` — "Campaign card (small)"
+   - `campaign-card-md.php` — "Campaign card (medium)"
+   - `campaign-card-lg.php` — "Campaign card (large)"
+   - `campaign-hero.php` — "Campaign hero", placing `kits/hero` per item 597, for Home. The existing `animal-writes/hero` (Home default, street dog) stays untouched — this sits beside it.
+4. **The chip stays as it is.** `aw_side_camp_card()` already shows "Decision awaited" only when `$wait` is true (the campaign's close timestamp has passed). Animal rights has no close date, so it renders no chip automatically. **Nothing to add and nothing to ask the owner** — item 610's instruction is already satisfied by the existing logic. Do not introduce a chip meta field.
+5. **`aw_block_home_lab()` and `aw_block_home_sc()`** keep their hardcoded Home treatment for now — they are a different, larger card. Migrating them is out of scope here; note it and move on.
+
+This is a small change to one function plus four small files. Report the size attribute, the classes each size emits, and the four pattern slugs.
