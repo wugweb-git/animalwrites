@@ -623,7 +623,7 @@ add_filter(
 );
 
 /**
- * Meta row: date (calendar icon; "3 hours ago" within 7 days), then place on Library and Opportunity cards. One row,
+ * Meta row: date (calendar icon; "3 hours ago" within 7 days, except on a campaign page, where every card carries its date, owner 6 Dec 2026), then place on Library and Opportunity cards. One row,
  * plain text. News cards carry no place and no card carries a reading time (owner, 13 Nov 2026).
  */
 if ( ! function_exists( 'aw_card_meta' ) ) {
@@ -631,7 +631,7 @@ function aw_card_meta( $id ) {
 	$ts   = aw_card_ts( $id );
 	$diff = time() - $ts;
 	/* translators: %s: time difference, e.g. 3 hours. */
-	$when  = ( $diff >= 0 && $diff < 7 * DAY_IN_SECONDS ) ? ( $diff < 2 * MINUTE_IN_SECONDS ? __( 'Just now', 'kits-by-wugweb' ) : sprintf( __( '%s ago', 'kits-by-wugweb' ), human_time_diff( $ts, time() ) ) ) : wp_date( AW_DATE_FORMAT, $ts );
+	$when  = ( $diff >= 0 && $diff < 7 * DAY_IN_SECONDS && ! is_singular( 'aw_campaign' ) ) ? ( $diff < 2 * MINUTE_IN_SECONDS ? __( 'Just now', 'kits-by-wugweb' ) : sprintf( __( '%s ago', 'kits-by-wugweb' ), human_time_diff( $ts, time() ) ) ) : wp_date( AW_DATE_FORMAT, $ts );
 	$out   = '<span class="kit-meta-item kit-date aw-date">' . kits_icon( 'calendar' ) . '<time datetime="' . esc_attr( wp_date( 'Y-m-d', $ts ) ) . '" title="' . esc_attr( wp_date( AW_DATE_FORMAT, $ts ) ) . '">' . esc_html( $when ) . '</time></span>';
 	$place = in_array( get_post_type( $id ), array( 'aw_legal', 'aw_opportunity' ), true ) && function_exists( 'aw_item_place' ) ? aw_item_place( $id ) : null;
 	if ( 'aw_opportunity' === get_post_type( $id ) && function_exists( 'aw_opp_line_place' ) ) {

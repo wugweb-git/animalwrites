@@ -1146,11 +1146,11 @@
    only what a campaign adds goes here: the head in the campaign colour instead of the neutral surface, the card
    containment the rest of the page has, and a number that never breaks mid-number. */
 .aw-camp--animal-rights .wp-block-table { border: var(--kit-border-width) solid var(--kit-color-line); border-radius: var(--kit-radius-card); overflow: hidden; }
-.aw-camp--animal-rights .wp-block-table table thead th { background: color-mix(in srgb, var(--camp-mark) 10%, var(--kit-color-surface)); border-bottom-color: var(--camp-mark); }
+.aw-camp--animal-rights .wp-block-table table thead th { background: var(--camp-primary); border-bottom-color: var(--camp-primary); color: var(--camp-primary-ink); }
 .aw-camp--animal-rights .wp-block-table table tr:last-child :is(td, th) { border-bottom: 0; }
 .aw-camp--animal-rights .wp-block-table td:first-child { white-space: nowrap; font-weight: var(--kit-weight-strong); }
 @media (max-width: 767px) { .aw-camp--animal-rights .wp-block-table td:first-child { white-space: normal; } }
-.aw-camp--animal-rights .wp-block-table a[href^="tel:"] { display: inline-block; min-height: var(--kit-size-target); line-height: var(--kit-size-target); text-decoration-thickness: var(--kit-underline-thickness-strong); }
+.aw-camp--animal-rights .wp-block-table td:first-child a[href^="tel:"] { display: inline-block; min-height: var(--kit-size-target); line-height: var(--kit-size-target); text-decoration-thickness: var(--kit-underline-thickness-strong); }
 
 /* Campaign buttons sit with the text, not centred: the four Directory buttons were centre-justified by core's default
    while every other line in the band is left-aligned. */
@@ -1184,4 +1184,41 @@
 .aw-camp .kit-hero ul.wp-block-list:has(.kit-ico) > li { display: flex; align-items: center; gap: var(--kit-space-3); max-width: none; margin: 0; color: var(--kit-color-on-ink); font-weight: var(--kit-weight-medium, 500); }
 .aw-camp .kit-hero ul.wp-block-list:has(.kit-ico) > li > :has(.kit-ico), .aw-camp .kit-hero ul.wp-block-list:has(.kit-ico) .kit-ico { flex: 0 0 auto; color: var(--kit-color-on-ink); }
 .aw-camp .kit-hero ul.wp-block-list:has(.kit-ico) .kit-ico { --kit-ico-size: var(--kit-size-check); }
-@media (min-width: 768px) { .aw-camp .kit-hero ul.wp-block-list:has(.kit-ico) { grid-template-columns: repeat(2, max-content); column-gap: var(--kit-space-6); } }
+@media (min-width: 768px) { .aw-camp .kit-hero ul.wp-block-list:has(.kit-ico) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--kit-space-6); } }
+
+/* ===== Animal rights page layout (owner, 6 Dec 2026) =====
+   1. The card grids fill their frame: cards sit at their own height (no stretching to a taller neighbour) and each grid's spans add up.
+   2. One link colour: inline links in the white and grey bands take the campaign colour like the buttons and section links. Resting colour only;
+      hover and focus stay the theme's.
+   3. Dates in the hero-less prose carry no icon; links in cards stand on their own line. */
+.aw-camp--animal-rights .aw-camp-grid { align-items: start; }
+.aw-camp--animal-rights .aw-camp-card .aw-camp-more { display: flex; }
+/* What the law says: Cruelty 2 across, The constitutional duty 2 down in the third column, Wildlife and Who regulates 1 x 1 */
+@media (min-width: 1200px) {
+	.aw-camp--animal-rights .aw-camp-slot--context .aw-camp-grid > :nth-child(1) { grid-column: 1 / span 2; grid-row: 1; }
+	.aw-camp--animal-rights .aw-camp-slot--context .aw-camp-grid > :nth-child(2) { grid-column: 3; grid-row: 1 / span 2; align-self: stretch; }
+	.aw-camp--animal-rights .aw-camp-slot--context .aw-camp-grid > :nth-child(3) { grid-column: 1; grid-row: 2; }
+	.aw-camp--animal-rights .aw-camp-slot--context .aw-camp-grid > :nth-child(4) { grid-column: 2; grid-row: 2; }
+	/* If an animal is being hurt: six steps, three across, two rows */
+	.aw-camp--animal-rights .aw-camp-slot--how-to-help .aw-camp-white .aw-camp-grid > * { grid-column: auto; }
+	/* What you can do: the picture card runs down the third column, the fourth card fills the two columns beside it */
+	.aw-camp--animal-rights .aw-camp-slot--how-to-help .aw-camp-grey .aw-camp-grid > :nth-child(1) { grid-column: 1; grid-row: 1; }
+	.aw-camp--animal-rights .aw-camp-slot--how-to-help .aw-camp-grey .aw-camp-grid > :nth-child(2) { grid-column: 2; grid-row: 1; }
+	.aw-camp--animal-rights .aw-camp-slot--how-to-help .aw-camp-grey .aw-camp-grid > :nth-child(3) { grid-column: 3; grid-row: 1 / span 2; align-self: stretch; }
+	.aw-camp--animal-rights .aw-camp-slot--how-to-help .aw-camp-grey .aw-camp-grid > :nth-child(4) { grid-column: 1 / span 2; grid-row: 2; }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+	.aw-camp--animal-rights .aw-camp-slot--how-to-help .aw-camp-grey .aw-camp-grid > :is(:nth-child(3), :nth-child(4)) { grid-column: 1 / -1; }
+	.aw-camp--animal-rights .aw-camp-slot--how-to-help .aw-camp-grey .aw-camp-grid > :nth-child(3) .aw-camp-art img { aspect-ratio: 21 / 9; object-fit: cover; }
+}
+.aw-camp--animal-rights :is(.aw-camp-white, .aw-camp-grey) :is(p, td) a:not(.wp-element-button, .aw-camp-more):not(:hover, :focus-visible),
+.aw-camp--animal-rights :is(.aw-camp-white, .aw-camp-grey) .aw-camp-more:not(:hover, :focus-visible),
+.aw-camp--animal-rights :is(.is-style-kits-sources, .aw-sources) a:not(:hover, :focus-visible) { color: var(--camp-primary); }
+.aw-camp--animal-rights .aw-camp-section p .aw-date > .kit-ico { display: none; } /* a date in running prose reads as text, not as an icon */
+/* Who to call: four directory buttons, two and two */
+@media (min-width: 768px) {
+	.aw-camp--animal-rights .aw-camp-split .wp-block-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.aw-camp--animal-rights .aw-camp-split .wp-block-buttons .wp-block-button__link { width: 100%; text-align: center; }
+}
+/* The hero's two text links sit below the buttons */
+.aw-camp--animal-rights .kit-hero .wp-block-buttons + .wp-block-list { margin: var(--kit-space-5) 0 0; }
