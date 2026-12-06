@@ -23,3 +23,7 @@ The analytics, telemetry, and search metrics plugin owns:
 1. **Search Insights Integration**:
    - Step 0–9 keyword action plan integration: surface rising queries and declining keywords directly in the dashboard.
    - 404 error tracking and internal search query logging.
+
+2. **Untrack screen (6 Dec 2026, Cowork hand-off):**
+   - No admin screen to untrack junk phrases, the 30 Directory secondary rows, or the 2 World Animal Day owner rows; no bulk Untrack action and no recheck date.
+   - The keyword **Score + Recommended Use + focus-keyphrase reconciliation** shipped (`9cfc8185`); this cleanup UI is the remaining gap.

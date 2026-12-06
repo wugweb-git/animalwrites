@@ -28,3 +28,7 @@ The content ingestion and syndication plugin owns:
 1. **AI Model Router Parity**:
    - Free/open model integration when gated by owner consent.
    - Ongoing evaluation of feed sources against quality thresholds.
+
+2. **Keyword push thresholds (6 Dec 2026, Cowork hand-off):**
+   - The InsightWeb → SourceWeb push minimum `AW_SI_SOURCING_PUSH_MIN` was lowered from 70 to **60** on 4 Dec (score ceiling ~66); 17 keywords now reach the suggestions queue, so the feed is firing.
+   - **Still open:** auto-approve-by-score is **80**, above the push minimum of 60, so auto-approve can never fire — set it **below** the push threshold. Context: `docs/relay/for-cc.md` items 288–291.

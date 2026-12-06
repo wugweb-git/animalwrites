@@ -1,6 +1,6 @@
 # Animal Writes: status
 
-**Current status as of 24 Nov 2026.** Authoritative open and finished work is tracked in [pending.md](pending.md), [animalwrites-operations-and-content-pending.md](animalwrites-operations-and-content-pending.md), and [animalwrites-monorepo-migration-inventory.md](animalwrites-monorepo-migration-inventory.md).
+**Current status as of 24 Nov 2026.** *(6 Dec 2026 note: this file is a kept snapshot; live status is in `pending.md`, the per-plugin `PENDING.md` files and Notion "8. Status & Pending". Cowork News/keyword-brain session closed 6 Dec — shipped `9cfc8185`, SourceWeb push min set to 60 on 4 Dec; residual = auto-approve-by-score 80 must drop below the push min.)* Authoritative open and finished work is tracked in [pending.md](pending.md), [animalwrites-operations-and-content-pending.md](animalwrites-operations-and-content-pending.md), and animalwrites-monorepo-migration-inventory.md (file deleted 4 Dec 2026, recoverable from git).
 
 ### Current System & Stack (24 Nov 2026)
 - **Live Production:** `https://animalwrites.in` (release tag `release-20261124-1418-f503e578`, commit `8ece22e2` / `3459a705`).
@@ -211,7 +211,7 @@
 **Waiting, no action needed:** AdSense review, and ads.txt switching to "Authorized".
 
 **Later (after the architecture work):**
-- Kits by Wugweb reusable, store-ready master theme (WordPress.org + marketplaces) — **DONE on `wordpress-dev` (not shipped), 17 Nov 2026:** tenant CSS/JS/name decoupled, `theme.json`-driven style variations (Slate/Forest), translatable + escaped, GPL-only assets with licences, `tools/build-dist.py` zips (neutral default accent in the zip only), comment support, working Theme URI; audited clean (wp.org Required checklist, block-theme conformance, Theme Unit Test coverage). Owner-side only: a real front-page screenshot, Theme Check on staging, the logged-in directory upload. Detail: `docs/theme-marketplace-plan.md` and the `docs/pending.md` entry.
+- Kits by Wugweb reusable, store-ready master theme (WordPress.org + marketplaces) — **DONE on `wordpress-dev` (not shipped), 17 Nov 2026:** tenant CSS/JS/name decoupled, `theme.json`-driven style variations (Slate/Forest), translatable + escaped, GPL-only assets with licences, `tools/build-dist.py` zips (neutral default accent in the zip only), comment support, working Theme URI; audited clean (wp.org Required checklist, block-theme conformance, Theme Unit Test coverage). Owner-side only: a real front-page screenshot, Theme Check on staging, the logged-in directory upload. Detail: `docs/theme-marketplace-plan.md` (deleted 4 Dec 2026) and the `docs/pending.md` entry.
 - Accessibility re-audit of phases 6–10 (footer, volunteer block, tags row, search).
 - Directory audit: 32 likely-duplicate groups and 75 name-based retype suggestions.
 - Kerala import script: keep cut-off names from coming back.
