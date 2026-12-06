@@ -89,7 +89,7 @@
 .aw-hero-strip-note { margin: 0; color: var(--kit-color-on-ink); font-weight: var(--kit-weight-strong); }
 .aw-hero-ribbon-row { margin: var(--kit-space-6) 0 0; }
 .aw-hero-ribbon { display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--kit-space-2) var(--kit-space-3); min-height: var(--kit-size-target, 44px); max-width: 100%; box-sizing: border-box; padding: var(--kit-space-2) var(--kit-space-4); border: 1px solid rgb(255 255 255 / 0.35); border-radius: var(--kit-radius-pill); background: rgb(20 20 20 / 0.55); color: var(--kit-color-on-ink); text-decoration: none; font-size: var(--kit-type-sm); line-height: 1.4; }
-.aw-hero-ribbon-dot { flex: none; width: var(--kit-space-3); height: var(--kit-space-3); border-radius: 50%; background: var(--camp-light, var(--camp-mark, var(--kit-color-on-ink))); animation: aw-hero-ribbon-pulse 1.6s var(--kit-motion-ease, ease) 3; }
+.aw-hero-ribbon-dot { flex: none; width: var(--kit-space-3); height: var(--kit-space-3); border-radius: 50%; background: var(--kit-color-on-ink); animation: aw-hero-ribbon-pulse 1.6s var(--kit-motion-ease, ease) 3; }
 .aw-hero-ribbon-text strong { font-weight: var(--kit-weight-bold); }
 .aw-hero-ribbon:focus-visible { outline: var(--kit-focus-width) solid var(--kit-color-on-ink); outline-offset: var(--kit-focus-offset); }
 @keyframes aw-hero-ribbon-pulse { 50% { opacity: 0.35; } }
