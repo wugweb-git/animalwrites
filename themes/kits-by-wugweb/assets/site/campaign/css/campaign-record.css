@@ -445,3 +445,5 @@ body.home .aw-ed-story.aw-camp--community-dogs .aw-ed-story-stamp img { display:
    colour like every other campaign. campaign-lab.css stays frozen: this file loads after it on the Lab page too. The hero's black button stays: on the crimson
    field a crimson button would vanish. Resting colour only; hover and focus stay the theme's. */
 .aw-camp--lab-rules .aw-camp-white .kit-btn:not(.kit-btn--secondary, :hover, :focus-visible) { background-color: var(--camp-primary); border-color: var(--camp-primary); color: var(--camp-primary-ink); }
+/* Lab hero (owner, 7 Dec 2026): the primary button is white with crimson text (7.6:1) on the crimson field, not black. Resting colour only; hover and focus stay the theme's. */
+.aw-camp--lab-rules .aw-camp-hero .wp-block-button:not(.is-style-outline, .is-style-kits-secondary) > .wp-block-button__link:not(:hover, :focus-visible) { background-color: var(--kit-color-on-ink); border-color: var(--kit-color-on-ink); color: var(--camp-primary); }
