@@ -1393,3 +1393,18 @@ Expected contrast: white on `#10293A` about 15.1:1; `#04222A` on `#2BC4D4` about
 **Standing constraints:** hover and focus stay theme-generic. No image is ever deleted. Nothing to production without the owner's word.
 
 **Report:** `kits-check-page.mjs` output, measured contrast for both pairs, characters-per-line on the table after the measure fix, even-grid count at 768 and 1200 before and after, and the four sections with their new images in place.
+
+615. **Rabies — final brief. Item 614 plus the items below is the complete and final scope for `/campaigns/rabies-awareness-india/`. Nothing else is outstanding on that page.**
+
+Additions to 614:
+
+- **`kits-check-page.mjs` baseline**: 22 sections, 42 headings, 79 ids, **1 finding** — section 3 `#top` has an id but no accessible name. BLOCKER. Fix and re-run to zero.
+- **Tap targets below the 44px `--control-size` minimum**: **6 at 375**, 8 at 768, 16 at 1200.
+- **Page height**: 9,762px at 1440, 13,155px at 375.
+- **Bento**: 6 of 10 grids resolve even at 1200, 4 of 10 at 768 — the worst on the site.
+
+**Order of work.** The empty 192px section and the three tripled headings are visible faults on a live medical page, so do those first. Then the four images into the four bare sections — the files already exist, so that is placement, not production. Then the hero. Then the bento spans, the measure, the table header and the tap targets.
+
+**Confirmed clean, do not touch**: 84 images with zero empty alts and zero missing dimensions; all ten slots in the family vocabulary; the slot reorder (how-to-help second) shipped correctly; one h1, no skipped levels, no broken anchors, no horizontal scroll at any of the three widths; `shell-safe-areas-and-hero` passes; the hero RIG icon renders; 33 source marks.
+
+**Report back**: `kits-check-page.mjs` output · measured contrast for both token pairs · characters-per-line on the table after the measure fix · even-grid count at 768 and 1200 before and after · sub-44px count at all three widths · page height at all three widths · the four sections with images in place · confirmation the empty section is gone.
