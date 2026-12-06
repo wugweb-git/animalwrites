@@ -1940,3 +1940,37 @@ The FAQ (1,278px) and "Share this with your RWA" (371px). An accordion does not 
 
 ## Awaiting nothing from the owner
 All four of his 7 Dec decisions are specified in 629: hero bullets out, portrait mask-cropped, both conflicts resolved on data. Nothing in this list is blocked on him.
+
+631. **Re-validated 7 Dec. Nothing has moved since 630. Six items open, unchanged, and two questions still unanswered. This is the whole remaining list.**
+
+| Check | 630 | Now |
+|---|---|---|
+| `kits-check-page.mjs`, all three pages | 0 findings | **0 findings** — holding |
+| Mobile menu scroll at 375 | 1200 → 0 | **1200 → 0** |
+| `-webkit-line-clamp` on Latest title | `none` | **`none`** |
+| `.aw-camp--rabies` in `aw-camp-tokens.css` | 0 | **0** |
+| "Exposure categories" / "Approved vaccine schedules" | x2 each | **x2 each** |
+| Animal-rights empty alts | 2 | **2** |
+| Rabies sections with no image | 4 | **4** |
+
+Nothing regressed. Nothing advanced. Everything verified done in 630 is still holding.
+
+## The six, in the order I would do them
+
+**1. Mobile menu scroll restore** — the last blocker on Home, unchanged across **four** reports. Panel and lock are both correct; only the restore is missing. Capture `window.scrollY` on open, restore it on close.
+
+**2. The Latest clamp** — `-webkit-line-clamp` computes to `none` while cards sit at a uniform 105px, so **something** is constraining them. 617 asked for a 2-line clamp and explicitly ruled out a fixed height, because a fixed height cuts a long title with the box instead of an ellipsis. **This question has now been asked three times (617, 624, 630) with no answer.** One word settles it: clamp or height.
+
+**3. `.aw-camp--rabies` into `aw-camp-tokens.css`** — 0 matches. The card renders correctly on Home, so the colour arrives another way; 619 asked for one definition in the shared file so every surface gets it. **Say how it currently resolves, and whether `community-dogs` is in the same state.** Asked twice.
+
+**4. The doubled headings on rabies** — "Exposure categories" and "Approved vaccine schedules" each print twice. One duplicate was removed from each; one remains. **The h3 should be the only occurrence.**
+
+**5. "Find help near you" on rabies has no image** — the file is already in the Media Library: `/wp-content/uploads/2026/10/1962-helpline-mobile-veterinary-units-cover.avif`, a Mobile Veterinary Unit van with a vet in gloves. Three of the four placements from 614.C landed; this one did not.
+
+**6. "Why this matters in India" is bare** and carried an image at the 6 Dec audit. **Confirm whether that is deliberate** — it may have moved during the slot work — or whether an image was dropped.
+
+## Correct as they are
+The FAQ (1,278px) and "Share this with your RWA" (371px) stay without art. Two of the four bare sections are bare by design.
+
+## Nothing is blocked on the owner
+His four decisions from 7 Dec are all specified in 629: hero bullets out, portrait mask-cropped with `object-position`, "animal shelter" focus stripped from the tag page, "free roaming dogs" focus cleared from one post. None of the six above waits on him.
