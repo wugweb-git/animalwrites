@@ -1206,10 +1206,14 @@
 	.aw-camp--animal-rights .aw-camp-slot--how-to-help .aw-camp-grey .aw-camp-grid > :nth-child(2) { grid-column: 2; grid-row: 1; }
 	.aw-camp--animal-rights .aw-camp-slot--how-to-help .aw-camp-grey .aw-camp-grid > :nth-child(3) { grid-column: 3; grid-row: 1 / span 2; align-self: stretch; }
 	.aw-camp--animal-rights .aw-camp-slot--how-to-help .aw-camp-grey .aw-camp-grid > :nth-child(4) { grid-column: 1 / span 2; grid-row: 2; }
+	/* The two picture cards that run down a column: the picture takes the height the column gives it */
+	.aw-camp--animal-rights :is(.aw-camp-slot--context .aw-camp-grid > :nth-child(2), .aw-camp-slot--how-to-help .aw-camp-grey .aw-camp-grid > :nth-child(3)) > .aw-camp-art { position: relative; flex: 1 1 0; min-height: 220px; overflow: hidden; }
+	.aw-camp--animal-rights :is(.aw-camp-slot--context .aw-camp-grid > :nth-child(2), .aw-camp-slot--how-to-help .aw-camp-grey .aw-camp-grid > :nth-child(3)) > .aw-camp-art img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
 }
 @media (min-width: 768px) and (max-width: 1199px) {
 	.aw-camp--animal-rights .aw-camp-slot--how-to-help .aw-camp-grey .aw-camp-grid > :is(:nth-child(3), :nth-child(4)) { grid-column: 1 / -1; }
-	.aw-camp--animal-rights .aw-camp-slot--how-to-help .aw-camp-grey .aw-camp-grid > :nth-child(3) .aw-camp-art img { aspect-ratio: 21 / 9; object-fit: cover; }
+	.aw-camp--animal-rights .aw-camp-slot--how-to-help .aw-camp-grey .aw-camp-grid > :nth-child(3) > .aw-camp-art { aspect-ratio: auto; height: 320px; }
+	.aw-camp--animal-rights .aw-camp-slot--how-to-help .aw-camp-grey .aw-camp-grid > :nth-child(3) .aw-camp-art img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
 }
 .aw-camp--animal-rights :is(.aw-camp-white, .aw-camp-grey) :is(p, td) a:not(.wp-element-button, .aw-camp-more):not(:hover, :focus-visible),
 .aw-camp--animal-rights :is(.aw-camp-white, .aw-camp-grey) .aw-camp-more:not(:hover, :focus-visible),
