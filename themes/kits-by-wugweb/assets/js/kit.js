@@ -294,9 +294,6 @@
 	if (window.ResizeObserver) new ResizeObserver(check).observe(side);
 })();
 
-/* Rank Math FAQ: every answer shows, with no "+" to open or close it (owner, 13 Nov 2026: no expand and collapse on any
-   page). The question stays a heading and the FAQ schema is untouched. */
-
 /* FAQ (kit-faq): an accordion (owner, 6 Dec 2026: "all FAQ to use Accordion"; this replaces the 13 Nov rule of no expand and
    collapse for FAQs only). The server draws every answer open (aria-expanded="true"), so without JavaScript every answer
    shows; here each answer closes and its question button opens it again. Several can be open at once. A link to an
@@ -317,6 +314,41 @@
 	var t = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
 	var a = t && t.closest ? t.closest('.kit-faq-a') : null;
 	var b = a ? document.querySelector('.kit-faq-btn[aria-controls="' + a.id + '"]') : null;
+	if (b) set(b, true);
+})();
+
+/* Rank Math FAQ blocks (.rank-math-list-item): the same accordion (owner, 6 Dec 2026: "all FAQ to use Accordion"). The
+   question text moves, unchanged, into a button inside its heading; the answer closes. The server markup is untouched,
+   so with JavaScript off every answer shows and Rank Math's FAQ schema is exactly as it was. */
+(function () {
+	var items = document.querySelectorAll('.rank-math-list-item');
+	if (!items.length) return;
+	var n = 0;
+	var set = function (b, open) {
+		var a = document.getElementById(b.getAttribute('aria-controls'));
+		b.setAttribute('aria-expanded', open ? 'true' : 'false');
+		if (a) a.hidden = !open;
+	};
+	items.forEach(function (item) {
+		var q = item.querySelector('.rank-math-question'), a = item.querySelector('.rank-math-answer');
+		if (!q || !a || q.querySelector('button')) return;
+		n += 1;
+		if (!a.id) a.id = 'rm-faq-a' + n;
+		var b = document.createElement('button');
+		b.type = 'button';
+		b.id = a.id + '-q';
+		b.className = 'kit-faq-btn';
+		b.setAttribute('aria-controls', a.id);
+		while (q.firstChild) b.appendChild(q.firstChild);
+		q.appendChild(b);
+		a.setAttribute('role', 'region');
+		a.setAttribute('aria-labelledby', b.id);
+		set(b, false);
+		b.addEventListener('click', function () { set(b, b.getAttribute('aria-expanded') !== 'true'); });
+	});
+	var t = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+	var a = t && t.closest ? t.closest('.rank-math-answer') : null;
+	var b = a ? document.getElementById(a.id + '-q') : null;
 	if (b) set(b, true);
 })();
 
