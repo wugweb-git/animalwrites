@@ -1900,3 +1900,43 @@ So the conflict between post 12626 (Guwahati study) and post 37601 (Latur) is ov
 **E. The two blocked exports — the owner's ruling: use the browser.**
 
 The 404 monitor is **done**: read in wp-admin on 7 Dec, findings in item 628. Clarity is next.
+
+630. **Validation sweep, measured live 7 Dec. Eleven items verified done. Six still open, two of them reported done more than once.**
+
+## VERIFIED DONE — do not redo
+
+| Item | Measured now |
+|---|---|
+| `kits-check-page.mjs`, all three pages | **0 findings** each |
+| **620** People bento at 1013 | **two columns, 468.5px + 468.5px.** Was one 949px column |
+| **621.A** chip repeating the section heading | **gone** |
+| **621.C / 617** `kit-card-metarow` | **used 10 times on Home.** Was **0** |
+| **621.C** bespoke `kit-pb-role` | **class no longer exists** |
+| **614.D** rabies hero | **live**, serving `hero-rabies-wide.webp` with a full srcset |
+| **614.C** "What to do immediately" | now carries an image |
+| **614.C** "Indian medical guidelines & law" | now carries an image |
+| **614.C** "Four actions" | now carries an image |
+| **616.2** animal-rights empty alts | **11 → 2** |
+| **628.A** retired plugin asset path | now returns **301**, was 404 |
+
+The metarow result is the one worth naming: it went from zero uses on Home to ten, and the three bespoke `kit-pb-*` classes are gone. That was the right fix, not a patch.
+
+## STILL OPEN — six
+
+**O1. The mobile menu still does not restore scroll.** Measured at 375 against `button[aria-label="Open menu"]`: **1200 → 0 → 0**. Unchanged across three reports. The panel and the lock are correct; only the restore is missing. **This is the last blocker on Home.**
+
+**O2. `-webkit-line-clamp` still computes to `none`** on the Latest card title. Item 617 asked for a 2-line clamp; 624 asked which approach was taken and got no answer. The cards are a uniform height, so **something** is constraining them — if it is a fixed height, a long title is cut by the box instead of ending in an ellipsis, which 617 explicitly ruled out. **Answer the question or apply the clamp.**
+
+**O3. `.aw-camp--rabies` is still absent from `aw-camp-tokens.css`** — 0 matches. The card resolves correctly on Home, so the colour arrives by another route, but 619 asked for one definition in the shared file. **Say how it resolves, and whether `community-dogs` is in the same state.**
+
+**O4. The tripled headings are now doubled, not fixed.** "Exposure categories" **x3 → x2**, "Approved vaccine schedules" **x3 → x2**. One duplicate removed from each; one remains. The h3 should be the only occurrence.
+
+**O5. "Find help near you" on rabies still has no image.** 614.C specified `/wp-content/uploads/2026/10/1962-helpline-mobile-veterinary-units-cover.avif` — a Mobile Veterinary Unit van with a vet in gloves, already in the Media Library. Three of the four placements landed; this one did not.
+
+**O6. "Why this matters in India" now has no image.** It carried one at the 6 Dec audit and is bare today. **Confirm whether that is deliberate** — it may have moved during the slot work — or whether an image was dropped.
+
+## Still correct to leave bare
+The FAQ (1,278px) and "Share this with your RWA" (371px). An accordion does not need art and the share band does not either.
+
+## Awaiting nothing from the owner
+All four of his 7 Dec decisions are specified in 629: hero bullets out, portrait mask-cropped, both conflicts resolved on data. Nothing in this list is blocked on him.
