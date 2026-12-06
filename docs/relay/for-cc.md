@@ -1228,3 +1228,28 @@ Headers follow the house format already in that folder: Title, Slug `animal-writ
 **D. Migrate, do not duplicate.** Once `campaign-card` works, re-point `aw-lab.php` and `aw-sc.php` at it with the right `campaign` attribute and retire `aw_block_home_lab()` and `aw_block_home_sc()`. Keep the existing pattern slugs so nothing already placed on Home breaks. Report what you retired.
 
 **One thing to settle with the owner before building:** the chip. "Decision awaited" is currently hardcoded in the lab function. Making it a meta field means every campaign needs its chip text entered, and animal-rights has no equivalent status. Propose the field name and ask whether animal-rights should show a chip at all. Everything else above is decided.
+
+609. **Correction to 606 D2. The hero links are not a duplication problem — two of them point at the wrong section. This is a bug fix, not a content cut.**
+
+The page already carries the correct anchors and the hero does not use them. Measured on the served page:
+
+| Hero label | Currently goes to | Resolves to | Should be |
+|---|---|---|---|
+| Find help near you | `#help` | **Who to call** | `#find-help` |
+| What you can do | `#how-to-help` | **If an animal is being hurt, in order** | `#do` |
+
+`#find-help` and `#do` both exist on the page and are unused by the hero. So "Find help near you" does not go to Find help near you, and "What you can do" does not go to What you can do. **Fix both anchors.** No copy changes, nothing to approve.
+
+Once those two are corrected the six hero links resolve to five distinct sections and the duplication largely disappears on its own. **One real duplicate remains:** "Call for help" and "Who to call" both target `#help`. That one is editorial — one of the two labels goes, and which one is the owner's call. Put the choice to him; do not pick.
+
+**Also check `#updates`.** It currently resolves to **Sources**, not to the newsletter section (`#newsletter` → "Get Animal Writes updates"). Same class of mistake. Verify where it is linked from and repoint it.
+
+**Full anchor map as served, for reference:** `#context` and `#law` → What the law says · `#how-to-help` and `#in-order` → If an animal is being hurt, in order · `#if-it-fails` → If the first step fails · `#do` → What you can do · `#help` → Who to call · `#latest` and `#news` → In the news and guides · `#find-help` → Find help near you · `#read` → Read the law · `#faq` → Questions about Animal rights in India · `#sources` → Sources · `#share` → Share this page · `#newsletter` and `#get-animal-writes-updates` → Get Animal Writes updates · `#updates` → **Sources (wrong)**.
+
+My line in 606 calling this "six doors into three rooms" was built on the broken anchors rather than the intended destinations. Ignore the framing; the table above is what to act on.
+
+610. **The chip on the campaign card — owner's answer: no chip for animal rights.**
+
+The chip is the status pill at the top of a campaign card ("Decision awaited" on the lab card, hardcoded in `aw_block_home_lab()`). Animal rights has no equivalent status: nothing is awaiting a decision, there is no deadline, and the owner's standing instruction for this page is **no date furniture — no timer, nothing event-shaped**. A chip here would have to invent a status, which is worse than none.
+
+So in `animal-writes/campaign-card`: when the chip meta field is empty, **render no chip element at all** — no default string, no empty pill holding space. The lab and Supreme Court cards keep their chips unchanged via the field. Do not ask the owner again on this.
