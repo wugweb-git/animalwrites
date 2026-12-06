@@ -1172,3 +1172,26 @@ That is the **first five alphabetically plus the last seven** — the entire mid
 **D4. Branding, called out by section, since 605 folded these into the token root cause.** "Share this page", "Find help near you" and "Read the law" each need the campaign treatment once the tokens are deployed — the share band on `--camp-dark`, and the section headings, links and rules in these three on `--camp-primary`, exactly as the rest of the page. Do not treat them as already handled because the deploy fixes the buttons.
 
 **Not a defect, for the record:** the state counts rendering as "Andhra Pradesh140" in plain-text extraction are a separate `<span class="kit-count">`. The markup is correct. No change needed.
+
+607. **Correction to 606 D1. The missing states are NOT a truncation. Do not go looking for a broken LIMIT.**
+
+I traced it: `browse-states` → `aw_block_browse_states()` → `aw_browse_states()` in `plugins/directoryweb/includes/directory.php:881`. The loop walks **every** state from `aw_place_states()` and skips any whose count is falsy:
+
+```php
+foreach ( aw_place_states() as $st ) {
+    $n = aw_state_count( $st );
+    if ( $n ) { $items .= ...; }
+}
+```
+
+There is no limit and no slice. The 12 states that render are simply the 12 with a non-zero count, and the first-five-plus-last-seven shape is coincidence, not a slice. **So 24 states are reporting a count of zero.**
+
+`aw_state_count()` → `aw_place_count()` → `aw_place_counts()`, which reads the **`aw_place_counts` option** and returns it whole if it is already set. That option has **no expiry**. It is rebuilt only when `aw_place_counts_reset()` fires, and the only triggers are `save_post` on a place type, `deleted_post`, and `set_object_terms` on an `aw_listing`.
+
+**Most likely cause: the option holds a stale partial snapshot.** Uttar Pradesh (832) and Tamil Nadu (557) are present while Maharashtra, Delhi and Karnataka are absent — that is not a plausible real distribution for this directory. If listings were ever bulk-imported or written with direct SQL, `save_post` never fired and the cached array was never rebuilt.
+
+**Do this first, it is not a code change:** call `aw_place_counts_reset()` (or `delete_option( 'aw_place_counts' )`), reload the page, and count the states again. Report the figure before and after.
+
+**If states are still missing after the reset**, the cache was not the problem and the real fault is upstream: those listings are missing the `aw_state_code` postmeta that the counting query groups on. In that case report which states are still absent and **stop** — repairing listing meta is directory work, and the directory is parked. Do not start it without the owner's word.
+
+My earlier line in 606 calling this a head/tail truncation or a broken `LIMIT` was wrong. Ignore it.
