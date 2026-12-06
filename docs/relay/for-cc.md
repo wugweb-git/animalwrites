@@ -1105,3 +1105,19 @@ Item 601 said the secondary button "gets the same treatment". That was loose wor
 **Test before you ship each campaign:** put the primary and secondary side by side and confirm they are told apart with colour ignored — one is a solid shape, one is an outline. If the only difference is hue, it is wrong. Report the two buttons side by side per campaign so the owner can see the pair, not a single button in isolation.
 
 Hover stays theme-generic on both, per 601.
+
+603. **PENDING ON `/campaigns/animal-rights-india/` — measured against the served page, not the branch. Six items. Nothing else on this page is outstanding.**
+
+**P1. Campaign tokens are not in production.** Served page: `--camp-*` defined **0 times**, `--kit-btn-brand-bg` **0**, `--kit-btn-secondary-line` **0**. This single failure causes three of the owner's complaints — the yellow ring on "Register as a volunteer", the unbranded share band, and the unbranded who-to-call table. Deploy the token block; do not hard-code any of the three. See 601 and 602 for the button rules. **Highest priority.**
+
+**P2. Three images are not imported.** Live: hero, all four tiers, `card-duty-dog`. Missing: `card-water-bowl-for-a-street-dog.webp`, `find-help-neighbourhood-street.webp`, `law-stack-of-bound-volumes.webp`. Files are in `image/ready/`, fields in `MANIFEST.md` and item 599. **The owner has asked to see these three more than once — do this before the other five campaigns.**
+
+**P3. Sources favicons incomplete.** 4 favicons live, 7 rows expected. The registry additions in item 595 (`indiacode.nic.in`, `indiankanoon.org`, `un.org`, `animalwrites.in`) are still outstanding.
+
+**P4. Share image is wrong.** `og:image` still serves `aw-category-street-dog-share-1080.jpg`. It must be `share-animal-rights-india-1200x628.webp` — import it and set `rank_math_facebook_image` on post 38079.
+
+**P5. Two dead classes on the page.** `aw-festive-ico` and `aw-festive-tips` are in the markup and `aw-festive.css` is **not loaded** (0 matches). Those elements render unstyled. They came from Diwali. Either load the stylesheet or take the classes off this page — the owner's call is to take them off, since nothing else here is festive.
+
+**P6. Secondary button spec** per item 602 — unfilled, never converging on primary, white line on the dark hero.
+
+**Confirmed already live, do not redo:** FAQ accordion (6 question buttons with `aria-expanded`), hero + 4 tier images + duty-dog card, "Related campaigns" removed, two-column news and guides.
