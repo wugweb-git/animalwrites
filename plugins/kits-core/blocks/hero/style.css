@@ -2,6 +2,8 @@
    block supports (Styles > Blocks > Hero), not CSS. Only the default (constrained) layout is stacked here, so a
    Flex or Grid layout picked in the editor is left alone. */
 .wp-block-kits-hero { box-sizing: border-box; }
+/* Headings take the hero's text colour (as core/cover does), so a light text colour on a dark picture reaches the H1. */
+.wp-block-kits-hero :is(h1, h2, h3, h4, h5, h6):not(.has-text-color) { color: inherit; }
 .wp-block-kits-hero.is-layout-constrained { display: flex; flex-direction: column; justify-content: flex-end; }
 
 /* Optional picture and overlay layers (Picture and Overlay panels). Both fill the hero behind the content; they

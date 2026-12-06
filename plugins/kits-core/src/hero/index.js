@@ -67,6 +67,8 @@ function Layers( { attributes } ) {
 				}` }
 				src={ mediaUrl }
 				alt={ mediaAlt || '' }
+				fetchPriority="high"
+				decoding="async"
 				style={ pos ? { objectPosition: pos } : undefined }
 			/>
 		);
