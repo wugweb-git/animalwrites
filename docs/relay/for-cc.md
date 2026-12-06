@@ -1133,3 +1133,28 @@ Both are solid shapes on the hero. The pair is distinguished by **brand green ag
 On a **light background**, the secondary stays as 602 describes — transparent, campaign-coloured line and label — because a white fill would vanish there.
 
 Everything else in 602 stands: the secondary never takes `--camp-primary` as its background, and hover and focus stay theme-generic on both buttons, per 601. Show the owner the hero pair side by side after the change.
+
+605. **Section-by-section pending on `/campaigns/animal-rights-india/`, verified against the served page today. Work it top to bottom. Two root causes account for most of it.**
+
+| Section (by its live H2) | Pending | Status |
+|---|---|---|
+| **Hero** | Secondary button still renders as an outline — make it the **solid white** button per 604. Primary unbranded: `--kit-btn-brand-bg` resolves to nothing. `aw-festive-ico` and `aw-festive-tips` sit here with `aw-festive.css` **not loaded**, so those elements render unstyled — strip the classes | ❌ |
+| **What the law says** | `card-duty-dog-against-sunlit-wall.webp` is live as card 1. **`card-water-bowl-for-a-street-dog.webp` is not imported** — this is the second cover card, the slot that has been empty since the start | ❌ |
+| If an animal is being hurt, in order | — | ✅ |
+| If the first step fails, these are the next ones | All four tier images live | ✅ |
+| **What you can do** | Take-part card buttons unbranded | ❌ |
+| **Who to call** | Table renders but is unbranded — no campaign colour on the header row, because `--camp-primary` does not exist in production | ❌ |
+| In the news and guides | Two-column layout live | ✅ |
+| **Find help near you** | **`find-help-neighbourhood-street.webp` not imported.** Section currently has no image at all | ❌ |
+| **Read the law** | **`law-stack-of-bound-volumes.webp` not imported.** Section is showing generic `banner-category-*` images instead. The volumes shot replaces the `law-open-book-and-glasses` stand-in | ❌ |
+| Questions about Animal rights in India | Accordion live, 6 buttons, `aria-expanded` wired | ✅ |
+| **Sources** | 4 favicons rendering against 7 rows. The registry additions approved in 595 (`indiacode.nic.in`, `indiankanoon.org`, `un.org`, `animalwrites.in`) are still not made, so three rows show letters | ❌ |
+| **Share this page** | Band unbranded, `--camp-dark` undefined | ❌ |
+| **Volunteer / Run an organisation? / Get updates** | All three carry the yellow-ring button | ❌ |
+| **Page-level** | `og:image` still serves `aw-category-street-dog-share-1080.jpg`. Import `share-animal-rights-india-1200x628.webp` and set `rank_math_facebook_image` on post 38079 | ❌ |
+
+**Root cause A — the campaign token block was never deployed.** It alone explains the hero, what-you-can-do, who-to-call, the share band and all three footer buttons. Fix the deploy; do not hard-code colours section by section. One deploy clears six rows above.
+
+**Root cause B — three images are converted, named, committed and specced, but never imported into WordPress.** Files in `image/ready/`, Media Library fields in 599. The owner has asked to see these repeatedly; do them first, they are the shortest job on the list.
+
+**Nothing on this page is waiting on a design decision any more.** 601, 602 and 604 settle the buttons. Everything above is execution. Report section by section against this table, and verify against the served page rather than the branch — a token present on `wordpress-dev` and absent from production does not count as done.
