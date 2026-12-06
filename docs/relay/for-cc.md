@@ -1646,3 +1646,44 @@ If a finding cannot be verified this way, report it as **unverified** and say wh
 **Also outstanding and not yet addressed anywhere:** the empty 192px `aw-camp-section aw-camp-white` on the rabies page (614.A3), the four existing Media Library images into the four bare rabies sections (614.C), the rabies hero (614.D), the hero and section 2 content overlap (618.C, needs the owner's choice), and the profile card items in 621 A, C and D.
 
 **And per 622 and 623:** the even-grid findings are withdrawn. Do not restructure any grid on those numbers. Re-measure by rendered card box and report the true counts.
+
+625. **ALL PENDING, consolidated and measured live. Everything not listed here is done and verified.**
+
+**Newly confirmed done since 624 — do not redo:**
+- **`kits-check-page.mjs` returns 0 findings on all three pages.** Home went from 4 BLOCKERs to 0, and its section count dropped 15 to 12, so the campaign-cards-as-sections fix landed too.
+- **The empty 192px section on rabies is gone** (614.A3).
+
+**STILL PENDING — seven items.**
+
+**P1. Home: the mobile menu still loses scroll position.** `shell-mobile-menu` requires a lock that restores. Measured at 375 against `button[aria-label="Open menu"]`: **1200 → 0 → 0**. The reader is thrown to the top of a 9,486px page and left there. The panel and the lock are correct; only the restore is missing. **This is the last blocker on Home.**
+
+**P2. Rabies: five sections still carry no image** (614.C). The four files below are already in the Media Library and verified 200. This is placement, not production.
+
+| Section | Height | File |
+|---|---|---|
+| What to do immediately after a bite | 721px | `/wp-content/uploads/2026/10/dog-bite-first-aid-washing-wound-soap-water.avif` |
+| Indian medical guidelines & law | 1,474px | `/wp-content/uploads/2026/11/world-rabies-day-health-centre-vaccine-table-2.avif` |
+| Find help near you | 478px | `/wp-content/uploads/2026/10/1962-helpline-mobile-veterinary-units-cover.avif` |
+| Four actions | 450px | `/wp-content/uploads/2026/10/caring-for-community-dogs-in-your-area.jpg` |
+
+Leave the FAQ (1,278px) and "Share this with your RWA" (371px) without art.
+
+**P3. Rabies: the new hero is not built** (614.D). The hero still serves `world-rabies-day-health-centre-vaccine-table`. Build from `docs/relay/hero-rabies/index.html`; crops are in `image/ready/` as `hero-rabies-wide.webp` and `hero-rabies-tall.webp`. Note the vaccine-table image then moves down to "Indian medical guidelines & law" per P2.
+
+**P4. Rabies: three headings still print 3x each** inside their own cards — "Exposure categories", "Approved vaccine schedules", "Community dogs & ABC Rules". Keep the h3, remove the duplicates and the stray rule beneath (614.A1).
+
+**P5. Animal rights: 11 images still carry `alt=""`** (616.2). Reported done three times. Article thumbnails take the post title; only genuinely decorative images keep an empty alt, and those are also hidden from assistive tech. Rabies runs 84 images with zero empty alts, so the pattern exists here already.
+
+**P6. Home: the People bento still collapses to one column at 1013** (620). Two columns at 1200 and 1440 (profile 455 or 495 beside a 637 or 693 block), one 949px column at 1013 and 704px at 768. **Move the two-column arrangement down to roughly 900** so the law cards sit beside the profile at the owner's width.
+
+**P7. Home: profile card** (621 A, C, D). The chip repeats the section's own heading, so remove it. Role and place move into `kit-card-metarow`, which is used **zero times on Home**, replacing the three bespoke `kit-pb-*` classes. The portrait is an awards shot with the face partly out of frame — ask the owner before changing it. Also still live: the meta truncates mid-word at 1013, "Lucknow, Uttar Pradesh    Doctor and fou".
+
+**TWO QUESTIONS FROM 624, UNANSWERED:**
+1. Latest cards are a uniform 105px but `-webkit-line-clamp` computes to **`none`**. 617 asked for a 2-line clamp and ruled out a fixed height. Which did you do?
+2. The rabies card resolves `#0b5c7a` on Home, but `aw-camp-tokens.css` has **0** matches for `aw-camp--rabies`. How is the colour arriving, and is `community-dogs` in the same state?
+
+**AWAITING THE OWNER, do not build:**
+- **618.C** — the rabies hero and section 2 repeat three of four first-aid steps. Option 1: hero keeps the steps as a summary, section 2 becomes detail only. Option 2: hero drops its bullets. Recommend Option 1.
+- **621.D** — the profile photograph.
+
+**WITHDRAWN, do not act on** (622, 623): every `kits-bento-never-even` finding in 605, 616, 618, 620 and 621. They came from comparing `grid-template-columns` track widths, which reads a spanning bento as even. Re-measure by rendered card box and report the true counts before changing any grid.
