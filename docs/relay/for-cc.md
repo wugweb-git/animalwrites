@@ -1089,3 +1089,19 @@ bash tools/kits-ship.sh
 2. **The secondary button is in scope and has the same defect.** `--kit-btn-secondary-line` is undefined in production too. It gets the same treatment: define it, do not hard-code it, and keep its hover generic.
 
 **Verify by serving, not by the branch.** After deploying, fetch the live page and confirm `--camp-primary`, `--kit-btn-brand-bg` and `--kit-btn-secondary-line` each resolve to a real value. A token that is defined on `wordpress-dev` but absent from the served page is not done. Report the resolved value of all three, per campaign.
+
+602. **Correction to 601 — the secondary button must never converge on the primary. Read this before defining `--kit-btn-secondary-line`.**
+
+Item 601 said the secondary button "gets the same treatment". That was loose wording and it is wrong. The two buttons are distinguished by **fill**, and that distinction is not negotiable on any campaign:
+
+- **Primary / brand: filled.** `background-color: var(--camp-primary)`, light text on it, border the same colour as the fill so the edge disappears into the shape.
+- **Secondary: never filled.** `background-color: transparent`, always. It is a line and a label. It does not take `--camp-primary` as a background under any circumstance, on any campaign, in any state.
+
+**The line colour is context-dependent, and on the hero it is not the campaign colour.**
+
+- On a **dark cover** (the hero, as in "What you can do" / "Who to call"): the line and label stay **light/white**. Campaign green on a dark cover fails contrast and reads as a dead button. Leave the hero pair exactly as it looks today — that pair is correct and is the reference.
+- On a **light background**: the line may take `--camp-primary`, with the label in the campaign's dark text token. Still transparent, still unfilled.
+
+**Test before you ship each campaign:** put the primary and secondary side by side and confirm they are told apart with colour ignored — one is a solid shape, one is an outline. If the only difference is hue, it is wrong. Report the two buttons side by side per campaign so the owner can see the pair, not a single button in isolation.
+
+Hover stays theme-generic on both, per 601.
