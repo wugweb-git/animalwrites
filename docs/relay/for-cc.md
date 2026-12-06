@@ -1333,3 +1333,63 @@ Contrast: white on `#16281F` ≈ 14:1; `#1A1205` on `#FFC62B` ≈ 12:1. Both AAA
 **One decision for the owner before you build.** The reference puts the **Animal Writes yellow** on the primary button, while the standing rule is that campaign pages take the campaign colour on buttons. Yellow reads correctly here because the field behind it is campaign green, so the page is still that campaign's. If the rule holds without exception, the primary becomes `#1f5f4a` on the dark field and yellow is kept for the rule and the emphasis line only. **Ask the owner, build neither until he answers.**
 
 **Note on `--camp-dark`:** this hero's `#16281F` is darker than the animal-rights `--camp-primary` of `#1f5f4a`. Check whether the existing `.aw-camp--animal-rights` block already defines a dark token; if so reuse it rather than minting a second one, and tell the owner if the two values disagree.
+
+614. **Rabies campaign — full audit, new hero, and the image-balance spec. Every image named below is ALREADY in the Media Library and verified HTTP 200 with its dimensions. Import nothing except the two hero crops.**
+
+**A. Content faults, from the served HTML.**
+
+1. **Three headings print twice inside their own cards.** Counted in the rendered page: "Exposure categories" **x3**, "Approved vaccine schedules" **x3**, "Community dogs & ABC Rules" **x3**. In the teal card the h3 reads "Exposure categories (I, II, III)" and the same string appears again as bold text mid-card, with a stray rule beneath. Remove the duplicates, keep the h3.
+2. **Line length is 2.5x the house limit.** The rule is 35 to 60 characters (`--measure-min`, `--measure-max`). Measured at 1440: the four bite-step table cells are **151 characters** per line at 980px, and "Every minute counts..." is **124** at 1120px. Constrain the measure.
+3. **There is a completely empty section on the live page**: `aw-camp-section aw-camp-white`, **192px tall, no id, no accessible name, no text at all**, sitting between Sources and "Four actions". Delete it, or give it content, an id and a name.
+4. **The bite-steps table header is site beige, not campaign teal** — same fault animal-rights had.
+5. **`label-id-and-name`**: section 3 `#top` has an id but no accessible name. `kits-check-page.mjs` reports it as a BLOCKER.
+
+**B. The imbalance — five sections carry no image at all.**
+
+| Section | Height | Images now |
+|---|---|---|
+| Indian medical guidelines & law | 1,474px | 0 |
+| Questions about rabies | 1,278px | 0 |
+| What to do immediately | 725px | 0 |
+| Find help near you | 478px | 0 |
+| Four actions | 450px | 0 |
+
+That is **4,405px — 45% of the page — with no art**, while "Rabies guides & news" alone carries 20 of the page's 84 images.
+
+**C. Image placement. All four already exist. Verified 200, dimensions measured, and I have looked at each one.**
+
+| Section | File (existing) | Size | Why |
+|---|---|---|---|
+| **What to do immediately after a bite** | `/wp-content/uploads/2026/10/dog-bite-first-aid-washing-wound-soap-water.avif` | 1200x900 | A woman washing a bite wound under a running tap with soap. **This is literally step 1 of that section.** |
+| **Indian medical guidelines & law** | `/wp-content/uploads/2026/11/world-rabies-day-health-centre-vaccine-table-2.avif` | 1200x800 | Vaccine cooler and vials on a health-centre table. **This is the current hero image** — it moves here, where it illustrates the schedules. |
+| **Find help near you** | `/wp-content/uploads/2026/10/1962-helpline-mobile-veterinary-units-cover.avif` | 1200x900 | A Mobile Veterinary Unit van with a vet in gloves treating an animal. The section is about reaching 1962. |
+| **Four actions that make neighbourhoods rabies-free** | `/wp-content/uploads/2026/10/caring-for-community-dogs-in-your-area.jpg` | 1024x768 | A street dog with her puppies. Action 3 is vaccinating community dogs. |
+
+**Leave the FAQ without an image.** An accordion does not need art and one would fight the fold. Four of the five bare sections get art; the fifth stays text.
+
+**D. The new hero.** Owner supplied a reference and approved a recreation. **Working build: `docs/relay/hero-rabies/index.html`** — open it in a browser; it renders desktop and phone with tokens and build notes. Also at **https://claude.ai/artifact/VjNsjtWsxPT36aKw3cCrVu** (private to the owner; use the repo copy).
+
+Two crops are import-ready in `image/ready/`: `hero-rabies-wide.webp` (1671x941) and `hero-rabies-tall.webp` (1086x1448). Alt for both: *A veterinarian in a mask and gloves giving an anti-rabies injection to a calm street dog outdoors.* Media Library fields follow item 599.
+
+**Tokens — the teal brightens:**
+
+| Token | New | Was |
+|---|---|---|
+| `--camp-dark` | `#10293A` | — |
+| `--camp-primary` | **`#2BC4D4`** | `#0B5C7A` |
+| `--camp-on-accent` | `#04222A` | `#FFFFFF` |
+| `--camp-on-dark` | `#FFFFFF` | — |
+
+Expected contrast: white on `#10293A` about 15.1:1; `#04222A` on `#2BC4D4` about 10.4:1. **Measure both and report, per `label-contrast-measured`.**
+
+**Hero structure:** four words in the headline instead of nineteen, with "It's preventable." as a block-level `<em>` so it always breaks onto its own line. **Three steps, not four** — a `<ul>` with hairline `border-left` dividers and 30px icons in `currentColor`. The fourth live item (ABC Rules) moves into the body. Gradient is one `::after` at 97deg, solid to 30%, four stops out to 68%, photo at `object-position: 68% 50%`. On phone the gradient rotates to 172deg, steps stack with the icon beside the label, buttons go full width.
+
+**Why the photograph changes:** the live hero shows a vaccine cooler on a table. The new one shows the act the page asks for. On a page read under stress that is the whole message.
+
+**E. Still outstanding:** `kits-bento-never-even` — **6 of 10 grids resolve even at 1200, 4 at 768**. My earlier instruction to make spans "add up to a filled frame" was wrong and breaks this rule; disregard it. Use `align-items: start` plus deliberately uneven spans.
+
+**Do not touch:** 84 images, **zero empty alts, zero missing dimensions** — the best image handling on the site. All ten slots present and in the family vocabulary. The slot reorder shipped correctly: "What to do immediately" now sits second.
+
+**Standing constraints:** hover and focus stay theme-generic. No image is ever deleted. Nothing to production without the owner's word.
+
+**Report:** `kits-check-page.mjs` output, measured contrast for both pairs, characters-per-line on the table after the measure fix, even-grid count at 768 and 1200 before and after, and the four sections with their new images in place.
