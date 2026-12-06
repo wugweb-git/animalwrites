@@ -1408,3 +1408,27 @@ Additions to 614:
 **Confirmed clean, do not touch**: 84 images with zero empty alts and zero missing dimensions; all ten slots in the family vocabulary; the slot reorder (how-to-help second) shipped correctly; one h1, no skipped levels, no broken anchors, no horizontal scroll at any of the three widths; `shell-safe-areas-and-hero` passes; the hero RIG icon renders; 33 source marks.
 
 **Report back**: `kits-check-page.mjs` output · measured contrast for both token pairs · characters-per-line on the table after the measure fix · even-grid count at 768 and 1200 before and after · sub-44px count at all three widths · page height at all three widths · the four sections with images in place · confirmation the empty section is gone.
+
+616. **Animal rights — `/campaigns/animal-rights-india/`. Re-audited at 375, 768 and 1200. Six items. Item 1 has now survived four audits.**
+
+**Fixed since the last pass, confirmed, do not redo:** `kits-check-page.mjs` returns **0 findings** (26 sections, 60 headings, 84 ids) — the `#top` accessible-name blocker is gone. **Blue inline links are gone**, 0 at all three widths. The hero anchor is corrected: "What you can do" to `#do`, "Who to call" to `#help`, both resolving to their own sections, duplicates removed. **Sources: 7 rows, 7 marks** — the registry additions landed in full. **Bento dead space is fixed** — slack is 24px on every card, down from 138 and 170.
+
+**1. `campaign.css` is STILL stale. This is the fourth audit carrying it.** Live **131,544 bytes**; the `origin/wordpress-dev` copy is **134,742**. The deployed file has 0 matches for `kit-actions` and 0 for `kit-more`/`kit-ed-more`, so `e2a3b24e` (the `.kit-actions` rule that shadows the campaign token — the yellow ring) and `99a2104d` (section links take the campaign colour at rest) are on the branch and absent from production. **Deploy that one file and purge LiteSpeed. No branch merge** — the owner has refused the 53-commit site-wide deploy. If something is blocking this deploy, say what it is rather than carrying it to a fifth audit.
+
+**2. 11 images carry `alt=""`.** Unchanged at 375, 768 and 1200, and reported done twice. No image is missing the attribute — these are deliberate empties on images that carry meaning. Article thumbnails take the post title; only genuinely decorative images keep `alt=""`, and per `label-alt-always` those are also hidden from assistive tech. For reference, rabies runs 84 images with zero empty alts, so the pattern exists on this site already.
+
+**3. `kits-bento-never-even`: 6 even grids at 768, 4 at 1200**, 0 at 375 where they collapse to one column. The dead space was fixed; the evenness was not — and that is the part my earlier wrong instruction pushed toward. **Correction, again: ignore my line about making spans "add up to a filled frame".** Keep `align-items: start`, which is working, and make the spans deliberately uneven. For "What the law says": Cruelty spans 2 columns, "The constitutional duty" spans 2 rows in column 3, Wildlife and Who regulates take 1x1 each.
+
+**4. Line length breaches the 35 to 60 measure: 27 elements over at 1200**, 11 at 768, 0 at 375. Worse in count than rabies. Constrain the measure with `--measure-min` and `--measure-max`; report characters-per-line on the worst offenders before and after.
+
+**5. Tap targets under the 44px `--control-size` minimum: 13 at 375, 14 at 768, 23 at 1200.**
+
+**6. The page is 18,848px at 375** — roughly 23 phone screens, and the longest page on the site by a wide margin. 14,529px at 768, 12,232px at 1200. Items 3 and 4 will take some of this out on their own; report the height at all three widths afterwards and say whether anything further is needed.
+
+**Clean:** no horizontal scroll and zero overflowing elements at any width; one h1; no skipped heading levels.
+
+**Note for sequencing:** items 3, 4 and 5 are theme-level, not page-level, and the same three are open on Home and rabies. If it is cheaper to fix them once in the components than three times in the pages, do that and say so.
+
+**Standing constraints:** hover and focus stay theme-generic. No image is ever deleted. Nothing to production without the owner's word.
+
+**Report:** the deployed byte size of `campaign.css` · empty-alt count · even-grid count at 768 and 1200 before and after · characters-per-line on the worst offenders before and after · sub-44px count at all three widths · page height at all three widths.
