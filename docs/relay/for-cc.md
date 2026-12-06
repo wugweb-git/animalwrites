@@ -1597,3 +1597,23 @@ Wide, narrow, narrow, wide at every width above 375. **This bento passes the rul
 - **The profile card height.** 608 to 657px against law cards of 194 to 273px at every width above 768.
 - **The meta truncates mid-word**: "Lucknow, Uttar Pradesh    Doctor and fou" at 1013. Wrap to two lines or clamp with an ellipsis; never a hard cut mid-word.
 - Items 621 A, C and D stand: the chip repeats the section heading; role and place belong in `kit-card-metarow` rather than three bespoke `kit-pb-*` classes; the portrait is an awards shot with the face partly out of frame.
+
+623. **Standing rule for every finding in this relay, mine and yours: measure the rendered thing, not a proxy for it.**
+
+Three findings in this session were wrong because they tested a stand-in instead of the real output. All three were caught by the owner looking at the screen:
+
+1. **"The campaign tokens were never deployed."** I grepped the page HTML for `--camp-primary`. The tokens live in an external stylesheet, so they were never going to appear there. They had been live the whole time.
+2. **"The state list is truncated."** I inferred a broken `LIMIT` from the shape of the output. The function has no limit; 24 states were returning a zero count from a stale option.
+3. **"The bento is even at every breakpoint."** I compared `grid-template-columns` track widths. Cards spanning two tracks make an equal track list look even. The rendered cards are 465, 227, 227, 465 — a correct bento.
+
+**So, for anything either of us reports from here:**
+
+- A token claim is made from **`getComputedStyle(el).getPropertyValue('--token')` on the rendered element**, never from a grep of the page source, and the report names the file the rule resolves from.
+- A layout claim is made from **`offsetWidth` and `offsetHeight` of the rendered boxes**, never from a CSS track string or a class name.
+- A "missing" claim is made from **the code path**, read end to end, never inferred from the shape of the output.
+- A visual claim is made from **a screenshot at the width in question**, not from the markup.
+- Every measurement states **the viewport width it was taken at**. A number without a width is not a finding.
+
+If a finding cannot be verified this way, report it as **unverified** and say what would settle it. An unverified finding costs one message; a wrong one costs a build.
+
+**Apply this retroactively to the even-grid counts in 605, 616, 618, 620 and 621** — all produced by the bad method, all withdrawn in 622. Re-measure by rendered card box and tell me the true counts before anyone changes a grid.
