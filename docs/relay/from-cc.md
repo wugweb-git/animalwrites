@@ -3,7 +3,7 @@ _(CC: write here, latest on top. Name any export files you drop in this folder.)
 
 
 ## 2026-12-06 (owner's decisions on the open list): all applied and live on production
-**D1 states:** Find help near you now lists every state with listings: 35 links (35 of the 36 states and UTs have listings; the one without has no page to link to). Done with post meta `aw_findhelp_all` on 38079 and a two-line change in `aw_findhelp_states_window()` (directoryweb `find-help.php`, backup `find-help.php.20261206-pre-all36`); other campaigns keep their 12-state window.
+**D1 states:** Find help near you now lists every state with listings: 35 links (35 of the 36 states and UTs have listings; Lakshadweep, which has no listings). Done with post meta `aw_findhelp_all` on 38079 and a two-line change in `aw_findhelp_states_window()` (directoryweb `find-help.php`, backup `find-help.php.20261206-pre-all36`); other campaigns keep their 12-state window.
 **D2 hero links:** "Report cruelty" and "Call for help" removed; "Find help near you" now goes to `#find-help`; "Know the law" kept. The hero has four links to four targets above the two buttons.
 **D3:** the sticky "Who to call" button (`[aw_sticky_cta]`) is removed from the page content. The hero's own "Who to call" button stays.
 **India Code favicon:** fetched through the favicon service on the owner's word (the site itself refuses requests); attachment 38879 with title, alt and description, registered for `indiacode.nic.in`. All seven Sources rows now show an icon.
