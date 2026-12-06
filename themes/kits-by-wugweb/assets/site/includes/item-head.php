@@ -261,11 +261,49 @@ function aw_item_state( $key, $value = null ) {
 }
 
 
+/**
+ * A campaign's "Sources" heading and the list after it, taken out of the blocks wherever they sit (a campaign nests its
+ * sections inside groups) and kept for the Sources block (aw_item_state 'refs'). A group that loses children gets its
+ * inner content rebuilt: opening markup, one null per child block, closing markup.
+ *
+ * @param array $blocks Parsed blocks.
+ * @param bool  $found  Set to true once the list has been lifted.
+ * @return array
+ */
+if ( ! function_exists( 'aw_camp_lift_sources' ) ) {
+function aw_camp_lift_sources( array $blocks, &$found ) {
+	foreach ( $blocks as $i => $b ) {
+		if ( 'core/heading' === ( $b['blockName'] ?? '' ) && preg_match( '/^\s*(sources|references|sources and further reading)\s*$/i', wp_strip_all_tags( $b['innerHTML'] ) ) ) {
+			$n = $i + 1;
+			while ( isset( $blocks[ $n ] ) && 'core/list' === $blocks[ $n ]['blockName'] ) {
+				++$n;
+			}
+			if ( $n > $i + 1 ) {
+				aw_item_state( 'refs', serialize_blocks( array_slice( $blocks, $i + 1, $n - $i - 1 ) ) );
+				array_splice( $blocks, $i, $n - $i );
+				$found = true;
+				return $blocks;
+			}
+		}
+		if ( ! empty( $b['innerBlocks'] ) ) {
+			$inner = aw_camp_lift_sources( $b['innerBlocks'], $found );
+			if ( $found ) {
+				$ic                          = $b['innerContent'];
+				$blocks[ $i ]['innerBlocks']  = $inner;
+				$blocks[ $i ]['innerContent'] = array_merge( array( reset( $ic ) ), array_fill( 0, count( $inner ), null ), array( end( $ic ) ) );
+				return $blocks;
+			}
+		}
+	}
+	return $blocks;
+}
+}
+
 // Only the item's own Content block is rearranged (not the_content run by search descriptions, feeds or excerpts).
 add_filter(
 	'pre_render_block',
 	function ( $pre, $parsed, $parent ) {
-		if ( 'core/post-content' === ( $parsed['blockName'] ?? '' ) && aw_item_here() ) {
+		if ( 'core/post-content' === ( $parsed['blockName'] ?? '' ) && ( aw_item_here() || aw_camp_sources_here() ) ) {
 			aw_item_state( 'in_content', 1 );
 		}
 		return $pre;
@@ -287,6 +325,9 @@ add_filter(
 			return $content;
 		}
 		aw_item_state( 'in_content', 0 );
+		if ( ! aw_item_here( $id ) && false === strpos( (string) $content, 'wp:animal-writes/item-sources' ) ) { // a campaign without the Sources block is left exactly as written
+			return $content;
+		}
 		$blocks = array_values( array_filter( parse_blocks( (string) $content ), fn( $b ) => $b['blockName'] || '' !== trim( (string) $b['innerHTML'] ) ) );
 		$faq    = array();
 		$body   = array();
@@ -301,7 +342,10 @@ add_filter(
 				$body[] = $b;
 			}
 		}
-		if ( in_array( aw_item_kind( $id ), array( 'guide', 'campaign' ), true ) ) { // a campaign's Sources list is lifted into the block the same way a guide's is
+		if ( 'campaign' === aw_item_kind( $id ) ) { // a campaign's Sources heading and list sit inside its section groups: lift them from wherever they are
+			$found = false;
+			$body  = aw_camp_lift_sources( $body, $found );
+		} elseif ( 'guide' === aw_item_kind( $id ) ) {
 			foreach ( $body as $i => $b ) {
 				if ( 'core/heading' === $b['blockName'] && preg_match( '/^\s*(sources|references|sources and further reading)\s*$/i', wp_strip_all_tags( $b['innerHTML'] ) ) ) {
 					$n = $i + 1;
