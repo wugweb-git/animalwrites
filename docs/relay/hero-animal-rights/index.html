@@ -1,0 +1,157 @@
+<title>Animal Rights Hero</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=Inter:wght@400;500&display=swap">
+<style>
+/* Layout: full-bleed hero band, text in a 1200px container; page chrome around it is themed, the hero itself is a fixed brand asset. */
+:root{
+  --page:#f4f4f2; --ink:#16181a; --sub:#5b6360; --line:#dcdedb; --card:#ffffff;
+  /* campaign hero tokens — fixed in both themes */
+  --field:#16281f; --field-2:#0f1d16; --accent:#ffc62b; --on-accent:#1a1205;
+  --on-field:#ffffff; --on-field-soft:rgba(255,255,255,.84);
+  --display:"Figtree",system-ui,-apple-system,sans-serif;
+  --body:"Inter",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --page:#101211; --ink:#eef0ed; --sub:#9aa39f; --line:#2a2f2c; --card:#191c1a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --page:#101211; --ink:#eef0ed; --sub:#9aa39f; --line:#2a2f2c; --card:#191c1a; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--page);color:var(--ink);font-family:var(--body);margin:0;line-height:1.55}
+.wrap{max-width:1180px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:2.5rem}
+h2{font-family:var(--display);font-weight:800;letter-spacing:-.02em;margin:0 0 .4rem;font-size:1.3rem;text-wrap:balance}
+.lede{color:var(--sub);margin:0 0 1.5rem;max-width:62ch;font-size:.95rem}
+.eyebrow{font-family:var(--display);font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);margin:0 0 .6rem}
+
+/* ---------- the hero ---------- */
+.hero{position:relative;overflow:hidden;background:var(--field);border-radius:14px;isolation:isolate}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;z-index:0}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(100deg,var(--field) 0%,var(--field) 26%,rgba(22,40,31,.94) 38%,rgba(22,40,31,.55) 50%,rgba(22,40,31,.06) 62%,rgba(22,40,31,0) 72%)}
+.hero-in{position:relative;z-index:2;padding:clamp(2rem,4.4vw,3.6rem);max-width:600px;display:flex;flex-direction:column;gap:1.35rem}
+.rule{width:62px;height:6px;border-radius:99px;background:var(--accent)}
+.hero h1{font-family:var(--display);font-weight:800;color:var(--on-field);margin:0;
+  font-size:clamp(2.1rem,4.6vw,3.5rem);line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--accent);display:block}
+.hero p{margin:0;color:var(--on-field-soft);max-width:44ch;font-size:clamp(.95rem,1.1vw,1.02rem)}
+.acts{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:.3rem}
+.btn{display:inline-flex;align-items:center;gap:.6rem;min-height:48px;padding:.75rem 1.5rem;border-radius:99px;
+  font-family:var(--display);font-weight:700;font-size:1rem;text-decoration:none;border:2px solid transparent;
+  transition:transform .15s ease,background-color .15s ease}
+.btn svg{width:17px;height:17px;flex:none}
+.btn--primary{background:var(--accent);color:var(--on-accent)}
+.btn--ghost{border-color:rgba(255,255,255,.75);color:#fff}
+.btn:hover{transform:translateX(2px)}
+.btn--ghost:hover{background:rgba(255,255,255,.1)}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
+
+/* desktop proportions */
+.hero--wide{min-height:clamp(380px,42vw,520px);display:flex;align-items:center}
+
+/* ---------- phone variant ---------- */
+.phones{display:flex;gap:2rem;flex-wrap:wrap;align-items:flex-start}
+.phone{width:300px;max-width:100%;flex:none}
+.phone .hero{border-radius:22px;aspect-ratio:3/4;display:flex;align-items:flex-start}
+.phone .hero img{object-position:58% 46%}
+.phone .hero::after{background:linear-gradient(170deg,var(--field) 0%,rgba(22,40,31,.93) 28%,rgba(22,40,31,.62) 46%,rgba(22,40,31,.12) 70%,rgba(22,40,31,0) 86%)}
+.phone .hero-in{padding:1.5rem 1.4rem;gap:1rem;max-width:none}
+.phone .hero h1{font-size:1.62rem;letter-spacing:-.025em}
+.phone .hero p{font-size:.86rem;max-width:26ch}
+.phone .acts{flex-direction:column;align-items:stretch;gap:.55rem}
+.phone .btn{justify-content:space-between;width:100%;min-height:44px;font-size:.92rem;padding:.6rem 1.1rem}
+.cap{font-size:.78rem;color:var(--sub);margin:.7rem 0 0;font-family:var(--display);font-weight:500}
+
+/* ---------- spec ---------- */
+.spec{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden;margin-top:.6rem}
+table{border-collapse:collapse;width:100%;font-size:.86rem}
+th,td{text-align:left;padding:.62rem .9rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--display);font-weight:700;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);background:color-mix(in srgb,var(--line) 32%,transparent)}
+tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;background:color-mix(in srgb,var(--line) 45%,transparent);padding:.1em .4em;border-radius:4px}
+.sw{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:-2px;margin-right:.45rem;border:1px solid rgba(128,128,128,.35)}
+.note{border-left:3px solid var(--accent);padding:.1rem 0 .1rem 1rem;margin:1.6rem 0 0;color:var(--sub);font-size:.9rem;max-width:68ch}
+.note strong{color:var(--ink)}
+.tablewrap{overflow-x:auto}
+hr{border:0;border-top:1px solid var(--line);margin:3rem 0}
+</style>
+
+<div class="wrap">
+
+  <p class="eyebrow">Animal rights in India · campaign hero</p>
+  <h2>Desktop</h2>
+  <p class="lede">Dark green field holding the left third, dissolving into the photograph. Yellow carries the emphasis line and the primary action; nothing else competes with it.</p>
+
+  <div class="hero hero--wide">
+    <img src="land.webp" alt="A dog, cat, cow, goat, pigeon and monkey resting together in the shade of a tree on an Indian street">
+    <div class="hero-in">
+      <span class="rule" aria-hidden="true"></span>
+      <h1>India protects animals through <em>duties, not rights.</em></h1>
+      <p>Animal rights in India rest on duties, not a charter. The law puts duties on citizens and on the state, and it makes cruelty an offence you can report.</p>
+      <div class="acts">
+        <a class="btn btn--primary" href="#do">What you can do
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn--ghost" href="#help">Who to call
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <h2>Phone</h2>
+  <p class="lede">Portrait crop, the field falling from the top-left so the headline stays on solid colour. Buttons go full width and stack, label left and arrow right.</p>
+
+  <div class="phones">
+    <div class="phone">
+      <div class="hero">
+        <img src="port.webp" alt="A dog, cat, cow, goat, pigeon and monkey resting together in the shade of a tree on an Indian street">
+        <div class="hero-in">
+          <span class="rule" aria-hidden="true"></span>
+          <h1>India protects animals through <em>duties, not rights.</em></h1>
+          <p>Animal rights in India rest on duties, not a charter. The law puts duties on citizens and on the state.</p>
+          <div class="acts">
+            <a class="btn btn--primary" href="#do">What you can do
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn--ghost" href="#help">Who to call
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <p class="cap">360 × 480 · portrait source</p>
+    </div>
+  </div>
+
+  <hr>
+
+  <h2>Tokens</h2>
+  <p class="lede">Four values carry the whole treatment. Everything else is spacing and weight.</p>
+
+  <div class="spec tablewrap">
+    <table>
+      <thead><tr><th>Token</th><th>Value</th><th>Used for</th></tr></thead>
+      <tbody>
+        <tr><td><code>--camp-dark</code></td><td><span class="sw" style="background:#16281f"></span>#16281F</td><td>The field. Also the share band.</td></tr>
+        <tr><td><code>--camp-accent</code></td><td><span class="sw" style="background:#ffc62b"></span>#FFC62B</td><td>Rule, emphasis line, primary button fill</td></tr>
+        <tr><td><code>--camp-on-accent</code></td><td><span class="sw" style="background:#1a1205"></span>#1A1205</td><td>Label on the yellow button</td></tr>
+        <tr><td><code>--camp-on-dark</code></td><td><span class="sw" style="background:#fff"></span>#FFFFFF</td><td>Headline, ghost button border and label</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 style="margin-top:2.4rem">Build notes</h2>
+  <div class="spec tablewrap">
+    <table>
+      <tbody>
+        <tr><td style="width:150px"><strong>Gradient</strong></td><td>Single <code>::after</code> at 100deg: solid to 26%, then four stops out to 72%. The photo keeps <code>object-position:62% 50%</code> so the dog's head sits clear of the text.</td></tr>
+        <tr><td><strong>Headline</strong></td><td>Figtree 800, <code>clamp(2.1rem, 4.6vw, 3.5rem)</code>, line-height 1.04, letter-spacing −.03em. The emphasis line is a block-level <code>&lt;em&gt;</code> so it always breaks onto its own line.</td></tr>
+        <tr><td><strong>Buttons</strong></td><td>48px min height on desktop, 44px on phone. Primary is filled yellow; secondary is a 2px white outline on transparent — never a second fill.</td></tr>
+        <tr><td><strong>Phone</strong></td><td>Gradient rotates to 170deg and falls from the top; buttons go full width, <code>justify-content:space-between</code>, stacked.</td></tr>
+        <tr><td><strong>Contrast</strong></td><td>White on #16281F ≈ 14:1. #1A1205 on #FFC62B ≈ 12:1. Both clear AAA.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="note"><strong>One decision to confirm.</strong> This reference uses the Animal Writes yellow for the primary button, while the standing rule on campaign pages is that buttons take the campaign colour. Yellow works here because the field behind it is campaign green, so the page is still read as this campaign's. If the rule is meant to hold without exception, the primary becomes <code>#1f5f4a</code> on the dark field, and yellow is kept for the rule and the emphasis line alone.</p>
+
+</div>

@@ -1,0 +1,158 @@
+<title>Rabies Hero</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=Inter:wght@400;500&display=swap">
+<style>
+/* Layout: full-bleed hero band, 1180px container; page chrome themed, hero is a fixed brand asset. */
+:root{
+  --page:#f4f4f2; --ink:#16181a; --sub:#5b6360; --line:#dcdedb; --card:#fff;
+  --field:#10293a; --field-2:#0a1c28; --accent:#2bc4d4; --on-accent:#04222a;
+  --on-field:#fff; --on-field-soft:rgba(255,255,255,.84); --hair:rgba(255,255,255,.22);
+  --display:"Figtree",system-ui,-apple-system,sans-serif;
+  --body:"Inter",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --page:#101211;--ink:#eef0ed;--sub:#9aa39f;--line:#2a2f2c;--card:#191c1a;color-scheme:dark}}
+:root[data-theme="dark"]{--page:#101211;--ink:#eef0ed;--sub:#9aa39f;--line:#2a2f2c;--card:#191c1a;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--page);color:var(--ink);font-family:var(--body);margin:0;line-height:1.55}
+.wrap{max-width:1180px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:2.5rem}
+h2{font-family:var(--display);font-weight:800;letter-spacing:-.02em;margin:0 0 .4rem;font-size:1.3rem}
+.lede{color:var(--sub);margin:0 0 1.5rem;max-width:62ch;font-size:.95rem}
+.eyebrow{font-family:var(--display);font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);margin:0 0 .6rem}
+
+.hero{position:relative;overflow:hidden;background:var(--field);border-radius:14px;isolation:isolate}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 50%;z-index:0}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(97deg,var(--field) 0%,var(--field) 30%,rgba(16,41,58,.95) 40%,rgba(16,41,58,.5) 50%,rgba(16,41,58,.05) 60%,rgba(16,41,58,0) 68%)}
+.hero-in{position:relative;z-index:2;padding:clamp(2rem,4.2vw,3.4rem);max-width:620px;display:flex;flex-direction:column;gap:1.4rem}
+.rule{width:62px;height:6px;border-radius:99px;background:var(--accent)}
+.hero h1{font-family:var(--display);font-weight:800;color:var(--on-field);margin:0;
+  font-size:clamp(2.2rem,4.8vw,3.6rem);line-height:1.04;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--accent);display:block}
+
+.steps{display:flex;gap:0;margin:0;padding:0;list-style:none}
+.steps li{flex:1;min-width:0;padding:0 1.1rem;border-left:1px solid var(--hair);display:flex;flex-direction:column;gap:.55rem}
+.steps li:first-child{padding-left:0;border-left:0}
+.steps svg{width:30px;height:30px;stroke:var(--on-field);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.steps span{font-family:var(--display);font-weight:500;color:var(--on-field);font-size:1rem;line-height:1.25}
+
+.acts{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:.2rem}
+.btn{display:inline-flex;align-items:center;gap:.6rem;min-height:48px;padding:.75rem 1.5rem;border-radius:99px;
+  font-family:var(--display);font-weight:700;font-size:1rem;text-decoration:none;border:2px solid transparent;
+  transition:transform .15s ease,background-color .15s ease}
+.btn svg{width:17px;height:17px;flex:none;stroke-width:2.4}
+.btn--primary{background:var(--accent);color:var(--on-accent)}
+.btn--ghost{border-color:rgba(255,255,255,.8);color:#fff}
+.btn:hover{transform:translateX(2px)}
+.btn--ghost:hover{background:rgba(255,255,255,.1)}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
+.hero--wide{min-height:clamp(400px,42vw,540px);display:flex;align-items:center}
+
+.phones{display:flex;gap:2rem;flex-wrap:wrap}
+.phone{width:300px;max-width:100%;flex:none}
+.phone .hero{border-radius:22px;aspect-ratio:3/4;display:flex;align-items:flex-start}
+.phone .hero img{object-position:62% 40%}
+.phone .hero::after{background:linear-gradient(172deg,var(--field) 0%,rgba(16,41,58,.94) 30%,rgba(16,41,58,.6) 48%,rgba(16,41,58,.1) 72%,rgba(16,41,58,0) 88%)}
+.phone .hero-in{padding:1.5rem 1.4rem;gap:1rem;max-width:none}
+.phone .hero h1{font-size:1.72rem}
+.phone .steps{flex-direction:column;gap:.7rem}
+.phone .steps li{flex-direction:row;align-items:center;gap:.7rem;padding:0;border-left:0}
+.phone .steps svg{width:22px;height:22px}
+.phone .steps span{font-size:.88rem}
+.phone .acts{flex-direction:column;align-items:stretch;gap:.55rem}
+.phone .btn{justify-content:space-between;width:100%;min-height:44px;font-size:.92rem;padding:.6rem 1.1rem}
+.cap{font-size:.78rem;color:var(--sub);margin:.7rem 0 0;font-family:var(--display);font-weight:500}
+
+.spec{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:auto;margin-top:.6rem}
+table{border-collapse:collapse;width:100%;font-size:.86rem}
+th,td{text-align:left;padding:.62rem .9rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--display);font-weight:700;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);background:color-mix(in srgb,var(--line) 32%,transparent)}
+tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;background:color-mix(in srgb,var(--line) 45%,transparent);padding:.1em .4em;border-radius:4px}
+.sw{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:-2px;margin-right:.45rem;border:1px solid rgba(128,128,128,.35)}
+.note{border-left:3px solid var(--accent);padding:.1rem 0 .1rem 1rem;margin:1.6rem 0 0;color:var(--sub);font-size:.9rem;max-width:68ch}
+.note strong{color:var(--ink)}
+hr{border:0;border-top:1px solid var(--line);margin:3rem 0}
+</style>
+
+<div class="wrap">
+  <p class="eyebrow">Rabies awareness · campaign hero</p>
+  <h2>Desktop</h2>
+  <p class="lede">Navy field holding the left third, dissolving into the vaccination. Three steps on one rule, teal on the one action that matters most.</p>
+
+  <div class="hero hero--wide">
+    <img src="wide.webp" alt="A veterinarian in a mask and gloves giving an anti-rabies injection to a calm street dog outdoors">
+    <div class="hero-in">
+      <span class="rule" aria-hidden="true"></span>
+      <h1>Stop rabies. <em>It's preventable.</em></h1>
+      <ul class="steps">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5"/><path d="M8 8.5v7M16 8.5v7"/></svg><span>Clean wounds fast</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6M18.5 5.5l-11 11L5 21l4.5-2.5 11-11z"/><path d="M11 7l6 6"/></svg><span>Get vaccinated</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="8" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="8" r="2"/><path d="M12 11c-3 0-5 2.2-5 4.6 0 1.7 1.3 2.9 3 2.9h4c1.7 0 3-1.2 3-2.9C17 13.2 15 11 12 11z"/></svg><span>Vaccinate your dogs</span></li>
+      </ul>
+      <div class="acts">
+        <a class="btn btn--primary" href="#first-aid">First aid &amp; vaccine guide
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn--ghost" href="#find-help">Find help near you
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+  <h2>Phone</h2>
+  <p class="lede">Portrait crop, field falling from the top. Steps become a stacked list with the icon beside the label; buttons go full width.</p>
+
+  <div class="phones">
+    <div class="phone">
+      <div class="hero">
+        <img src="tall.webp" alt="A veterinarian in a mask and gloves giving an anti-rabies injection to a calm street dog outdoors">
+        <div class="hero-in">
+          <span class="rule" aria-hidden="true"></span>
+          <h1>Stop rabies. <em>It's preventable.</em></h1>
+          <ul class="steps">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5"/><path d="M8 8.5v7M16 8.5v7"/></svg><span>Clean wounds fast</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6M18.5 5.5l-11 11L5 21l4.5-2.5 11-11z"/><path d="M11 7l6 6"/></svg><span>Get vaccinated</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="8" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="8" r="2"/><path d="M12 11c-3 0-5 2.2-5 4.6 0 1.7 1.3 2.9 3 2.9h4c1.7 0 3-1.2 3-2.9C17 13.2 15 11 12 11z"/></svg><span>Vaccinate your dogs</span></li>
+          </ul>
+          <div class="acts">
+            <a class="btn btn--primary" href="#first-aid">First aid guide
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn--ghost" href="#find-help">Find help near you
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <p class="cap">360 × 480 · portrait source</p>
+    </div>
+  </div>
+
+  <hr>
+  <h2>Tokens</h2>
+  <p class="lede">The teal moves from the current <code>#0b5c7a</code> to a brighter <code>#2BC4D4</code> that carries the emphasis line and the one primary action.</p>
+  <div class="spec">
+    <table>
+      <thead><tr><th>Token</th><th>Value</th><th>Used for</th><th>Was</th></tr></thead>
+      <tbody>
+        <tr><td><code>--camp-dark</code></td><td><span class="sw" style="background:#10293a"></span>#10293A</td><td>Field, share band</td><td>—</td></tr>
+        <tr><td><code>--camp-primary</code></td><td><span class="sw" style="background:#2bc4d4"></span>#2BC4D4</td><td>Rule, emphasis line, primary fill</td><td>#0B5C7A</td></tr>
+        <tr><td><code>--camp-on-accent</code></td><td><span class="sw" style="background:#04222a"></span>#04222A</td><td>Label on the teal button</td><td>#FFFFFF</td></tr>
+        <tr><td><code>--camp-on-dark</code></td><td><span class="sw" style="background:#fff"></span>#FFFFFF</td><td>Headline, steps, ghost button</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 style="margin-top:2.4rem">Build notes</h2>
+  <div class="spec">
+    <table><tbody>
+      <tr><td style="width:150px"><strong>Headline</strong></td><td>Four words replace the current nineteen. "It's preventable." is a block-level <code>&lt;em&gt;</code> so it always breaks onto its own line.</td></tr>
+      <tr><td><strong>Steps</strong></td><td>Three, not four. A <code>&lt;ul&gt;</code> with hairline <code>border-left</code> dividers, icons at 30px in <code>currentColor</code>. The fourth item on the live page (ABC Rules) moves into the body, where it belongs.</td></tr>
+      <tr><td><strong>Gradient</strong></td><td>One <code>::after</code> at 97deg: solid to 30%, four stops out to 68%. Photo at <code>object-position:68% 50%</code> so the vet's hands and the syringe stay clear of the text.</td></tr>
+      <tr><td><strong>Phone</strong></td><td>Gradient rotates to 172deg; steps stack with icon beside label; buttons full width, <code>space-between</code>.</td></tr>
+      <tr><td><strong>Contrast</strong></td><td>White on #10293A ≈ 15.1:1. #04222A on #2BC4D4 ≈ 10.4:1. Both AAA. Measure and confirm before shipping.</td></tr>
+    </tbody></table>
+  </div>
+
+  <p class="note"><strong>Why the photograph changes.</strong> The live hero shows a vaccine cooler on a table. This one shows the act the page is asking for, with a calm dog and a working vet. On a page read under stress that difference is the whole message.</p>
+</div>
