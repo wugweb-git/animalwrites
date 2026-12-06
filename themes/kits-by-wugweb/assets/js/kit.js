@@ -68,9 +68,16 @@
 /* Mobile menu: the page behind does not move (position: fixed, scroll restored — iOS ignores overflow: hidden), and the
    close button sits exactly where the open button was. */
 (function () {
-	var html = document.documentElement, y = 0;
+	var html = document.documentElement, y = 0, leaving = false;
 	var openBtn = document.querySelector('.kit-site-header .wp-block-navigation__responsive-container-open');
+	var closeBtn = document.querySelector('.kit-site-header .wp-block-navigation__responsive-container-close');
+	function unlock() {
+		html.classList.remove('kit-scroll-locked');
+		document.body.style.top = '';
+		window.scrollTo({ top: y, left: 0, behavior: 'instant' }); // instant: html.kit-smooth would animate up from 0, and the reader is left at the top for the length of the scroll (7 Dec 2026 audit)
+	}
 	new MutationObserver(function () {
+		if (leaving) return;
 		var open = html.classList.contains('has-modal-open');
 		if (open && !html.classList.contains('kit-scroll-locked')) {
 			y = window.scrollY;
@@ -82,11 +89,29 @@
 			document.body.style.top = -y + 'px';
 			html.classList.add('kit-scroll-locked');
 		} else if (!open && html.classList.contains('kit-scroll-locked')) {
-			html.classList.remove('kit-scroll-locked');
-			document.body.style.top = '';
-			window.scrollTo({ top: y, left: 0, behavior: 'instant' }); // instant: html.kit-smooth would animate up from 0, and the reader is left at the top for the length of the scroll (7 Dec 2026 audit)
+			unlock();
 		}
 	}).observe(html, { attributes: true, attributeFilter: ['class'] });
+	// A tap on a menu link: give the page back its scroll before the browser records it for Back (it recorded 0 while the page
+	// was fixed, so Back landed at the top, 7 Dec 2026), and close the menu so a restored page is not left with it open.
+	document.addEventListener('click', function (e) {
+		var a = e.target.closest ? e.target.closest('a[href]') : null;
+		if (!a || !html.classList.contains('kit-scroll-locked') || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+		if (a.target === '_blank' || (a.protocol !== 'http:' && a.protocol !== 'https:') || (a.pathname === location.pathname && a.hash)) return;
+		// Hand the scroll back first and navigate two frames later: the browser records the scroll position for Back when the
+		// navigation starts, and an immediate navigation caught it part-way up (696 and 817 instead of 1200).
+		e.preventDefault();
+		leaving = true;
+		html.style.scrollBehavior = 'auto';
+		if (closeBtn) closeBtn.click(); // first: closing the menu moves focus and the page jumped (to 817) when this ran after the unlock
+		unlock();
+		var href = a.href;
+		window.requestAnimationFrame(function () {
+			window.scrollTo({ top: y, left: 0, behavior: 'instant' });
+			window.requestAnimationFrame(function () { window.location.assign(href); });
+		});
+	}, true);
+	window.addEventListener('pageshow', function (e) { if (e.persisted) leaving = false; });
 })();
 
 /* Page scroll flow: main lists its sections in order; each top-level section gets data-scroll-index 1…n. */
