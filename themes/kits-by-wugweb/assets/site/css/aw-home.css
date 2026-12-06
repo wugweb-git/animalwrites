@@ -110,7 +110,7 @@
 /* Take part on Home (S7): two covers, two columns. */
 @media (min-width: 768px) { .kit-actions.aw-take-part--two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* Campaigns row (pattern campaigns-row; owner, 6 Dec 2026): a 12-column grid. Once the row is 900px wide the large card takes the left 6 columns across both rows and the two medium cards sit one above the other in the right 6; below that everything stacks. */
-.aw-camps { container-type: inline-size; --aw-camps-card-h: 460px; --aw-camps-md-h: 220px; }
+.aw-camps { container-type: inline-size; --aw-camps-card-h: 460px; --aw-camps-md-h: 220px; --kit-photo-card-h: 260px; } /* 7 Dec 2026 audit: the md cards took the theme photo height (350px), so the large card ran to 732px; two 260px cards and the gap cap it at 536px */
 .aw-camps-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--kit-space-grid); }
 .aw-camps-grid > .aw-side-camp { box-sizing: border-box; margin: 0; }
 .aw-camps-grid > .aw-side-camp--lg { min-height: var(--aw-camps-card-h); }
@@ -373,3 +373,20 @@ a.kit-pa-card:focus-visible { outline: var(--kit-focus-width) solid var(--kit-co
 @media (hover:hover) { a.kit-pa-card:hover strong { text-decoration: none; } a.kit-pa-card:hover .kit-pa-media { border-color: var(--kit-color-ink); } }
 @media (min-width: 768px) { .kit-pa-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kit-pa-item--empty { display: block; } }
 @media (min-width: 1200px) { .kit-pa-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* 7 Dec 2026 audit (tap targets): the title links of the Report cruelty, Find a vet and Find an organisation tiles were 25px tall; the
+   whole tile is still the link (h3 a::after), so only the anchor's own box grows, and the margin gives the height back. */
+.aw-bento-tile h3:not(.aw-bento-num) a { display: inline-flex; align-items: center; min-height: var(--kit-size-target); margin-block: calc((1lh - var(--kit-size-target)) / 2); }
+
+/* 7 Dec 2026 audit (tap targets): the newsletter consent checkbox (Fluent Forms) was 24x24. It is now a 44px box that draws the same 24px square. */
+#newsletter .frm-fluent-form .ff-el-form-check:not(.kit-chips .ff-el-form-check) .ff-el-form-check-label:not(.aw-vol-role) input.ff-el-form-check-input.ff-el-form-check-checkbox { appearance: none; -webkit-appearance: none; flex: none; display: grid; place-items: center; width: var(--kit-size-target); height: var(--kit-size-target); margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer; }
+#newsletter .frm-fluent-form .ff-el-form-check:not(.kit-chips .ff-el-form-check) .ff-el-form-check-label:not(.aw-vol-role) input.ff-el-form-check-input.ff-el-form-check-checkbox::before { content: ""; box-sizing: border-box; width: 1.5rem; height: 1.5rem; border: var(--kit-border-control) solid var(--kit-field-border); border-radius: var(--kit-radius-control); background: var(--kit-color-raised) center / 80% no-repeat; }
+#newsletter .frm-fluent-form .ff-el-form-check:not(.kit-chips .ff-el-form-check) .ff-el-form-check-label:not(.aw-vol-role) input.ff-el-form-check-input.ff-el-form-check-checkbox:checked::before { border-color: var(--kit-color-ink); background-color: var(--kit-color-ink); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E"); }
+#newsletter .frm-fluent-form .ff-el-form-check:not(.kit-chips .ff-el-form-check) .ff-el-form-check-label:not(.aw-vol-role) input.ff-el-form-check-input.ff-el-form-check-checkbox:focus-visible::before { outline: var(--kit-focus-width) solid var(--kit-color-focus); outline-offset: var(--kit-focus-offset); }
+
+/* 7 Dec 2026 audit (mobile weight): six collapsed questions took 909px at 375. A collapsed row is its 44px button plus a tight pad (the empty
+   answer no longer adds a gap), and the rows sit 8px apart. Open rows keep the theme's padding. */
+@media (max-width: 767px) {
+	.aw-ed-faq .kit-faq:has(.kit-faq-btn) { gap: var(--kit-space-2); }
+	.aw-ed-faq .kit-faq-item:has(.kit-faq-btn[aria-expanded="false"]) { gap: 0; padding: var(--kit-space-2) var(--kit-space-4); }
+}

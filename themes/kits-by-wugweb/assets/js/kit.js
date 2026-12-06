@@ -84,7 +84,7 @@
 		} else if (!open && html.classList.contains('kit-scroll-locked')) {
 			html.classList.remove('kit-scroll-locked');
 			document.body.style.top = '';
-			window.scrollTo(0, y);
+			window.scrollTo({ top: y, left: 0, behavior: 'instant' }); // instant: html.kit-smooth would animate up from 0, and the reader is left at the top for the length of the scroll (7 Dec 2026 audit)
 		}
 	}).observe(html, { attributes: true, attributeFilter: ['class'] });
 })();
