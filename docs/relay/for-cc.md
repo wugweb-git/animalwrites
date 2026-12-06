@@ -1158,3 +1158,17 @@ Everything else in 602 stands: the secondary never takes `--camp-primary` as its
 **Root cause B — three images are converted, named, committed and specced, but never imported into WordPress.** Files in `image/ready/`, Media Library fields in 599. The owner has asked to see these repeatedly; do them first, they are the shortest job on the list.
 
 **Nothing on this page is waiting on a design decision any more.** 601, 602 and 604 settle the buttons. Everything above is execution. Report section by section against this table, and verify against the served page rather than the branch — a token present on `wordpress-dev` and absent from production does not count as done.
+
+606. **Additions to 605 — link-level defects the earlier audit missed. The owner found these; they are not cosmetic.**
+
+**D1. "Find help near you" lists only 12 of India's 36 states and UTs. This is the most serious defect on the page.**
+Served markup links exactly these, in this order: `andaman-and-nicobar-islands, andhra-pradesh, arunachal-pradesh, assam, bihar, tamil-nadu, telangana, the-dadra-and-nagar-haveli-and-daman-and-diu, tripura, uttar-pradesh, uttarakhand, west-bengal`.
+That is the **first five alphabetically plus the last seven** — the entire middle of the alphabet is absent, including **Delhi, Maharashtra, Karnataka, Kerala, Gujarat, Rajasthan, Punjab, Madhya Pradesh, Odisha, Haryana, Jharkhand, Goa**. The highest-traffic states on the site are the missing ones. The shape of the gap points at a head/tail truncation or a broken `LIMIT`/`number` argument in whatever query builds the list, not at missing directory pages. **Find the query, fix the bound, confirm all 36 render.** Report the figure before and after. Note the directory itself stays parked — this is a link list on a campaign page, not directory work.
+
+**D2. The hero offers 6 links to only 3 distinct targets.** `#help` is linked three times ("Call for help", "Find help near you", "Who to call"), `#how-to-help` twice ("Report cruelty", "What you can do"), `#law` once ("Know the law"). Four jump links sit above two buttons that go to the same two anchors. Collapse this: keep the two hero buttons, and reduce the jump row so no anchor is offered twice. Propose the reduced set to the owner before cutting — the labels are his copy, and which of each duplicate pair survives is his call, not yours.
+
+**D3. "Share this page" carries a stray non-social link.** A "Who to call" link pointing at `#help` sits among the five social links. Remove it from the share band.
+
+**D4. Branding, called out by section, since 605 folded these into the token root cause.** "Share this page", "Find help near you" and "Read the law" each need the campaign treatment once the tokens are deployed — the share band on `--camp-dark`, and the section headings, links and rules in these three on `--camp-primary`, exactly as the rest of the page. Do not treat them as already handled because the deploy fixes the buttons.
+
+**Not a defect, for the record:** the state counts rendering as "Andhra Pradesh140" in plain-text extraction are a separate `<span class="kit-count">`. The markup is correct. No change needed.
