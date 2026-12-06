@@ -56,6 +56,18 @@ function aw_item_here( $id = 0 ) {
 }
 }
 
+/**
+ * A campaign page, for the Sources block only (owner, 6 Dec 2026: reuse the site's Sources block on campaigns instead
+ * of a hand-written heading and list). Campaigns are deliberately NOT in AW_ITEM_TYPES: nothing else in item-head.php
+ * changes for them, only section 6 and the "Sources" lift in the_content below.
+ */
+if ( ! function_exists( 'aw_camp_sources_here' ) ) {
+function aw_camp_sources_here( $id = 0 ) {
+	$q = get_queried_object_id();
+	return $q && is_singular( 'aw_campaign' ) && ( ! $id || (int) $id === $q );
+}
+}
+
 
 /** In the block editor (a preview): blocks say what they are instead of showing nothing. */
 if ( ! function_exists( 'aw_item_editor_preview' ) ) {
@@ -74,6 +86,8 @@ function aw_item_editor_preview( $label ) {
 if ( ! function_exists( 'aw_item_kind' ) ) {
 function aw_item_kind( $id ) {
 	switch ( get_post_type( $id ) ) {
+		case 'aw_campaign': // the Sources block only (aw_camp_sources_here); campaigns use no other item-head section
+			return 'campaign';
 		case 'aw_news':
 			return 'news';
 		case 'aw_legal': // a document we wrote (templates) has no original to link to
@@ -269,7 +283,7 @@ add_filter(
 	'the_content',
 	function ( $content ) {
 		$id = (int) get_the_ID();
-		if ( ! aw_item_state( 'in_content' ) || ! aw_item_here( $id ) || 'aw_listing' === get_post_type( $id ) ) {
+		if ( ! aw_item_state( 'in_content' ) || ( ! aw_item_here( $id ) && ! aw_camp_sources_here( $id ) ) || 'aw_listing' === get_post_type( $id ) ) {
 			return $content;
 		}
 		aw_item_state( 'in_content', 0 );
@@ -287,7 +301,7 @@ add_filter(
 				$body[] = $b;
 			}
 		}
-		if ( 'guide' === aw_item_kind( $id ) ) {
+		if ( in_array( aw_item_kind( $id ), array( 'guide', 'campaign' ), true ) ) { // a campaign's Sources list is lifted into the block the same way a guide's is
 			foreach ( $body as $i => $b ) {
 				if ( 'core/heading' === $b['blockName'] && preg_match( '/^\s*(sources|references|sources and further reading)\s*$/i', wp_strip_all_tags( $b['innerHTML'] ) ) ) {
 					$n = $i + 1;
@@ -322,7 +336,7 @@ add_filter(
 
 if ( ! function_exists( 'aw_block_item_sources' ) ) {
 function aw_block_item_sources( $a, $id ) {
-	if ( ! aw_item_here( $id ) ) {
+	if ( ! aw_item_here( $id ) && ! aw_camp_sources_here( $id ) ) {
 		return aw_item_editor_preview( 'Sources: publisher, issuer or study, the original, notes, Editorial policy, Report a mistake' );
 	}
 	aw_use_component_style( 'aw-single' ); // aw-sources
@@ -403,7 +417,7 @@ function aw_block_item_sources( $a, $id ) {
 			$read   = $url && untrailingslashit( $url ) !== untrailingslashit( $apply ) ? $read : '';
 			break;
 	}
-	$refs = 'guide' === $kind ? (string) aw_item_state( 'refs' ) : $plist;
+	$refs = in_array( $kind, array( 'guide', 'campaign' ), true ) ? (string) aw_item_state( 'refs' ) : $plist;
 	$out  = '<section class="aw-sources' . ( 'profile' === $kind ? ' aw-sources--profile' : '' ) . '" aria-labelledby="' . esc_attr( $hid ) . '"><h2 class="aw-sources-head has-x-large-font-size" id="' . esc_attr( $hid ) . '">' . esc_html__( 'Sources', 'kits-by-wugweb' ) . '</h2>';
 	$out .= '' !== $credit ? '<div class="aw-sources-credit">' . $credit . '</div>' : '';
 	$out .= '' !== $read . $note ? '<p class="aw-sources-note">' . $read . $note . '</p>' : '';

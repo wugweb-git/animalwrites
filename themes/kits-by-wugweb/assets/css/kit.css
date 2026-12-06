@@ -595,12 +595,17 @@ ins.adsbygoogle:not([data-ad-status="filled"]) { height: 0 !important; min-heigh
 .kit-faq > .kit-sec-head { grid-column: 1 / -1; row-gap: var(--kit-space-4); margin-bottom: 0; } /* the grid gap (16 / 24 / 32) is the head space */
 .kit-faq-item { display: flex; flex-direction: column; gap: var(--kit-space-2); padding: var(--kit-space-5); background: var(--kit-color-raised); border: var(--kit-border-width) solid var(--kit-color-line); border-radius: var(--kit-radius-card); }
 .kit-faq-q { margin: 0; font-size: var(--kit-type-h4); font-weight: var(--kit-weight-strong); line-height: var(--kit-leading-heading); color: var(--kit-color-ink); }
-.kit-faq-btn { all: unset; box-sizing: border-box; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: var(--kit-space-4); cursor: default; font-weight: var(--kit-weight-strong); } /* before kit.js unwraps it */
+.kit-faq-btn { all: unset; box-sizing: border-box; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: var(--kit-space-4); cursor: pointer; font-weight: var(--kit-weight-strong); } /* the accordion button (kit.js folds the answer) */
 .kit-faq-btn:focus-visible { outline: var(--kit-focus-width) solid var(--kit-color-focus); outline-offset: var(--kit-focus-offset); }
 .kit-faq-a > p { margin: 0; max-width: var(--kit-measure); line-height: var(--kit-leading-body); color: var(--kit-color-text); }
 .kit-faq-a > p + p { margin-top: var(--kit-space-3); }
 @media (min-width: 768px) {
 	.kit-faq { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* A folded FAQ is a list, not a pair of columns: one question per row, full width, so a row is an obvious click target and the
+   answer opens under its own question (owner, 6 Dec 2026). */
+@media (min-width: 768px) {
+	.kit-faq:has(.kit-faq-btn) { grid-template-columns: minmax(0, 1fr); gap: var(--kit-space-3); }
 }
 
 /* Note (block style "Note" on core/paragraph): a small, muted line set apart above it, e.g. "general information, not advice". */
@@ -626,7 +631,11 @@ ins.adsbygoogle:not([data-ad-status="filled"]) { height: 0 !important; min-heigh
    button (kit.js keeps it open). "Show more" folds lose their summary: everything they held shows. */
 :is(.wp-block-details, .kit-claim details) > summary { cursor: default; }
 :is(.wp-block-details, .kit-claim details) > summary::after,
-.rank-math-question > button::after, .kit-faq-btn::after { content: none !important; }
+.rank-math-question > button::after { content: none !important; }
+.kit-faq-btn::after { content: ""; flex: none; inline-size: 0.6em; block-size: 0.6em; margin-block-start: -0.25em; border-inline-end: 2px solid currentColor; border-block-end: 2px solid currentColor; transform: rotate(45deg); transition: transform var(--kit-motion-fast, 150ms) ease; }
+.kit-faq-btn[aria-expanded="true"]::after { margin-block-start: 0.25em; transform: rotate(-135deg); }
+@media (prefers-reduced-motion: reduce) { .kit-faq-btn::after { transition: none; } }
+.kit-faq { align-items: start; }
 
 /* Pagination */
 .wp-block-query-pagination a, .wp-block-query-pagination .page-numbers, .wp-block-post-navigation-link a {
@@ -1336,7 +1345,7 @@ header.wp-block-template-part.kit-header-hidden { transform: translateY(calc(-10
 /* The stacked card with a picture, flush against left, top, bottom edges. Container has zero padding. Independent content padding: desktop 12px 16px, mobile 8px 10px. Meta row strictly one line. */
 .kit-card[class*="kit-card--stacked"]:has(> .kit-card-media):is(.kit-card, #kits-card-weight) { --kit-type-card-title: 1.125rem; --kit-meta-size: 12px; flex-direction: row; flex-wrap: nowrap; align-items: stretch; gap: 0; height: auto; min-height: 0; overflow: hidden; padding: 0 !important; margin: 0 !important; border-radius: 16px; }
 .kit-card[class*="kit-card--stacked"]:has(> .kit-card-media):is(.kit-card, #kits-card-weight) > .kit-card-media { position: relative; overflow: hidden; flex: 0 0 clamp(88px, calc(28vw - 21px), var(--kit-card-stacked-media-width)); align-self: stretch !important; box-sizing: border-box; width: auto; min-height: 96px; max-width: none; min-width: 0; margin: 0 !important; aspect-ratio: auto !important; border-radius: 0 !important; background: var(--kit-color-bg); }
-.kit-card[class*="kit-card--stacked"]:has(> .kit-card-media):is(.kit-card, #kits-card-weight) > .kit-card-media > a { display: block; position: relative; width: 100%; height: 100%; }
+.kit-card[class*="kit-card--stacked"]:has(> .kit-card-media):is(.kit-card, #kits-card-weight) > .kit-card-media > a { display: block; position: absolute; inset: 0; }
 .kit-card[class*="kit-card--stacked"]:has(> .kit-card-media):is(.kit-card, #kits-card-weight) > .kit-card-media img { position: absolute; inset: 0; display: block; width: 100%; height: 100% !important; aspect-ratio: auto !important; object-fit: cover; object-position: center; border-radius: 0 !important; }
 .kit-card[class*="kit-card--stacked"]:has(> .kit-card-media):is(.kit-card, #kits-card-weight) > .kit-card-body { flex: 999 1 238px; min-width: 0; box-sizing: border-box; align-self: stretch; padding: 12px 16px !important; }
 @media (max-width: 767px) { .kit-card[class*="kit-card--stacked"]:has(> .kit-card-media):is(.kit-card, #kits-card-weight) > .kit-card-body { padding: 8px 10px !important; } }
