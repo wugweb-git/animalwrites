@@ -34,9 +34,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 <article class="wp-block-group kit-card kit-card--stacked-sm"><!-- wp:post-featured-image {"isLink":true,"className":"kit-card-media"} /-->
 
 <!-- wp:group {"className":"kit-card-body","layout":{"type":"default"}} -->
-<div class="wp-block-group kit-card-body"><!-- wp:post-title {"level":4,"isLink":true,"className":"kit-card-title"} /-->
+<div class="wp-block-group kit-card-body"><!-- wp:animal-writes/read-meta /-->
 
-<!-- wp:post-date {"className":"kit-card-meta"} /--></div>
+<!-- wp:animal-writes/badges {"state":"stacked-sm"} /-->
+
+<!-- wp:post-title {"level":4,"isLink":true,"className":"kit-card-title"} /--></div>
 <!-- /wp:group --></article>
 <!-- /wp:group -->
 <!-- /wp:post-template --></div>
@@ -58,9 +60,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 <article class="wp-block-group kit-card kit-card--stacked-sm"><!-- wp:post-featured-image {"isLink":true,"className":"kit-card-media"} /-->
 
 <!-- wp:group {"className":"kit-card-body","layout":{"type":"default"}} -->
-<div class="wp-block-group kit-card-body"><!-- wp:post-title {"level":4,"isLink":true,"className":"kit-card-title"} /-->
+<div class="wp-block-group kit-card-body"><!-- wp:animal-writes/read-meta /-->
 
-<!-- wp:post-date {"className":"kit-card-meta"} /--></div>
+<!-- wp:animal-writes/badges {"state":"stacked-sm"} /-->
+
+<!-- wp:post-title {"level":4,"isLink":true,"className":"kit-card-title"} /--></div>
 <!-- /wp:group --></article>
 <!-- /wp:group -->
 <!-- /wp:post-template --></div>
@@ -82,9 +86,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 <article class="wp-block-group kit-card kit-card--stacked-sm"><!-- wp:post-featured-image {"isLink":true,"className":"kit-card-media"} /-->
 
 <!-- wp:group {"className":"kit-card-body","layout":{"type":"default"}} -->
-<div class="wp-block-group kit-card-body"><!-- wp:post-title {"level":4,"isLink":true,"className":"kit-card-title"} /-->
+<div class="wp-block-group kit-card-body"><!-- wp:animal-writes/read-meta /-->
 
-<!-- wp:post-date {"className":"kit-card-meta"} /--></div>
+<!-- wp:animal-writes/badges {"state":"stacked-sm"} /-->
+
+<!-- wp:post-title {"level":4,"isLink":true,"className":"kit-card-title"} /--></div>
 <!-- /wp:group --></article>
 <!-- /wp:group -->
 <!-- /wp:post-template --></div>

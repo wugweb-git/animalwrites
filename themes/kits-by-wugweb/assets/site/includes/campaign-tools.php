@@ -1843,3 +1843,15 @@ add_filter( 'render_block_core/image', function ( $html ) {
 	}
 	return $html;
 } );
+
+/* Home's Campaigns row: the three cards are list items in a list, not three sections beside Campaigns (7 Dec 2026 audit, label-lists-are-lists). The card block still
+   renders a section (it is used alone elsewhere); inside the aw-camps-grid group the group becomes a ul and each card an li, classes and ids kept. */
+add_filter( 'render_block_core/group', function ( $html, $block ) {
+	if ( false === strpos( (string) ( $block['attrs']['className'] ?? '' ), 'aw-camps-grid' ) || ! is_string( $html ) ) {
+		return $html;
+	}
+	$html = preg_replace( '#<section\b([^>]*\bclass="[^"]*\baw-side-camp\b[^"]*"[^>]*)>#', '<li$1>', $html );
+	$html = str_replace( '</section>', '</li>', $html );
+	$html = preg_replace( '#^<div\b#', '<ul', $html, 1 );
+	return preg_replace( '#</div>\s*$#', '</ul>', $html, 1 );
+}, 10, 2 );

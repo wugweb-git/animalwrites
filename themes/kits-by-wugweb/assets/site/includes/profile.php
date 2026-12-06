@@ -710,9 +710,10 @@ function kits_people_bento_html() {
 	$out = '<section class="kit-people-bento" aria-labelledby="kit-pb-h"><h2 id="kit-pb-h" class="screen-reader-text">' . esc_html__( 'People who make a difference, and the law', 'kits-by-wugweb' ) . '</h2>';
 	$pic  = has_post_thumbnail( $id ) ? get_the_post_thumbnail( $id, 'large', array( 'class' => 'kit-pb-img', 'alt' => '' !== $name ? sprintf( /* translators: %s: person's name. */ __( 'Portrait of %s', 'kits-by-wugweb' ), $name ) : '', 'loading' => 'lazy', 'decoding' => 'async' ) ) : ''; // the profile's own picture; its alt names the person (7 Dec 2026 audit: label-alt-always).
 	$out .= '<a class="kit-pb kit-pb--photo' . ( '' !== $pic ? ' has-photo' : '' ) . '" href="' . esc_url( get_permalink( $id ) ) . '">' . $pic; // a grey box when the profile has no picture
-	$out .= '<span class="kit-pb-label">' . esc_html__( 'People who make a difference', 'kits-by-wugweb' ) . '</span><span class="kit-pb-body"><strong class="kit-pb-name">' . esc_html( $name ) . '</strong>';
-	$out .= '' !== $f['role'] ? '<span class="kit-pb-role">' . esc_html( $f['role'] ) . '</span>' : '';
-	$out .= '' !== $f['place'] ? '<span class="kit-profile-place"><span class="kit-ico kit-ico--map-pin" aria-hidden="true"></span>' . esc_html( $f['place'] ) . '</span>' : '';
+	$row   = ( '' !== $f['place'] ? '<span class="kit-meta-item"><span class="kit-ico kit-ico--map-pin" aria-hidden="true"></span>' . esc_html( $f['place'] ) . '</span>' : '' ) . ( '' !== $f['role'] ? '<span class="kit-meta-item">' . esc_html( $f['role'] ) . '</span>' : '' );
+	$out  .= '<span class="kit-pb-label">' . esc_html__( 'People who make a difference', 'kits-by-wugweb' ) . '</span><span class="kit-pb-body">';
+	$out  .= '' !== $row ? '<span class="kit-card-metarow"><span class="kit-card-meta kit-meta-row">' . $row . '</span></span>' : ''; // the theme's meta row, above the name: place, then role (7 Dec 2026 audit; was kit-pb-role and kit-profile-place below the name)
+	$out  .= '<strong class="kit-pb-name">' . esc_html( $name ) . '</strong>';
 	$out .= '<span class="kit-pb-cta">' . esc_html( $cta ) . ' <span class="kit-ico kit-ico--arrow-right" aria-hidden="true"></span></span></span></a>';
 	$tiles = array(
 		array( 'white', 'legal', '/library/?tag=act,rule', __( 'Acts and Rules', 'kits-by-wugweb' ), __( 'The law in full, from the official text.', 'kits-by-wugweb' ) ),
