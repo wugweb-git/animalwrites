@@ -297,17 +297,27 @@
 /* Rank Math FAQ: every answer shows, with no "+" to open or close it (owner, 13 Nov 2026: no expand and collapse on any
    page). The question stays a heading and the FAQ schema is untouched. */
 
-/* FAQ (kit-faq): every answer shows, with no "+" (owner, 13 Nov 2026: no expand and collapse on any page). The server
-   draws each question as a button (its FAQ schema reads it); here the button gives way to its words, so the question is
-   a plain heading over its answer. */
+/* FAQ (kit-faq): an accordion (owner, 6 Dec 2026: "all FAQ to use Accordion"; this replaces the 13 Nov rule of no expand and
+   collapse for FAQs only). The server draws every answer open (aria-expanded="true"), so without JavaScript every answer
+   shows; here each answer closes and its question button opens it again. Several can be open at once. A link to an
+   answer (#kit-faq-a2) or to something inside one opens it. The FAQ schema is read from the server's HTML, so folding
+   changes nothing there. */
 (function () {
-	document.querySelectorAll('.kit-faq-btn').forEach(function (b) {
+	var btns = document.querySelectorAll('.kit-faq-btn');
+	if (!btns.length) return;
+	var set = function (b, open) {
 		var a = document.getElementById(b.getAttribute('aria-controls'));
-		if (a) a.hidden = false;
-		var q = b.parentNode;
-		while (b.firstChild) q.insertBefore(b.firstChild, b);
-		q.removeChild(b);
+		b.setAttribute('aria-expanded', open ? 'true' : 'false');
+		if (a) a.hidden = !open;
+	};
+	btns.forEach(function (b) {
+		set(b, false);
+		b.addEventListener('click', function () { set(b, b.getAttribute('aria-expanded') !== 'true'); });
 	});
+	var t = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+	var a = t && t.closest ? t.closest('.kit-faq-a') : null;
+	var b = a ? document.querySelector('.kit-faq-btn[aria-controls="' + a.id + '"]') : null;
+	if (b) set(b, true);
 })();
 
 /* No folds (owner, 13 Nov 2026: "remove all + sign to expand collapse from all campaigns and all pages"): every fold that
