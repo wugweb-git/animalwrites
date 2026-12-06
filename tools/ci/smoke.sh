@@ -202,7 +202,7 @@ if [ -z "$gone" ]; then echo "ok   every setting kept with its value ($(wc -l </
 # PlanWeb is on for this part, off after.
 echo "-- menus: the Wugweb block"
 wp plugin activate planweb --quiet
-wp eval 'global $submenu; wp user create ci-editor ci-editor@example.invalid --role=editor --user_pass=ci-editor-only --quiet
+wp user create ci-editor ci-editor@example.invalid --role=editor --user_pass=ci-editor-only --quiet
 EJAR=/tmp/ci-cookies-editor.txt; rm -f "$EJAR"
 curl -s -o /dev/null -c "$EJAR" http://127.0.0.1:8080/wp-login.php
 curl -s -o /dev/null -b "$EJAR" -c "$EJAR" --data-urlencode log=ci-editor --data-urlencode pwd=ci-editor-only --data-urlencode testcookie=1 --data-urlencode redirect_to=http://127.0.0.1:8080/wp-admin/ http://127.0.0.1:8080/wp-login.php
