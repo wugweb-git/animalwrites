@@ -1785,3 +1785,23 @@ No import since **17 Nov**; the token is refused with a 403 on export. Every rag
 6. Re-authorise Clarity (item 8).
 
 **Per `wugweb-seo`: every title and description change is proposed current to proposed, the owner approves, and nothing is written to Rank Math without his word. Search Console figures are sampled; read them as trend, and never place them on a page as a result.**
+
+627. **The three pages item 626 named but did not specify. Each needs a query pull before any rewrite — do not guess the fix from the title alone.**
+
+**A. `exotic-pets-law-india` — 11,953 impressions, 0.93% CTR, position 6.8.** The second-highest impression page on the site and the second-worst CTR.
+
+Its own top queries do **not** explain that volume. Filtered to this page, the largest is "exotic pets in india" at **112 impressions** converting at 8.04%, then "exotic pets india" at 32 impressions converting at 15.63%. **Where the other ~11,800 impressions come from is unknown**, and the two queries I can see convert fine.
+
+So the fault is in the tail, not in the head, and the current title — "Exotic Pets in India: Law, Registration and PARIVESH" — serves the visible queries well. **Pull the full query set for this page (paginate past the top rows, which sort by clicks and hide high-impression zero-click queries) and report the top 20 by impressions before proposing anything.** A rewrite aimed at the head would damage the two queries that currently work.
+
+**B. `animal-testing-laws-india`, query "ccsea" — 2,128 impressions, position 6.1, 0.19% CTR, four clicks.** The ranking page is "Animal Testing Laws in India: Full Guide", where CCSEA appears only mid-description. Someone typing a bare acronym wants a definition.
+
+**Check the SERP before spending effort.** A bare acronym query often has a knowledge panel or the official body's own site taking the click, in which case position 6 is not winnable and no snippet change will move it. If the SERP is ordinary, the fix is an owner page or section that answers "what is CCSEA" directly. Report what the SERP actually shows.
+
+**C. `1962-helpline` — 12,109 impressions, 1.22%.** As flagged in 626.3: the description says the line is **"mainly for sick or injured livestock"**, which disqualifies anyone searching about a dog, and the title leads with a number people do not know before they search for it.
+
+**Pull the full query set first.** The filtered list returned only "1962 ..." variants in its top rows, including "1962 helpline number timing" at **249 impressions and 0.8% CTR** — and the title already contains the word "Timing", so an exact title match is still failing there. That points at something other than wording: check whether a featured snippet or an answer box is taking the click on those queries. **Report what the SERP shows before rewriting.**
+
+**The common instruction:** GSC's default sort is clicks descending, which hides exactly the rows that matter here — high impressions, zero clicks. Sort or filter by impressions, and paginate. A page's top-by-clicks list is not its demand.
+
+**Nothing in this item is approved for a content change.** All three are query pulls and SERP checks, reported back. Per `wugweb-seo`, titles and descriptions come to the owner as current to proposed and he approves before anything reaches Rank Math.
