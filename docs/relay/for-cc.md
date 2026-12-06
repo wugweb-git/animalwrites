@@ -1279,3 +1279,24 @@ It is already the generic, data-driven card 608 asked for. **The only thing it l
 5. **`aw_block_home_lab()` and `aw_block_home_sc()`** keep their hardcoded Home treatment for now — they are a different, larger card. Migrating them is out of scope here; note it and move on.
 
 This is a small change to one function plus four small files. Report the size attribute, the classes each size emits, and the four pattern slugs.
+
+612. **Correction, and the actual deploy. Owner's instruction: stick to this campaign — NO site-wide merge of the 53 commits.**
+
+**First, I was wrong and it is in the record, so correcting it plainly.** Items 601, 603, 605 and 607 all said "the campaign token block was never deployed", on the evidence that `--camp-*` appears 0 times in the served HTML. That test was invalid: the tokens live in `campaign/css/aw-camp-tokens.css`, an external stylesheet, so they were never going to appear in the page HTML. Checked properly: the file is deployed (HTTP 200), it **is** enqueued on the page, and it **does** contain `.aw-camp--animal-rights` with `--camp-primary: #1f5f4a`. The tokens have been live all along. Disregard that diagnosis wherever it appears.
+
+**The real gap is one stale file.** Comparing deployed bytes against `origin/wordpress-dev`:
+
+| File | Live | Branch | Status |
+|---|---|---|---|
+| `assets/site/campaign/css/campaign.css` | 131,544 | **134,742** | **STALE — 3,198 bytes short** |
+| `assets/css/kit.css` | 208,235 | 208,199 | current |
+| `assets/site/css/aw-single.css` | 30,706 | 30,706 | current |
+| `assets/site/site.css` | 37,048 | 37,048 | current |
+
+The deployed `campaign.css` contains **0** matches for `kit-actions` and **0** for `kit-more`/`kit-ed-more`. The branch copy has both. So the two commits the owner is waiting on — `e2a3b24e` (`.kit-actions` no longer shadows the campaign token, which is the yellow ring; primary filled, secondary a campaign line on light and solid white on a dark cover) and `99a2104d` (section links take the campaign colour at rest) — are present on the branch and absent from production **only in this one file**.
+
+**Deploy `assets/site/campaign/css/campaign.css` from `origin/wordpress-dev` to production, and purge LiteSpeed. Nothing else.** One file, scoped to campaign styling, no branch merge, no other page affected. Do not fast-forward `wordpress` to `wordpress-dev` — the owner has explicitly refused the 53-commit site-wide deploy.
+
+**Then verify on the served page and report:** the volunteer button has no yellow ring; the hero secondary is solid white; "Find help near you", "Read the law" and the Sources links carry the campaign colour; the share band is `--camp-dark`; hover and focus unchanged everywhere.
+
+**Confirmed live already, no action:** `card-water-bowl-for-a-street-dog.webp`, `find-help-neighbourhood-street.webp` and `law-stack-of-bound-volumes.webp` are all on the page. Item 598 is done.
