@@ -309,11 +309,14 @@ function aw_findhelp_places( $id, $place = null ) {
 	return $out;
 }
 
-/** A campaign's 12 states: a window over the states with listings that moves with its ID, A–Z. */
+/**
+ * A campaign's 12 states: a window over the states with listings that moves with its ID, A–Z. A campaign with the
+ * post meta aw_findhelp_all set lists every state with listings (owner, 6 Dec 2026: animal rights in India).
+ */
 function aw_findhelp_states_window( $id ) {
 	$states = array_values( array_filter( aw_place_states(), fn( $s ) => aw_place_count( $s ) > 0 ) ); // A–Z
 	$n      = count( $states );
-	if ( $n > AW_FINDHELP_MAX ) {
+	if ( $n > AW_FINDHELP_MAX && ! get_post_meta( (int) $id, 'aw_findhelp_all', true ) ) {
 		$start  = ( (int) $id * 7 ) % $n;
 		$states = array_map( fn( $i ) => $states[ ( $start + $i ) % $n ], range( 0, AW_FINDHELP_MAX - 1 ) );
 		usort( $states, fn( $a, $b ) => strcmp( $a->name, $b->name ) );

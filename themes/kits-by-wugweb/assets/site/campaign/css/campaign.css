@@ -1124,8 +1124,7 @@
 /* Focus on a campaign band: the global focus colour (#0062b8) is ~1.6:1 on the campaign green. */
 .aw-camp-dark :is(a, button, summary, [tabindex]):focus-visible,
 .aw-camp-hero :is(a, button, summary, [tabindex]):focus-visible { outline-color: var(--camp-on-mark); }
-/* Hero: scrim 70% -> 55% (7.5:1 -> 5.3:1 on the real photograph, both past 4.5:1) and height from the token, not the inline 660px. */
-.aw-camp--animal-rights .aw-camp-hero .wp-block-cover__background.has-background-dim-70 { opacity: 0.55; }
+/* Hero: height from the token, not the inline 660px. The scrim is the hero block's own overlay, 55% (7.5:1 -> 5.3:1 on the real photograph, both past 4.5:1). */
 .aw-camp--animal-rights .aw-camp-hero { min-height: var(--kit-hero-min) !important; aspect-ratio: auto !important; }
 
 /* Who to call (owner, 6 Dec 2026). Two fixes that do not need the content touched:
@@ -1137,7 +1136,7 @@
 .aw-camp--animal-rights .kit-actions { --kit-btn-brand-bg: var(--camp-primary); --kit-btn-brand-fg: var(--camp-primary-ink); } /* .kit-actions sets the site accent nearer than the campaign token: that was the yellow ring */
 .aw-camp--animal-rights .wp-block-button:not(.is-style-outline, .is-style-kits-secondary) > .wp-block-button__link:not(:hover, :focus-visible) { background-color: var(--camp-primary); border-color: var(--camp-primary); color: var(--camp-primary-ink); }
 .aw-camp--animal-rights .wp-block-button:is(.is-style-outline, .is-style-kits-secondary) > .wp-block-button__link:not(:hover, :focus-visible) { background-color: transparent; border-color: var(--camp-primary); box-shadow: none; color: var(--camp-dark); }
-.aw-camp--animal-rights :is(.wp-block-cover.is-dark, .aw-camp-dark) .wp-block-button.is-style-kits-secondary > .wp-block-button__link:not(:hover, :focus-visible) { background-color: var(--kit-color-on-ink); border-color: var(--kit-color-on-ink); color: var(--camp-dark); }
+.aw-camp--animal-rights :is(.wp-block-cover.is-dark, .wp-block-kits-hero.has-hero-media, .aw-camp-dark) .wp-block-button.is-style-kits-secondary > .wp-block-button__link:not(:hover, :focus-visible) { background-color: var(--kit-color-on-ink); border-color: var(--kit-color-on-ink); color: var(--camp-dark); }
 
 /* Section links take the campaign colour (this page): Find help near you, the "more" links, Sources links. Resting colour only; hover and focus stay the theme's. */
 .aw-camp--animal-rights :is(.aw-findhelp, .kit-more, .kit-ed-more, .aw-sources-links) a:not(:hover, :focus-visible), .aw-camp--animal-rights .kit-ed-more:not(:hover, :focus-visible) { color: var(--camp-primary); }
@@ -1150,7 +1149,7 @@
 .aw-camp--animal-rights .wp-block-table table thead th { background: color-mix(in srgb, var(--camp-mark) 10%, var(--kit-color-surface)); border-bottom-color: var(--camp-mark); }
 .aw-camp--animal-rights .wp-block-table table tr:last-child :is(td, th) { border-bottom: 0; }
 .aw-camp--animal-rights .wp-block-table td:first-child { white-space: nowrap; font-weight: var(--kit-weight-strong); }
-@media (max-width: 600px) { .aw-camp--animal-rights .wp-block-table td:first-child { white-space: normal; } }
+@media (max-width: 767px) { .aw-camp--animal-rights .wp-block-table td:first-child { white-space: normal; } }
 .aw-camp--animal-rights .wp-block-table a[href^="tel:"] { display: inline-block; min-height: var(--kit-size-target); line-height: var(--kit-size-target); text-decoration-thickness: var(--kit-underline-thickness-strong); }
 
 /* Campaign buttons sit with the text, not centred: the four Directory buttons were centre-justified by core's default
@@ -1160,3 +1159,13 @@
 /* Animal rights: brand buttons and the share band in the campaign colour (owner, 6 Dec 2026), the way the Lab page does it:
    the two button tokens, and the share band's own colour variable (its default is black). White on #1f5f4a is 7.5:1. */
 .aw-camp--animal-rights { --kit-btn-brand-bg: var(--camp-primary); --kit-btn-brand-fg: var(--camp-primary-ink); --camp-share-rgb: 16 36 29; }
+
+/* Photo heroes are kits/hero blocks now, not core/cover (owner, 6 Dec 2026: "moving the heroes to kits/hero"). The picture and
+   the overlay are the block's own layers (Media Library picture, overlay colour and opacity); the content sits centred
+   vertically as the cover had it, above the picture, the overlay and Diwali's ::before gradient. Height is --kit-hero-h
+   like every campaign hero (it wins over the animal rights --kit-hero-min rule above, as it did for the cover). */
+.aw-camp .wp-block-kits-hero.kit-hero { box-sizing: border-box; min-height: var(--kit-hero-h) !important; justify-content: center; }
+.aw-camp .wp-block-kits-hero.kit-hero > :not(.kit-hero__media, .kit-hero__overlay) { position: relative; z-index: 2; width: 100%; } /* full width, so the flex column does not shrink and centre the left-aligned content group */
+@media (max-width: 767px) {
+	.aw-camp--diwali .wp-block-kits-hero.kit-hero { justify-content: flex-start; }
+}

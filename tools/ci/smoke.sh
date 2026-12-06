@@ -28,6 +28,9 @@ wp plugin activate directoryweb --quiet
 # Rank Math is the site's SEO system; RankWeb adds what it cannot do (it does nothing without Rank Math).
 wp plugin install seo-by-rank-math --version=1.0.280 --activate --quiet
 wp plugin activate rankweb --quiet
+# The first activation straight after the Rank Math install does not always take (RankWeb requires it); once more, then fail loudly.
+wp plugin is-active rankweb || wp plugin activate rankweb --quiet
+wp plugin is-active rankweb
 # Mailweb: all site mail (inbox, webhook /wp-json/mailweb/v1/mail-in, SMTP sending, daily limit, signatures).
 wp plugin activate mailweb --quiet
 # InsightWeb and SourceWeb: active on the live site; animal-writes-core used to load them from their folders (retired 19 Nov 2026).

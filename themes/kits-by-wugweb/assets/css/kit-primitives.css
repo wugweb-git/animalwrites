@@ -253,7 +253,7 @@ button.kit-dd-btn { font: inherit; font-size: var(--fluid-body-sm); }
 /* Brand is the site's brand colour, or a campaign's own colour inside a campaign palette (campaign.css sets
    --kit-btn-brand-bg/-fg); every state derives from that one pair. */
 /* Dark surfaces: ink would vanish, so primary takes the brand fill (and its hover); outlines and text turn light. */
-:is(.kit-dark, .has-secondary-background-color, .wp-block-cover.is-dark, .kit-site-header, .kit-site-footer, .kit-ed-hero, .kit-ed-help, .kit-ed-story, .kit-form--on-dark) {
+:is(.kit-dark, .has-secondary-background-color, .wp-block-cover.is-dark, .wp-block-kits-hero.has-hero-media, .kit-site-header, .kit-site-footer, .kit-ed-hero, .kit-ed-help, .kit-ed-story, .kit-form--on-dark) {
 	--kit-btn-primary-bg: var(--kit-btn-brand-bg); --kit-btn-primary-fg: var(--kit-btn-brand-fg);
 	--kit-btn-primary-bg-hover: color-mix(in srgb, var(--kit-btn-brand-bg) var(--kit-btn-hover-mix), var(--kit-color-ink)); --kit-btn-primary-fg-hover: var(--kit-btn-brand-fg);
 	--kit-btn-secondary-bg: color-mix(in srgb, var(--kit-color-on-ink) 12%, transparent);
@@ -265,7 +265,7 @@ button.kit-dd-btn { font: inherit; font-size: var(--fluid-body-sm); }
 
 /* Headings and lead text on a dark surface take its light text colour (theme.json gives headings the ink colour and
    large text the muted colour, which vanish on ink); a card inside keeps its own colour. */
-:is(.kit-dark, .has-secondary-background-color, .wp-block-cover.is-dark) :is(h1, h2, h3, h4, h5, h6, .has-large-font-size, .kit-lead) { color: inherit; }
+:is(.kit-dark, .has-secondary-background-color, .wp-block-cover.is-dark, .wp-block-kits-hero.has-hero-media) :is(h1, h2, h3, h4, h5, h6, .has-large-font-size, .kit-lead) { color: inherit; }
 
 /* Shape, type and motion (the same for every variant) */
 .kit-btn, .wp-block-button__link, .wp-element-button, .kit-form button[type=submit], .kit-finder button, .kit-print button {

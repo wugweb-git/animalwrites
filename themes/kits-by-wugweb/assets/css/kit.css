@@ -25,7 +25,7 @@ a { text-underline-offset: 0.18em; text-decoration-thickness: var(--kit-underlin
 /* Links inside running text are blue (yellow is for fills only) */
 :is(.wp-block-post-content, .entry-content, .kit-ed-help-note, .kit-more, .kit-field-hint) :is(p, li, td, figcaption) > a:not([class]) { color: var(--kit-color-link); }
 /* On dark surfaces the focus ring and links switch to light colours */
-:is(.kit-dark, .has-secondary-background-color, .wp-block-cover.is-dark, .kit-ed-help, .kit-ed-story, .kit-ed-hero, .kit-site-footer) { --kit-color-focus: var(--color-yellow); --kit-color-link: var(--neutral-0); }
+:is(.kit-dark, .has-secondary-background-color, .wp-block-cover.is-dark, .wp-block-kits-hero.has-hero-media, .kit-ed-help, .kit-ed-story, .kit-ed-hero, .kit-site-footer) { --kit-color-focus: var(--color-yellow); --kit-color-link: var(--neutral-0); }
 .wp-site-blocks > main { margin-block-start: 0; }
 .wp-site-blocks > main:has(> .wp-block-post-content > .alignfull:last-child) + * { margin-block-start: 0; } /* a page that ends with a full-width band meets the footer with no strip */
 
