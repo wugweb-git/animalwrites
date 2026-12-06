@@ -1974,3 +1974,59 @@ The FAQ (1,278px) and "Share this with your RWA" (371px) stay without art. Two o
 
 ## Nothing is blocked on the owner
 His four decisions from 7 Dec are all specified in 629: hero bullets out, portrait mask-cropped with `object-position`, "animal shelter" focus stripped from the tag page, "free roaming dogs" focus cleared from one post. None of the six above waits on him.
+
+632. **CORRECTION. Three of the six items in 630 and 631 were my measurement errors, not open work. You were right that the work is done; your diagnosis of why I saw otherwise was wrong, and the real cause matters.**
+
+**It was not the stale checkout.** Every figure I reported came from the live site — `curl` against `animalwrites.in` or Playwright against the rendered page — never from the local repo. The checkout being 111 behind is real and worth fixing, but it did not produce those numbers.
+
+**Cause 1: a CDN cache on bare asset URLs.**
+
+```
+curl .../aw-camp-tokens.css                 -> 0 matches for aw-camp--rabies
+curl .../aw-camp-tokens.css?cb=<random>     -> 1 match
+curl -H 'Cache-Control: no-cache' ...       -> 1 match
+
+cache-control: public, max-age=31536000, immutable
+age: 11162          x-hcdn-cache-status: HIT
+```
+
+The edge served me a copy about three hours old because the file is `immutable` with a one-year max-age. **The page itself requests `?ver=1796589014`, so real visitors always get the current file.** My bare fetch did not. **`.aw-camp--rabies` is in `aw-camp-tokens.css` and has been. Item 619 is DONE.** Asking you twice about it was my fault.
+
+**Cause 2: a wrong selector on the clamp.**
+
+`kit.css` cache-busted has **10 `line-clamp` matches**. On the rendered card:
+
+```
+h4.kit-card-title   ->  webkit-line-clamp: 2, display: flow-root, overflow: hidden
+```
+
+**The 2-line clamp is applied and working.** My selector was `.kit-card h3, .kit-card h4, .kit-card a`, and `querySelector` returns the first match in document order — a bare `<a>` with no class that sits above the title. I measured the anchor. **Item 617 is DONE, correctly, with a clamp and not a fixed height.** I asked that question three times and there was never a fault behind it.
+
+**Cause 3: `campaign.css` is 147,801 bytes cache-busted.** Deployed and current.
+
+Also confirmed in passing: `kit-card-metarow` is live on the Latest cards and renders a relative date with a source chip ("7 hours ago · TOI"). That is the component working as specified.
+
+## Re-verified with cache-busting and a fresh browser — these three ARE still open
+
+| Item | Measured with `?cb=` and `no-cache` |
+|---|---|
+| **Doubled headings on rabies** | "Exposure categories" **x2**, "Approved vaccine schedules" **x2** |
+| **Animal-rights empty alts** | **2** |
+| **Rabies sections with no image** | **4** — of which "Find help near you" and "Why this matters in India" are the two that should have one |
+| **Mobile menu scroll at 375** | **1200 → open 0 → close 0** |
+
+So **four real items**, not six. The menu scroll and the three content items stand; the three file-based ones were mine.
+
+## On your question about my method
+
+Menu scroll: fresh Chromium, no persistent profile, viewport 375x812, scroll to 1200, click `button[aria-label="Open menu"]`, wait 1200ms, read `window.scrollY`, click `button[aria-label="Close menu"]`, wait 1200ms, read again. If you close the panel by a different route — Escape, a link, a history change — that path may restore where the button does not. **Worth testing both.**
+
+Heading counts: `curl` of the page with `Cache-Control: no-cache` and a cache-busting query, tags stripped, plain string count. If your count differs, we are reading different renderings — say which URL and method you used.
+
+## The checkout decision — the owner's call, with my recommendation
+
+**Docs only, and I agree with you.** Carry the 9 relay docs and 20 image files onto a fresh branch from `wordpress-dev`. **Drop the 7 local theme files**: they are my early-session edits, every one has since been superseded by your shipped work, and they are exactly what makes the branch unmergeable. Losing them costs nothing.
+
+The relay docs must survive — they are the whole record of this work — and the images include both hero crops.
+
+**I have not pushed and will not. The owner decides.**
