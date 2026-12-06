@@ -1432,3 +1432,28 @@ Additions to 614:
 **Standing constraints:** hover and focus stay theme-generic. No image is ever deleted. Nothing to production without the owner's word.
 
 **Report:** the deployed byte size of `campaign.css` · empty-alt count · even-grid count at 768 and 1200 before and after · characters-per-line on the worst offenders before and after · sub-44px count at all three widths · page height at all three widths.
+
+617. **Owner, looking at Home's "The law, in plain words": clamp card titles to 2 lines and stop the cards breaking the layout. Two faults, both measured.**
+
+**Fault 1 — there is no line clamp at all.** `-webkit-line-clamp` computes to **`none`** on every title in the Latest section. Titles run to **4 lines and more**, so card heights at 1200 range from **105px to 245px** — a 2.3x spread inside one column. At 375 the spread is 98px to 190px. Gazette titles are the worst offenders because they carry their own date fragments: *"Prevention of Sacrifice / Slaughtering and transportation of the Animals in violation of the Laws, Rules, Regulations, directions.-(20 to 07 18)"*.
+
+Clamp the title to **2 lines with an ellipsis**, on the card component, so every card in a column keeps one height:
+
+```
+display: -webkit-box;
+-webkit-line-clamp: 2;
+-webkit-box-orient: vertical;
+overflow: hidden;
+```
+
+Keep the full title in the accessible name (the link text or `aria-label`) so nothing is lost to a screen reader or to search. Clamp the **rendered** text only.
+
+**Fault 2 — the thumbnail does not grow with the card.** The image is a fixed **96px** tall while cards stretch to 245px, so the media sits in the top 96px and the remainder is dead white beside the text. That is what breaks the block visually. Make the media fill the card's height (`height: 100%`, `object-fit: cover`) or give the card a fixed media ratio so the two sides stay level. Once the title is clamped, card heights converge and this mostly resolves, but set it explicitly rather than relying on that.
+
+**Scope:** this is the shared card, so the fix lands on Home's Latest **and** the campaign pages' news and guides sections. Check both.
+
+**Related, same section, already reported in 605 and not yet done:** the three "The law, in plain words" titles are raw gazette filenames with date fragments and a stray slash. A section that promises plain words should not print `-(20 to 07 18)`. Clamping hides the tail; it does not fix the titles. Strip the trailing date fragments at render, or give those Library items a display title.
+
+**Do not** solve the height spread by setting a fixed card height and letting text overflow, and do not shorten the titles in the database.
+
+**Report:** computed `-webkit-line-clamp` on the card title, the min and max card height per column at 1200 and 375 before and after, and confirmation the full title is still the accessible name.
