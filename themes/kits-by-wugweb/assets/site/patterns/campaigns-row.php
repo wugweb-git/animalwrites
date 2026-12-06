@@ -3,7 +3,7 @@
  * Title: Campaigns row
  * Slug: animal-writes/campaigns-row
  * Categories: animal-writes
- * Description: The Home campaigns section (S4): the title Campaigns with All campaigns at the right, then a 12-column row: one large card (6 columns: picture, H3, two lines, one button) and two medium cards (3 columns each: picture, H3, one line, one text link). Each card is the Current campaign block in a slot: featured (the Active campaign the editor features), next-1 and next-2 (the next two Active campaigns by recency); the words on the button and links are the campaign's hero words. Stacked under 768px.
+ * Description: The Home campaigns section (S4): the title Campaigns with All campaigns at the right, then a 12-column row: one large card (the left 6 columns, across both rows: picture, H3, two lines, one button) and two medium cards (stacked in the right 6 columns: picture, H3, one line, one text link). Each card is the Current campaign block in a slot: featured (the Active campaign the editor features), next-1 and next-2 (the next two Active campaigns by recency); the words on the button and links are the campaign's hero words. Stacked until the row is 900px wide.
  * Inserter: yes
  * Keywords: campaigns, cards, row, home
  * Viewport Width: 1280

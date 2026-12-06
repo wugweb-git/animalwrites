@@ -1760,7 +1760,7 @@
         "kit-card--block-lg"
       ],
       "states": [
-        "default: the Home Campaigns section (S4, between Find help and the People row): the title Campaigns with All campaigns at the right, then a 12-column row; the large card spans 6 (picture, H3, two lines, the campaign's one button), each medium card spans 3 (picture, H3, one line, one text link); each card is the Current campaign block (size lg or md, level 3) with a campaign set, the slots are featured (the Active campaign the editor features), next-1 and next-2 (the next two Active campaigns by recency); the button and link words are the campaign's hero words (aw_campaign_hero_btn1, btn2 and their anchors); stacked under 768px; from 768 to 1023 the large card runs across and the two medium cards sit side by side"
+        "default: the Home Campaigns section (S4, between Find help and the People row): the title Campaigns with All campaigns at the right, then a 12-column row; the large card spans the left 6 columns across both rows (picture, H3, two lines, the campaign's one button), the two medium cards sit one above the other in the right 6 columns (picture, H3, one line, one text link); each card is the Current campaign block (size lg or md, level 3) with a campaign set, the slots are featured (the Active campaign the editor features), next-1 and next-2 (the next two Active campaigns by recency); the button and link words are the campaign's hero words (aw_campaign_hero_btn1, btn2 and their anchors); everything stacks until the row is 900px wide"
       ],
       "tokens": [],
       "a11y": {
