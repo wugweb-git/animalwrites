@@ -7,7 +7,8 @@ return array(
 		'react-jsx-runtime',
 		'wp-block-editor',
 		'wp-blocks',
+		'wp-components',
 		'wp-i18n'
 	),
-	'version' => '6920f01661bf9efe5289'
+	'version' => '371fa24a80bc90955c46'
 );
