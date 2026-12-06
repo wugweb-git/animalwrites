@@ -440,3 +440,8 @@ body.home .aw-ed-story.aw-camp--community-dogs .aw-ed-story-stamp img { display:
    the 1024px photograph ran past its column and off the screen (6 Dec 2026 audit). */
 .aw-camp--rabies .aw-camp-art { margin: 0; overflow: hidden; border-radius: var(--kit-radius-card); }
 .aw-camp--rabies .aw-camp-art img { display: block; width: 100%; height: auto; }
+
+/* Lab page (owner, 6 Dec 2026: "its buttons are black"): the two primary buttons in the letter tool (Send with Gmail, Yes, I sent it) take the campaign
+   colour like every other campaign. campaign-lab.css stays frozen: this file loads after it on the Lab page too. The hero's black button stays: on the crimson
+   field a crimson button would vanish. Resting colour only; hover and focus stay the theme's. */
+.aw-camp--lab-rules .aw-camp-white .kit-btn:not(.kit-btn--secondary, :hover, :focus-visible) { background-color: var(--camp-primary); border-color: var(--camp-primary); color: var(--camp-primary-ink); }

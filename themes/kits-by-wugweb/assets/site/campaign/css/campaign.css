@@ -1106,10 +1106,10 @@
 /* ===== animal-rights ladder and news (aw-camp--animal-rights only; owner's go, 6 Dec 2026) =====
    News and guides in two columns from 768px, category chips hidden so none clip (Cowork spec, owner approved).
    The ladder's tinted tiles and tile art are copied from campaign-lab.css (the frozen lab copy is untouched). */
-.aw-camp--animal-rights.aw-camp--animal-rights .aw-camp-slot--news .wp-block-post-template.aw-stack-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: var(--kit-space-4) var(--kit-space-grid); } /* !important: the theme's .aw-stack-list rule is */
+.aw-camp--animal-rights.aw-camp--animal-rights .aw-camp-slot--news .wp-block-post-template.aw-stack-list { display: grid; grid-auto-rows: 1fr; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: var(--kit-space-4) var(--kit-space-grid); } /* !important: the theme's .aw-stack-list rule is */
 .aw-camp--animal-rights .aw-camp-slot--news .wp-block-post-template > li { margin: 0; max-width: none; }
 .aw-camp--animal-rights .aw-camp-slot--news .kit-tag--category { display: none; }
-@media (max-width: 767px) { .aw-camp--animal-rights.aw-camp--animal-rights .aw-camp-slot--news .wp-block-post-template.aw-stack-list { grid-template-columns: minmax(0, 1fr) !important; } }
+@media (max-width: 767px) { .aw-camp--animal-rights.aw-camp--animal-rights .aw-camp-slot--news .wp-block-post-template.aw-stack-list { grid-template-columns: minmax(0, 1fr) !important; grid-auto-rows: auto; } }
 .aw-camp--animal-rights .aw-camp-dark { --camp-line: var(--kit-color-on-ink); }
 .aw-camp--animal-rights .aw-camp-dark .aw-camp-tier-bar { height: var(--kit-space-3); border-radius: var(--kit-radius-pill); background: linear-gradient(to right, var(--camp-line) var(--fill), rgb(255 255 255 / 0.16) var(--fill)); }
 .aw-camp--animal-rights .aw-camp-tier { --tint: 0%; display: flex; flex-direction: column; padding: var(--kit-space-5); border-radius: var(--kit-radius-card); background: color-mix(in srgb, var(--camp-mark) var(--tint), color-mix(in srgb, var(--kit-color-on-ink) 7%, var(--camp-dark))); }
