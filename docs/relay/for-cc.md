@@ -1687,3 +1687,101 @@ Leave the FAQ (1,278px) and "Share this with your RWA" (371px) without art.
 - **621.D** — the profile photograph.
 
 **WITHDRAWN, do not act on** (622, 623): every `kits-bento-never-even` finding in 605, 616, 618, 620 and 621. They came from comparing `grid-template-columns` track widths, which reads a spanning bento as even. Re-measure by rendered card box and report the true counts before changing any grid.
+
+626. **SEO and content compilation — every InsightWeb signal plus a fresh Search Console pull, reduced to what to actually do. Sources and windows named per `wugweb-seo`.**
+
+**Sources.** InsightWeb snapshot `docs/relay/insightweb-snapshot.md`, 3 Dec 2026, production tables over SSH, GSC window 28 days to 2026-12-01. `quickwins-all-872.csv`, same run. Search Console via the OpenSEO connector, **pulled 2026-12-06, window 2026-11-06 to 2026-12-03**. 404 work in `docs/relay/URL-CLEANUP-404s.md`, 4 Dec. Clarity has not imported since **17 Nov** (403, the token cannot export), so no Clarity number here is current.
+
+## The single finding
+
+**827 of the 872 quick wins sit at position 5 to 15.** Across all 872 that is **32,937 impressions in 28 days**. Nothing is failing to rank. Everything is failing to be clicked.
+
+Fresh GSC confirms it at page level:
+
+| Page | Impressions | CTR | Position |
+|---|---|---|---|
+| Lab campaign | 6,753 | **4.19%** | 4.1 |
+| 1962 helpline | **12,109** | **1.22%** | 5.8 |
+| Exotic pets law | **11,953** | **0.93%** | 6.8 |
+| Stray dog complaint | 5,793 | 1.81% | 5.8 |
+| Who to call / ambulance | 5,121 | **0.64%** | 7.5 |
+
+Position 5 to 7 should return roughly 3 to 8 percent. These return under 2. **At the 4.19 percent the lab campaign already achieves, the 1962 and exotic-pets pages alone would add about 340 clicks a month.** No new page produces that.
+
+## 1. The helpline intent is fragmented, and that is the biggest loss
+
+These quick wins are one intent, and they land on **six different pages**:
+
+| Keyword | Impr | Pos | Lands on |
+|---|---|---|---|
+| animal ambulance number | **1,685** | 8.4 | who-to-call |
+| animal helpline | 424 | 11.1 | **/directory/gujarat/** |
+| cow helpline number near me | 413 | 8.5 | **/directory/uttar-pradesh/** |
+| animal helpline number near me | 348 | 17.7 | **/directory/rajasthan/** |
+| veterinary ambulance number | 318 | 11.0 | who-to-call |
+| pashu helpline number | 299 | 8.7 | **/directory/madhya-pradesh/** |
+| bird helpline number | 259 | 8.2 | injured-bird-helplines |
+| animal emergency number | 254 | 8.5 | who-to-call |
+
+About **4,000 impressions on one question** — "what number do I call" — spread across a resource page, a bird page and four state directory pages. No page owns it, so none of them wins it. **Four of the six are directory pages, and the directory is parked**, so this cannot be solved there.
+
+**Do:** make `who-to-call-for-an-animal-emergency` the single owner of this intent, and point the state directory pages at it rather than competing. **This is the highest-value item in the whole compilation and it needs no new content.**
+
+## 2. One provable snippet fault, fixable in a line
+
+**`who-to-call`**, query **"animal ambulance number"**: **1,719 impressions, position 8.3, 0.23% CTR, four clicks.** The title matches the query exactly, so the title is not the problem. The description is:
+
+> **Current:** "No one animal ambulance number covers India. Call 1962 for a sick or injured animal, the forest department for wildlife, and 112 only if people are in..."
+
+The first thing a person searching for a number reads is that there is not one. The page then gives them three.
+
+> **Proposed (159 chars):** "Animal ambulance numbers in India: call 1962 for a sick or injured animal, your state forest department for wildlife, and 112 when people are at risk. Numbers, hours and what each one covers."
+
+Same facts, lead with the answer. **Owner approves before it ships.**
+
+## 3. `1962-helpline` — 12,109 impressions at 1.22 percent
+
+Its description says the line is **"mainly for sick or injured livestock"**, which tells anyone searching about a dog to look elsewhere. The title leads with "1962", a number people do not know before they search for it.
+
+**Flagged, not yet specified.** The page-filtered query list returned only "1962 ..." variants in its top rows; the bulk of those 12,109 impressions is in a tail I have not pulled. The rewrite differs depending on whether that tail is "1962" variants or generic "animal helpline near me". **Pull the full query set for this page first.**
+
+## 4. Conflicts — 4, all real
+
+Confirmed by a recompute on 3 Dec, so not stale: **animal shelter** (owned by `/tag/animal-shelter/`, a tag page), **draft laboratory animals rules 2026** (post 13844), **free roaming dogs** (**two owners**, posts 12626 Guwahati and 37601 Latur), **wildlife rescue and rehabilitation** (post 9842, a News item).
+
+Two need a decision: a **tag page** should not be the owner of "animal shelter", and **free roaming dogs has two focus owners**, which is cannibalisation by definition. The owner picks which page keeps each phrase.
+
+## 5. Gap — 1, and it is parked
+
+**"animal aid mumbai"**, 145 impressions, position 33.1, zero clicks, no owner page. It is a directory-shaped query and **the directory is parked**, so this stays parked. One gap in 16,978 keywords is not a content problem.
+
+## 6. kukur tihar — the one genuine ranking opportunity
+
+**1,357 impressions at position 9.2** on `/resources/kukur-tihar/`. Seasonal, already owned, nothing competing with it internally. The only quick win here where moving position is worth more than fixing the snippet.
+
+## 7. 404s — policy agreed, blocked on an export
+
+`URL-CLEANUP-404s.md` sets the rule: a real equivalent exists then 301; gone with no replacement then **410, not a redirect to home**, which Google reads as a soft 404. Six trafficked 404s are specified there.
+
+**Two are symptoms, not URLs:** `/campaigns/la` and a Library slug truncated at "mahara" are both **cut-off paths**. Something is emitting truncated hrefs and will keep making new 404s whatever we redirect. **Find the source.**
+
+**Blocked:** Rank Math's 404 monitor is the authoritative table and cannot be read from here. Export it with URL, hits, last accessed and referrer, and say how many redirect rules already exist.
+
+## 8. Clarity is dark
+
+No import since **17 Nov**; the token is refused with a 403 on export. Every rage-click and dead-click figure in the snapshot predates the campaign page, the Home restructure and both new heroes. **Re-authorise the token**, or stop treating Clarity as a live signal.
+
+## What NOT to do
+
+**Do not write new pages.** One true gap in 16,978 keywords, and it is parked. The demand is already there at positions 4 to 8; the titles and descriptions are not converting it. Every hour spent on new content is an hour not spent on the 827 quick wins that already rank.
+
+## Order
+
+1. Helpline intent consolidation (item 1) — biggest single gain, no new content.
+2. The `who-to-call` description (item 2) — one line, owner approves.
+3. Pull the 1962 query tail, then rewrite (item 3).
+4. Resolve the two real conflicts (item 4) — owner decides.
+5. Export the 404 monitor and find the truncation source (item 7).
+6. Re-authorise Clarity (item 8).
+
+**Per `wugweb-seo`: every title and description change is proposed current to proposed, the owner approves, and nothing is written to Rank Math without his word. Search Console figures are sampled; read them as trend, and never place them on a page as a result.**
