@@ -1155,16 +1155,13 @@ function aw_block_current_campaign( $a = array(), $id = 0 ) {
 			return '' === $label ? null : array( $label, $url . ( 0 === strpos( $an, '#' ) ? $an : '' ) );
 		};
 		$one    = $word( 1 ) ?: array( __( 'Take part', 'kits-by-wugweb' ), $url );
-		$link   = function ( $x ) {
-			return '<a class="aw-side-camp-link" href="' . esc_url( $x[1] ) . '">' . esc_html( $x[0] ) . '</a>';
-		};
-		$btns   = 'lg' === $size
-			? '<div class="aw-side-camp-btns"><a class="kit-btn aw-side-camp-btn" href="' . esc_url( $one[1] ) . '">' . esc_html( $one[0] ) . '</a></div>'
-			: $link( $one );
+		$short  = trim( (string) get_post_meta( $c, 'aw_campaign_card_btn', true ) ); // the card's own short button words (owner, 7 Dec 2026); else the hero's
+		$one[0] = '' !== $short ? $short : $one[0];
+		$btns   = '<div class="aw-side-camp-btns"><a class="kit-btn kit-btn--brand aw-side-camp-btn" href="' . esc_url( $one[1] ) . '">' . esc_html( $one[0] ) . '</a></div>'; // md and lg: the branded button, in the campaign colour (.aw-side-camp-btn)
 		return '<section class="' . esc_attr( $class ) . '" aria-labelledby="' . esc_attr( $hid ) . '">'
 			. ( $img ? '<div class="aw-side-camp-media">' . $img . '</div>' : '' )
 			. '<div class="aw-side-camp-body">'
-			. '<h' . $lvl . ' class="aw-side-camp-title" id="' . esc_attr( $hid ) . '"><a href="' . esc_url( $url ) . '">' . esc_html( $title ) . '</a></h' . $lvl . '>'
+			. '<h' . $lvl . ' class="aw-side-camp-title kit-card-title" id="' . esc_attr( $hid ) . '"><a href="' . esc_url( $url ) . '">' . esc_html( $title ) . '</a></h' . $lvl . '>'
 			. $line . $btns . '</div></section>';
 	}
 	return '<section class="' . esc_attr( $class ) . '" aria-labelledby="' . esc_attr( $hid ) . '">'
@@ -1816,3 +1813,33 @@ function aw_camp_share_meta( $value, $id, $key, $single ) {
 }
 
 add_filter( 'get_post_metadata', 'aw_camp_share_meta', 10, 4 );
+
+/*
+ * A kits/hero section is named by its heading (owner's audit, 7 Dec 2026: label-id-and-name). The block's markup is saved in the post and
+ * has an id (#top) but no accessible name; the heading it always renders is its H1, so the section points at it with aria-labelledby
+ * (the H1 gets an id when it has none). Nothing changes where the block already has a label.
+ */
+add_filter(
+	'render_block_kits/hero',
+	function ( $html ) {
+		if ( ! is_string( $html ) || ! preg_match( '/<section\b[^>]*>/', $html, $sec ) || preg_match( '/\saria-label(?:ledby)?=/', $sec[0] ) || ! preg_match( '/<h1\b([^>]*)>/', $html, $h1 ) ) {
+			return $html;
+		}
+		$sid = preg_match( '/\sid=["\']([^"\']+)["\']/', $sec[0], $m ) ? sanitize_html_class( $m[1] ) : 'hero';
+		if ( preg_match( '/\sid=["\']([^"\']+)["\']/', $h1[1], $hm ) ) {
+			$hid = $hm[1];
+		} else {
+			$hid  = $sid . '-heading';
+			$html = preg_replace( '/<h1\b/', '<h1 id="' . esc_attr( $hid ) . '"', $html, 1 );
+		}
+		return preg_replace( '/<section\b/', '<section aria-labelledby="' . esc_attr( $hid ) . '"', $html, 1 );
+	}
+);
+
+/* Decorative images in a block (alt="") are hidden from assistive technology outright (7 Dec 2026 audit: label-alt-always). The ladder art on the Animal rights page is saved in the page as core image blocks with an empty alt. */
+add_filter( 'render_block_core/image', function ( $html ) {
+	if ( is_string( $html ) && false !== strpos( $html, 'alt=""' ) && false === strpos( $html, 'aria-hidden' ) ) {
+		$html = preg_replace( '/<img\b(?=[^>]*\salt="")/', '<img aria-hidden="true"', $html, 1 );
+	}
+	return $html;
+} );

@@ -811,7 +811,6 @@ html.has-modal-open .kit-sticky-help { display: none !important; }
 		width: var(--kit-size-target); height: var(--kit-size-target); min-width: var(--kit-size-target); min-height: var(--kit-size-target); padding: 0 !important; display: inline-flex; align-items: center; justify-content: center;
 		border-radius: 999px; border: var(--kit-border-width) solid color-mix(in srgb, var(--neutral-0) 30%, transparent); background: transparent; color: var(--kit-color-on-ink) !important;
 	}
-	.kit-header-contact { background: var(--kit-color-accent); border-color: var(--kit-color-accent); color: var(--kit-color-on-accent) !important; }
 	.kit-header-search .kit-ico ,.kit-header-contact .kit-ico { --kit-ico-size: var(--kit-icon-md); }
 	.kit-header-right { gap: var(--kit-space-2) !important; }
 	.kit-header-utility { gap: var(--kit-space-2); }

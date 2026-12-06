@@ -425,7 +425,7 @@ function aw_sources_add_icons( $html ) {
 		}
 		$mark = $doc->createDocumentFragment();
 		$mark->appendXML( $icon
-			? '<img class="kit-src-icon aw-src-icon" src="' . esc_url( $icon ) . '" alt="" width="16" height="16" loading="lazy" decoding="async"/>'
+			? '<img class="kit-src-icon aw-src-icon" src="' . esc_url( $icon ) . '" alt="" aria-hidden="true" width="16" height="16" loading="lazy" decoding="async"/>'
 			: '<span class="kit-src-icon kit-src-icon--letter aw-src-icon aw-src-icon--letter" aria-hidden="true">' . esc_html( mb_strtoupper( mb_substr( '' !== $name ? $name : $host, 0, 1 ) ) ) . '</span>' );
 		$li->insertBefore( $mark, $li->firstChild );
 	}

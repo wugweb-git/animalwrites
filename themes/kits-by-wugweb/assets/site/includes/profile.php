@@ -708,7 +708,7 @@ function kits_people_bento_html() {
 	/* translators: %s: first name. */
 	$cta = '' !== $first ? sprintf( __( 'Read %s’s story', 'kits-by-wugweb' ), $first ) : __( 'Read the story', 'kits-by-wugweb' );
 	$out = '<section class="kit-people-bento" aria-labelledby="kit-pb-h"><h2 id="kit-pb-h" class="screen-reader-text">' . esc_html__( 'People who make a difference, and the law', 'kits-by-wugweb' ) . '</h2>';
-	$pic  = has_post_thumbnail( $id ) ? get_the_post_thumbnail( $id, 'large', array( 'class' => 'kit-pb-img', 'alt' => '', 'loading' => 'lazy', 'decoding' => 'async' ) ) : ''; // the profile's own picture (6 Dec 2026: the tile printed none, whatever the profile held); the name beside it names the person, so the alt is empty.
+	$pic  = has_post_thumbnail( $id ) ? get_the_post_thumbnail( $id, 'large', array( 'class' => 'kit-pb-img', 'alt' => '' !== $name ? sprintf( /* translators: %s: person's name. */ __( 'Portrait of %s', 'kits-by-wugweb' ), $name ) : '', 'loading' => 'lazy', 'decoding' => 'async' ) ) : ''; // the profile's own picture; its alt names the person (7 Dec 2026 audit: label-alt-always).
 	$out .= '<a class="kit-pb kit-pb--photo' . ( '' !== $pic ? ' has-photo' : '' ) . '" href="' . esc_url( get_permalink( $id ) ) . '">' . $pic; // a grey box when the profile has no picture
 	$out .= '<span class="kit-pb-label">' . esc_html__( 'People who make a difference', 'kits-by-wugweb' ) . '</span><span class="kit-pb-body"><strong class="kit-pb-name">' . esc_html( $name ) . '</strong>';
 	$out .= '' !== $f['role'] ? '<span class="kit-pb-role">' . esc_html( $f['role'] ) . '</span>' : '';

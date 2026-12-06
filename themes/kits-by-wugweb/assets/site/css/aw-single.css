@@ -98,7 +98,8 @@
 .aw-side-camp.aw-camp--animal-rights .aw-side-camp-media img { object-position: 8% 50%; } /* the dog's head sits at the left of the picture; the tall lg card showed the body only */ /* the stamp and the circled papers */
 .aw-side-camp.aw-camp .aw-side-camp-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 25%, color-mix(in srgb, var(--camp-dark) 85%, transparent) 55%, var(--camp-dark) 85%); }
 .aw-side-camp.aw-camp :is(.aw-side-camp-title, .aw-side-camp-line) { color: var(--kit-color-on-ink); }
-.aw-side-camp.aw-camp .aw-side-camp-title { margin: 0 0 var(--kit-space-4); font-size: var(--kit-type-lg, 1.125rem); font-weight: var(--kit-weight-bold); line-height: 1.25; }
+.aw-side-camp.aw-camp .aw-side-camp-title { margin: 0 0 var(--kit-space-4); }
+.aw-side-camp.aw-camp.aw-side-camp--sm .aw-side-camp-title { font-size: var(--kit-type-lg, 1.125rem); font-weight: var(--kit-weight-bold); line-height: 1.25; } /* md and lg take the theme's card title (kit-card-title: H3 size, strong weight, heading leading) */
 .aw-side-camp.aw-camp .aw-side-camp-title a { color: var(--kit-color-on-ink) !important; } /* main h2 a sets ink with !important (aw.css) */
 .aw-side-camp.aw-camp .aw-side-camp-line { display: block; overflow: visible; -webkit-line-clamp: none; margin: calc(-1 * var(--kit-space-2)) 0 var(--kit-space-4); color: rgb(255 255 255 / 0.8); }
 .aw-side-camp.aw-camp:not(.aw-side-camp--default) .aw-side-camp-line { display: none; } /* sm: the status line is the one line */
@@ -110,9 +111,8 @@
 .aw-side-camp.aw-camp .aw-side-camp-btns { display: flex; }
 /* Sizes (owner, 6 Dec 2026): sm is the card above. md and lg add room and show the campaign's line; the card states are the theme's kit-card--block-*. */
 .aw-side-camp.aw-camp.aw-side-camp--md .aw-side-camp-line, .aw-side-camp.aw-camp.aw-side-camp--lg .aw-side-camp-line { display: block; }
-.aw-side-camp--md .aw-side-camp-body { padding: var(--kit-space-6); }
-.aw-side-camp--lg .aw-side-camp-body { padding: var(--kit-space-8); }
-.aw-side-camp--lg .aw-side-camp-title { font-size: var(--kit-type-h3); }
+/* md and lg: the theme's card padding (--kit-space-5, as the Take part and Pair cards), the same on the left, the bottom and the top (owner, 7 Dec 2026). */
+.aw-side-camp--md .aw-side-camp-body, .aw-side-camp--lg .aw-side-camp-body { padding: var(--kit-space-5); }
 /* Home's Campaigns row (owner, 6 Dec 2026). md: picture, title, one text link. lg: state chip, title, two lines, the button and one text link. The button is the size's mark: every campaign shown lg has it, every md and sm has the link (or the one button on sm). */
 .aw-side-camp.aw-camp:is(.aw-side-camp--md, .aw-side-camp--lg) .aw-side-camp-line { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
 .aw-side-camp.aw-camp.aw-side-camp--md .aw-side-camp-line { display: none; } /* md: title and link carry it; a one-line clamp cut the summary mid-sentence (6 Dec 2026) */
@@ -123,6 +123,7 @@
 .aw-side-camp--lg .aw-side-camp-btns { flex-wrap: wrap; align-items: center; gap: var(--kit-space-2) var(--kit-space-5); }
 .aw-side-camp.aw-camp .aw-side-camp-btns .kit-btn { width: auto; }
 .aw-side-camp.aw-camp .aw-side-camp-btn { align-self: flex-start; border-color: var(--aw-side-fill); background: var(--aw-side-fill); color: var(--aw-side-on-fill); }
+.aw-side-camp.aw-camp :is(.aw-side-camp--md, .aw-side-camp--lg) .aw-side-camp-btn { position: relative; z-index: 1; } /* above the theme's whole-card title link layer */
 @media (hover:hover){.aw-side-camp.aw-camp .aw-side-camp-btn:hover{ --aw-side-hover: color-mix(in srgb, var(--aw-side-fill) 82%, var(--camp-dark)); border-color: var(--aw-side-hover); background: var(--aw-side-hover); }}
 .aw-side-camp.aw-camp .aw-side-camp-btn.kit-btn--secondary { display: none; } /* sm: one button */
 .aw-side-camp.aw-camp :is(.aw-side-camp-title a, .aw-side-camp-btn):focus-visible { outline: var(--kit-focus-width) solid var(--kit-color-on-ink); outline-offset: var(--kit-focus-offset); }

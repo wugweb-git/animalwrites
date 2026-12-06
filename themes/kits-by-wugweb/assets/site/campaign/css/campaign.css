@@ -1265,3 +1265,10 @@
 @media (min-width: 768px) {
 	.aw-camp--animal-rights .aw-camp-slot--library .aw-camp-art { aspect-ratio: 3 / 1; }
 }
+
+/* Bentos never resolve into an even grid (owner's audit, 7 Dec 2026, kits-bento-never-even). Animal rights: the six steps run 2+1, 1+2, 2+1 across three columns
+   and the four tiers widen as the case escalates. align-items: start (the grid rule above) keeps a short card from stretching to its row. */
+@media (min-width: 1200px) {
+	.aw-camp--animal-rights .aw-camp-slot--how-to-help .aw-camp-white .aw-camp-grid > :is(:nth-child(1), :nth-child(4), :nth-child(5)) { grid-column: span 2; }
+	.aw-camp--animal-rights .aw-camp-ladder { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1.5fr); }
+}
