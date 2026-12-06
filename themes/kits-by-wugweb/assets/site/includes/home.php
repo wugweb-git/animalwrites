@@ -198,7 +198,7 @@ function aw_block_home_hero( $a = array() ) {
 		$meta   = $srcset ? wp_get_attachment_metadata( $phone ) : array();
 		$pic    = '<picture class="aw-camp-band-art">'
 			. ( $srcset ? '<source media="(max-width: 767px)" srcset="' . esc_attr( $srcset ) . '" sizes="100vw" width="' . (int) ( $meta['width'] ?? 0 ) . '" height="' . (int) ( $meta['height'] ?? 0 ) . '">' : '' )
-			. wp_get_attachment_image( $art, 'full', false, array( 'alt' => '', 'sizes' => '100vw', 'loading' => 'eager', 'fetchpriority' => 'high', 'decoding' => 'async' ) )
+			. wp_get_attachment_image( $art, 'full', false, array( 'sizes' => '100vw', 'loading' => 'eager', 'fetchpriority' => 'high', 'decoding' => 'async' ) )
 			. '</picture>';
 	}
 
@@ -346,7 +346,7 @@ function aw_block_home_sc() {
 		aw_camp_cache_until( $id ); // the day count moves at midnight in India
 	}
 	// The campaign's portrait photograph (the one its hero shows on phones): the card's background at every width.
-	$img  = '<img class="aw-content-bg" src="' . esc_url( aw_theme_file_uri( 'assets/img/campaigns/supreme-court-stray-dog-phone.webp' ) ) . '" width="1122" height="1402" alt="" loading="lazy" decoding="async">';
+	$img  = '<img class="aw-content-bg" src="' . esc_url( aw_theme_file_uri( 'assets/img/campaigns/supreme-court-stray-dog-phone.webp' ) ) . '" width="1122" height="1402" alt="' . esc_attr__( 'A tan street dog resting on a brick wall at sunrise, with the Supreme Court dome behind it', 'kits-by-wugweb' ) . '" loading="lazy" decoding="async">';
 	$pre  = function_exists( 'aw_camp_shown_state' ) && 'pre' === aw_camp_shown_state( $id ); // Pre: no countdown to close, no action button (Content Standard E)
 	$past = function_exists( 'aw_camp_close_ts' ) && aw_camp_close_ts( $id ) && time() >= aw_camp_close_ts( $id ); // past its last day: no countdown, no date in the heading
 	$cd   = $day && ! $pre && ! $past ? do_shortcode( '[aw_countdown date="' . $day . '" label="Compliance reports due"]' ) : ''; // $day is Y-m-d (checked above)

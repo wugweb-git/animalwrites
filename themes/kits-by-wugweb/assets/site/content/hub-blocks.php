@@ -746,7 +746,7 @@ function aw_card_chips( $id, $state = 'block-md' ) {
 	$chips = array();
 	list( $short, $full, $icon ) = aw_card_source( $id );
 	if ( '' !== $short ) {
-		$mark    = $icon ? '<img class="kit-src-icon aw-src-icon" src="' . esc_url( $icon ) . '" alt="" width="16" height="16" loading="lazy" decoding="async">' : '';
+		$mark    = $icon ? '<img class="kit-src-icon aw-src-icon" src="' . esc_url( $icon ) . '" alt="' . esc_attr( ( '' !== $full ? $full : $short ) . ' logo' ) . '" width="16" height="16" loading="lazy" decoding="async">' : ''; // the publisher's name, never an empty alt (owner, 6 Dec 2026)
 		$chips[] = '<span class="kit-tag kit-tag--source"' . ( $full !== $short ? ' title="' . esc_attr( $full ) . '"' : '' ) . '>' . $mark . '<span class="kit-tag-text">' . esc_html( $short ) . '</span></span>';
 	}
 	$kind = array();
@@ -783,13 +783,32 @@ function aw_card_chips( $id, $state = 'block-md' ) {
  * blurred document preview). URL, or ''.
  */
 if ( ! function_exists( 'aw_card_fallback_image' ) ) {
-function aw_card_fallback_image( $id ) {
+function aw_card_fallback_id( $id ) {
 	$att = function_exists( 'kits_category_card_id' ) ? (int) kits_category_card_id( $id ) : 0;
 	if ( ! $att ) {
 		$def = (array) ( get_option( 'aw_category_images', array() )['default'] ?? array() );
 		$att = (int) ( $def ? $def[ $id % count( $def ) ] : 0 );
 	}
+	return $att;
+}
+}
+if ( ! function_exists( 'aw_card_fallback_image' ) ) {
+function aw_card_fallback_image( $id ) {
+	$att = aw_card_fallback_id( $id );
 	return $att ? (string) wp_get_attachment_image_url( $att, 'large' ) : '';
+}
+}
+/** The attributes a picture from the Media Library carries: its alt text (the attachment's title when the alt is empty) and its size. */
+if ( ! function_exists( 'aw_media_img_attrs' ) ) {
+function aw_media_img_attrs( $att, $size = 'large' ) {
+	$att = (int) $att;
+	if ( ! $att ) {
+		return ' alt=""';
+	}
+	$alt = trim( (string) get_post_meta( $att, '_wp_attachment_image_alt', true ) );
+	$alt = '' !== $alt ? $alt : trim( wp_strip_all_tags( get_the_title( $att ) ) );
+	$src = wp_get_attachment_image_src( $att, $size );
+	return ' alt="' . esc_attr( $alt ) . '"' . ( $src && $src[1] && $src[2] ? ' width="' . (int) $src[1] . '" height="' . (int) $src[2] . '"' : '' );
 }
 }
 
@@ -801,6 +820,34 @@ function aw_in_card( $block ) {
 }
 }
 
+
+/*
+ * A cover's picture carries its width and height (owner, 6 Dec 2026): core leaves them off, so the picture's size is unknown until it loads.
+ * From the attachment the block names. The cover's own box sets the size shown, so nothing moves.
+ */
+add_filter(
+	'render_block_core/cover',
+	function ( $html, $block ) {
+		$id = (int) ( $block['attrs']['id'] ?? 0 );
+		if ( ! $id || false === strpos( $html, 'wp-block-cover__image-background' ) ) {
+			return $html;
+		}
+		$src = wp_get_attachment_image_src( $id, 'full' );
+		if ( ! $src || ! $src[1] || ! $src[2] ) {
+			return $html;
+		}
+		return preg_replace_callback(
+			'/<img\b([^>]*\bwp-block-cover__image-background\b[^>]*)>/',
+			function ( $m ) use ( $src ) {
+				return preg_match( '/\swidth=/', $m[1] ) ? $m[0] : '<img' . $m[1] . ' width="' . (int) $src[1] . '" height="' . (int) $src[2] . '">';
+			},
+			$html,
+			1
+		);
+	},
+	10,
+	2
+);
 
 // Card summaries are plain text (no icons or dates inside).
 add_filter(
@@ -828,6 +875,7 @@ add_filter(
 		}
 		$id   = (int) ( $instance->context['postId'] ?? 0 );
 		$fall = $id ? aw_card_fallback_image( $id ) : '';
+		$fid  = $id ? aw_card_fallback_id( $id ) : 0;
 		$prev = 'aw_legal' === get_post_type( $id ) && ! get_post_meta( $id, 'aw_file_id', true ) ? (int) get_post_meta( $id, 'aw_doc_preview', true ) : 0;
 		if ( $prev && false !== strpos( $html, (string) wp_basename( (string) get_attached_file( $prev ) ) ) ) {
 			$html = ''; // a blurred document preview is not a card picture
@@ -838,7 +886,7 @@ add_filter(
 			if ( '' === $src ) {
 				return '';
 			}
-			$img  = '<img src="' . esc_url( $src ) . '" alt="" loading="lazy" decoding="async">';
+			$img  = '<img src="' . esc_url( $src ) . '"' . aw_media_img_attrs( $logo ? $logo : $fid, $logo ? 'medium' : 'large' ) . ' loading="lazy" decoding="async">'; // alt and size from the Media Library
 			$img  = ! empty( $block['attrs']['isLink'] ) && 'aw_press' !== get_post_type( $id ) ? '<a href="' . esc_url( get_permalink( $id ) ) . '" tabindex="-1" aria-hidden="true">' . $img . '</a>' : $img;
 			if ( $logo ) {
 				aw_use_component_style( 'aw-lists' ); // kit-card-media is-logo
