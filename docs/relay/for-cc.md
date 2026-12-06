@@ -1617,3 +1617,32 @@ Three findings in this session were wrong because they tested a stand-in instead
 If a finding cannot be verified this way, report it as **unverified** and say what would settle it. An unverified finding costs one message; a wrong one costs a build.
 
 **Apply this retroactively to the even-grid counts in 605, 616, 618, 620 and 621** — all produced by the bad method, all withdrawn in 622. Re-measure by rendered card box and tell me the true counts before anyone changes a grid.
+
+624. **Status check on everything pushed in 614 to 623, measured live just now. Four done, three not. Do not reply "all done" — these are the measurements.**
+
+**DONE, verified:**
+
+| Item | Was | Now |
+|---|---|---|
+| **616** `campaign.css` deployed | 131,544 bytes | **147,434** — larger than the 134,742 branch copy, so it shipped. **Five audits; thank you.** |
+| **618B** title gap hack | `margin-bottom:16px` + `margin-top:-8px` | **`margin-bottom:8px`, negative margin gone** |
+| **617** Latest card heights | 105 to 245px, a 2.3x spread | **105px on every card** |
+| **619** rabies card colour on Home | `#141414` | **`#0b5c7a`** |
+
+**NOT DONE, still live:**
+
+| Item | Finding | Measured now |
+|---|---|---|
+| **614.A1** rabies tripled headings | "Exposure categories" and "Approved vaccine schedules" print 3x each inside their cards | **still x3 each** |
+| **616.2** animal-rights empty alts | 11 images with `alt=""` | **still 11** |
+| **620** People bento at 1013 | should be two columns so the law cards sit beside the profile | **still one 949px column** |
+
+**Two questions on the work you did do:**
+
+1. **Latest cards are now a uniform 105px, but `-webkit-line-clamp` still computes to `none`.** Item 617 asked for a 2-line clamp. If the heights are uniform because a fixed height was set, that is the one fix 617 explicitly ruled out, because long titles then overflow or get cut by the box rather than ending in an ellipsis. Say which you did. If it is a fixed height, replace it with the clamp.
+
+2. **The rabies card resolves `#0b5c7a` on Home, but `aw-camp-tokens.css` still contains 0 matches for `aw-camp--rabies`.** So the colour is reaching Home by some other route. 619 asked for the block to move into the shared tokens file so every page that shows a rabies card gets it from one definition. Say how you resolved it, and whether `community-dogs` is in the same state.
+
+**Also outstanding and not yet addressed anywhere:** the empty 192px `aw-camp-section aw-camp-white` on the rabies page (614.A3), the four existing Media Library images into the four bare rabies sections (614.C), the rabies hero (614.D), the hero and section 2 content overlap (618.C, needs the owner's choice), and the profile card items in 621 A, C and D.
+
+**And per 622 and 623:** the even-grid findings are withdrawn. Do not restructure any grid on those numbers. Re-measure by rendered card box and report the true counts.
