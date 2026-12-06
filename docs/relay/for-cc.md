@@ -1195,3 +1195,36 @@ There is no limit and no slice. The 12 states that render are simply the 12 with
 **If states are still missing after the reset**, the cache was not the problem and the real fault is upstream: those listings are missing the `aw_state_code` postmeta that the counting query groups on. In that case report which states are still absent and **stop** — repairing listing meta is directory work, and the directory is parked. Do not start it without the owner's word.
 
 My earlier line in 606 calling this a head/tail truncation or a broken `LIMIT` was wrong. Ignore it.
+
+608. **Owner's request, approved as an addition: a campaign card in three sizes for cross-navigation, and a hero usable on Home. Build them generic — do not add a seventh copy-paste.**
+
+**What exists today, and why it should not be extended as-is.** `aw_block_home_lab()` in `assets/site/includes/home.php` hardcodes everything: the post id (`AW_HOME_CAMPAIGN`), the attachment id (24153), the chip text ("Decision awaited") and both button labels. `home-sc` is the same function written again for another campaign. The patterns (`aw-lab.php`, `aw-sc.php`) are thin wrappers that only place the block in the inserter. Adding `home-animal-rights` would be the third copy of one function. **Do not do that.**
+
+**A. One generic block: `animal-writes/campaign-card`.**
+
+Attributes:
+- `campaign` — string, the campaign slug or post id. Empty means the current campaign in context.
+- `size` — enum `sm` | `md` | `lg`, default `md`.
+
+It reads everything from the campaign post, nothing hardcoded:
+- title from `aw_campaign_card_title` meta, falling back to the post title (same precedence as `aw_block_home_lab` uses today);
+- line from the excerpt;
+- image from the campaign's featured image — **not a hardcoded attachment id**;
+- chip text from a campaign meta field; if the field is empty, render no chip rather than inventing one;
+- colours from that campaign's own `--camp-*` tokens, so each card is branded by its campaign with no per-campaign CSS;
+- returns empty string when the campaign is not published, exactly as `aw_block_home_lab` does.
+
+Sizes map to the card classes already in the theme — `kit-card--block-sm`, `kit-card--block-md`, `kit-card--block-lg` are in use 7, 14 and 17 times respectively, so the vocabulary exists and nothing new is minted. `sm` is the compact cross-nav card, `md` matches today's Home card, `lg` is the feature card.
+
+**B. Three patterns in the `animal-writes` category**, each a thin wrapper exactly like `aw-lab.php`:
+- `campaign-card-sm.php` — "Campaign card (small)"
+- `campaign-card-md.php` — "Campaign card (medium)"
+- `campaign-card-lg.php` — "Campaign card (large)"
+
+Headers follow the house format already in that folder: Title, Slug `animal-writes/…`, `Categories: animal-writes`, Description, `Inserter: yes`, Keywords, Viewport Width. Each body is the one block comment with its `size` set.
+
+**C. The hero.** This is item 597, already approved: move the campaign heroes onto `kits/hero`. Do that first, then register a pattern **"Campaign hero"** in the `animal-writes` category that places it, so the owner can insert the same hero on Home. The existing `animal-writes/hero` pattern (the Home default with the street dog) stays untouched — this is a second, campaign-driven option alongside it, not a replacement.
+
+**D. Migrate, do not duplicate.** Once `campaign-card` works, re-point `aw-lab.php` and `aw-sc.php` at it with the right `campaign` attribute and retire `aw_block_home_lab()` and `aw_block_home_sc()`. Keep the existing pattern slugs so nothing already placed on Home breaks. Report what you retired.
+
+**One thing to settle with the owner before building:** the chip. "Decision awaited" is currently hardcoded in the lab function. Making it a meta field means every campaign needs its chip text entered, and animal-rights has no equivalent status. Propose the field name and ask whether animal-rights should show a chip at all. Everything else above is decided.
