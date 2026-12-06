@@ -22,6 +22,8 @@
  *   aw_campaign_share_hashtags hashtags for the X link only: comma-separated, without # (owner, 2 Nov 2026)
  *   aw_campaign_short          the short link's slug: /lab redirects to the campaign (campaign-short.php)
  *   aw_campaign_card_title     the side card's title, short (the campaign title when empty; owner, 13 Nov 2026)
+ *   aw_campaign_hero_{pill,title,line,btn1,btn1_anchor,btn2,btn2_anchor}[_wait]  the Home hero's words (home.php aw_home_hero_words); the campaign's
+ *                              title and excerpt when empty; _wait is the state after the close day. aw_campaign_hero_steps_wait: JSON timeline
  *
  * Shortcodes:
  *   [aw_rule_chip rule="11-3" label="Rule 11(3)" allows="..."]  a chip that opens the clause, word for word
@@ -1031,7 +1033,7 @@ function aw_current_campaign_id() {
 /**
  * A card for the current campaign: its picture, title, one or two lines, days left and Take part. Nothing when none is open.
  * After the close date (the campaign still open, waiting for a decision) it says "Decision awaited" and links to what
- * happens next and to the newsletter sign-up on the page (owner, 13 Nov 2026).
+ * happens next and to the newsletter sign-up on the page (owner, 13 Nov 2026). Attributes: campaign (a slug) and size (sm, md, lg).
  */
 if ( ! function_exists( 'aw_block_current_campaign' ) ) {
 function aw_block_current_campaign( $a = array(), $id = 0 ) {
@@ -1070,7 +1072,9 @@ function aw_block_current_campaign( $a = array(), $id = 0 ) {
 		$meta = '<span class="kit-meta-item">' . esc_html__( 'Current campaign', 'kits-by-wugweb' ) . '</span>' . ( '' !== $left ? '<span class="kit-meta-item">' . kits_icon( 'clock' ) . esc_html( $left ) . '</span>' : '' );
 		$btns = '<a class="kit-btn aw-side-camp-btn" href="' . esc_url( $url ) . '" aria-describedby="' . esc_attr( $hid ) . '">' . esc_html__( 'Take part', 'kits-by-wugweb' ) . '</a>';
 	}
-	$class = 'kit-card aw-side-camp' . ( '' !== $theme ? ' aw-camp aw-camp--' . $theme : '' ) . ( $wait ? ' aw-side-camp--wait' : '' );
+	// The size (owner, 6 Dec 2026): sm (default, as before), md or lg, on the theme's card states (kit-card--block-*); aw-side-camp--{size} is spacing only.
+	$size  = in_array( (string) ( $a['size'] ?? '' ), array( 'sm', 'md', 'lg' ), true ) ? (string) $a['size'] : 'sm';
+	$class = 'kit-card aw-side-camp' . ( '' !== $theme ? ' aw-camp aw-camp--' . $theme : '' ) . ( $wait ? ' aw-side-camp--wait' : '' ) . ' kit-card--block-' . $size . ' aw-side-camp--' . $size;
 	return '<section class="' . esc_attr( $class ) . '" aria-labelledby="' . esc_attr( $hid ) . '">'
 		. ( $img ? '<div class="aw-side-camp-media">' . $img . '</div>' : '' )
 		. '<div class="aw-side-camp-body"><p class="aw-side-camp-meta kit-meta-row">' . $meta . '</p>'

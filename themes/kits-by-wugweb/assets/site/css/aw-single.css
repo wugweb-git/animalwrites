@@ -107,6 +107,11 @@
 .aw-side-camp.aw-camp .aw-side-camp-chip::before { content: ""; flex: none; width: var(--kit-space-2); height: var(--kit-space-2); border-radius: 50%; background: var(--aw-side-on-fill); animation: aw-side-camp-pulse 1.6s var(--kit-motion-ease) 3; }
 @keyframes aw-side-camp-pulse { 50% { opacity: 0.35; } }
 .aw-side-camp.aw-camp .aw-side-camp-btns { display: flex; }
+/* Sizes (owner, 6 Dec 2026): sm is the card above. md and lg add room and show the campaign's line; the card states are the theme's kit-card--block-*. */
+.aw-side-camp.aw-camp.aw-side-camp--md .aw-side-camp-line, .aw-side-camp.aw-camp.aw-side-camp--lg .aw-side-camp-line { display: block; }
+.aw-side-camp--md .aw-side-camp-body { padding: var(--kit-space-6); }
+.aw-side-camp--lg .aw-side-camp-body { padding: var(--kit-space-8); }
+.aw-side-camp--lg .aw-side-camp-title { font-size: var(--kit-type-h3); }
 .aw-side-camp.aw-camp .aw-side-camp-btns .kit-btn { width: auto; }
 .aw-side-camp.aw-camp .aw-side-camp-btn { align-self: flex-start; border-color: var(--aw-side-fill); background: var(--aw-side-fill); color: var(--aw-side-on-fill); }
 @media (hover:hover){.aw-side-camp.aw-camp .aw-side-camp-btn:hover{ --aw-side-hover: color-mix(in srgb, var(--aw-side-fill) 82%, var(--camp-dark)); border-color: var(--aw-side-hover); background: var(--aw-side-hover); }}
