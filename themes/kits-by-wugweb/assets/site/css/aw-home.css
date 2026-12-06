@@ -337,7 +337,7 @@
 .kit-pb--photo.has-photo > .kit-pb-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
 .kit-pb--photo.has-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / 0.78), rgb(0 0 0 / 0.35) 45%, rgb(0 0 0 / 0) 70%); pointer-events: none; }
 .kit-pb--photo.has-photo > .kit-pb-label, .kit-pb--photo.has-photo > .kit-pb-body { position: relative; z-index: 1; }
-.kit-pb--photo.has-photo .kit-card-metarow { color: var(--kit-color-on-ink); }
+.kit-pb--photo.has-photo .kit-card-metarow, .kit-pb--photo.has-photo .kit-card-metarow .kit-meta-item { color: var(--kit-color-on-ink); }
 .kit-pb-cta { align-self: flex-start; display: inline-flex; align-items: center; gap: var(--kit-space-2); min-height: var(--kit-size-target); margin-top: var(--kit-space-3); padding-inline: var(--kit-space-5); border-radius: var(--kit-radius-pill); background: var(--kit-color-on-ink); color: var(--kit-color-ink); font-weight: var(--kit-weight-strong); font-size: var(--kit-type-sm); }
 .kit-pb-body .kit-pb-cta .kit-ico { --kit-ico-size: 1.125rem; position: static; }
 @media (max-width: 767px) { .kit-pb-tiles .kit-pb { gap: var(--kit-space-4); } .kit-pb-tiles .kit-pb-body strong { font-size: var(--kit-type-h4); } .kit-pb-tiles .kit-pb-body span { font-size: var(--kit-type-sm); } }
@@ -394,3 +394,6 @@ a.kit-pa-card:focus-visible { outline: var(--kit-focus-width) solid var(--kit-co
 /* 7 Dec 2026 audit: the Campaigns cards are list items in a list (aria and markup: campaign-tools.php); the list has no bullets or indent. */
 .aw-camps-grid { list-style: none; padding: 0; }
 .aw-camps-grid > li { margin: 0; }
+
+/* 7 Dec 2026: a Latest card's meta row is its date and its chip; a place name pushed the chip to an ellipsis at three columns (same rule as the news mosaics above). */
+.aw-ed-latest .kit-card-metarow .kit-meta-row .kit-meta-item:not(.aw-date) { display: none; }

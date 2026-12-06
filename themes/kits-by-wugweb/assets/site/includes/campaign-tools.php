@@ -1852,6 +1852,6 @@ add_filter( 'render_block_core/group', function ( $html, $block ) {
 	}
 	$html = preg_replace( '#<section\b([^>]*\bclass="[^"]*\baw-side-camp\b[^"]*"[^>]*)>#', '<li$1>', $html );
 	$html = str_replace( '</section>', '</li>', $html );
-	$html = preg_replace( '#^<div\b#', '<ul', $html, 1 );
+	$html = preg_replace( '#^(\s*)<div\b#', '$1<ul', $html, 1 );
 	return preg_replace( '#</div>\s*$#', '</ul>', $html, 1 );
 }, 10, 2 );
