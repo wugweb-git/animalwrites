@@ -68,6 +68,8 @@
 	--camp-on-mark: #ffffff;
 	--camp-deep: var(--camp-accent);
 	--camp-dark: #10241d;
+	--camp-field: #16281f; /* the hero field: white on it 14:1 */
+	--camp-flag: #ffc62b; /* the hero rule and its emphasis line: 11:1 on the field */
 	--camp-meta: #46574f;
 	--kit-btn-brand-bg: var(--camp-primary); --kit-btn-brand-fg: var(--camp-primary-ink);
 }

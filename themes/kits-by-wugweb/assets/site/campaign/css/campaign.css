@@ -1207,12 +1207,12 @@
 	.aw-camp--animal-rights .aw-camp-slot--how-to-help .aw-camp-grey .aw-camp-grid > :nth-child(3) { grid-column: 3; grid-row: 1 / span 2; align-self: stretch; }
 	.aw-camp--animal-rights .aw-camp-slot--how-to-help .aw-camp-grey .aw-camp-grid > :nth-child(4) { grid-column: 1 / span 2; grid-row: 2; }
 	/* The two picture cards that run down a column: the picture takes the height the column gives it */
-	.aw-camp--animal-rights :is(.aw-camp-slot--context .aw-camp-grid > :nth-child(2), .aw-camp-slot--how-to-help .aw-camp-grey .aw-camp-grid > :nth-child(3)) > .aw-camp-art { position: relative; flex: 1 1 0; min-height: 220px; overflow: hidden; }
+	.aw-camp--animal-rights :is(.aw-camp-slot--context .aw-camp-grid > :nth-child(2), .aw-camp-slot--how-to-help .aw-camp-grey .aw-camp-grid > :nth-child(3)) > .aw-camp-art { position: relative; flex: 1 1 0; min-height: 10rem; overflow: hidden; }
 	.aw-camp--animal-rights :is(.aw-camp-slot--context .aw-camp-grid > :nth-child(2), .aw-camp-slot--how-to-help .aw-camp-grey .aw-camp-grid > :nth-child(3)) > .aw-camp-art img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
 }
 @media (min-width: 768px) and (max-width: 1199px) {
 	.aw-camp--animal-rights .aw-camp-slot--how-to-help .aw-camp-grey .aw-camp-grid > :is(:nth-child(3), :nth-child(4)) { grid-column: 1 / -1; }
-	.aw-camp--animal-rights .aw-camp-slot--how-to-help .aw-camp-grey .aw-camp-grid > :nth-child(3) > .aw-camp-art { aspect-ratio: auto; height: 320px; }
+	.aw-camp--animal-rights .aw-camp-slot--how-to-help .aw-camp-grey .aw-camp-grid > :nth-child(3) > .aw-camp-art { aspect-ratio: 4 / 1; }
 	.aw-camp--animal-rights .aw-camp-slot--how-to-help .aw-camp-grey .aw-camp-grid > :nth-child(3) .aw-camp-art img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
 }
 .aw-camp--animal-rights :is(.aw-camp-white, .aw-camp-grey) :is(p, td) a:not(.wp-element-button, .aw-camp-more):not(:hover, :focus-visible),
@@ -1226,3 +1226,31 @@
 }
 /* The hero's two text links sit below the buttons */
 .aw-camp--animal-rights .kit-hero .wp-block-buttons + .wp-block-list { margin: var(--kit-space-5) 0 0; }
+
+/* ===== Animal rights hero (owner, 6 Dec 2026, from the design reference): the dark green field holds the left of the photograph and dissolves into it;
+   a yellow rule and the emphasis line "duties, not rights."; the primary stays the campaign green (owner's answer), edged white so it reads on the field.
+   Heights and the H1 size stay the theme's. On phones the portrait crop is the picture and the field falls from the top. Hover and focus stay the theme's. */
+.aw-camp--animal-rights .wp-block-kits-hero.kit-hero.aw-camp-hero { background: var(--camp-field); }
+.aw-camp--animal-rights .wp-block-kits-hero.kit-hero.aw-camp-hero .kit-hero__media { object-position: 62% 50%; }
+.aw-camp--animal-rights .wp-block-kits-hero.kit-hero.aw-camp-hero .kit-hero__overlay {
+	opacity: 1 !important;
+	background: linear-gradient(100deg, var(--camp-field) 0%, var(--camp-field) 26%, rgb(22 40 31 / 0.94) 38%, rgb(22 40 31 / 0.55) 50%, rgb(22 40 31 / 0.06) 62%, rgb(22 40 31 / 0) 72%) !important;
+}
+.aw-camp--animal-rights .kit-hero.aw-camp-hero > .wp-block-group::before { content: ""; display: block; width: 62px; height: 6px; margin-block-end: var(--kit-space-5); border-radius: var(--kit-radius-pill); background: var(--camp-flag); }
+.aw-camp--animal-rights .kit-hero.aw-camp-hero h1 { letter-spacing: -0.03em; line-height: 1.04; text-wrap: balance; }
+.aw-camp--animal-rights .kit-hero.aw-camp-hero h1 em { display: block; font-style: normal; color: var(--camp-flag); }
+.aw-camp--animal-rights .kit-hero.aw-camp-hero .wp-block-buttons { gap: var(--kit-space-3); }
+.aw-camp--animal-rights .wp-block-kits-hero.kit-hero.aw-camp-hero .wp-block-button__link { display: inline-flex; align-items: center; gap: var(--kit-space-3); }
+.aw-camp--animal-rights .wp-block-kits-hero.kit-hero.aw-camp-hero .wp-block-button__link::after { content: ""; flex: none; width: 1.05em; height: 1.05em; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h13M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h13M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; }
+.aw-camp--animal-rights .wp-block-kits-hero.kit-hero.aw-camp-hero .wp-block-button:not(.is-style-kits-secondary) > .wp-block-button__link:not(:hover, :focus-visible) { background-color: var(--camp-primary); border-color: var(--kit-color-on-ink); color: var(--camp-primary-ink); }
+.aw-camp--animal-rights .wp-block-kits-hero.kit-hero.aw-camp-hero .wp-block-button.is-style-kits-secondary > .wp-block-button__link:not(:hover, :focus-visible) { background-color: transparent; border-color: rgb(255 255 255 / 0.75); color: var(--kit-color-on-ink); }
+@media (max-width: 767px) {
+	.aw-camp--animal-rights .wp-block-kits-hero.kit-hero.aw-camp-hero { justify-content: flex-start; }
+	.aw-camp--animal-rights .wp-block-kits-hero.kit-hero.aw-camp-hero .kit-hero__media { display: none; }
+	.aw-camp--animal-rights .wp-block-kits-hero.kit-hero.aw-camp-hero .kit-hero__overlay {
+		background: linear-gradient(170deg, var(--camp-field) 0%, rgb(22 40 31 / 0.93) 28%, rgb(22 40 31 / 0.62) 46%, rgb(22 40 31 / 0.12) 70%, rgb(22 40 31 / 0) 86%), url("/wp-content/themes/kits-by-wugweb/assets/site/img/campaigns/animal-rights-hero-portrait.webp") 58% 46% / cover no-repeat !important;
+	}
+	.aw-camp--animal-rights .kit-hero.aw-camp-hero .wp-block-buttons { flex-direction: column; align-items: stretch; gap: var(--kit-space-2); }
+	.aw-camp--animal-rights .wp-block-kits-hero.kit-hero.aw-camp-hero .wp-block-button, .aw-camp--animal-rights .wp-block-kits-hero.kit-hero.aw-camp-hero .wp-block-button__link { width: 100%; }
+	.aw-camp--animal-rights .wp-block-kits-hero.kit-hero.aw-camp-hero .wp-block-button__link { justify-content: space-between; }
+}
