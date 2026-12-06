@@ -83,26 +83,110 @@ function aw_home_band_atts() {
 
 
 /**
- * Home: hero block. While campaign 13848 is published (open or closed): its hero (the campaign band's design and
- * colours, the page's H1, the countdown and the two buttons); after it closes the countdown shows what it shows, nothing
- * is added. Only if the campaign is not published: the Hero pattern (animal-writes/hero). The page cache keeps the hero
- * at most until the next midnight in India, so the day count moves (aw_camp_cache_until, campaign-tools.php).
+ * The words of a campaign's Home hero. Campaign meta first, then the campaign's own title and excerpt; the lab rules
+ * campaign (AW_HOME_CAMPAIGN) keeps the wording it has always had until its own meta is set (so it renders exactly as before).
+ * Meta keys, on the campaign post, one set for the open state and one with _wait for the state after its close day:
+ *   aw_campaign_hero_pill, _title, _line (the keyline in the wait state), _btn1, _btn1_anchor (e.g. #send), _btn2, _btn2_anchor,
+ *   and aw_campaign_hero_steps_wait: JSON list of {date|current|word, html}, the wait timeline.
+ * A campaign with no close date has no wait state and no date furniture at all (owner, 6 Dec 2026).
  *
+ * @param int $id Campaign post ID.
+ * @return array<string,mixed>
+ */
+if ( ! function_exists( 'aw_home_hero_words' ) ) {
+function aw_home_hero_words( $id ) {
+	$lab = array(
+		'pill'         => 'Draft rules G.S.R. 864(E) · objections closed 5 Nov 2026',
+		'title'        => 'Object to the draft lab animal rules',
+		'line'         => 'Labs could approve most animal experiments themselves. Objections closed on 5 Nov; the final rules are not out yet.',
+		'btn1'         => 'Send your objection',
+		'btn1_anchor'  => '#send',
+		'btn2'         => 'Read what the rules say',
+		'btn2_anchor'  => '#rules',
+		'pill_wait'    => 'Decision awaited · letters still going in',
+		'title_wait'   => 'Labs could soon approve their own animal experiments.',
+		'line_wait'    => 'Draft lab animal rules 2026, G.S.R. 864(E), often called the animal testing bill',
+		'btn1_wait'    => 'See what happens next',
+		'btn1_anchor_wait' => '',
+		'steps_wait'   => array(
+			array( 'date' => '2026-10-06', 'html' => 'Draft published in the Gazette' ),
+			array( 'date' => '2026-11-05', 'html' => 'Objection window closed' ),
+			array( 'current' => true, 'word' => 'Now', 'html' => 'The Centre considers the objections' ),
+			array( 'word' => 'No date set', 'html' => 'Final rules in the Gazette' ),
+		),
+	);
+	$base = ( (int) $id === AW_HOME_CAMPAIGN ) ? $lab : array(
+		'pill' => '', 'title' => get_the_title( $id ), 'line' => has_excerpt( $id ) ? wp_strip_all_tags( get_the_excerpt( $id ) ) : '',
+		'btn1' => 'Take part', 'btn1_anchor' => '', 'btn2' => '', 'btn2_anchor' => '',
+	);
+	$out = $base;
+	foreach ( array( 'pill', 'title', 'line', 'btn1', 'btn1_anchor', 'btn2', 'btn2_anchor' ) as $k ) {
+		foreach ( array( '', '_wait' ) as $w ) {
+			$m = trim( (string) get_post_meta( $id, 'aw_campaign_hero_' . $k . $w, true ) );
+			if ( '' !== $m ) {
+				$out[ $k . $w ] = $m;
+			}
+		}
+	}
+	$steps = json_decode( (string) get_post_meta( $id, 'aw_campaign_hero_steps_wait', true ), true );
+	if ( is_array( $steps ) && $steps ) {
+		$out['steps_wait'] = $steps;
+	}
+	// The wait state falls back to the open state, field by field.
+	foreach ( array( 'pill', 'title', 'line', 'btn1', 'btn1_anchor', 'btn2', 'btn2_anchor' ) as $k ) {
+		if ( ! isset( $out[ $k . '_wait' ] ) ) {
+			$out[ $k . '_wait' ] = $out[ $k ];
+		}
+	}
+	return $out;
+}
+}
+
+
+/**
+ * Home: hero block (animal-writes/home-hero). The campaign's hero: the campaign band's design, the page's H1, the countdown
+ * and the buttons. The campaign is the block's "campaign" attribute (a campaign's slug), else the Home campaign
+ * (AW_HOME_CAMPAIGN) while it is published, open or closed (no automatic switch when it closes). Its colours come from its
+ * own aw-camp--{name} tokens. Date furniture (the countdown, the opened / last-day range, the wait timeline) only when the
+ * campaign has a close date. If no campaign applies, the Hero pattern (animal-writes/hero). The page cache keeps the hero at
+ * most until the next midnight in India, so the day count moves (aw_camp_cache_until, campaign-tools.php).
+ *
+ * @param array $a Block attributes: campaign (slug).
  * @return string
  */
 if ( ! function_exists( 'aw_block_home_hero' ) ) {
-function aw_block_home_hero() {
-	if ( ! aw_home_hero_is_campaign() ) {
+function aw_block_home_hero( $a = array() ) {
+	$slug = sanitize_title( (string) ( $a['campaign'] ?? '' ) );
+	$pick = '' !== $slug ? get_page_by_path( $slug, OBJECT, 'aw_campaign' ) : null;
+	if ( $pick && 'publish' === $pick->post_status ) {
+		$id = (int) $pick->ID;
+	} elseif ( aw_home_hero_is_campaign() ) {
+		$id = AW_HOME_CAMPAIGN;
+	} else {
 		return do_blocks( '<!-- wp:pattern {"slug":"animal-writes/hero"} /-->' );
 	}
-	$id    = AW_HOME_CAMPAIGN;
+	$home  = AW_HOME_CAMPAIGN === $id;
 	aw_use_component_style( 'aw-camp-band-aw' ); // the band's Animal Writes overrides
 	$url   = (string) get_permalink( $id );
-	$band  = aw_home_band_atts();
-	$theme = sanitize_html_class( (string) ( $band['theme'] ?? 'lab-rules' ) );
+	$band  = $home ? aw_home_band_atts() : array();
+	$theme = (string) ( $band['theme'] ?? '' );
+	if ( '' === $theme && $home ) {
+		$theme = 'lab-rules';
+	}
+	if ( '' === $theme && preg_match( '/\baw-camp--([a-z0-9-]+)/', (string) get_post_field( 'post_content', $id ), $tm ) ) {
+		$theme = $tm[1]; // the campaign's own tokens, as the campaign card reads them
+	}
+	$theme = sanitize_html_class( $theme );
+	if ( ! $home ) { // the Home campaign's tokens and band rules are inlined (campaign-tools.php); another campaign's are linked here
+		$u = fn( $f ) => kits_site_uri( 'campaign/css/' . $f );
+		$v = fn( $f ) => (string) filemtime( kits_site_path( 'campaign/css/' . $f ) );
+		wp_enqueue_style( 'aw-camp-tokens', $u( 'aw-camp-tokens.css' ), array(), $v( 'aw-camp-tokens.css' ) );
+		wp_enqueue_style( 'aw-camp-band', $u( 'aw-camp-band.css' ), array( 'aw-camp-tokens' ), $v( 'aw-camp-band.css' ) );
+	}
 	$day   = (string) get_post_meta( $id, 'aw_campaign_close', true );
 	$day   = preg_match( '/^\d{4}-\d{2}-\d{2}$/', $day ) ? $day : '';
 	$open  = aw_camp_open_ts( $id );
+	$w     = aw_home_hero_words( $id );
 	aw_camp_cache_until( $id );
 
 	// The band's own artwork only (no featured image: it is not drawn for the band). The phone picture only when it is an image with sizes.
@@ -120,32 +204,32 @@ function aw_block_home_hero() {
 
 	$data = ' data-campaign-slug="' . esc_attr( (string) get_post_field( 'post_name', $id ) ) . '" data-campaign-title="' . esc_attr( get_the_title( $id ) ) . '"'; // campaign_action promo_click (aw-analytics.js)
 	$wait = $day && current_time( 'Y-m-d' ) > $day; // after the close day: the campaign page's wait wording (owner's yes, 13 Nov 2026)
+	$s    = $wait ? '_wait' : '';
 	$out  = '<section class="alignfull aw-camp aw-camp-band aw-ed-hero aw-ed-hero--campaign' . ( $wait ? ' aw-ed-hero--wait' : '' ) . ( $pic ? ' has-art' : '' ) . ( $theme ? ' aw-camp--' . $theme : '' ) . '" aria-labelledby="aw-hero-t"' . $data . '><div class="aw-camp-band-inner"><div class="aw-camp-band-text">';
 	if ( $wait ) {
 		// The wait (owner, 13 Nov 2026: the approved Lab page mockup): status chip, the title, the keyphrase line and where
-		// things stand in four dated steps, in place of the countdown and the opened / last day dates.
-		$out .= '<p class="aw-camp-band-pill aw-ed-hero-chip">Decision awaited · letters still going in</p>';
-		$out .= '<h1 id="aw-hero-t" class="aw-camp-band-title">Labs could soon approve their own animal experiments.</h1>';
-		$out .= '<p class="aw-ed-hero-keyline">Draft lab animal rules 2026, G.S.R. 864(E), often called the animal testing bill</p>';
+		// things stand in dated steps, in place of the countdown and the opened / last day dates.
+		$out .= '' !== $w['pill_wait'] ? '<p class="aw-camp-band-pill aw-ed-hero-chip">' . esc_html( $w['pill_wait'] ) . '</p>' : '';
+		$out .= '<h1 id="aw-hero-t" class="aw-camp-band-title">' . esc_html( $w['title_wait'] ) . '</h1>';
+		$out .= '' !== $w['line_wait'] ? '<p class="aw-ed-hero-keyline">' . esc_html( $w['line_wait'] ) . '</p>' : '';
 		// The steps as milestones on the one timeline calendar (kits_timeline, kits-core): states from the dates.
-		$steps = array(
-			array( 'date' => '2026-10-06', 'html' => 'Draft published in the Gazette' ),
-			array( 'date' => '2026-11-05', 'html' => 'Objection window closed' ),
-			array( 'current' => true, 'word' => 'Now', 'html' => 'The Centre considers the objections' ),
-			array( 'word' => 'No date set', 'html' => 'Final rules in the Gazette' ),
-		);
-		$out  .= function_exists( 'kits_timeline' ) ? kits_timeline( $steps, array( 'class' => 'aw-ed-hero-steps' ) ) : '';
+		$steps = isset( $w['steps_wait'] ) ? $w['steps_wait'] : array();
+		foreach ( $steps as $i => $st ) {
+			$steps[ $i ]['html'] = wp_kses_post( (string) ( $st['html'] ?? '' ) );
+		}
+		$out  .= $steps && function_exists( 'kits_timeline' ) ? kits_timeline( $steps, array( 'class' => 'aw-ed-hero-steps' ) ) : '';
 	} else {
-		$out .= '<p class="aw-camp-band-pill">Draft rules G.S.R. 864(E) · objections closed 5 Nov 2026</p>';
-		$out .= '<h1 id="aw-hero-t" class="aw-camp-band-title">Object to the draft lab animal rules</h1>';
-		$out .= '<p>Labs could approve most animal experiments themselves. Objections closed on 5 Nov; the final rules are not out yet.</p>';
-		$out .= $day ? do_shortcode( '[aw_countdown date="' . $day . '" label="Last day" past_label="Last day was"]' ) : ''; // $day is Y-m-d (checked above)
+		$out .= '' !== $w['pill'] ? '<p class="aw-camp-band-pill">' . esc_html( $w['pill'] ) . '</p>' : '';
+		$out .= '<h1 id="aw-hero-t" class="aw-camp-band-title">' . esc_html( $w['title'] ) . '</h1>';
+		$out .= '' !== $w['line'] ? '<p>' . esc_html( $w['line'] ) . '</p>' : '';
+		$out .= $day ? do_shortcode( '[aw_countdown date="' . $day . '" label="Last day" past_label="Last day was"]' ) : ''; // $day is Y-m-d (checked above); no close date, no timer
 		if ( $open && $day ) {
 			$out .= '<p class="aw-camp-band-range kit-meta-row"><span class="kit-meta-item">Opened ' . kits_date( $open ) . '</span><span class="kit-meta-item">Last day ' . kits_date( $day ) . '</span></p>'; // kits_date() escapes
 		}
 	}
-	$closed = $day && current_time( 'Y-m-d' ) > $day; // after the close day the main button follows the campaign (owner's wording, 13 Nov 2026)
-	$out   .= '<p class="aw-camp-band-actions"><a class="wp-element-button" data-track="home_campaign_click" href="' . esc_url( $closed ? $url : $url . '#send' ) . '">' . ( $closed ? 'See what happens next' : 'Send your objection' ) . '</a> <a class="wp-element-button aw-camp-band-ghost" data-track="home_campaign_click" href="' . esc_url( $url . '#rules' ) . '">Read what the rules say</a></p>';
+	$btn1 = '<a class="wp-element-button" data-track="home_campaign_click" href="' . esc_url( $url . $w[ 'btn1_anchor' . $s ] ) . '">' . esc_html( $w[ 'btn1' . $s ] ) . '</a>';
+	$btn2 = '' !== $w[ 'btn2' . $s ] ? ' <a class="wp-element-button aw-camp-band-ghost" data-track="home_campaign_click" href="' . esc_url( $url . $w[ 'btn2_anchor' . $s ] ) . '">' . esc_html( $w[ 'btn2' . $s ] ) . '</a>' : '';
+	$out .= '<p class="aw-camp-band-actions">' . $btn1 . $btn2 . '</p>';
 	$out .= '<p class="aw-ed-hero-help">Need help for an animal now? <a href="#need-help">Find help near you</a></p>';
 	// The artwork after the text, as in the band: placed first it moved down after the first paint (layout shift).
 	return $out . '</div></div>' . $pic . '</section>';
@@ -156,7 +240,7 @@ function aw_block_home_hero() {
 add_filter(
 	'aw_hub_blocks',
 	function ( $blocks ) {
-		$blocks['home-hero'] = array( 'Home: hero', 'aw_block_home_hero', array() );
+		$blocks['home-hero'] = array( 'Home: hero', 'aw_block_home_hero', array( 'campaign' => array( 'type' => 'string', 'default' => '' ) ) ); // campaign: a campaign's slug; empty = the Home campaign
 		return $blocks;
 	}
 );

@@ -3109,6 +3109,129 @@
       "block": "animal-writes/current-campaign"
     },
     {
+      "name": "Campaign card (small)",
+      "type": "pattern",
+      "status": "live",
+      "classes": [
+        "aw-side-camp",
+        "kit-card--block-sm",
+        "kit-card--block-md",
+        "kit-card--block-lg"
+      ],
+      "states": [
+        "default (block animal-writes/current-campaign, size \"sm\"): any campaign's card in its own colours (its aw-camp--{name} tokens): the picture, status line (days left, or Decision awaited after a close date), title and one button; the campaign's line is not shown; no chip and no days for a campaign with no close date; empty on that campaign's own page"
+      ],
+      "tokens": [],
+      "a11y": {
+        "element": "pattern (Editor \u2192 Patterns, \"Animal Writes\")",
+        "aria": "section aria-labelledby its heading",
+        "keyboard": "Tab to the buttons",
+        "focus": "theme focus ring (:focus-visible)",
+        "target": "44px buttons",
+        "motion": "none",
+        "sr": "Current campaign, days left, title, Take part"
+      },
+      "seo": {
+        "heading": "H2",
+        "link": "the campaign page",
+        "alt": "decorative",
+        "schema": "none"
+      },
+      "block": "animal-writes/campaign-card-sm"
+    },
+    {
+      "name": "Campaign card (medium)",
+      "type": "pattern",
+      "status": "live",
+      "classes": [
+        "aw-side-camp",
+        "kit-card--block-sm",
+        "kit-card--block-md",
+        "kit-card--block-lg"
+      ],
+      "states": [
+        "default (block animal-writes/current-campaign, size \"md\"): any campaign's card in its own colours (its aw-camp--{name} tokens): as small, with more room and the campaign's line; no chip and no days for a campaign with no close date; empty on that campaign's own page"
+      ],
+      "tokens": [],
+      "a11y": {
+        "element": "pattern (Editor \u2192 Patterns, \"Animal Writes\")",
+        "aria": "section aria-labelledby its heading",
+        "keyboard": "Tab to the buttons",
+        "focus": "theme focus ring (:focus-visible)",
+        "target": "44px buttons",
+        "motion": "none",
+        "sr": "Current campaign, days left, title, Take part"
+      },
+      "seo": {
+        "heading": "H2",
+        "link": "the campaign page",
+        "alt": "decorative",
+        "schema": "none"
+      },
+      "block": "animal-writes/campaign-card-md"
+    },
+    {
+      "name": "Campaign card (large)",
+      "type": "pattern",
+      "status": "live",
+      "classes": [
+        "aw-side-camp",
+        "kit-card--block-sm",
+        "kit-card--block-md",
+        "kit-card--block-lg"
+      ],
+      "states": [
+        "default (block animal-writes/current-campaign, size \"lg\"): any campaign's card in its own colours (its aw-camp--{name} tokens): as medium, with the most room and a larger title; no chip and no days for a campaign with no close date; empty on that campaign's own page"
+      ],
+      "tokens": [],
+      "a11y": {
+        "element": "pattern (Editor \u2192 Patterns, \"Animal Writes\")",
+        "aria": "section aria-labelledby its heading",
+        "keyboard": "Tab to the buttons",
+        "focus": "theme focus ring (:focus-visible)",
+        "target": "44px buttons",
+        "motion": "none",
+        "sr": "Current campaign, days left, title, Take part"
+      },
+      "seo": {
+        "heading": "H2",
+        "link": "the campaign page",
+        "alt": "decorative",
+        "schema": "none"
+      },
+      "block": "animal-writes/campaign-card-lg"
+    },
+    {
+      "name": "Campaign hero (Home)",
+      "type": "pattern",
+      "status": "live",
+      "classes": [
+        "aw-camp-band",
+        "aw-ed-hero",
+        "aw-ed-hero--campaign"
+      ],
+      "states": [
+        "default (block animal-writes/home-hero, campaign attribute): a campaign in the Home hero in its own colours; the pill, H1, line and buttons from its meta (aw_campaign_hero_*) or its title and excerpt; the countdown, the opened / last-day dates and the wait timeline only when the campaign has a close date; the Hero pattern (animal-writes/hero) when no campaign applies"
+      ],
+      "tokens": [],
+      "a11y": {
+        "element": "pattern (Editor \u2192 Patterns, \"Animal Writes\")",
+        "aria": "section aria-labelledby its heading",
+        "keyboard": "Tab to the buttons",
+        "focus": "theme focus ring (:focus-visible)",
+        "target": "44px buttons",
+        "motion": "none",
+        "sr": "Pill, H1, line, buttons, help line"
+      },
+      "seo": {
+        "heading": "H1 (one per page)",
+        "link": "the campaign page",
+        "alt": "decorative",
+        "schema": "none"
+      },
+      "block": "animal-writes/campaign-hero-home"
+    },
+    {
       "name": "Listing: activity",
       "type": "block",
       "status": "live",
