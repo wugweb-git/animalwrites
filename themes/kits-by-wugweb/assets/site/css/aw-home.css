@@ -329,17 +329,16 @@
 @media (hover:hover) { .kit-pb:hover > .kit-ico--arrow-right { transform: translateX(3px); } .kit-pb--white:hover, .kit-pb--grey:hover { border-color: var(--kit-color-ink); } }
 /* The profile tile: an empty grey box where her photo will go (owner, 28 Nov 2026), the words at the bottom. */
 .kit-pb--photo { aspect-ratio: var(--kit-card-featured-media-ratio); background: var(--kit-surface-section-alt); border-color: var(--kit-color-line); }
-.kit-pb-label { align-self: flex-start; font-size: var(--kit-type-sm); font-weight: var(--kit-weight-strong); padding: var(--kit-space-1) var(--kit-space-3); border-radius: var(--kit-radius-pill); background: var(--kit-color-raised); color: var(--kit-color-ink); }
 .kit-pb--photo .kit-pb-name { font-size: var(--kit-type-h2); font-weight: var(--kit-weight-strong); letter-spacing: var(--kit-tracking-heading); line-height: 1.1; }
 .kit-pb--photo .kit-card-metarow { max-width: 100%; color: var(--kit-color-muted); }
 /* 7 Dec 2026 (coordinator 620 D): `.kit-pb-body span` (32ch, base size) was also capping the meta spans, so the role was cut mid-word at 1013 ("Doctor and fou"). The meta keeps its own size and width, and place and role stack, each on its own line, so the role is read in full. */
 .kit-pb-body .kit-card-metarow :is(.kit-card-meta, .kit-meta-item) { max-width: none; font-size: var(--kit-meta-size); }
 .kit-pb--photo .kit-card-metarow > .kit-card-meta { flex-direction: column; align-items: flex-start; gap: var(--kit-space-1); }
 /* With her picture: the photograph fills the tile under a dark shade at the foot, the words in white (6 Dec 2026). */
-.kit-pb--photo.has-photo { color: var(--kit-color-on-ink); background: var(--kit-color-ink); border-color: var(--kit-color-ink); }
-.kit-pb--photo.has-photo > .kit-pb-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.kit-pb--photo.has-photo { justify-content: flex-end; color: var(--kit-color-on-ink); background: var(--kit-color-ink); border-color: var(--kit-color-ink); }
+.kit-pb--photo.has-photo > .kit-pb-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 6%; } /* the face stays in frame (coordinator 621 D, 7 Dec 2026): the photograph is a tall award shot and the tile is near square */
 .kit-pb--photo.has-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / 0.78), rgb(0 0 0 / 0.35) 45%, rgb(0 0 0 / 0) 70%); pointer-events: none; }
-.kit-pb--photo.has-photo > .kit-pb-label, .kit-pb--photo.has-photo > .kit-pb-body { position: relative; z-index: 1; }
+.kit-pb--photo.has-photo > .kit-pb-body { position: relative; z-index: 1; }
 .kit-pb--photo.has-photo .kit-card-metarow, .kit-pb--photo.has-photo .kit-card-metarow .kit-meta-item { color: var(--kit-color-on-ink); }
 .kit-pb-cta { align-self: flex-start; display: inline-flex; align-items: center; gap: var(--kit-space-2); min-height: var(--kit-size-target); margin-top: var(--kit-space-3); padding-inline: var(--kit-space-5); border-radius: var(--kit-radius-pill); background: var(--kit-color-on-ink); color: var(--kit-color-ink); font-weight: var(--kit-weight-strong); font-size: var(--kit-type-sm); }
 .kit-pb-body .kit-pb-cta .kit-ico { --kit-ico-size: 1.125rem; position: static; }
