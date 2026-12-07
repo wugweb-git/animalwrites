@@ -2077,3 +2077,57 @@ The relay docs must survive — they are the whole record of this work — and t
 ## Confirmed done, do not revisit
 
 `.aw-camp--rabies` in `aw-camp-tokens.css` (619) · the 2-line clamp on Latest (617) · `campaign.css` deployed at 147,801 bytes · `kit-card-metarow` live on all three pages, rendering relative dates with a source chip · zero empty alts on Home and rabies · zero missing image dimensions site-wide · the rabies hero · the People bento at two columns · the duplicate chip removed · the bespoke `kit-pb-*` classes gone.
+
+---
+
+634. **Search visibility for the head terms, 7 Dec. The pages rank; they do not get clicked, and the new animal-rights campaign page is being outranked by our own homepage. Three findings, all from Search Console (28 days to 4 Dec), not from scraped SERPs.**
+
+**Method note.** I first checked these by reading Google result pages in a browser. Google 429'd after nine queries, and a scraped SERP is a single sample from one location anyway. Everything below is first-party Search Console data for `sc-domain:animalwrites.in`. Where I cite a Google SERP it is labelled as such and is directional only.
+
+**F1. We are absent from the India-qualified head terms, but we rank 2–7 for every narrower form of the same question.**
+
+Owner asked about two specifically. Both show the same shape:
+
+| Query | Our page | Position | Impr |
+|---|---|---|---|
+| `animal cruelty law india` | — | **no impressions** | 0 |
+| `animal cruelty act` | `/resources/animal-cruelty-law-india/` | **2.7** | 7 |
+| `punishment for animal cruelty in india` | `/resources/animal-cruelty-law-india/` | 6.0 | 8 |
+| `how to report animal cruelty in india` | — | **no impressions** | 0 |
+| `how to report animal cruelty` | `/resources/how-to-report-animal-cruelty/` | 5.8 | 5 |
+| `where to report animal cruelty` | `/resources/how-to-report-animal-cruelty/` | 6.5 | 8 |
+| `report animal cruelty` | `/resources/how-to-report-animal-cruelty/` | 7.0 | 8 |
+| `animal cruelty complaint online` | `/resources/how-to-report-animal-cruelty/` | 8.9 | 29 |
+
+Both pages are indexed, canonical-clean, in `aw_campaign-sitemap.xml` / the guide sitemap, last crawled 3 and 6 Dec. This is not an indexing fault. Google ranks these pages well for the narrower phrasings and does not enter them for the head form at all. On the live SERP the head terms are held by `development.delhi.gov.in`, `animallaw.info`, Wikipedia, `awbi.gov.in` — statute texts and encyclopaedia entries. That is a different page type from ours, and the gap is an authority gap on the broad term, not a fixable on-page defect. **No action proposed on the head terms.** Chasing them means competing with the statute PDF itself.
+
+**F2. The cruelty cluster is the CTR fault again, confirmed on a second cluster.** 30 query-page rows, roughly 400 impressions, **2 clicks total**. Positions include 2.4, 2.6, 2.7, 2.7, 2.8, 3.0. Six rows inside the top three with zero clicks between them. This is the same pattern already documented for the 1962 helpline (1.22%), exotic pets (0.93%) and who-to-call (0.64%). It is now measured on four independent clusters. **The title and description are what is failing, not the ranking.** Same remedy as the earlier items.
+
+**F3. The new animal-rights campaign page has one impression in 28 days, and the phrase it targets belongs to the homepage.**
+
+`/campaigns/animal-rights-india/` — indexed, crawled 3 Dec, `googleCanonical` matches `userCanonical`, breadcrumbs valid, in the sitemap. Total Search Console presence across 28 days:
+
+```
+query: "animal welfare"   impressions: 1   position: 8   clicks: 0
+```
+
+That is the entire row set. For its own target phrase:
+
+| Query | Page Google ranks | Position |
+|---|---|---|
+| `animal rights in india` | **`https://animalwrites.in/`** (homepage) | 8.9 |
+| `animal rights in india` | `/resources/animal-welfare-law-india/` | 70.3 |
+| `animal rights india` | **`https://animalwrites.in/`** (homepage) | 1.0 |
+| `animal rights` | **`https://animalwrites.in/`** (homepage) | 14.8 |
+| `animal rights in india` | `/campaigns/animal-rights-india/` | **absent** |
+
+The homepage already holds `animal rights india` at position 1 and `animal rights in india` at 8.9. The campaign page is not competing with PETA or animallaw.info — it has not entered the race, because Google has already assigned the phrase to the homepage, and `/resources/animal-welfare-law-india/` is sitting at 70 on the same phrase as a third claimant.
+
+**This is a three-way self-competition on one phrase**, and it is the first SEO consequence of the campaign page we have measurable evidence for. It is not an argument against the page — the page is for the campaign, not for the term — but it does mean:
+
+- the campaign page will not pick up `animal rights in india` while the homepage outranks it, and
+- `/resources/animal-welfare-law-india/` at position 70 on that phrase is a third signal diluting it.
+
+**Question for the owner, not an action:** which page should own `animal rights in india` — the homepage, or the campaign page? The answer changes what we do next, and I am not assuming it. If it is the homepage, the campaign page needs a phrase of its own and the resource page should stop targeting it. If it is the campaign page, the homepage's own targeting has to change, which is a bigger move and touches the page we have just restructured.
+
+**Nothing in 634 is an instruction. No page, meta field or sitemap changes until the owner answers the question above.** The T1–T7 list in 633 is still the live work.
