@@ -2725,3 +2725,60 @@ The lab page's dateline currently runs: `Oct 6 2026 Completed, Draft published i
 **Two things I am deliberately not doing.** I am not adding a closing date to that row, because the notice gives none and the owner's standing rule forbids date furniture and countdowns. And I am not renumbering or touching any other section.
 
 **If "section 2" means a different section than the dateline, say which and I will respecify.** I labelled sections by DOM order once before in this session and the owner's answer was "wrong", so I am naming my reading rather than assuming it.
+
+---
+
+646. **Section numbering confirmed from the owner. Sections 2 and 4 specified. And the mobile premise is wrong: section 4 is already fine at 375, the squeeze is at 768. Measured with a headless browser, signed out, three widths. 7 Dec.**
+
+**A. The owner's numbering, now settled.** He identified section 4 as "today vs the draft", which maps to `#compare`. Counting content sections and ignoring the `aw-camp-slot--*` wrappers that duplicate each inner section:
+
+| Owner's § | id | Heading |
+|---|---|---|
+| 1 | `#top` | Labs could soon approve their own animal experiments |
+| **2** | **`#what`** | **Are the draft rules final? Not yet.** (holds the FAQ line and the dateline) |
+| 3 | `#rules`, `#pain-scale` | What the draft does · The pain scale decides who says yes |
+| **4** | **`#compare`** | **Today vs the draft** |
+| 5 | `#send` | Add your letter |
+| 6 | `#people` | What people are saying |
+| 7 | `#news`, `#latest` | In the news |
+| 8 | `#find-help` | Find help near you |
+| 9 | `#read` | Read the law and the record |
+| 10 | `#faq`, `#questions` | Questions |
+| 11 | `#share` | Share what the draft would change |
+| 12 | `#volunteer` | Volunteer |
+
+**My reading in 645 was right: section 2 is the context block.** Confirmed by his section-4 label, not assumed.
+
+**B. Section 2, `#what`. The content update is already specified; nothing new needed.** The FAQ answer is 643, C. The dateline row is 643, D: demote the "Now" row to past, insert `Nov 16 2026, NMC reopens comments to CCSEA` as the current step. **Measured: the dateline (`aw-camp-wait-steps kit-dateline`) does not overflow at 375, 768 or 1200.** It needs the date, not a layout change.
+
+**C. Section 4, `#compare`. I was about to specify a mobile fix for a problem that does not exist. Measured instead.**
+
+| Viewport | Page h-scroll | Table overflows | Narrowest cell | Worst cell | Tallest cell | `figure` overflow-x |
+|---|---|---|---|---|---|---|
+| **375** | **no** | **no** | **295px** | 113 chars in 295px | 99px | `visible` |
+| **768** | no | no | **132px** | 113 chars in 308px | 84px | `auto` |
+| 1200 | no | no | 162px | 113 chars in 517px | 66px | `auto` |
+
+**At 375 the table already stacks.** A 295px cell in a 343px table is one cell per line, and `figure` drops to `overflow-x: visible` because there is nothing to scroll. **Something in `.aw-camp-compare` already handles phones correctly. Do not touch it.** 113 characters across 295px is roughly 35 to 40 characters a line, inside the 35 to 60 measure.
+
+**The squeeze is at 768, not on phones.** Three columns in 704px with a **132px narrowest column** and 113 characters of prose crammed into 308px. That is the band worth looking at, and it is tablet and small laptop, not mobile.
+
+**Had I written the instruction I was forming, CC would have rebuilt a working mobile layout and broken the owner's "do not break any previous function".** Recording it because it is the eighth time this session the measurement contradicted my assumption.
+
+**D. What section 4 actually needs, and none of it is visual or breaking.** The markup is a bare `<figure class="wp-block-table"><table>` with no responsive attributes, and:
+
+- **4 `<th>` elements, 0 `scope` attributes.** Add `scope="col"` to the header row and `scope="row"` to each first-column cell. Screen readers cannot associate cells without it.
+- **The first `<th>` is empty.** A row-header column with no name. Give it a label, or a visually hidden one.
+- **No `<caption>`.** The `<h2>` carries the meaning visually but is not programmatically tied to the table.
+
+**All three are attribute and text additions. They change no layout, no CSS, no class, no slot, and cannot break the existing responsive behaviour.** Under the owner's structural rule this needs no proposal: nothing new is invented.
+
+**E. The one thing that does need the owner, with its cost stated.** If he wants the 768 band improved, the options are:
+
+1. **Nothing.** It is legible, just tight. **My recommendation**, because the phone case is already right and 768 is not where the traffic hurts.
+2. **Move the stacked treatment's breakpoint up**, so 768 stacks as 375 does. **CSS only, scoped to `.aw-camp-compare`, which already exists.** No new class. **Cost: `aw-camp-compare` appears once on the whole site, so the ripple across the other five campaigns is zero.** This is the cheap option if he wants it.
+3. Anything structural. **Not proposed.** It would need a new class or component, and the table works.
+
+**F. Not touched, and deliberately.** The letter form in section 5 and everything in 644. **The funnel question in 644, B is still unanswered, and the owner's "do not break any previous function" makes guessing there worse, not better.** The three-route form stays exactly as it is until CC says where `objection_sent` and `objection_confirmed` fire.
+
+**G. Method.** Headless Chromium, signed out, cache-busted, `deviceScaleFactor: 1`, at 375, 768 and 1200. Rendered geometry read from the live DOM, not from source or from a signed-in browser. No repository file opened.
