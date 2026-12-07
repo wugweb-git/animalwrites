@@ -2131,3 +2131,108 @@ The homepage already holds `animal rights india` at position 1 and `animal right
 **Question for the owner, not an action:** which page should own `animal rights in india` — the homepage, or the campaign page? The answer changes what we do next, and I am not assuming it. If it is the homepage, the campaign page needs a phrase of its own and the resource page should stop targeting it. If it is the campaign page, the homepage's own targeting has to change, which is a bigger move and touches the page we have just restructured.
 
 **Nothing in 634 is an instruction. No page, meta field or sitemap changes until the owner answers the question above.** The T1–T7 list in 633 is still the live work.
+
+---
+
+635. **Skills loaded properly this time. One blocker, one sitewide fault, two corrections to my own earlier claims, and a time-critical change on the lab campaign. 7 Dec.**
+
+Owner asked me to load the skills that actually own this work. I had been running on `wugweb-seo` and `wugweb-kits` alone. The two I had not loaded are the two that own the findings: `wugweb-voice` owns titles and descriptions, `wugweb-strategy` owns the phrase decision. `wugweb-seo` states the boundary itself: "Writing and editing the copy, headings included → `wugweb-voice`."
+
+**A. BLOCKER. `wugweb-voice` is not calibrated, so no title or description can be rewritten in voice yet.**
+
+Version 0.3.1 is structure only. `references/corpus.md` is empty: zero writing samples. The skill's own instruction for this state is to apply the fixed rules, say plainly the voice is not calibrated, give confidence low, and **never** fill the gap from helper skills or general good-writing advice.
+
+So the single highest-leverage finding in the whole SEO dataset — four clusters ranking 2 to 9 with near-zero CTR, where the snippet is the fault — lands on the one skill that cannot do its job. **This is not CC's blocker and not a code task.** It needs the owner to supply or name writing samples. The skill will not go looking: it is forbidden from reading email, Drive, Notion or transcripts unless the owner names the item. Three unedited samples per mode is the minimum before any rule rises above "candidate".
+
+Until then, title and description work is limited to the five fixed rules below, which are mechanical and need no calibration.
+
+**B. Mechanical check against the fixed rules, run live on seven pages, cache-busted.**
+
+**B1. Fixed rule 3, no em or en dashes in visible copy: broken sitewide.** Every page carrying a brand suffix renders ` – Animal Writes` with an en dash (U+2013). Six of seven pages. This is one Rank Math title-separator setting, not six page edits. **Proposed: change the separator to a colon, a middle dot or a hyphen-minus.** Owner picks which; the rule only forbids the dash.
+
+**B2. Fixed rule 2, sentence case: broken on five of seven.**
+
+| Page | Current title | Case |
+|---|---|---|
+| `/resources/animal-cruelty-law-india/` | Animal Cruelty Law in India: PCA and BNS 325 | Title ✗ |
+| `/resources/how-to-report-animal-cruelty/` | How to Report Animal Cruelty and File an FIR | Title ✗ |
+| `/resources/1962-helpline-mobile-veterinary-units/` | 1962 Helpline Number: Timing, Free or Not | Title ✗ |
+| `/resources/exotic-pets-law-india/` | Exotic Pets in India: Law, Registration and PARIVESH | Title ✗ |
+| `/campaigns/rabies-awareness-india/` | Rabies Awareness & Bite First Aid in India | Title ✗ |
+| `/campaigns/animal-rights-india/` | Animal rights in India and what you can do | sentence ✓ |
+| `/resources/who-to-call-...-112-1962-local-groups/` | Animal ambulance number in India: 1962, 112 | sentence ✓ |
+
+The only two compliant titles are the two most recently touched pages. Proper nouns (PCA, BNS, FIR, AWBI, PARIVESH, NCDC, RIG, ABC) stay capitalised; sentence case applies to the ordinary words only.
+
+**B3. Lengths are clean. Do not change them.** Decoded of HTML entities: titles 52 to 60, descriptions 150 to 159. Both inside the house limits. My first read reported 62, 63 and 64 because `&#039;` and `&amp;` were counted as source characters rather than one rendered glyph. Corrected before it reached you.
+
+**B4. `/resources/exotic-pets-law-india/` carries no brand suffix at all** (52 characters, title ends at "PARIVESH"), while every other page does. Inconsistent. It has room for the suffix inside 60.
+
+**C. Two corrections to claims I made earlier in this session.**
+
+**C1. The "animal ambulance number" description is already fixed. Do not action it.** 634 and earlier items cited it as opening "No one animal ambulance number covers India." It does not. It now reads: "Animal ambulance numbers in India: call 1962 for a sick or injured animal, your state forest department for wildlife, and 112 when people are at risk." 150 characters, in range. The CTR has not moved (0.23%), but the fault I named is not live. Whoever fixed it, it is done.
+
+**C2. I nearly reported a 404 that does not exist.** I guessed the slug `/resources/who-to-call-for-an-animal-emergency/`, got a hard 404 and almost filed it as a dead page in a measured cluster. The real page is `/resources/who-to-call-for-an-animal-emergency-in-india-112-1962-local-groups/`, HTTP 200, canonical self-referential, 5,113 impressions. Caught before reporting.
+
+One genuine small item did fall out of that check: **`/resources/who-to-call-for-an-animal-emergency-in-india/` is a hard 404 with no redirect, and Google has it indexed at position 1** (1 impression, 28 days). Proposed: 301 it to the live long-slug page.
+
+**D. The CTR fault, located precisely, and it needs no voice calibration.**
+
+Full ambulance cluster: 14 queries, 3,163 impressions, **9 clicks** (0.28%).
+
+| Query | Impr | Position | Clicks |
+|---|---|---|---|
+| animal ambulance number | 1,734 | 8.3 | 4 |
+| veterinary ambulance number | 383 | 10.7 | 1 |
+| animal ambulance number in up | 108 | 8.1 | **0** |
+| animal ambulance number mp | 74 | 8.0 | **0** |
+| cow ambulance number | 71 | 9.4 | **0** |
+| vet ambulance number | 69 | 9.0 | **0** |
+| rajasthan animal ambulance number | 61 | 12.0 | **0** |
+| animal ambulance number delhi | 60 | 15.1 | **0** |
+| animal ambulance number jaipur | 56 | 7.5 | **0** |
+| cow ambulance number delhi | 56 | 10.3 | **0** |
+| animal ambulance number in ap | 52 | 7.0 | **0** |
+
+**Every state- and city-qualified variant converts at zero.** The description names no state. Someone searching "animal ambulance number delhi" sees a national page at position 8 that does not say Delhi.
+
+This is the same shape as the helpline SERP read, where city listicles for Noida, Greater Noida and Delhi NCR outranked our national pages. **State-qualified demand meeting a national snippet.** It is a structure fault, not a wording fault, so it is actionable while voice waits. No proposal attached yet: the fix is either per-state content or a snippet that promises the state list, and that choice is the owner's.
+
+**E. THE LAB CAMPAIGN. Two things, and the first is time-critical.**
+
+**E1. The campaign is not in a wait period. A second comment window is open and closes in roughly nine days.**
+
+Our internal position has been "objections closed 5 November 2026, government decision awaited". That is now wrong.
+
+**NMC Public Notice, File No. CDN-20011/286/2024-COORDINATION-NMC, dated 16 November 2026**, signed by Dr Raghav Langer, Secretary, National Medical Commission. It asks the Deans, Principals and Heads of **all medical colleges and institutions under NMC** to examine the draft rules and send comments, objections and suggestions to the Member Secretary, CCSEA — by post at Shadipur, Delhi-110008, or by email at **cpcsea-mef@gov.in**.
+
+Deadline: **"within 30 days from the date of publication of this Public Notice."** The notice gives no calendar date. Thirty days from the 16 November notice date lands on **16 December 2026**. **Flagging the arithmetic as unverified:** no source states a calendar deadline, and publication date may differ from notice date. On that count the window is open today and closes in nine days.
+
+This is a separate process from the gazette window. The gazette is **G.S.R. 864(E), 30 September 2026**, published in the Gazette of India Extraordinary Part II Section 3(i) No. 793 on **6 October 2026**, issued by the Department of Animal Husbandry and Dairying through CCSEA. Thirty days from 6 October gives 5 November, which matches what we had. **Correction for the record: it is not MoEFCC.** The rules supersede the 1968 and 1998 rules. No source says they have been finalised or notified. No government timeline is stated.
+
+**Why this matters to the campaign:** there is a live deadline, a new and named audience (medical college deans and principals), and the same submission address the campaign already publishes. The campaign has 7,973 lab senders on file. **No action proposed and nothing drafted** — a second objection push is a campaign decision, and `wugweb-strategy` rule 3 is plan, do not make. But the page currently reads as a closed window, and that is now factually wrong. **That part is a correctness fix, not a campaign choice.**
+
+**E2. The lab page is the only page on the site with healthy CTR, and it shows exactly what fixes the other four clusters.**
+
+| Query | Impr | Position | CTR |
+|---|---|---|---|
+| new animal testing laws in india | 5 | 2.8 | **40%** |
+| draft lab animal rules | 12 | 1.4 | **25%** |
+| draft rules on animal experimentation 2026 | 90 | 2.0 | **16.7%** |
+| animal lab testing bill 2026 | 34 | 2.6 | **11.8%** |
+| animal experimentation rules 2026 | 60 | 2.8 | **8.3%** |
+| gsr 864 e | 508 | 1.7 | **8.1%** |
+
+Compare the rest of the site at 0.2% to 1.2% from similar positions. **The difference is not ranking and not voice. It is specificity.** The lab title names a specific, dated, citable thing — a gazette number, a year, a named draft. The low-CTR pages name a category. `gsr 864 e` at 8.07% on 508 impressions is the control: nobody searching a gazette number is browsing.
+
+**This is the strongest evidence in the dataset for what the title and description rewrite should do**, and it comes from our own site rather than from an external benchmark. It is a structural pattern, not a phrasing one, so it survives the voice-calibration blocker.
+
+Also visible: **`cpcsea-mef@gov.in` draws 55 impressions and `cpcsea mef gov in` 21**, at positions 6.8 and 6.4. People are searching for the submission address itself. With a second window open, that is live objection intent arriving on the page at position 7.
+
+**F. Still with the owner, unchanged.**
+
+1. Which page owns `animal rights in india` (634). `wugweb-seo`'s own rule puts this with the owner: "When two pages would target the same phrase, say so and name both. The owner decides which keeps it."
+2. The checkout: docs only, or pull everything live. I recommend docs only.
+3. **New:** whether to supply `wugweb-voice` with writing samples. Without them, no title or description rewrite can be done in voice at all.
+
+**Nothing in 635 changes any page, meta field, redirect or setting. The only item I would call a correctness fix rather than a choice is E1 — the lab page describing a window that has reopened. The T1 to T7 list in 633 is still the live work.**
