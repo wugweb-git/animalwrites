@@ -2927,3 +2927,58 @@ Where that card's text comes from matters: if it is the `aw_campaign_card_title`
 **D. Weighting beyond the slot swap. Not proposed, flagged.** Moving `#campaigns` above `#find-help-near-you` would raise the whole band. **I am not proposing it.** "Animal in trouble?" and "Find help near you" serve emergencies, `call_click` is up 292% to 1,153, and that intent should keep the top of the page. **The slot swap inside the band gets the weight without touching the section order the owner set.**
 
 **E. Priority.** B is a correctness fix and should go with the other Home item in 648 (the Title Case title). C is one question for the owner. D needs nothing.
+
+---
+
+650. **Owner chose a thin banner over the slot swap. It already exists: `kit-announce`. Content below, with lengths measured. WITHDRAWING my slot-swap proposal in 649, C. 8 Dec.**
+
+**A. Use what is there. No new component, no proposal needed under the owner's structural rule.**
+
+```
+--kit-announce-height: 25px
+.kit-announce            → a core group block in the header template part
+switch                   → kits_option('announce'); 'off' prints nothing
+                           (plugins/kits-core/includes/site-parts.php:40-53)
+```
+
+The content is authored blocks inside that group, and there is already an **on/off switch**. That combination is why this beats the slot swap: a time-boxed notice needs a kill switch, and this has one. **When the window closes, set `announce` to `off`. One setting, no markup to unpick.**
+
+**It also reaches further.** `site-parts.php` makes it a site part, so it shows on the directory and resource pages where the search traffic actually lands, not just Home.
+
+**B. WITHDRAWN: 649, C, the card slot swap.** Right diagnosis, wrong instrument. It would have reshuffled the campaign row twice, touched the order the owner set, and moved the animal-rights page out of a slot it may hold deliberately. **The band keeps its current order. Ignore 649, C.** 649, B (the false card text) still stands and is unaffected.
+
+**C. The content. Lengths measured, not estimated.**
+
+At 25px this is one line. A phone at 375px fits roughly 46 characters including the link, so **every full-length option wraps and needs a short variant.** Both are given.
+
+**Recommended, desktop and tablet:**
+
+> `Comments on the draft lab animal rules are open again.` + link `Add your letter`
+> lead 54 characters, link 15, total 70
+
+**Recommended, phone (under 640px or wherever the component's breakpoint sits):**
+
+> `Lab rules: comment again` + link `Add your letter`
+> total 40 characters, fits 375px
+
+Alternatives, all verified in range, if the owner prefers another register:
+
+| | Lead | Chars |
+|---|---|---|
+| B | `The lab animal rules are open for comment again.` | 48 + 15 |
+| C | `NMC has reopened comments on the draft lab animal rules.` | 56 + 15 |
+| D | `Lab animal rules: open for comment again.` | 41 + 15 |
+
+Phone variants: `Lab rules: open again` (37 total) · `Comment on the lab rules` (40 total).
+
+**Link target:** `/campaigns/lab-animals-rules-2026/#send` so it lands on the letter form, not the top of the page.
+
+**What the copy deliberately does not do.** No date, because the NMC notice gives none. No countdown and no "only N days left", per the owner's standing rule against date furniture. No invented figure. British English, sentence case, no em or en dashes.
+
+**Voice: confidence low.** `wugweb-voice` still has an empty corpus. These apply the five fixed rules only. **If the owner edits this line, keep the edit as the first corpus sample** — it is 54 characters and would be the cheapest sample he could give.
+
+**D. The yellow rule needs one decision before this ships.** The owner's rule is a yellow budget of 10% or less resting on **one** conversion action. Adding a banner CTA makes three on the lab page: the banner, the Home card's CTA, and the letter form's own button. **Either the banner carries the yellow and the Home card's CTA drops to a secondary treatment, or the banner is plain and the form keeps it. Owner's call; I recommend the banner stays plain** and the form's button keeps the yellow, because the form is where the conversion actually happens.
+
+**E. One thing to know before wiring it to campaign state.** `aw-camp-band` has exactly one state modifier in the whole codebase: **`aw-camp-band--closed`, six occurrences. There is no `--open` or `--active`.** The band was built for a window that shuts, not one that reopens, which is very likely why the Home card still reads "closed". **If the banner is wired to campaign state rather than hard-coded, that gap has to be filled first.** Hard-coding it for eight days and switching `announce` off afterwards avoids the question entirely, and that is what I would do.
+
+**F. Still standing, unchanged by any of this.** 649, B: the Home lab card text says "Objections closed on 5 Nov 2026" and its CTA reads "What's next". **That is false on the site's highest-traffic page and a banner above it does not fix it.** Correctness, no decision needed.
