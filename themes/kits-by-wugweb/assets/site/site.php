@@ -280,6 +280,11 @@ function kits_site_editor_styles() {
 	foreach ( array_merge( array( 'css/tokens.css' ), array_column( kits_site_component_files(), 'file' ) ) as $f ) {
 		add_editor_style( 'assets/site/' . $f );
 	}
+	// The campaign banners (Patterns, Animal Writes: Banners) show as they do on a campaign page: the campaign tokens, then the
+	// Lab page's own copy before campaign.css (its rules scoped to .aw-camp--lab-rules win either way), then the campaign rules.
+	foreach ( array( 'aw-camp-tokens', 'campaign-lab', 'campaign', 'aw-camp-band', 'campaign-record', 'aw-camp-marks' ) as $f ) {
+		add_editor_style( 'assets/site/campaign/css/' . $f . '.css' );
+	}
 }
 }
 

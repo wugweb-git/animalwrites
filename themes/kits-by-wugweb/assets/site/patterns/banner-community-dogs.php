@@ -15,6 +15,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
+<!-- wp:group {"align":"full","className":"aw-camp aw-camp--community-dogs","layout":{"type":"default"}} -->
+<div class="wp-block-group alignfull aw-camp aw-camp--community-dogs">
 <!-- wp:group {"align":"full","className":"aw-camp-section aw-camp-hero","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1120px"},"anchor":"hero"} -->
 <div id="hero" class="wp-block-group alignfull aw-camp-section aw-camp-hero" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:heading {"level":1} --><h1 class="wp-block-heading">India Writes for Its Community Dogs</h1><!-- /wp:heading -->
 
@@ -48,5 +50,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <figure class="wp-block-image size-large"><img src="<?php echo esc_url( home_url() ); ?>/wp-content/uploads/2026/10/animal-writes-1-hero-683x1024.jpg" alt="Indian street dog symbolizing compassion and the animal lives Animal Writes campaign seeks to protect through Supreme Court petition" class="wp-image-15"/></figure>
 <!-- /wp:image -->
 
+</div>
+<!-- /wp:group -->
 </div>
 <!-- /wp:group -->

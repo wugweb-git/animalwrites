@@ -15,6 +15,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
+<!-- wp:group {"align":"full","className":"aw-camp aw-camp--rabies","layout":{"type":"default"}} -->
+<div class="wp-block-group alignfull aw-camp aw-camp--rabies">
 <!-- wp:group {"anchor":"hero","align":"full","className":"aw-camp-slot aw-camp-slot\u002d\u002dhero","layout":{"type":"default"}} -->
 <div id="hero" class="wp-block-group alignfull aw-camp-slot aw-camp-slot--hero"><!-- wp:kits/hero {"anchor":"top","className":"kit-hero aw-camp-hero","mediaId":38956,"mediaUrl":"<?php echo esc_url( home_url() ); ?>/wp-content/uploads/2026/12/hero-rabies-wide.webp","mediaAlt":"A veterinarian in a mask and gloves giving an anti-rabies injection to a calm street dog outdoors.","focalPoint":{"x":0.68,"y":0.5},"overlayColor":"foreground","overlayOpacity":55,"layout":{"type":"constrained","contentSize":"1120px"}} --><section id="top" class="wp-block-kits-hero alignfull kit-hero aw-camp-hero has-hero-media has-hero-overlay"><img class="kit-hero__media wp-image-38956" src="<?php echo esc_url( home_url() ); ?>/wp-content/uploads/2026/12/hero-rabies-wide.webp" alt="A veterinarian in a mask and gloves giving an anti-rabies injection to a calm street dog outdoors." fetchpriority="high" decoding="async" style="object-position:68% 50%"/><span class="kit-hero__overlay" aria-hidden="true" style="background-color:var(--wp--preset--color--foreground);opacity:0.55"></span><!-- wp:group {"style":{"spacing":{"padding":{"right":"0","left":"0"}}},"layout":{"type":"constrained","contentSize":"560px","justifyContent":"left"}} -->
 <div class="wp-block-group" style="padding-right:0;padding-left:0"><!-- wp:shortcode -->
@@ -53,5 +55,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></section><!-- /wp:kits/hero -->
 
+</div>
+<!-- /wp:group -->
 </div>
 <!-- /wp:group -->

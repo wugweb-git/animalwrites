@@ -15,6 +15,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
+<!-- wp:group {"align":"full","className":"aw-camp aw-camp--diwali","layout":{"type":"default"}} -->
+<div class="wp-block-group alignfull aw-camp aw-camp--diwali">
 <!-- wp:group {"anchor":"hero","align":"full","className":"aw-camp-slot aw-camp-slot\u002d\u002dhero","layout":{"type":"default"}} -->
 <div id="hero" class="wp-block-group alignfull aw-camp-slot aw-camp-slot--hero"><!-- wp:kits/hero {"anchor":"top","className":"kit-hero aw-camp-hero aw-camp-open","mediaId":23397,"mediaUrl":"<?php echo esc_url( home_url() ); ?>/wp-content/uploads/2026/11/woman-giving-water-to-street-dog-diwali-night.avif","mediaAlt":"A woman sets down a bowl of water for a street dog outside a gate lit with diyas on Diwali night.","focalPoint":{"x":0.7,"y":0.6},"layout":{"type":"constrained","contentSize":"1120px"}} --><section id="top" class="wp-block-kits-hero alignfull kit-hero aw-camp-hero aw-camp-open has-hero-media"><img class="kit-hero__media wp-image-23397" src="<?php echo esc_url( home_url() ); ?>/wp-content/uploads/2026/11/woman-giving-water-to-street-dog-diwali-night.avif" alt="A woman sets down a bowl of water for a street dog outside a gate lit with diyas on Diwali night." fetchpriority="high" decoding="async" style="object-position:70% 60%"/><!-- wp:group {"style":{"spacing":{"padding":{"right":"0","left":"0"}}},"layout":{"type":"constrained","contentSize":"560px","justifyContent":"left"}} -->
 <div class="wp-block-group" style="padding-right:0;padding-left:0"><!-- wp:shortcode -->
@@ -90,5 +92,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 </div>
 <!-- /wp:group -->
 
+</div>
+<!-- /wp:group -->
 </div>
 <!-- /wp:group -->

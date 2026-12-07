@@ -15,6 +15,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
+<!-- wp:group {"align":"full","className":"aw-camp aw-camp--sc-stray-dogs","layout":{"type":"default"}} -->
+<div class="wp-block-group alignfull aw-camp aw-camp--sc-stray-dogs">
 <!-- wp:group {"align":"full","className":"aw-camp-slot aw-camp-slot\u002d\u002dhero","layout":{"type":"default"},"anchor":"hero"} -->
 <div class="wp-block-group alignfull aw-camp-slot aw-camp-slot--hero" id="hero"><!-- wp:group {"align":"full","className":"aw-camp-section aw-camp-hero aw-camp-open","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1120px"},"anchor":"top"} -->
 <div class="wp-block-group alignfull aw-camp-section aw-camp-hero aw-camp-open" id="top" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:columns {"verticalAlignment":"center","className":"aw-camp-hero-cols"} -->
@@ -49,4 +51,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
 <!-- /wp:group --></div>
+<!-- /wp:group -->
+</div>
 <!-- /wp:group -->
