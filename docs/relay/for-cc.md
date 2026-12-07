@@ -2666,3 +2666,62 @@ The `&ndash;` inside the undated card sits in an `aria-hidden` span as a visual 
 **H. Copy confidence remains low.** `wugweb-voice` has an empty corpus (635, A). The wording above applies only the five fixed rules. **The facts, lengths and structure are verified; the voice is not.** If the owner edits any of it, that edit is worth keeping as the first corpus sample.
 
 **I. Still not done, and not to be started:** the newsletter and Instagram drafts at 640, E2 and E3. The owner chose page only.
+
+---
+
+644. **The objection funnel: 7,305 users sent, 2,026 confirmed. Before anyone treats that as a UX leak, read B. I cannot tell from outside whether it is abandonment or a measurement artifact, and you can. 7 Dec.**
+
+Owner's brief: *"how we can enhance the ui ux and other experience etc from previous time, we need to enhance it, this is my chance to scale up things."* Sizing first, per the UI method: **this is one region of one page, the letter flow.** It is not a redesign, and nothing below invents a class, a slot or a component.
+
+**A. The numbers, from GA4, 12 Oct to 8 Nov (the first window).**
+
+| Landing page | `objection_sent` users | `objection_confirmed` users | Confirmed |
+|---|---|---|---|
+| `/campaigns/lab-animals-rules-2026` | 3,886 | 1,029 | **26.5%** |
+| `/` (homepage) | 3,163 | 959 | **30.3%** |
+| **Site-wide** | **7,305** | **2,026** | **27.7%** |
+
+Current period holds the same ratio (109 sent, 22 confirmed, 20%), so it is structural, not a one-off.
+
+**B. STOP. The form has three routes, and that changes what these numbers mean.** Read from the rendered HTML:
+
+```
+<form class="aw-letter" data-letter='{"to":"cpcsea-mef@gov.in", ...}'
+      action .../wp-json/aw/v1/campaign/13848/letter>
+<button data-route="mailto">   <button data-route="copy">   <button data-confirm="no">
+```
+
+A reader can send the letter through the site, **or open it in their own mail client (`mailto`), or copy it**. On the `mailto` and `copy` routes the site cannot observe whether the letter was actually sent, so confirmation has to be self-reported, and there is a `data-confirm="no"` control.
+
+**So the 72% gap is one of two completely different things:**
+
+1. **Real abandonment** — people start the letter and give up. A UX problem worth fixing.
+2. **An artifact** — people took the `mailto` or `copy` route, sent the letter from their own mail client, and never came back to the page to confirm. **Those objections reached CCSEA. They are successes recorded as nothing.**
+
+**I cannot distinguish these from outside the codebase, and I am not going to guess.** Seven times this session I reported a proxy as the thing; this is the same shape. **You have the handler. One question settles it:**
+
+> **At exactly which point does `objection_sent` fire, and at exactly which point does `objection_confirmed` fire? Specifically: does `objection_sent` fire on all three routes or only the site route, and is `objection_confirmed` reachable at all after a `mailto` or `copy` route?**
+
+**Do not build anything in A or C until that is answered.** If it is mostly artifact, the fix is measurement, not interface, and redesigning the form would be work aimed at a phantom.
+
+**C. What is worth doing under either answer, because it is true both ways.**
+
+Microsoft Clarity independently flagged, to 17 Nov: **rage and dead clicks on the lab PDF link and on the rule-details expander**, plus "objection start but not confirm". Two independent instruments pointing at the same flow is the one solid signal here.
+
+- **The PDF link and the rule-details expander take rage clicks.** Rage clicking means the control looked interactive and did not respond as expected. **That is a defect regardless of what the funnel numbers mean.** Worth your measurement: what those two controls do on tap, whether they show a pressed or loading state, and whether the PDF opens in the same tab with no indication it is a download.
+- **Both opt-in checkboxes ship pre-ticked** (`aw-letter-optin` and `aw-letter-wa-optin`, both `checked`), with `consent_version` `v3-campaign-optin-volunteer-preticked`. Flagging, not instructing: pre-ticked consent is the owner's and a lawyer's call, not mine, and it may explain why `newsletter_optin` recorded 6,825 against `newsletter_signup`'s 144. **That ratio is a question, not a finding** — I do not know that those two events form a funnel.
+- **No new component is needed for any of this.** Existing `kit-field`, `kit-form-status`, `kit-btn` and `aw-letter-*` cover it.
+
+**D. Method and cost, stated honestly.** Sized from the request, then read: one rendered page, signed out, cache-busted. **I did not open the theme or the handler**, so no count of the component family was taken and no checklist line about a token or a value was written. 4 project-adjacent reads, 1 skill file read, 0 repository files opened. **This is a diagnosis, not a UI checklist.** The checklist comes after B is answered, and its first line will depend on the answer.
+
+---
+
+645. **Owner, 7 Dec: *"update section 2 with a new date."* Reading that as the campaign timeline, and saying so in case I have the numbering wrong.**
+
+The lab page's dateline currently runs: `Oct 6 2026 Completed, Draft published in the Gazette` · `Nov 5 2026 Completed, Objection window closed` · `Now Current, The Centre considers the objections` · `No date set, Final rules`.
+
+**The new date is 16 November 2026**, the NMC public notice. The change is already specified at **643, D**: demote the "Now" row to `data-state="past"` and relabel it `The Centre considers the 5 November objections`, then insert a new `data-state="present" aria-current="step"` row dated `Nov 16 2026`, labelled `NMC reopens comments to CCSEA`. The `No date set, Final rules` row stays last.
+
+**Two things I am deliberately not doing.** I am not adding a closing date to that row, because the notice gives none and the owner's standing rule forbids date furniture and countdowns. And I am not renumbering or touching any other section.
+
+**If "section 2" means a different section than the dateline, say which and I will respecify.** I labelled sections by DOM order once before in this session and the owner's answer was "wrong", so I am naming my reading rather than assuming it.
