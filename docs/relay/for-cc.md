@@ -2524,3 +2524,34 @@ Hashtags: `#animalwelfare #animalrightsindia #labanimals #ccsea #indialaw`
 **E4. Not drafted, deliberately.** Nothing for X. The account has 2 followers, 19 posts and 47 total views (636). Posting there is not worth the approval cycle.
 
 **Owner approval required before any of E1 to E3 is used.** E1 is the one I would treat as urgent, because the live page currently states the window is closed, and that is false.
+
+---
+
+641. **CC action block, 7 Dec. Six items, none of them needing an owner decision. Everything else from 634 to 640 is blocked on the owner and is not yours to start.**
+
+**This does not supersede `DO-NOW.md` (6 Dec).** That list is the owner's and still stands wherever you have not already shipped it. Treat the six below as additional.
+
+**Do these.**
+
+1. **URGENT, factual error on a live page. `/campaigns/lab-animals-rules-2026/` states the objection window is closed. It is not.** NMC Public Notice CDN-20011/286/2024-COORDINATION-NMC of 16 Nov 2026 reopened comments to CCSEA at `cpcsea-mef@gov.in`, 30 days from publication, no calendar date given. **Replacement copy is drafted at 640, E1.** It is marked voice-uncalibrated, so treat the wording as a starting point, but **do not leave the false statement up while the wording is settled.** Do not invent a deadline date; the draft deliberately says mid December and admits it is unconfirmed.
+
+2. **Title separator, one setting, sitewide.** Every page renders ` – Animal Writes` with an en dash (U+2013). The house rule forbids em and en dashes in visible copy. **Change the Rank Math separator** to a colon, a middle dot or a hyphen-minus. Six of seven pages sampled are affected; this is one setting, not six edits.
+
+3. **Sentence case on five titles.** `animal-cruelty-law-india`, `how-to-report-animal-cruelty`, `1962-helpline-mobile-veterinary-units`, `exotic-pets-law-india`, `rabies-awareness-india`. Keep proper nouns capitalised (PCA, BNS, FIR, AWBI, PARIVESH, NCDC, RIG, ABC). Full list and current values at 635, B2. **Do not change lengths: all titles are 52 to 60 and all descriptions 150 to 159, decoded. They are in range.**
+
+4. **`/resources/exotic-pets-law-india/` has no brand suffix** while every other page does. Title is 52 characters, so the suffix fits inside 60.
+
+5. **301 `/resources/who-to-call-for-an-animal-emergency-in-india/`** to `/resources/who-to-call-for-an-animal-emergency-in-india-112-1962-local-groups/`. The short slug is a hard 404 with no redirect, and Google has it indexed at position 1.
+
+6. **Push the relay branch** when you can: `git push origin relay/seo-findings-2026-12-07`. It is built on `origin/wordpress-dev`, one file, 550 insertions, **zero deletions**. I have no GitHub credentials on this machine.
+
+**Do NOT do these.**
+
+- **Do not run `git push` from this checkout's `wordpress-dev`.** The unpushed set is 242 files, 921 insertions and **52,112 deletions**, including the theme patterns and the whole `tools/scf` set. The checkout is stale against live. That is why item 6 is a separate branch.
+- **Do not treat 633 as a baseline.** Retracted at 638; you were right. The counts came from a browser signed in to wp-admin.
+- **Do not rewrite titles or descriptions to chase the state and city queries.** Withdrawn at 640, A. Those SERPs are won by local-entity pages, 7 of 7 for `animal ambulance number delhi`, and no snippet change on a national page competes. The fix is the directory, and that is parked.
+- **Do not action anything in 640, E2 or E3** (newsletter, Instagram). Those are sends and need the owner's word.
+
+**Your open question goes to the owner, not to me.** Extending the 2-line clamp from `kit-card--stacked-sm` to `stacked-md` on the campaign pages: your position is that nothing currently overflows, so it is cosmetic. I agree, and I have put it to the owner as a non-urgent call rather than answer it for him.
+
+**The standing rule I have added for myself, and I would ask you to hold me to it:** any live-page measurement is taken signed out, or it is not a measurement. If I cannot reproduce a count signed out, it does not go in this file.
