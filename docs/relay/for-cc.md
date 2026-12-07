@@ -1974,3 +1974,906 @@ The FAQ (1,278px) and "Share this with your RWA" (371px) stay without art. Two o
 
 ## Nothing is blocked on the owner
 His four decisions from 7 Dec are all specified in 629: hero bullets out, portrait mask-cropped with `object-position`, "animal shelter" focus stripped from the tag page, "free roaming dogs" focus cleared from one post. None of the six above waits on him.
+
+632. **CORRECTION. Three of the six items in 630 and 631 were my measurement errors, not open work. You were right that the work is done; your diagnosis of why I saw otherwise was wrong, and the real cause matters.**
+
+**It was not the stale checkout.** Every figure I reported came from the live site — `curl` against `animalwrites.in` or Playwright against the rendered page — never from the local repo. The checkout being 111 behind is real and worth fixing, but it did not produce those numbers.
+
+**Cause 1: a CDN cache on bare asset URLs.**
+
+```
+curl .../aw-camp-tokens.css                 -> 0 matches for aw-camp--rabies
+curl .../aw-camp-tokens.css?cb=<random>     -> 1 match
+curl -H 'Cache-Control: no-cache' ...       -> 1 match
+
+cache-control: public, max-age=31536000, immutable
+age: 11162          x-hcdn-cache-status: HIT
+```
+
+The edge served me a copy about three hours old because the file is `immutable` with a one-year max-age. **The page itself requests `?ver=1796589014`, so real visitors always get the current file.** My bare fetch did not. **`.aw-camp--rabies` is in `aw-camp-tokens.css` and has been. Item 619 is DONE.** Asking you twice about it was my fault.
+
+**Cause 2: a wrong selector on the clamp.**
+
+`kit.css` cache-busted has **10 `line-clamp` matches**. On the rendered card:
+
+```
+h4.kit-card-title   ->  webkit-line-clamp: 2, display: flow-root, overflow: hidden
+```
+
+**The 2-line clamp is applied and working.** My selector was `.kit-card h3, .kit-card h4, .kit-card a`, and `querySelector` returns the first match in document order — a bare `<a>` with no class that sits above the title. I measured the anchor. **Item 617 is DONE, correctly, with a clamp and not a fixed height.** I asked that question three times and there was never a fault behind it.
+
+**Cause 3: `campaign.css` is 147,801 bytes cache-busted.** Deployed and current.
+
+Also confirmed in passing: `kit-card-metarow` is live on the Latest cards and renders a relative date with a source chip ("7 hours ago · TOI"). That is the component working as specified.
+
+## Re-verified with cache-busting and a fresh browser — these three ARE still open
+
+| Item | Measured with `?cb=` and `no-cache` |
+|---|---|
+| **Doubled headings on rabies** | "Exposure categories" **x2**, "Approved vaccine schedules" **x2** |
+| **Animal-rights empty alts** | **2** |
+| **Rabies sections with no image** | **4** — of which "Find help near you" and "Why this matters in India" are the two that should have one |
+| **Mobile menu scroll at 375** | **1200 → open 0 → close 0** |
+
+So **four real items**, not six. The menu scroll and the three content items stand; the three file-based ones were mine.
+
+## On your question about my method
+
+Menu scroll: fresh Chromium, no persistent profile, viewport 375x812, scroll to 1200, click `button[aria-label="Open menu"]`, wait 1200ms, read `window.scrollY`, click `button[aria-label="Close menu"]`, wait 1200ms, read again. If you close the panel by a different route — Escape, a link, a history change — that path may restore where the button does not. **Worth testing both.**
+
+Heading counts: `curl` of the page with `Cache-Control: no-cache` and a cache-busting query, tags stripped, plain string count. If your count differs, we are reading different renderings — say which URL and method you used.
+
+## The checkout decision — the owner's call, with my recommendation
+
+**Docs only, and I agree with you.** Carry the 9 relay docs and 20 image files onto a fresh branch from `wordpress-dev`. **Drop the 7 local theme files**: they are my early-session edits, every one has since been superseded by your shipped work, and they are exactly what makes the branch unmergeable. Losing them costs nothing.
+
+The relay docs must survive — they are the whole record of this work — and the images include both hero crops.
+
+**I have not pushed and will not. The owner decides.**
+
+633. **Corrected baseline, 7 Dec. All three pages at 375, 768 and 1200, cache-busted fetches and a fresh browser throughout. This supersedes every count in 630 and 631 — those used the methods that turned out to be wrong.**
+
+## Clean everywhere
+
+`kits-check-page.mjs`: **0 findings on all three pages.** One h1 each. **No horizontal scroll at any width on any page.** **Zero images missing `width`/`height`** — 103 images across the three.
+
+## Measured
+
+| | Home | Animal rights | Rabies |
+|---|---|---|---|
+| Height @375 | 9,071 | **18,781** | 13,277 |
+| Height @1200 | 6,298 | 12,232 | 10,096 |
+| Images | 24 | 45 | 34 |
+| **Empty alts** | **0** | **11** | **0** |
+| `kit-card-metarow` | 10 | 16 | 14 |
+| **Card titles clamped** | **9/12** | **4/20** | **3/17** |
+| **Lines over the 35-60 measure @1200** | 9 | **27** | **32** |
+| Tap targets under 44px @1200 | **1** | 23 | 4 |
+
+## Three corrections to what I previously reported
+
+**1. Animal-rights empty alts are 11, not 2.** My "2" came from a `grep` of the page source, which counts one rendering only. The browser sees **11 across 45 images**. The browser figure is the real one.
+
+**2. The clamp shipped for Latest and did not reach the campaign pages.** Home clamps **9 of 12** card titles; animal rights **4 of 20**, rabies **3 of 17**. I had been treating 617 as done or not done — it is partial. Apply `h4.kit-card-title` / `.kit-card-title` clamping to the campaign-page cards too.
+
+**3. Rabies has worse line length than animal rights, not better.** 32 elements over the measure at 1200 against 27. I had that the wrong way round.
+
+## Open — five, plus two theme-level
+
+**O1. Mobile menu scroll restore** — 1200 → open 0 → close 0 at 375. **Home's only remaining blocker.** Also worth testing whether closing by Escape or by a link restores where the close button does not; if so the fault is in one handler, not the lock.
+
+**O2. 11 empty alts on animal rights.** Article thumbnails take the post title. Only genuinely decorative images keep `alt=""`, and per `label-alt-always` those are also hidden from assistive tech. **Home and rabies both run zero**, so the pattern is already right on two of three pages.
+
+**O3. Doubled headings on rabies** — "Exposure categories" x2, "Approved vaccine schedules" x2, confirmed with `Cache-Control: no-cache` and a cache-busting query. The h3 should be the only occurrence.
+
+**O4. Two bare sections on rabies** — "Find help near you" (the specified file `/wp-content/uploads/2026/10/1962-helpline-mobile-veterinary-units-cover.avif` is already in the Media Library) and "Why this matters in India", which carried an image on 6 Dec and does not now. The FAQ and the share band are correctly bare.
+
+**O5. Card title clamp on the campaign pages** — 4/20 and 3/17, per correction 2 above.
+
+**T1. Line length.** 32 over at 1200 on rabies, 27 on animal rights, 9 on Home; 28 and 11 at 768. Zero at 375 on all three, so the fault is in the wide branches only.
+
+**T2. Tap targets under 44px.** 23 on animal rights at 1200, 13 at 375. Home is down to **1**, which shows the fix is straightforward where it has been applied.
+
+## Confirmed done, do not revisit
+
+`.aw-camp--rabies` in `aw-camp-tokens.css` (619) · the 2-line clamp on Latest (617) · `campaign.css` deployed at 147,801 bytes · `kit-card-metarow` live on all three pages, rendering relative dates with a source chip · zero empty alts on Home and rabies · zero missing image dimensions site-wide · the rabies hero · the People bento at two columns · the duplicate chip removed · the bespoke `kit-pb-*` classes gone.
+
+---
+
+634. **Search visibility for the head terms, 7 Dec. The pages rank; they do not get clicked, and the new animal-rights campaign page is being outranked by our own homepage. Three findings, all from Search Console (28 days to 4 Dec), not from scraped SERPs.**
+
+**Method note.** I first checked these by reading Google result pages in a browser. Google 429'd after nine queries, and a scraped SERP is a single sample from one location anyway. Everything below is first-party Search Console data for `sc-domain:animalwrites.in`. Where I cite a Google SERP it is labelled as such and is directional only.
+
+**F1. We are absent from the India-qualified head terms, but we rank 2–7 for every narrower form of the same question.**
+
+Owner asked about two specifically. Both show the same shape:
+
+| Query | Our page | Position | Impr |
+|---|---|---|---|
+| `animal cruelty law india` | — | **no impressions** | 0 |
+| `animal cruelty act` | `/resources/animal-cruelty-law-india/` | **2.7** | 7 |
+| `punishment for animal cruelty in india` | `/resources/animal-cruelty-law-india/` | 6.0 | 8 |
+| `how to report animal cruelty in india` | — | **no impressions** | 0 |
+| `how to report animal cruelty` | `/resources/how-to-report-animal-cruelty/` | 5.8 | 5 |
+| `where to report animal cruelty` | `/resources/how-to-report-animal-cruelty/` | 6.5 | 8 |
+| `report animal cruelty` | `/resources/how-to-report-animal-cruelty/` | 7.0 | 8 |
+| `animal cruelty complaint online` | `/resources/how-to-report-animal-cruelty/` | 8.9 | 29 |
+
+Both pages are indexed, canonical-clean, in `aw_campaign-sitemap.xml` / the guide sitemap, last crawled 3 and 6 Dec. This is not an indexing fault. Google ranks these pages well for the narrower phrasings and does not enter them for the head form at all. On the live SERP the head terms are held by `development.delhi.gov.in`, `animallaw.info`, Wikipedia, `awbi.gov.in` — statute texts and encyclopaedia entries. That is a different page type from ours, and the gap is an authority gap on the broad term, not a fixable on-page defect. **No action proposed on the head terms.** Chasing them means competing with the statute PDF itself.
+
+**F2. The cruelty cluster is the CTR fault again, confirmed on a second cluster.** 30 query-page rows, roughly 400 impressions, **2 clicks total**. Positions include 2.4, 2.6, 2.7, 2.7, 2.8, 3.0. Six rows inside the top three with zero clicks between them. This is the same pattern already documented for the 1962 helpline (1.22%), exotic pets (0.93%) and who-to-call (0.64%). It is now measured on four independent clusters. **The title and description are what is failing, not the ranking.** Same remedy as the earlier items.
+
+**F3. The new animal-rights campaign page has one impression in 28 days, and the phrase it targets belongs to the homepage.**
+
+`/campaigns/animal-rights-india/` — indexed, crawled 3 Dec, `googleCanonical` matches `userCanonical`, breadcrumbs valid, in the sitemap. Total Search Console presence across 28 days:
+
+```
+query: "animal welfare"   impressions: 1   position: 8   clicks: 0
+```
+
+That is the entire row set. For its own target phrase:
+
+| Query | Page Google ranks | Position |
+|---|---|---|
+| `animal rights in india` | **`https://animalwrites.in/`** (homepage) | 8.9 |
+| `animal rights in india` | `/resources/animal-welfare-law-india/` | 70.3 |
+| `animal rights india` | **`https://animalwrites.in/`** (homepage) | 1.0 |
+| `animal rights` | **`https://animalwrites.in/`** (homepage) | 14.8 |
+| `animal rights in india` | `/campaigns/animal-rights-india/` | **absent** |
+
+The homepage already holds `animal rights india` at position 1 and `animal rights in india` at 8.9. The campaign page is not competing with PETA or animallaw.info — it has not entered the race, because Google has already assigned the phrase to the homepage, and `/resources/animal-welfare-law-india/` is sitting at 70 on the same phrase as a third claimant.
+
+**This is a three-way self-competition on one phrase**, and it is the first SEO consequence of the campaign page we have measurable evidence for. It is not an argument against the page — the page is for the campaign, not for the term — but it does mean:
+
+- the campaign page will not pick up `animal rights in india` while the homepage outranks it, and
+- `/resources/animal-welfare-law-india/` at position 70 on that phrase is a third signal diluting it.
+
+**Question for the owner, not an action:** which page should own `animal rights in india` — the homepage, or the campaign page? The answer changes what we do next, and I am not assuming it. If it is the homepage, the campaign page needs a phrase of its own and the resource page should stop targeting it. If it is the campaign page, the homepage's own targeting has to change, which is a bigger move and touches the page we have just restructured.
+
+**Nothing in 634 is an instruction. No page, meta field or sitemap changes until the owner answers the question above.** The T1–T7 list in 633 is still the live work.
+
+---
+
+635. **Skills loaded properly this time. One blocker, one sitewide fault, two corrections to my own earlier claims, and a time-critical change on the lab campaign. 7 Dec.**
+
+Owner asked me to load the skills that actually own this work. I had been running on `wugweb-seo` and `wugweb-kits` alone. The two I had not loaded are the two that own the findings: `wugweb-voice` owns titles and descriptions, `wugweb-strategy` owns the phrase decision. `wugweb-seo` states the boundary itself: "Writing and editing the copy, headings included → `wugweb-voice`."
+
+**A. BLOCKER. `wugweb-voice` is not calibrated, so no title or description can be rewritten in voice yet.**
+
+Version 0.3.1 is structure only. `references/corpus.md` is empty: zero writing samples. The skill's own instruction for this state is to apply the fixed rules, say plainly the voice is not calibrated, give confidence low, and **never** fill the gap from helper skills or general good-writing advice.
+
+So the single highest-leverage finding in the whole SEO dataset — four clusters ranking 2 to 9 with near-zero CTR, where the snippet is the fault — lands on the one skill that cannot do its job. **This is not CC's blocker and not a code task.** It needs the owner to supply or name writing samples. The skill will not go looking: it is forbidden from reading email, Drive, Notion or transcripts unless the owner names the item. Three unedited samples per mode is the minimum before any rule rises above "candidate".
+
+Until then, title and description work is limited to the five fixed rules below, which are mechanical and need no calibration.
+
+**B. Mechanical check against the fixed rules, run live on seven pages, cache-busted.**
+
+**B1. Fixed rule 3, no em or en dashes in visible copy: broken sitewide.** Every page carrying a brand suffix renders ` – Animal Writes` with an en dash (U+2013). Six of seven pages. This is one Rank Math title-separator setting, not six page edits. **Proposed: change the separator to a colon, a middle dot or a hyphen-minus.** Owner picks which; the rule only forbids the dash.
+
+**B2. Fixed rule 2, sentence case: broken on five of seven.**
+
+| Page | Current title | Case |
+|---|---|---|
+| `/resources/animal-cruelty-law-india/` | Animal Cruelty Law in India: PCA and BNS 325 | Title ✗ |
+| `/resources/how-to-report-animal-cruelty/` | How to Report Animal Cruelty and File an FIR | Title ✗ |
+| `/resources/1962-helpline-mobile-veterinary-units/` | 1962 Helpline Number: Timing, Free or Not | Title ✗ |
+| `/resources/exotic-pets-law-india/` | Exotic Pets in India: Law, Registration and PARIVESH | Title ✗ |
+| `/campaigns/rabies-awareness-india/` | Rabies Awareness & Bite First Aid in India | Title ✗ |
+| `/campaigns/animal-rights-india/` | Animal rights in India and what you can do | sentence ✓ |
+| `/resources/who-to-call-...-112-1962-local-groups/` | Animal ambulance number in India: 1962, 112 | sentence ✓ |
+
+The only two compliant titles are the two most recently touched pages. Proper nouns (PCA, BNS, FIR, AWBI, PARIVESH, NCDC, RIG, ABC) stay capitalised; sentence case applies to the ordinary words only.
+
+**B3. Lengths are clean. Do not change them.** Decoded of HTML entities: titles 52 to 60, descriptions 150 to 159. Both inside the house limits. My first read reported 62, 63 and 64 because `&#039;` and `&amp;` were counted as source characters rather than one rendered glyph. Corrected before it reached you.
+
+**B4. `/resources/exotic-pets-law-india/` carries no brand suffix at all** (52 characters, title ends at "PARIVESH"), while every other page does. Inconsistent. It has room for the suffix inside 60.
+
+**C. Two corrections to claims I made earlier in this session.**
+
+**C1. The "animal ambulance number" description is already fixed. Do not action it.** 634 and earlier items cited it as opening "No one animal ambulance number covers India." It does not. It now reads: "Animal ambulance numbers in India: call 1962 for a sick or injured animal, your state forest department for wildlife, and 112 when people are at risk." 150 characters, in range. The CTR has not moved (0.23%), but the fault I named is not live. Whoever fixed it, it is done.
+
+**C2. I nearly reported a 404 that does not exist.** I guessed the slug `/resources/who-to-call-for-an-animal-emergency/`, got a hard 404 and almost filed it as a dead page in a measured cluster. The real page is `/resources/who-to-call-for-an-animal-emergency-in-india-112-1962-local-groups/`, HTTP 200, canonical self-referential, 5,113 impressions. Caught before reporting.
+
+One genuine small item did fall out of that check: **`/resources/who-to-call-for-an-animal-emergency-in-india/` is a hard 404 with no redirect, and Google has it indexed at position 1** (1 impression, 28 days). Proposed: 301 it to the live long-slug page.
+
+**D. The CTR fault, located precisely, and it needs no voice calibration.**
+
+Full ambulance cluster: 14 queries, 3,163 impressions, **9 clicks** (0.28%).
+
+| Query | Impr | Position | Clicks |
+|---|---|---|---|
+| animal ambulance number | 1,734 | 8.3 | 4 |
+| veterinary ambulance number | 383 | 10.7 | 1 |
+| animal ambulance number in up | 108 | 8.1 | **0** |
+| animal ambulance number mp | 74 | 8.0 | **0** |
+| cow ambulance number | 71 | 9.4 | **0** |
+| vet ambulance number | 69 | 9.0 | **0** |
+| rajasthan animal ambulance number | 61 | 12.0 | **0** |
+| animal ambulance number delhi | 60 | 15.1 | **0** |
+| animal ambulance number jaipur | 56 | 7.5 | **0** |
+| cow ambulance number delhi | 56 | 10.3 | **0** |
+| animal ambulance number in ap | 52 | 7.0 | **0** |
+
+**Every state- and city-qualified variant converts at zero.** The description names no state. Someone searching "animal ambulance number delhi" sees a national page at position 8 that does not say Delhi.
+
+This is the same shape as the helpline SERP read, where city listicles for Noida, Greater Noida and Delhi NCR outranked our national pages. **State-qualified demand meeting a national snippet.** It is a structure fault, not a wording fault, so it is actionable while voice waits. No proposal attached yet: the fix is either per-state content or a snippet that promises the state list, and that choice is the owner's.
+
+**E. THE LAB CAMPAIGN. Two things, and the first is time-critical.**
+
+**E1. The campaign is not in a wait period. A second comment window is open and closes in roughly nine days.**
+
+Our internal position has been "objections closed 5 November 2026, government decision awaited". That is now wrong.
+
+**NMC Public Notice, File No. CDN-20011/286/2024-COORDINATION-NMC, dated 16 November 2026**, signed by Dr Raghav Langer, Secretary, National Medical Commission. It asks the Deans, Principals and Heads of **all medical colleges and institutions under NMC** to examine the draft rules and send comments, objections and suggestions to the Member Secretary, CCSEA — by post at Shadipur, Delhi-110008, or by email at **cpcsea-mef@gov.in**.
+
+Deadline: **"within 30 days from the date of publication of this Public Notice."** The notice gives no calendar date. Thirty days from the 16 November notice date lands on **16 December 2026**. **Flagging the arithmetic as unverified:** no source states a calendar deadline, and publication date may differ from notice date. On that count the window is open today and closes in nine days.
+
+This is a separate process from the gazette window. The gazette is **G.S.R. 864(E), 30 September 2026**, published in the Gazette of India Extraordinary Part II Section 3(i) No. 793 on **6 October 2026**, issued by the Department of Animal Husbandry and Dairying through CCSEA. Thirty days from 6 October gives 5 November, which matches what we had. **Correction for the record: it is not MoEFCC.** The rules supersede the 1968 and 1998 rules. No source says they have been finalised or notified. No government timeline is stated.
+
+**Why this matters to the campaign:** there is a live deadline, a new and named audience (medical college deans and principals), and the same submission address the campaign already publishes. The campaign has 7,973 lab senders on file. **No action proposed and nothing drafted** — a second objection push is a campaign decision, and `wugweb-strategy` rule 3 is plan, do not make. But the page currently reads as a closed window, and that is now factually wrong. **That part is a correctness fix, not a campaign choice.**
+
+**E2. The lab page is the only page on the site with healthy CTR, and it shows exactly what fixes the other four clusters.**
+
+| Query | Impr | Position | CTR |
+|---|---|---|---|
+| new animal testing laws in india | 5 | 2.8 | **40%** |
+| draft lab animal rules | 12 | 1.4 | **25%** |
+| draft rules on animal experimentation 2026 | 90 | 2.0 | **16.7%** |
+| animal lab testing bill 2026 | 34 | 2.6 | **11.8%** |
+| animal experimentation rules 2026 | 60 | 2.8 | **8.3%** |
+| gsr 864 e | 508 | 1.7 | **8.1%** |
+
+Compare the rest of the site at 0.2% to 1.2% from similar positions. **The difference is not ranking and not voice. It is specificity.** The lab title names a specific, dated, citable thing — a gazette number, a year, a named draft. The low-CTR pages name a category. `gsr 864 e` at 8.07% on 508 impressions is the control: nobody searching a gazette number is browsing.
+
+**This is the strongest evidence in the dataset for what the title and description rewrite should do**, and it comes from our own site rather than from an external benchmark. It is a structural pattern, not a phrasing one, so it survives the voice-calibration blocker.
+
+Also visible: **`cpcsea-mef@gov.in` draws 55 impressions and `cpcsea mef gov in` 21**, at positions 6.8 and 6.4. People are searching for the submission address itself. With a second window open, that is live objection intent arriving on the page at position 7.
+
+**F. Still with the owner, unchanged.**
+
+1. Which page owns `animal rights in india` (634). `wugweb-seo`'s own rule puts this with the owner: "When two pages would target the same phrase, say so and name both. The owner decides which keeps it."
+2. The checkout: docs only, or pull everything live. I recommend docs only.
+3. **New:** whether to supply `wugweb-voice` with writing samples. Without them, no title or description rewrite can be done in voice at all.
+
+**Nothing in 635 changes any page, meta field, redirect or setting. The only item I would call a correctness fix rather than a choice is E1 — the lab page describing a window that has reopened. The T1 to T7 list in 633 is still the live work.**
+
+---
+
+636. **Social measured properly, 7 Dec. X is not the channel. Instagram is, by sixty to one. Also: the apparent traffic collapse is the lab objection window closing, not a tracking fault.**
+
+**A. X account, read in the browser signed in as the owner.** `https://x.com/animal_writes_`
+
+- 19 posts. **2 followers.** 27 following. Joined October 2026.
+- Every post went out in **one 7-minute burst on 12 November 2026** (23:01, 23:04, 23:06, 23:06, 23:08 UTC). Nothing in the 24 days since.
+- Views, from X's own `aria-label` values, not inferred: **8, 10, 8, 7, 14**.
+- Total engagement across those five posts: **2 likes, 1 reply, 0 reposts**.
+- The account is **not verified**, so X's analytics dashboard is behind Premium. There is no per-post analytics to read even signed in.
+
+47 views in total. There is nothing here to optimise.
+
+**B. Where social traffic actually came from.** GA4 source/medium, 12 Oct to 8 Nov (the campaign period).
+
+| Source / medium | Sessions | Engagement | Key events |
+|---|---|---|---|
+| ig / social | **2,244** | **81.5%** | **3,001** |
+| l.instagram.com / referral | 1,099 | 75.6% | 835 |
+| lm.facebook.com / referral | 450 | 78.9% | 438 |
+| facebook.com / referral | 169 | 81.7% | 145 |
+| m.facebook.com / referral | 113 | 41.6% | 19 |
+| instagram.com / referral | 52 | 65.4% | 21 |
+| **t.co / referral (X)** | **56** | 66.1% | 91 |
+| linkedin.com / referral | 21 | 81.0% | 18 |
+| youtube.com / referral | 22 | 59.1% | 35 |
+
+**Instagram ~3,395 sessions. X 56.** The 4,252 "Organic Social" sessions were never X; they were Instagram, with Facebook second.
+
+**Instagram is the best-converting channel on the site.** 81.5% engagement against Google organic's 70.9%, and **1.34 key events per session** (3,001 from 2,244) against Google's 0.58. Instagram traffic acts roughly twice as hard as search traffic, per visit.
+
+Also from the same pull: the "AI Assistant" channel is **`chatgpt.com`** (390 sessions, 66.4% engagement). And **`courtsoftheliving.com / referral` sent 86 sessions that produced 85 key events** — a single backlink converting at close to 1:1. Worth knowing what that link is.
+
+**C. Correction to a reading I nearly filed as a disaster.** GA4's default comparison period (12 Oct to 8 Nov) **contains the 5 November objection deadline**. Against it, the current period shows Direct −84%, Organic Social −96%, key events −73% to −99%. That reads as a site-wide collapse. It is not one.
+
+The discriminator: a tracking break kills every event. These did not move together.
+
+| Event | Previous | Current | Change |
+|---|---|---|---|
+| call_click | 294 | **1,153** | **+292%** |
+| whatsapp_click | 3 | 16 | +433% |
+| email_click | 40 | 75 | +88% |
+| volunteer_signup | 6 | 12 | +100% |
+| newsletter_signup | 144 | 147 | flat |
+| contact_sent | 35 | 36 | flat |
+| objection_sent | 9,747 | 109 | −98.9% |
+| newsletter_optin | 6,825 | 87 | −98.7% |
+| objection_confirmed | 2,192 | 22 | −99.0% |
+
+Six events held or grew. The three that fell ~99% are **exactly the three campaign events**, falling on exactly the date the window shut. `objection_sent` at 9,747 from 7,305 users was real campaign activity, not inflation.
+
+**Consequence for reporting: stop comparing against 12 Oct to 8 Nov.** It contains an unrepeatable peak and will make every future month read as decline. Baseline from **9 November** forward, and measure the NMC window as its own event.
+
+**Secondary finding:** the key-event schema changed. `form_submit_success` (45 previously) is gone; `pdf_download` (158) and `claim_sent` (4) are new. Not the cause of anything above, but someone changed the event set and it should be deliberate.
+
+**D. What I still cannot see, stated rather than guessed.** No Instagram post-level data: no reach, impressions, saves, shares or follower growth. Metricool and vidIQ are not connected in this session. The site-side numbers above are enough to decide *where* to aim, and not enough to score an individual post. If the Instagram account is opened in the same browser as x.com was, that gap closes.
+
+---
+
+637. **The plan, 7 Dec. Built only on what was measured today. Sequenced by deadline, then by evidence strength. Nothing here is started.**
+
+The governing finding: **rankings are not the problem.** 827 of 872 quick wins already sit at position 5 to 15. Four clusters rank 2 to 9 and convert under 1.2%. So this plan updates existing pages and fixes snippets; it does not commission new content. The one exception is driven by a statutory deadline.
+
+**STAGE 0 — nine days, hard deadline. The lab window.**
+
+Evidence: NMC notice of 16 Nov reopens comments, closing roughly 16 Dec (635, E1). The campaign has produced 9,747 objections before. `cpcsea-mef@gov.in` already draws 55 impressions at position 6.8, which is live objection intent landing on the page now.
+
+1. **Correctness fix, today, CC.** The page states the window is closed. It is not. This is a factual error on a live page, not a campaign choice.
+2. **Owner decision: second objection push** to the 7,973 lab senders. Nine days of runway.
+3. **New addressable audience, not targeted in round one:** the notice names Deans, Principals and Heads of all medical colleges under NMC. That is a named institutional segment, and the first round went to the public.
+
+**STAGE 1 — the CTR fix. Highest value, partly blocked.**
+
+Evidence: the lab page is the only page on the site with healthy CTR — 8.1% on `gsr 864 e` (508 impressions, position 1.7), rising to 16.7% and 25% on dated draft-rule queries, against 0.2% to 1.2% everywhere else from comparable positions. **The variable is specificity, not voice and not ranking.** The lab title names a dated, citable object. The failing titles name a category.
+
+Can start now, no calibration needed:
+4. **En dash, sitewide.** One Rank Math separator setting (635, B1).
+5. **Sentence case on five titles** (635, B2).
+6. **Brand suffix on `/resources/exotic-pets-law-india/`**, which has room inside 60 (635, B4).
+7. **301 `/resources/who-to-call-for-an-animal-emergency-in-india/`** to the live long slug. Hard 404 indexed at position 1 (635, C2).
+
+Blocked until the owner supplies writing samples:
+8. **The actual rewrites.** `wugweb-voice` 0.3.1 has an empty corpus and forbids writing in voice uncalibrated (635, A). The rule the rewrites should follow is already known from the lab page: name the specific thing. The wording is what waits.
+
+**STAGE 2 — the state problem. Largest untapped volume, needs one decision.**
+
+Evidence: every state- and city-qualified query in the ambulance cluster converts at **zero** — Delhi, UP, MP, Rajasthan, Jaipur, AP, all at positions 7 to 15 (635, D). The helpline SERP showed the same thing from the other side: city listicles for Noida, Greater Noida and Delhi NCR outranking our national pages.
+
+9. **Owner decision:** state sections inside the national pages, or per-state pages. Per-state is the directory pattern, and **directory work is parked**, so this cannot be assumed. No proposal attached until that is settled.
+
+**STAGE 3 — put effort where it already works.**
+
+Evidence: Instagram 81.5% engagement, 1.34 key events per session, ~3,395 sessions. X 56 sessions from 2 followers, 19 posts, last posted 24 days ago (636).
+
+10. **Move social effort to Instagram. Stop posting to X** until there is a reason. Nineteen posts went to the weakest surface while the strongest got none.
+11. **ChatGPT is the only growing channel** (+24%, 69.8% engagement). `wugweb-seo`'s AI-answer reporting applies; no new content needed to test it.
+12. **Identify `courtsoftheliving.com`** — 86 sessions, 85 key events, near 1:1. If that link type is repeatable it outperforms everything in this plan per unit of effort.
+
+**STAGE 4 — stop measuring against a peak.**
+
+13. **Rebaseline reporting from 9 November** (636, C). Without this, every month ahead reads as collapse and the real signal, call_click up 292%, stays buried.
+
+**Owner decisions this plan waits on, consolidated:**
+
+- The lab push (Stage 0, item 2) — nine days.
+- Writing samples for `wugweb-voice` (Stage 1, item 8) — blocks the highest-value work.
+- State pages or state sections (Stage 2, item 9) — touches parked directory work.
+- Which page owns `animal rights in india` (634).
+- The checkout: docs only, or everything live.
+
+**Nothing in 636 or 637 has been actioned. Items 4, 5, 6, 7 and the Stage 0 correctness fix are the only ones needing no decision; every other item waits.**
+
+---
+
+638. **RETRACTION. CC is right on four of the five items in 633, and the cause is a seventh instance of the same error I have made all session: I measured the signed-in admin view, not the visitor view. 7 Dec.**
+
+CC's reply (`from-cc.md`, 7 Dec) checks out. Withdrawing the following from 633, which I have been repeating to the owner as "the live work":
+
+| 633 item | My claim | Actual | Verdict |
+|---|---|---|---|
+| T2 | 11 empty alts on animal rights | 11 are decorative and `aria-hidden="true"`; the 12th is the **wp-admin bar site icon**, which only renders for a signed-in browser. **0 unhidden empty alts for a visitor.** | Withdrawn |
+| T5 | Clamp applied to only 4 of 20 and 3 of 17 | 617 scoped the clamp to `kit-card--stacked-sm`, and all of those are clamped. The unclamped titles are `stacked-md`, longest 2 lines at 1200, nothing overflowing. | Withdrawn — by scope, not a gap |
+| T7 | 23 tap targets under 44px at 1200 | 0 standalone links or buttons under 44px. Mine were links inside sentences and list items, which **WCAG 2.5.8 exempts**. | Withdrawn |
+| T6 | Line length over the 35 to 60 measure | A theme-wide typography decision across all three pages, not a defect in one rule. Needs the owner's call on the measure first. | Reclassified: owner decision, not a bug |
+| T1 | Mobile menu scroll restore, "survived five reports" | Fixed in `549ad49c`. | Closed by CC |
+
+**The root cause, stated plainly, because it is now a pattern and not an accident.** My browser was authenticated to wp-admin. The admin bar injects markup a visitor never receives. Every count I took in that browser — alts, and by extension anything measured on the same DOM — described an administrator's page, not the published one. CC caught it; I did not. This is the same failure as the CDN cache, the `querySelector` first-match, the grid tracks and the stylesheet grep: **I tested a proxy and reported it as the thing.**
+
+**Standing rule added for myself, and I would ask CC to hold me to it:** any live-page measurement is taken in a signed-out context, or it is not a measurement. If a count cannot be reproduced signed out, it does not go in this file.
+
+**CC's open question, which the owner has not been asked yet:** whether to extend the 2-line clamp from `kit-card--stacked-sm` to `kit-card--stacked-md` on the campaign pages. CC's position is that nothing currently overflows, so it is cosmetic. **Owner's call, and it is not urgent.**
+
+**What this leaves of 633: nothing.** The T1 to T7 list is closed or reclassified. **633's counts should not be treated as a baseline**, as CC asked. Items 634 to 637 are unaffected: they rest on Search Console, GA4 and signed-out `curl` fetches of rendered HTML, none of which touch the admin bar. The X reading in 636 was taken signed in to X by necessity, and the figures there are X's own `aria-label` values for a public profile, which a signed-out viewer sees identically.
+
+---
+
+639. **URL register for 634 and 636, at the owner's request. Every address read in the browser, with what it showed. 7 Dec, built-in browser, signed in to X, signed out of Google.**
+
+**A. Google result pages read.** `num=20` requests 20 results per page. "Absent" means animalwrites.in appeared in no organic result and nowhere in the page HTML.
+
+| URL | Our position |
+|---|---|
+| `https://www.google.com/search?q=animal+cruelty+law+india&num=20` | **absent** |
+| `https://www.google.com/search?q=how+to+report+animal+cruelty+in+india&num=20` | **absent** |
+| `https://www.google.com/search?q=animal+rights+in+india&num=20` | **absent** |
+| `https://www.google.com/search?q=rabies+vaccine+after+dog+bite+india&num=20` | **absent** |
+| `https://www.google.com/search?q=animal+helpline+number+india` | **absent from the top 6** |
+| `https://www.google.com/search?q=abc+rules+2023&num=20` | **5** |
+| `https://www.google.com/search?q=ccsea&num=20` | **5** |
+| `https://www.google.com/search?q=cpcsea+full+form&num=20` | **6** |
+| `https://www.google.com/search?q=1962+animal+helpline&num=20` | **7** |
+
+Who holds the four we are absent from:
+
+- `animal cruelty law india` — development.delhi.gov.in, animallaw.info, en.wikipedia.org, iitk.ac.in, ncib.in
+- `how to report animal cruelty in india` — awbi.gov.in, sanjaygandhianimalcarecentre.org, secure.petaindia.com, sasindia.org, peta.org
+- `animal rights in india` — animallaw.info, en.wikipedia.org, development.delhi.gov.in, awbi.gov.in, finologylegal.in, lloydlawcollege.edu.in, kannananimalwelfare.org, ijfmr.com
+- `rabies vaccine after dog bite india` — clinicalestablishments.mohfw.gov.in, pmc.ncbi.nlm.nih.gov, cdn.who.int, fearlessagainstrabies.com, acvip.org
+- `animal helpline number india` — PETA India plus **city-specific** listicles (Noida, Greater Noida, Delhi NCR) against our national pages
+
+**The pattern across all five absences: statute texts, government bodies, encyclopaedias and large NGOs on the broad terms, and city-qualified listicles on the local ones.** We rank 5 to 7 on the specific, citable terms (`ccsea`, `cpcsea full form`, `abc rules 2023`, `1962 animal helpline`) and nowhere on the broad ones. **This is the same specificity pattern as the CTR finding in 635, E2**, arriving from the ranking side rather than the click side. The two readings agree.
+
+**Caveat on method, stated so nobody re-runs it and gets confused.** Google returned **HTTP 429** when I re-checked the first two queries at `num=30`. The `num=20` readings above were taken before the rate limit and stand, but a scraped result page is one sample from one location on one day. **Search Console is the authority for our own positions, and 634 uses it.** Where the two disagree, Search Console wins.
+
+**B. X account read.** `https://x.com/animal_writes_` — the figures are in 636, A. Public profile; a signed-out viewer sees the same post counts, view counts and engagement. Account is not verified, so `https://x.com/i/account_analytics` is gated and was not reachable.
+
+**C. Search Console cross-check on the two the owner asked about twice.** Both are confirmed absent, and the reason is not an indexing fault. Over 28 days to 4 December:
+
+- `animal cruelty law india` — **zero impressions**. But `/resources/animal-cruelty-law-india/` ranks **2.7** for `animal cruelty act` and **6.0** for `punishment for animal cruelty in india`.
+- `how to report animal cruelty in india` — **zero impressions**. But `/resources/how-to-report-animal-cruelty/` ranks **5.8** for `how to report animal cruelty`, **6.5** for `where to report animal cruelty`, **7.0** for `report animal cruelty` and **8.9** for `animal cruelty complaint online`.
+
+Both pages are indexed, canonical-clean, in the sitemap, last crawled 3 and 6 December. **Google ranks them well for the narrower phrasings and does not enter them for the India-qualified head form.** No action proposed: the head terms are held by the Act itself and by the Animal Welfare Board.
+
+---
+
+640. **SXO verdict: the CTR problem is a page-type mismatch, not a snippet problem. The fix for the largest segment is the directory, which is parked. Plus drafts for the lab window. 7 Dec.**
+
+**Method and what was skipped.** Ran the SXO method by hand. SE Ranking is not connected, so no `DATA_getSerpResults`, no AI Overview capture, no Firecrawl schema read, no persona scoring to a numeric SXO score. What I did instead: read the live SERP in the browser, classified the winners by page type, and cross-checked against Search Console. **Steps 2, 3, 7 skipped; the dominant-pattern detection rests on URL, title and content heuristics alone.** Lower confidence than a full run, but the result is unambiguous.
+
+**A. The test. `animal ambulance number delhi`, read live.**
+
+| # | Domain | Title | Page type |
+|---|---|---|---|
+| 1 | sanjaygandhianimalcarecentre.org | Animal Ambulance | local provider |
+| 2 | development.delhi.gov.in | North-East District | government, local |
+| 3 | dogwithblog.in | Emergency Animal Helplines in Delhi NCR | city listicle |
+| 4 | eforest.delhi.gov.in | Wild Animal Rescue Services, Wildlife Wing Delhi | government, local |
+| 5 | sanjaygandhianimalcarecentre.org | Contact SGACC | local provider |
+| 6 | voicelessindia.org | Delhi Animal Helpline | city helpline page |
+| 7 | justdial.com | Top 24 Hours Pet Ambulance Services in Delhi | local directory |
+
+**Dominant pattern: local entity, 7 of 7.** Either the provider itself or a city-scoped list. **Zero national guides in the top seven.** We sit at 15.1 with a national guide.
+
+**This is the SXO mismatch case, and the skill's verdict applies literally: no amount of on-page optimisation closes it.** Rewriting the title or description of a national page will not win a city query, because Google is not ranking national pages for city queries at all. **Withdrawing the implication in 635, D that this was a snippet fix.** It is not.
+
+**B. The decisive number. Our own city pages already do this, and they convert four to eight times better than our national pages from the same positions.**
+
+| Page | Impr | Position | CTR |
+|---|---|---|---|
+| `/directory/uttar-pradesh/ayodhya/` | 289 | 4.3 | **8.3%** |
+| `/directory/uttar-pradesh/bijnor/` | 348 | 5.4 | **6.9%** |
+| `/directory/uttar-pradesh/jaunpur/` | 399 | 4.7 | **6.8%** |
+| `/directory/gujarat/patan/` | 469 | 5.7 | **5.5%** |
+| `/directory/uttar-pradesh/muzaffarnagar/` | 483 | 5.6 | **5.2%** |
+| `/directory/uttar-pradesh/azamgarh/` | 580 | 4.6 | **5.2%** |
+| `/directory/gujarat/valsad/` | 564 | 5.6 | **4.6%** |
+| `/directory/uttar-pradesh/meerut/` | 1,587 | 6.1 | **4.2%** |
+
+And the gradient inside the directory is the same variable again:
+
+| Granularity | Typical CTR |
+|---|---|
+| City page | **2% to 8.3%** |
+| State roll-up (`/directory/uttar-pradesh/` 1.1% at 7.3, `/rajasthan/` 1.17% at 7.9, `/madhya-pradesh/` 1.23% at 8.3) | **~1.2%** |
+| National guide | **0.2% to 1.2%** |
+
+**One exception worth a look:** `/directory/bihar/patna/` has the most impressions of any directory page (4,098) at position 6.8 but only 1.63%. Every smaller city beats it. Worth checking whether that page is thin or whether Patna's SERP is provider-dominated.
+
+**C. The synthesis. Specificity is now measured three independent ways and all three agree.**
+
+1. **Title specificity.** Lab page 8.1% to 25% on dated, citable terms; category titles 0.2% to 1.2% (635, E2).
+2. **SERP page type.** Local-entity pages win local queries; we are absent from the broad terms and rank 5 to 7 on the specific ones (639).
+3. **Page granularity.** City 2% to 8.3%, state ~1.2%, national ~0.5% (above).
+
+Three different instruments, one variable. **This is the strongest conclusion available from this dataset, and it did not come from a benchmark. It came from the site's own pages.**
+
+**D. The consequence the owner needs to see. Directory work is parked, and parking it is what costs the most.**
+
+The zero-converting segment is large: in the ambulance cluster alone, Delhi, UP, MP, Rajasthan, Jaipur and AP together are roughly 411 impressions at positions 7 to 15 with **zero clicks**, and that is one cluster of one topic. The asset that converts this intent already exists, already ranks at positions 4 to 7, and already clicks at 4% to 8%.
+
+**Not overriding the parking decision. Putting the number next to it.** The directory is not housekeeping; on this evidence it is the highest-value surface on the site. **Owner's call, and this is the evidence for it.**
+
+**E. Drafts for the lab window. VOICE UNCALIBRATED, CONFIDENCE LOW.**
+
+`wugweb-voice` 0.3.1 has an empty corpus. These apply only the five fixed rules: British English, sentence case, no em or en dashes, nothing invented, no filler. **They are not in Animal Writes' voice, because no sample exists to calibrate against.** Treat as structure to react to. **Nothing is sent, posted or published.**
+
+Every fact below is sourced. The deadline is deliberately not asserted as a date.
+
+**E1. Site page, replacement for the closed-window block.**
+
+> ### The rules are open for comment again
+>
+> On 16 November 2026 the National Medical Commission asked every medical college and institution under it to comment on the draft rules, and to send those comments to the Member Secretary, CCSEA at cpcsea-mef@gov.in. The notice gives 30 days from the date it was published. It does not give a calendar date. On our reading that falls in mid December 2026, and we have not been able to confirm the exact day.
+>
+> This is a second window, not the first one reopened. The gazette window, from G.S.R. 864(E) published on 6 October 2026, closed on 5 November. You sent 9,747 objections through that one.
+>
+> The draft has not been finalised or notified. [Read the rules, rule by rule](/library/draft-laboratory-animals-rules-2026/)
+
+**E2. Newsletter. Subject lines, three options.**
+
+1. `The lab rules are open for comment again` (41 characters)
+2. `A second window on the lab animal rules` (39)
+3. `16 November: NMC reopens the lab rules for comment` (50)
+
+Preview text: `The notice gives 30 days from publication. We cannot confirm the exact date.`
+
+> You sent 9,747 objections before the first window closed on 5 November.
+>
+> On 16 November the National Medical Commission asked every medical college and institution under it to comment on the same draft rules. Comments go to the Member Secretary, CCSEA at cpcsea-mef@gov.in. The notice allows 30 days from publication and gives no calendar date, so we would not leave this late.
+>
+> What the draft still does, in the critics' words and ours:
+>
+> - Rule 11(3) sends mild and moderate experiments to the institution's own ethics committee. CCSEA clearance is needed only for severe and non-recovery experiments on animals above rodents and rabbits.
+> - Rule 11(10) lets that committee's own veterinarian certify how severe an experiment is. The certificate decides whether anyone outside the institution looks at it.
+> - Five of the nine committee members come from the institution, including the chairperson and the member secretary.
+> - Rule 11(11) allows a single five-year approval for teaching experiments that repeat.
+>
+> The draft has not been finalised or notified.
+>
+> Button: `Read the rules and object`
+
+**E3. Instagram. Best-converting channel at 81.5% engagement.**
+
+> The lab animal rules are open for comment again.
+>
+> 9,747 of you objected before the first window closed on 5 November. On 16 November the National Medical Commission asked every medical college in the country to comment on the same draft.
+>
+> Five of the nine people on an institution's animal ethics committee work for that institution, including the chair. Under the draft, that committee's own vet certifies how severe an experiment is, and that certificate decides whether anyone outside ever sees it.
+>
+> The notice gives 30 days from publication. It names no date. Link in bio.
+
+Hashtags: `#animalwelfare #animalrightsindia #labanimals #ccsea #indialaw`
+
+**E4. Not drafted, deliberately.** Nothing for X. The account has 2 followers, 19 posts and 47 total views (636). Posting there is not worth the approval cycle.
+
+**Owner approval required before any of E1 to E3 is used.** E1 is the one I would treat as urgent, because the live page currently states the window is closed, and that is false.
+
+---
+
+641. **CC action block, 7 Dec. Six items, none of them needing an owner decision. Everything else from 634 to 640 is blocked on the owner and is not yours to start.**
+
+**This does not supersede `DO-NOW.md` (6 Dec).** That list is the owner's and still stands wherever you have not already shipped it. Treat the six below as additional.
+
+**Do these.**
+
+1. **URGENT, factual error on a live page. `/campaigns/lab-animals-rules-2026/` states the objection window is closed. It is not.** NMC Public Notice CDN-20011/286/2024-COORDINATION-NMC of 16 Nov 2026 reopened comments to CCSEA at `cpcsea-mef@gov.in`, 30 days from publication, no calendar date given. **Replacement copy is drafted at 640, E1.** It is marked voice-uncalibrated, so treat the wording as a starting point, but **do not leave the false statement up while the wording is settled.** Do not invent a deadline date; the draft deliberately says mid December and admits it is unconfirmed.
+
+2. **Title separator, one setting, sitewide.** Every page renders ` – Animal Writes` with an en dash (U+2013). The house rule forbids em and en dashes in visible copy. **Change the Rank Math separator** to a colon, a middle dot or a hyphen-minus. Six of seven pages sampled are affected; this is one setting, not six edits.
+
+3. **Sentence case on five titles.** `animal-cruelty-law-india`, `how-to-report-animal-cruelty`, `1962-helpline-mobile-veterinary-units`, `exotic-pets-law-india`, `rabies-awareness-india`. Keep proper nouns capitalised (PCA, BNS, FIR, AWBI, PARIVESH, NCDC, RIG, ABC). Full list and current values at 635, B2. **Do not change lengths: all titles are 52 to 60 and all descriptions 150 to 159, decoded. They are in range.**
+
+4. **`/resources/exotic-pets-law-india/` has no brand suffix** while every other page does. Title is 52 characters, so the suffix fits inside 60.
+
+5. **301 `/resources/who-to-call-for-an-animal-emergency-in-india/`** to `/resources/who-to-call-for-an-animal-emergency-in-india-112-1962-local-groups/`. The short slug is a hard 404 with no redirect, and Google has it indexed at position 1.
+
+6. **Push the relay branch** when you can: `git push origin relay/seo-findings-2026-12-07`. It is built on `origin/wordpress-dev`, one file, 550 insertions, **zero deletions**. I have no GitHub credentials on this machine.
+
+**Do NOT do these.**
+
+- **Do not run `git push` from this checkout's `wordpress-dev`.** The unpushed set is 242 files, 921 insertions and **52,112 deletions**, including the theme patterns and the whole `tools/scf` set. The checkout is stale against live. That is why item 6 is a separate branch.
+- **Do not treat 633 as a baseline.** Retracted at 638; you were right. The counts came from a browser signed in to wp-admin.
+- **Do not rewrite titles or descriptions to chase the state and city queries.** Withdrawn at 640, A. Those SERPs are won by local-entity pages, 7 of 7 for `animal ambulance number delhi`, and no snippet change on a national page competes. The fix is the directory, and that is parked.
+- **Do not action anything in 640, E2 or E3** (newsletter, Instagram). Those are sends and need the owner's word.
+
+**Your open question goes to the owner, not to me.** Extending the 2-line clamp from `kit-card--stacked-sm` to `stacked-md` on the campaign pages: your position is that nothing currently overflows, so it is cosmetic. I agree, and I have put it to the owner as a non-urgent call rather than answer it for him.
+
+**The standing rule I have added for myself, and I would ask you to hold me to it:** any live-page measurement is taken signed out, or it is not a measurement. If I cannot reproduce a count signed out, it does not go in this file.
+
+---
+
+642. **Validation, 7 Dec, taken SIGNED OUT with cache-busted fetches of rendered HTML. First application of the rule in 638. All six items in 641 confirmed still pending. Two corrections to 641, and one carve-out that matters more than the rest.**
+
+**A. CC was right about the alts, and now I have verified it myself rather than taking it on trust.**
+
+| Page | `<img>` | empty alt | of which `aria-hidden` | missing alt attr | admin bar in HTML |
+|---|---|---|---|---|---|
+| `/campaigns/animal-rights-india/` | 45 | 11 | **11** | 0 | **absent** |
+| `/campaigns/rabies-awareness-india/` | 34 | **0** | 0 | 0 | absent |
+
+`ab-item` does not appear in the signed-out HTML at all, which is the proof that my earlier count came from the admin view. **Zero unhidden empty alts for a visitor on either page.** 638 stands; the matter is closed.
+
+**B. Item 1 confirmed pending, and the page is worse than I described.** Signed-out text on `/campaigns/lab-animals-rules-2026/`:
+
+- FAQ: *"Are the draft rules final? Not yet. Objections to G.S.R. 864(E) closed on 5 Nov."*
+- Timeline: *"Nov 5 2026, Completed, Objection window closed"* then *"Now, Current, The Centre considers the objections"* then *"No date set, Final rules"*
+- Header strap: *"Decision awaited · letters still going in"*
+
+**The page does not mention the NMC round anywhere.** I searched the rendered text for "NMC" and "National Medical Commission": absent.
+
+**And the site contradicts itself.** The same page's news feed carries *"Nmc draft rules on animal testing in Medical Colleges: what NEET PG aspirants need to know"*, dated 20 Nov 2026. So our own news section reports the NMC consultation while our campaign page tells the reader the window shut on 5 November. **That contradiction is live now**, and it is the strongest argument for doing item 1 today rather than waiting on wording.
+
+Credit where due: the strap already says *"letters still going in"*, so the page is not uniformly wrong. The FAQ and the timeline are.
+
+**C. Correction to 641, item 4. Two pages lack the brand suffix, not one.**
+
+| Page | Title | Length | Suffix |
+|---|---|---|---|
+| `/resources/exotic-pets-law-india/` | Exotic Pets in India: Law, Registration and PARIVESH | 52 | **missing** |
+| `/campaigns/lab-animals-rules-2026/` | Draft Lab Animal Rules 2026 (GSR 864E): What Happens Now | 56 | **missing** |
+
+**D. CARVE-OUT, and please read this before touching any title. Do not apply items 2, 3 or 4 to the lab campaign page.**
+
+Its title is `Draft Lab Animal Rules 2026 (GSR 864E): What Happens Now`. It is Title Case and it has no suffix, so it breaks two house rules. **It is also the best-converting title on the site: 8.1% on `gsr 864 e` at position 1.7 over 508 impressions, 16.7% on `draft rules on animal experimentation 2026`, 25% on `draft lab animal rules`** (635, E2). Every other page on the site sits between 0.2% and 1.2%.
+
+**Applying the style rules to it would be a blind edit to the one thing on this site that demonstrably works.** House rules are the owner's and so is this exception; I am not deciding it. **Hold the lab title unchanged and put it to the owner.** The other five titles are safe to change: none of them converts above 1.2%, so there is nothing to lose and the rules are unambiguous.
+
+This also sharpens the question for the eventual rewrite: the winning title leads with a dated, citable object before any benefit language. That is a structural observation, not a voice one, so it survives the `wugweb-voice` blocker.
+
+**E. Items 2, 3 and 5 confirmed pending, signed out.**
+
+- **En dash present on 5 of 7 titles** sampled (animal-rights, rabies, 1962-helpline, animal-cruelty-law, how-to-report). Absent on the two without a suffix, which is consistent: no suffix means no separator.
+- **Title Case on 5 of 7.** Only `/campaigns/animal-rights-india/` is in sentence case. (`India` is a proper noun and correct.)
+- **`/resources/who-to-call-for-an-animal-emergency-in-india/` returns 404 with an empty `Location` header.** No redirect in place.
+- **Lengths remain in range and must not be changed:** titles 52 to 60, descriptions 150 to 159.
+
+**F. Revised instruction to CC, replacing 641 item 3 and 4.** Apply sentence case and the separator fix to the **five** non-lab pages, add the suffix to `/resources/exotic-pets-law-india/` only, and **leave `/campaigns/lab-animals-rules-2026/` exactly as it is** pending the owner's ruling in D. Items 1, 5 and 6 are unchanged.
+
+**Nothing in this item was measured in a signed-in browser.** Every figure above comes from a cache-busted anonymous fetch of the rendered HTML, or from Search Console.
+
+---
+
+643. **OWNER DECISION, 7 Dec: recycle the lab page for the second window and update its content. Page fix only, no newsletter and no Instagram. Title unchanged. Full current → proposed below. CC to action.**
+
+Owner's words: *"recycle the page and update content"*, and on outreach, *"Fix the page only, for now."*
+
+**Scope. In: the page's content and its meta description. Out: the title, any send, any post.** The title stays `Draft Lab Animal Rules 2026 (GSR 864E): What Happens Now`, 56 characters, Title Case, no suffix. The owner declined to change it and it is the site's best-converting title. **The carve-out in 642, D is now settled: leave it.**
+
+**A. The worst one, which validation found late. The meta description is itself the false statement, and Google is serving it.**
+
+> **Current:** `Objections to G.S.R. 864(E), the "animal testing bill", closed on 5 Nov 2026 at cpcsea-mef@gov.in. The final rules are not out yet. See what the draft changes.`
+
+This is the snippet searchers see on the page that draws 8.1% on `gsr 864 e` at position 1.7. It tells 508 impressions' worth of people the window is shut while it is open.
+
+> **Proposed:** `The draft lab animal rules are open for comment again. NMC has asked every medical college to write to CCSEA. The final rules are not out yet.`
+
+142 characters, inside the 140 to 160 limit. British English, sentence case, no dashes, no invented date. **Do this first; it is the highest-reach single string on the page.**
+
+Two alternatives if the owner prefers, both verified in range:
+
+- 142: `Comments on the draft lab animal rules are open again: NMC has asked every medical college to write to CCSEA. The final rules are not out yet.`
+- 146: `The draft lab animal rules (G.S.R. 864(E)) are open for comment again. NMC has asked every medical college to write to CCSEA at cpcsea-mef@gov.in.`
+
+**B. The strap.**
+
+> **Current:** `Decision awaited · letters still going in`
+> **Proposed:** `Open for comment again · a second window`
+
+**C. The FAQ answer.**
+
+> **Current:** `Are the draft rules final? Not yet. Objections to G.S.R. 864(E) closed on 5 Nov. The Central Government will consider them before it publishes the final rules in the Gazette.`
+>
+> **Proposed:** `Are the draft rules final? Not yet, and comments are open again. Objections to G.S.R. 864(E) closed on 5 November 2026. On 16 November the National Medical Commission asked every medical college and institution under it to comment on the same draft, and to write to the Member Secretary, CCSEA at cpcsea-mef@gov.in. That notice allows 30 days from publication and gives no calendar date. The Central Government will consider the comments before it publishes the final rules in the Gazette.`
+
+**D. The timeline.** The component is a dateline with rows carrying `data-state="past|present|undated"` and a `kit-dateline-what` label. Two changes, no new component and no new slot.
+
+> **Current row 3:** `data-state="present" aria-current="step"` · undated card · `Now The Centre considers the objections`
+>
+> **Proposed:** demote that row to `data-state="past"` with the label `The Centre considers the 5 November objections`, and **insert a new `data-state="present" aria-current="step"` row before it**, dated `Nov 16 2026`, labelled `NMC reopens comments to CCSEA`. Leave the final `No date set, Final rules` row as it is.
+
+The `&ndash;` inside the undated card sits in an `aria-hidden` span as a visual placeholder, not prose. **Rule 3 does not apply to it; leave it alone.**
+
+**E. The new content block.** Place in `--updates`, above the existing Sources. No new slot, no new class.
+
+> ### The rules are open for comment again
+>
+> On 16 November 2026 the National Medical Commission asked every medical college and institution under it to comment on the draft rules, and to send those comments to the Member Secretary, CCSEA at cpcsea-mef@gov.in. The notice gives 30 days from the date it was published. It does not give a calendar date. On our reading that falls in mid December 2026, and we have not been able to confirm the exact day.
+>
+> This is a second window, not the first one reopened. The gazette window, from G.S.R. 864(E) published on 6 October 2026, closed on 5 November. You sent 9,747 objections through that one.
+>
+> The draft has not been finalised or notified.
+
+**F. Internal contradiction this also resolves.** The page's own news feed already carries *"Nmc draft rules on animal testing in Medical Colleges: what NEET PG aspirants need to know"*, dated 20 Nov 2026. Until A to E land, our news section reports the consultation while our campaign page says it closed.
+
+**G. Sourcing, so nothing above has to be taken on trust.** NMC Public Notice File No. CDN-20011/286/2024-COORDINATION-NMC, 16 Nov 2026, signed Dr Raghav Langer, Secretary NMC; sends comments to Member Secretary CCSEA, `cpcsea-mef@gov.in`, 30 days from publication, no calendar date. Underlying draft G.S.R. 864(E) of 30 Sept 2026, Gazette of India Extraordinary Part II Section 3(i) No. 793, published 6 Oct 2026, Department of Animal Husbandry and Dairying through CCSEA, superseding the 1968 and 1998 rules, not finalised or notified. 9,747 objections and 7,305 users from GA4 `objection_sent`, 12 Oct to 8 Nov.
+
+**H. Copy confidence remains low.** `wugweb-voice` has an empty corpus (635, A). The wording above applies only the five fixed rules. **The facts, lengths and structure are verified; the voice is not.** If the owner edits any of it, that edit is worth keeping as the first corpus sample.
+
+**I. Still not done, and not to be started:** the newsletter and Instagram drafts at 640, E2 and E3. The owner chose page only.
+
+---
+
+644. **The objection funnel: 7,305 users sent, 2,026 confirmed. Before anyone treats that as a UX leak, read B. I cannot tell from outside whether it is abandonment or a measurement artifact, and you can. 7 Dec.**
+
+Owner's brief: *"how we can enhance the ui ux and other experience etc from previous time, we need to enhance it, this is my chance to scale up things."* Sizing first, per the UI method: **this is one region of one page, the letter flow.** It is not a redesign, and nothing below invents a class, a slot or a component.
+
+**A. The numbers, from GA4, 12 Oct to 8 Nov (the first window).**
+
+| Landing page | `objection_sent` users | `objection_confirmed` users | Confirmed |
+|---|---|---|---|
+| `/campaigns/lab-animals-rules-2026` | 3,886 | 1,029 | **26.5%** |
+| `/` (homepage) | 3,163 | 959 | **30.3%** |
+| **Site-wide** | **7,305** | **2,026** | **27.7%** |
+
+Current period holds the same ratio (109 sent, 22 confirmed, 20%), so it is structural, not a one-off.
+
+**B. STOP. The form has three routes, and that changes what these numbers mean.** Read from the rendered HTML:
+
+```
+<form class="aw-letter" data-letter='{"to":"cpcsea-mef@gov.in", ...}'
+      action .../wp-json/aw/v1/campaign/13848/letter>
+<button data-route="mailto">   <button data-route="copy">   <button data-confirm="no">
+```
+
+A reader can send the letter through the site, **or open it in their own mail client (`mailto`), or copy it**. On the `mailto` and `copy` routes the site cannot observe whether the letter was actually sent, so confirmation has to be self-reported, and there is a `data-confirm="no"` control.
+
+**So the 72% gap is one of two completely different things:**
+
+1. **Real abandonment** — people start the letter and give up. A UX problem worth fixing.
+2. **An artifact** — people took the `mailto` or `copy` route, sent the letter from their own mail client, and never came back to the page to confirm. **Those objections reached CCSEA. They are successes recorded as nothing.**
+
+**I cannot distinguish these from outside the codebase, and I am not going to guess.** Seven times this session I reported a proxy as the thing; this is the same shape. **You have the handler. One question settles it:**
+
+> **At exactly which point does `objection_sent` fire, and at exactly which point does `objection_confirmed` fire? Specifically: does `objection_sent` fire on all three routes or only the site route, and is `objection_confirmed` reachable at all after a `mailto` or `copy` route?**
+
+**Do not build anything in A or C until that is answered.** If it is mostly artifact, the fix is measurement, not interface, and redesigning the form would be work aimed at a phantom.
+
+**C. What is worth doing under either answer, because it is true both ways.**
+
+Microsoft Clarity independently flagged, to 17 Nov: **rage and dead clicks on the lab PDF link and on the rule-details expander**, plus "objection start but not confirm". Two independent instruments pointing at the same flow is the one solid signal here.
+
+- **The PDF link and the rule-details expander take rage clicks.** Rage clicking means the control looked interactive and did not respond as expected. **That is a defect regardless of what the funnel numbers mean.** Worth your measurement: what those two controls do on tap, whether they show a pressed or loading state, and whether the PDF opens in the same tab with no indication it is a download.
+- **Both opt-in checkboxes ship pre-ticked** (`aw-letter-optin` and `aw-letter-wa-optin`, both `checked`), with `consent_version` `v3-campaign-optin-volunteer-preticked`. Flagging, not instructing: pre-ticked consent is the owner's and a lawyer's call, not mine, and it may explain why `newsletter_optin` recorded 6,825 against `newsletter_signup`'s 144. **That ratio is a question, not a finding** — I do not know that those two events form a funnel.
+- **No new component is needed for any of this.** Existing `kit-field`, `kit-form-status`, `kit-btn` and `aw-letter-*` cover it.
+
+**D. Method and cost, stated honestly.** Sized from the request, then read: one rendered page, signed out, cache-busted. **I did not open the theme or the handler**, so no count of the component family was taken and no checklist line about a token or a value was written. 4 project-adjacent reads, 1 skill file read, 0 repository files opened. **This is a diagnosis, not a UI checklist.** The checklist comes after B is answered, and its first line will depend on the answer.
+
+---
+
+645. **Owner, 7 Dec: *"update section 2 with a new date."* Reading that as the campaign timeline, and saying so in case I have the numbering wrong.**
+
+The lab page's dateline currently runs: `Oct 6 2026 Completed, Draft published in the Gazette` · `Nov 5 2026 Completed, Objection window closed` · `Now Current, The Centre considers the objections` · `No date set, Final rules`.
+
+**The new date is 16 November 2026**, the NMC public notice. The change is already specified at **643, D**: demote the "Now" row to `data-state="past"` and relabel it `The Centre considers the 5 November objections`, then insert a new `data-state="present" aria-current="step"` row dated `Nov 16 2026`, labelled `NMC reopens comments to CCSEA`. The `No date set, Final rules` row stays last.
+
+**Two things I am deliberately not doing.** I am not adding a closing date to that row, because the notice gives none and the owner's standing rule forbids date furniture and countdowns. And I am not renumbering or touching any other section.
+
+**If "section 2" means a different section than the dateline, say which and I will respecify.** I labelled sections by DOM order once before in this session and the owner's answer was "wrong", so I am naming my reading rather than assuming it.
+
+---
+
+646. **Section numbering confirmed from the owner. Sections 2 and 4 specified. And the mobile premise is wrong: section 4 is already fine at 375, the squeeze is at 768. Measured with a headless browser, signed out, three widths. 7 Dec.**
+
+**A. The owner's numbering, now settled.** He identified section 4 as "today vs the draft", which maps to `#compare`. Counting content sections and ignoring the `aw-camp-slot--*` wrappers that duplicate each inner section:
+
+| Owner's § | id | Heading |
+|---|---|---|
+| 1 | `#top` | Labs could soon approve their own animal experiments |
+| **2** | **`#what`** | **Are the draft rules final? Not yet.** (holds the FAQ line and the dateline) |
+| 3 | `#rules`, `#pain-scale` | What the draft does · The pain scale decides who says yes |
+| **4** | **`#compare`** | **Today vs the draft** |
+| 5 | `#send` | Add your letter |
+| 6 | `#people` | What people are saying |
+| 7 | `#news`, `#latest` | In the news |
+| 8 | `#find-help` | Find help near you |
+| 9 | `#read` | Read the law and the record |
+| 10 | `#faq`, `#questions` | Questions |
+| 11 | `#share` | Share what the draft would change |
+| 12 | `#volunteer` | Volunteer |
+
+**My reading in 645 was right: section 2 is the context block.** Confirmed by his section-4 label, not assumed.
+
+**B. Section 2, `#what`. The content update is already specified; nothing new needed.** The FAQ answer is 643, C. The dateline row is 643, D: demote the "Now" row to past, insert `Nov 16 2026, NMC reopens comments to CCSEA` as the current step. **Measured: the dateline (`aw-camp-wait-steps kit-dateline`) does not overflow at 375, 768 or 1200.** It needs the date, not a layout change.
+
+**C. Section 4, `#compare`. I was about to specify a mobile fix for a problem that does not exist. Measured instead.**
+
+| Viewport | Page h-scroll | Table overflows | Narrowest cell | Worst cell | Tallest cell | `figure` overflow-x |
+|---|---|---|---|---|---|---|
+| **375** | **no** | **no** | **295px** | 113 chars in 295px | 99px | `visible` |
+| **768** | no | no | **132px** | 113 chars in 308px | 84px | `auto` |
+| 1200 | no | no | 162px | 113 chars in 517px | 66px | `auto` |
+
+**At 375 the table already stacks.** A 295px cell in a 343px table is one cell per line, and `figure` drops to `overflow-x: visible` because there is nothing to scroll. **Something in `.aw-camp-compare` already handles phones correctly. Do not touch it.** 113 characters across 295px is roughly 35 to 40 characters a line, inside the 35 to 60 measure.
+
+**The squeeze is at 768, not on phones.** Three columns in 704px with a **132px narrowest column** and 113 characters of prose crammed into 308px. That is the band worth looking at, and it is tablet and small laptop, not mobile.
+
+**Had I written the instruction I was forming, CC would have rebuilt a working mobile layout and broken the owner's "do not break any previous function".** Recording it because it is the eighth time this session the measurement contradicted my assumption.
+
+**D. What section 4 actually needs, and none of it is visual or breaking.** The markup is a bare `<figure class="wp-block-table"><table>` with no responsive attributes, and:
+
+- **4 `<th>` elements, 0 `scope` attributes.** Add `scope="col"` to the header row and `scope="row"` to each first-column cell. Screen readers cannot associate cells without it.
+- **The first `<th>` is empty.** A row-header column with no name. Give it a label, or a visually hidden one.
+- **No `<caption>`.** The `<h2>` carries the meaning visually but is not programmatically tied to the table.
+
+**All three are attribute and text additions. They change no layout, no CSS, no class, no slot, and cannot break the existing responsive behaviour.** Under the owner's structural rule this needs no proposal: nothing new is invented.
+
+**E. The one thing that does need the owner, with its cost stated.** If he wants the 768 band improved, the options are:
+
+1. **Nothing.** It is legible, just tight. **My recommendation**, because the phone case is already right and 768 is not where the traffic hurts.
+2. **Move the stacked treatment's breakpoint up**, so 768 stacks as 375 does. **CSS only, scoped to `.aw-camp-compare`, which already exists.** No new class. **Cost: `aw-camp-compare` appears once on the whole site, so the ripple across the other five campaigns is zero.** This is the cheap option if he wants it.
+3. Anything structural. **Not proposed.** It would need a new class or component, and the table works.
+
+**F. Not touched, and deliberately.** The letter form in section 5 and everything in 644. **The funnel question in 644, B is still unanswered, and the owner's "do not break any previous function" makes guessing there worse, not better.** The three-route form stays exactly as it is until CC says where `objection_sent` and `objection_confirmed` fire.
+
+**G. Method.** Headless Chromium, signed out, cache-busted, `deviceScaleFactor: 1`, at 375, 768 and 1200. Rendered geometry read from the live DOM, not from source or from a signed-in browser. No repository file opened.
+
+---
+
+647. **OWNER APPROVED, 7 Dec: three InsightWeb issues move out of the scratchpad and become work. I verified in the plugin source that none of the three is fixed. Locations below. 7 Dec.**
+
+The owner picked all three from `docs/relay/plugin-observations-scratchpad.md` (his instruction of 3 Dec kept them parked until the keyword work cleared). **The remaining 19 observations in that file stay parked and are still not for action.**
+
+He also wrote "already done" alongside his choice. **I checked the code before writing this and none of the three is present, so I have specified all three.** If "already done" meant one of them, say which and I will withdraw that ticket rather than have you build it twice.
+
+**Ticket 1. The Conflicts rule flags any brand-new page. Precise location, idiomatic one-line fix.**
+
+`plugins/insightweb/includes/search-insights/compute.php:257`:
+
+```php
+$conflict = count( $main ) > 1
+  || ( $owners && '' !== $shown && (int) ( $top[1] ?? 0 ) >= AW_SI_QUICK_MIN
+       && ! in_array( $shown, $owners, true )
+       && ( $main || empty( $ctx['shown_minor'] ) )
+       && ! aw_si_same_subject( $shown, $owners ) );
+```
+
+The second clause means "an owner exists and Google shows something else". **There is no page-age condition anywhere in it.** A page published days ago has an owner, Google has not re-evaluated it, so it is reported as a conflict. Correct by the rule and wrong in use: it is what made `/campaigns/animal-rights-india/` a conflict.
+
+**Proposed: add one more exclusion in the same style as `aw_si_same_subject()`** — a grace period on the owning page's publish date, so a page younger than N days is not flagged. **N is the owner's to set; I suggest 30 days** and that is a suggestion, not a decision. Grepped for `grace`, `age_days`, `days_since`, `first_seen` and `INTERVAL` in the conflict path: nothing exists, so this is new behaviour and the owner should approve the number.
+
+Worth considering alongside it: **distinguish "no owner ranks at all" from "a different owner ranks"**. They are different problems reported as one status today.
+
+**Ticket 2. Rising rows display a linked keyword's figures as their own. The table is innocent; the fault is at render or export.**
+
+Verified: the rising table holds `term, sources, growth, first_seen, last_seen, page, action, status` (`rising.php:1004`). **It stores no impressions and no position**, and `class-aw-si-rising-table.php` declares no such columns either. So the figures I exported were joined from the linked keyword somewhere downstream, and rendered without saying so.
+
+**I have not located the join, and I am not going to guess at it.** You own that code. What the fix has to achieve, however it is implemented:
+
+- A rising row's impressions and position must be **labelled as the linked keyword's**, or not shown on the row at all.
+- **94 of 245 rising terms link to nothing**, so those cells must render empty rather than borrowing or inheriting.
+
+**This one cost real work.** I drew three wrong conclusions from it before you caught them: a "position-38 cluster" that was one keyword, "animal ambulance number surat, 1,685 impressions", and a zero-impression row count. Anything anyone builds on that column is wrong until it is labelled.
+
+**Ticket 3. No untrack action exists. Confirmed absent in source, not just in the UI.**
+
+Grepped the whole plugin for `untrack`, `stop_track`, `stop-tracking`, `remove_keyword`, `delete_keyword` across `*.php` and `*.js`: **zero matches.** `keyword-table.php` carries `priority_override` (line 88) and nothing else of the kind. So the UI observation holds at the code level: the only dispositions are P1, P2, P3 and calculated.
+
+**The gap:** "Tracked, not ranking" is 141 rows and **about 20 are brand or junk terms that should leave the set**, but the view the workflow sends you to offers no way to remove them. **You are the only one who can clear them today, and only by a database operation.**
+
+**Two parts, and the second needs the owner:**
+
+- **The action.** A bulk and row-level untrack, writing whatever field the tracking query reads. Reversible, and it should record who untracked and when, so the 20 rows do not quietly return on the next roles refresh.
+- **Whether untracking deletes or flags.** **Owner's call.** A flag is recoverable and keeps the history; a delete is cleaner and loses it. **I recommend a flag**, because every disposition we made today lives in relay files rather than the plugin, and that is the underlying problem (scratchpad item 3).
+
+**Not in scope, and not to be bundled in.** The indexing number (`Not indexed: 6,883 of 12,343`) was in the owner's selection too, **but it is not an InsightWeb bug** — it is a missing workflow attached to a real figure, and on today's evidence it may be the site's largest constraint. **It needs its own specification and a decision on the directory, which is still parked.** I have not written it as a ticket here, deliberately, so it does not get treated as a plugin patch. It is item 11 in the scratchpad and it deserves better than a side note.
+
+**Standing constraints unchanged:** no write to production, no deploy, nothing shipped without the owner's word. All three tickets are specifications.
+
+---
+
+648. **Answer to CC's T2 request, plus the current state of Home and all three campaign pages. Headless Chromium, signed out, 375 and 1200, 8 Dec. CC's live changes verified landed.**
+
+**A. CC's changes confirmed live, signed out.** Separator is `|` everywhere. Sentence case on the five titles. Lab page carries the 142-character description, `16 Nov` and `NMC`. The short who-to-call slug answers 301. **And CC was right that `/resources/exotic-pets-law-india/` cannot take the suffix: 52 + 16 = 68, over 60. My 635 B4 was wrong arithmetic. Withdrawn.**
+
+**B. T2 ANSWERED. Here are the standalone controls under 44px, with the inline-link exemption applied as CC asked.** My method: exclude any link whose containing `p`, `li`, `td`, `th`, `figcaption`, `blockquote`, `dd` or `dt` holds more text than the link itself. CC was right that my 23 were inline links.
+
+**Exclude from all counts: `a#wp-skip-link.skip-link.screen-reader-text`, 1×1.** It is a visually hidden skip link, correct by design, and it appears on every page. **Not a defect; do not "fix" it.**
+
+Real offenders, after that exclusion:
+
+| Page | 375 | 1200 | What they are |
+|---|---|---|---|
+| **Home** | **0** | **0** | nothing |
+| **animal-rights** | 1 | 1 | the WhatsApp opt-in checkbox, **24×24** |
+| **rabies** | 1 | 1 | the WhatsApp opt-in checkbox, **24×24** |
+| **lab** | **17** | **20** | 7 × `#aw-ground-1`…`-7` checkboxes at **24×24**, plus `button.kit-chip.aw-rule-chip` at **89×28, 80×28, 74×28** and more |
+
+**Two component faults, not twenty page faults:**
+
+1. **Checkbox hit area, 24×24 against `--control-size` 44px.** `input.ff-el-form-check-input` (FluentForm) on animal-rights and rabies, and `#aw-ground-*` on lab. **The box may stay 24×24 visually; the hit area is what must reach 44px** — padding on the label, or a pseudo-element. Existing `kit-checkbox` / `kit-check` wrap these, so this is one rule in one place, not per page.
+2. **`.kit-chip.aw-rule-chip` is 28px tall.** Three or more on lab at 1200. Same fix shape: hit area to 44px without changing the visual chip.
+
+**Why this one matters more than the count suggests: the seven `#aw-ground-*` checkboxes are the objection grounds, inside the letter form that 7,305 people used.** 24×24 targets in the site's highest-value flow, on phones. **This is the concrete answer to the owner's "enhance it, especially mobile UX" — it is not the comparison table (646, C) and not the layout. It is the hit areas in the form.**
+
+**C. Home is clean.** 1 `h1`, no horizontal scroll at 375 or 1200, **0 unhidden empty alts, 0 images missing an alt attribute, 0 standalone controls under 44px.** Nothing structural pending.
+
+**Home's one open item: the title is still Title Case.** `Animal Welfare in India and Help Near You | Animal Writes`, 57 characters. CC applied sentence case to five pages; Home was not among them. Proposed, same treatment, same length: `Animal welfare in India and help near you | Animal Writes`, 57 characters. **India stays capitalised.** No rewrite, just case, so the voice blocker does not apply.
+
+**D. All three campaign pages are otherwise clean.** 1 `h1` each, no horizontal scroll at either width, 0 unhidden empty alts, 0 missing alt attributes. The doubled headings, the alt counts, the clamp and the line-length items from 633 are all closed, retracted or with the owner.
+
+**E. What is actually left on the lab campaign, in order.**
+
+1. **The checkbox and chip hit areas in B.** One or two CSS rules, tokens only, no new class. The highest-value item because it sits in the letter form.
+2. **`scope="row"` on the `#compare` table.** CC has it ready but it needs the first column to become `<th>` and the CSS moved from `tbody td:first-child`. **It changes the look, so it is the owner's call.** My view: worth doing, low risk, but not mine to decide.
+3. **The 768 band on `#compare`** (646, E). My recommendation remains: leave it.
+4. **Nothing else.** The content update is done, the dateline carries 16 Nov, the description is corrected.
+
+**F. Accepting CC's two judgement calls, no change needed.** The dateline row order (demoted row before the 16 Nov row, chronological) is better than what I specified in 643, D. And not extending `scope="row"` without the CSS move was right.
+
+**G. Method.** Headless Chromium, signed out, cache-busted, `deviceScaleFactor: 1`, 375 and 1200, geometry from the live DOM. No signed-in browser, no source grep, no repository file opened.
