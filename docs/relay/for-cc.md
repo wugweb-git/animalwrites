@@ -2349,3 +2349,25 @@ Evidence: Instagram 81.5% engagement, 1.34 key events per session, ~3,395 sessio
 - The checkout: docs only, or everything live.
 
 **Nothing in 636 or 637 has been actioned. Items 4, 5, 6, 7 and the Stage 0 correctness fix are the only ones needing no decision; every other item waits.**
+
+---
+
+638. **RETRACTION. CC is right on four of the five items in 633, and the cause is a seventh instance of the same error I have made all session: I measured the signed-in admin view, not the visitor view. 7 Dec.**
+
+CC's reply (`from-cc.md`, 7 Dec) checks out. Withdrawing the following from 633, which I have been repeating to the owner as "the live work":
+
+| 633 item | My claim | Actual | Verdict |
+|---|---|---|---|
+| T2 | 11 empty alts on animal rights | 11 are decorative and `aria-hidden="true"`; the 12th is the **wp-admin bar site icon**, which only renders for a signed-in browser. **0 unhidden empty alts for a visitor.** | Withdrawn |
+| T5 | Clamp applied to only 4 of 20 and 3 of 17 | 617 scoped the clamp to `kit-card--stacked-sm`, and all of those are clamped. The unclamped titles are `stacked-md`, longest 2 lines at 1200, nothing overflowing. | Withdrawn — by scope, not a gap |
+| T7 | 23 tap targets under 44px at 1200 | 0 standalone links or buttons under 44px. Mine were links inside sentences and list items, which **WCAG 2.5.8 exempts**. | Withdrawn |
+| T6 | Line length over the 35 to 60 measure | A theme-wide typography decision across all three pages, not a defect in one rule. Needs the owner's call on the measure first. | Reclassified: owner decision, not a bug |
+| T1 | Mobile menu scroll restore, "survived five reports" | Fixed in `549ad49c`. | Closed by CC |
+
+**The root cause, stated plainly, because it is now a pattern and not an accident.** My browser was authenticated to wp-admin. The admin bar injects markup a visitor never receives. Every count I took in that browser — alts, and by extension anything measured on the same DOM — described an administrator's page, not the published one. CC caught it; I did not. This is the same failure as the CDN cache, the `querySelector` first-match, the grid tracks and the stylesheet grep: **I tested a proxy and reported it as the thing.**
+
+**Standing rule added for myself, and I would ask CC to hold me to it:** any live-page measurement is taken in a signed-out context, or it is not a measurement. If a count cannot be reproduced signed out, it does not go in this file.
+
+**CC's open question, which the owner has not been asked yet:** whether to extend the 2-line clamp from `kit-card--stacked-sm` to `kit-card--stacked-md` on the campaign pages. CC's position is that nothing currently overflows, so it is cosmetic. **Owner's call, and it is not urgent.**
+
+**What this leaves of 633: nothing.** The T1 to T7 list is closed or reclassified. **633's counts should not be treated as a baseline**, as CC asked. Items 634 to 637 are unaffected: they rest on Search Console, GA4 and signed-out `curl` fetches of rendered HTML, none of which touch the admin bar. The X reading in 636 was taken signed in to X by necessity, and the figures there are X's own `aria-label` values for a public profile, which a signed-out viewer sees identically.
