@@ -3417,6 +3417,210 @@
       "block": "animal-writes/campaign-hero-home"
     },
     {
+      "name": "Campaign hero: Animal rights",
+      "type": "component",
+      "status": "live",
+      "classes": [
+        "kit-hero",
+        "aw-camp-hero"
+      ],
+      "states": [
+        "default: Kits hero block on a full-width photo (Media 38897, five animals resting in the shade of a tree on an Indian street) under a dark overlay; the H1 with its second half in <em> (duties, not rights), one paragraph, one Brand button (What you can do, #do) and one Secondary button (Who to call, #help); height --kit-hero-h (720px or one screen)"
+      ],
+      "tokens": [
+        "--camp-primary",
+        "--camp-primary-ink",
+        "--camp-accent",
+        "--kit-hero-h",
+        "--kit-btn-brand-bg",
+        "--kit-btn-brand-fg"
+      ],
+      "a11y": {
+        "element": "section in the campaign page's content (core Group slot aw-camp-slot--hero holding the Kits hero block); one H1; not in the inserter: it is page content",
+        "aria": "section aria-labelledby the H1 (top-heading)",
+        "keyboard": "Tab to the two buttons, in reading order",
+        "focus": "theme focus ring (:focus-visible)",
+        "target": "44px buttons",
+        "motion": "none",
+        "sr": "H1, the line, no list, the two buttons; the photo's alt describes it"
+      },
+      "seo": {
+        "heading": "H1 (one per page)",
+        "link": "two anchors on the page: #do, #help",
+        "alt": "the photo described in full",
+        "schema": "none"
+      },
+      "block": "kits/hero"
+    },
+    {
+      "name": "Campaign hero: Rabies",
+      "type": "component",
+      "status": "live",
+      "classes": [
+        "kit-hero",
+        "aw-camp-hero",
+        "aw-hero-tips",
+        "aw-hero-tip-ico"
+      ],
+      "states": [
+        "default: Kits hero block on a full-width photo (Media 38956, a vet in mask and gloves giving an anti-rabies injection to a calm street dog) under a dark overlay; H1 (Stop rabies. It's preventable., second half in <em>), one paragraph, a three-item icon list (aw-hero-tips: Clean wounds fast, Get vaccinated, Vaccinate your dogs), one Brand button (First aid & vaccine guide, #first-aid) and one Secondary button (Find help near you, #find-help); the campaign teal #0b5c7a"
+      ],
+      "tokens": [
+        "--camp-primary",
+        "--camp-primary-ink",
+        "--camp-accent",
+        "--kit-hero-h",
+        "--kit-btn-brand-bg",
+        "--kit-btn-brand-fg"
+      ],
+      "a11y": {
+        "element": "section in the campaign page's content (core Group slot aw-camp-slot--hero holding the Kits hero block); one H1; not in the inserter: it is page content",
+        "aria": "section aria-labelledby the H1 (top-heading)",
+        "keyboard": "Tab to the two buttons, in reading order",
+        "focus": "theme focus ring (:focus-visible)",
+        "target": "44px buttons",
+        "motion": "none",
+        "sr": "H1, the line, the three tips as a list, the two buttons; the photo's alt describes it"
+      },
+      "seo": {
+        "heading": "H1 (one per page)",
+        "link": "two anchors on the page: #first-aid, #find-help",
+        "alt": "the photo described in full; the tip icons are decorative (aria-hidden)",
+        "schema": "none"
+      },
+      "block": "kits/hero"
+    },
+    {
+      "name": "Campaign hero: Diwali",
+      "type": "component",
+      "status": "live",
+      "classes": [
+        "kit-hero",
+        "aw-camp-hero",
+        "aw-camp-hero-date",
+        "aw-festive-tips",
+        "aw-festive-ico",
+        "kit-datecard"
+      ],
+      "states": [
+        "default: Kits hero block on a full-width photo (Media 23397, a woman setting a bowl of water for a street dog outside a gate lit with diyas), with no overlay; a date card paragraph (aw-camp-hero-date: the date as a kit-datecard, state past reads Completed), the H1, one line, a four-item icon list (aw-festive-tips: Keep pets indoors, Keep water out for the dogs outside, Use an ID tag, Know who to call), one Brand button (What to do on Diwali night, #tonight) and one Secondary button (Who to call, #help); the marigold palette, deepened so white text passes 4.5:1"
+      ],
+      "tokens": [
+        "--camp-primary",
+        "--camp-primary-ink",
+        "--camp-accent",
+        "--kit-hero-h",
+        "--kit-btn-brand-bg",
+        "--kit-btn-brand-fg"
+      ],
+      "a11y": {
+        "element": "section in the campaign page's content (core Group slot aw-camp-slot--hero holding the Kits hero block); one H1; not in the inserter: it is page content",
+        "aria": "section aria-labelledby the H1 (top-heading)",
+        "keyboard": "Tab to the two buttons, in reading order",
+        "focus": "theme focus ring (:focus-visible)",
+        "target": "44px buttons",
+        "motion": "none",
+        "sr": "H1, the line, the date, with Completed as hidden text, and the four tips as a list, the two buttons; the photo's alt describes it"
+      },
+      "seo": {
+        "heading": "H1 (one per page)",
+        "link": "two anchors on the page: #tonight, #help",
+        "alt": "the photo described in full; the tip icons are decorative (aria-hidden)",
+        "schema": "none"
+      },
+      "block": "kits/hero"
+    },
+    {
+      "name": "Campaign hero: Supreme Court stray dogs",
+      "type": "component",
+      "status": "live",
+      "classes": [
+        "aw-camp-section",
+        "aw-camp-hero",
+        "aw-camp-hero-cols",
+        "aw-camp-hero-summary",
+        "aw-camp-ghost",
+        "aw-camp-poster",
+        "aw-camp-stamp",
+        "aw-camp-poster-note"
+      ],
+      "states": [
+        "default: a core Group hero (not the Kits hero block) on cream, two columns from 768px (58% and 42%): left the H1 with its key words in <mark> (a yellow marker), one summary line and two buttons (Check your state, filled in the campaign plum; What the court ordered, the outline ghost button); right the poster card (aw-camp-poster): the case number stamp with a scales mark, the next-hearing line (Next hearing: order awaited), and the note on where the date comes from. The photo is the section's own background: the tall photo faded into the cream from the top below 1200px, the wide photo on the right from 1200px; height --kit-hero-h at every width"
+      ],
+      "tokens": [
+        "--camp-primary",
+        "--camp-primary-ink",
+        "--camp-cream",
+        "--camp-mark",
+        "--camp-on-mark",
+        "--camp-line",
+        "--kit-hero-h",
+        "--kit-btn-brand-bg",
+        "--kit-btn-brand-fg"
+      ],
+      "a11y": {
+        "element": "section in the campaign page's content (core Group slot aw-camp-slot--hero); one H1; not in the inserter: it is page content",
+        "aria": "section aria-labelledby the H1",
+        "keyboard": "Tab to the two buttons, in reading order",
+        "focus": "theme focus ring (:focus-visible)",
+        "target": "44px buttons",
+        "motion": "none",
+        "sr": "H1, summary, the two buttons, then the poster text; the background photo is decoration and carries no alt"
+      },
+      "seo": {
+        "heading": "H1 (one per page)",
+        "link": "two anchors on the page: #tracker, #orders",
+        "alt": "background photo, decorative",
+        "schema": "none"
+      },
+      "block": "core/group"
+    },
+    {
+      "name": "Campaign hero: Community dogs (India Writes)",
+      "type": "component",
+      "status": "live",
+      "classes": [
+        "aw-camp-section",
+        "aw-camp-hero",
+        "aw-camp-lede",
+        "aw-camp-status",
+        "aw-camp-hero-summary",
+        "aw-camp-postmark",
+        "aw-camp-metric",
+        "aw-camp-metric-value",
+        "aw-camp-metric-label",
+        "aw-camp-metric-note",
+        "is-closed"
+      ],
+      "states": [
+        "closed (default today): a core Group hero on the campaign's amber with dark ink: the H1, the lede with its two dates (the removal order and the day the letters went), the status line (Outcome: Not achieved, with its as-of date), the summary, the postmark list (date, All GPOs and HPOs), the headline number (aw-camp-metric: 2.5 lakh letters delivered to the Supreme Court, with the source note and its as-of date), and the portrait photo (a street dog) as a figure"
+      ],
+      "tokens": [
+        "--camp-primary",
+        "--camp-primary-ink",
+        "--camp-accent",
+        "--camp-surface",
+        "--camp-mark",
+        "--camp-on-mark"
+      ],
+      "a11y": {
+        "element": "section in the campaign page's content (core Group, id hero); one H1; not in the inserter: it is page content",
+        "aria": "section aria-labelledby the H1",
+        "keyboard": "no buttons in the hero",
+        "focus": "theme focus ring (:focus-visible)",
+        "target": "none in the hero",
+        "motion": "none",
+        "sr": "H1, lede, status, summary, postmark list and the metric as plain text; the photo has its alt"
+      },
+      "seo": {
+        "heading": "H1 (one per page)",
+        "link": "none in the hero",
+        "alt": "the photo described",
+        "schema": "none"
+      },
+      "block": "core/group"
+    },
+    {
       "name": "Listing: activity",
       "type": "block",
       "status": "live",
