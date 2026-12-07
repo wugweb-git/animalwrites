@@ -2410,3 +2410,117 @@ Who holds the four we are absent from:
 - `how to report animal cruelty in india` — **zero impressions**. But `/resources/how-to-report-animal-cruelty/` ranks **5.8** for `how to report animal cruelty`, **6.5** for `where to report animal cruelty`, **7.0** for `report animal cruelty` and **8.9** for `animal cruelty complaint online`.
 
 Both pages are indexed, canonical-clean, in the sitemap, last crawled 3 and 6 December. **Google ranks them well for the narrower phrasings and does not enter them for the India-qualified head form.** No action proposed: the head terms are held by the Act itself and by the Animal Welfare Board.
+
+---
+
+640. **SXO verdict: the CTR problem is a page-type mismatch, not a snippet problem. The fix for the largest segment is the directory, which is parked. Plus drafts for the lab window. 7 Dec.**
+
+**Method and what was skipped.** Ran the SXO method by hand. SE Ranking is not connected, so no `DATA_getSerpResults`, no AI Overview capture, no Firecrawl schema read, no persona scoring to a numeric SXO score. What I did instead: read the live SERP in the browser, classified the winners by page type, and cross-checked against Search Console. **Steps 2, 3, 7 skipped; the dominant-pattern detection rests on URL, title and content heuristics alone.** Lower confidence than a full run, but the result is unambiguous.
+
+**A. The test. `animal ambulance number delhi`, read live.**
+
+| # | Domain | Title | Page type |
+|---|---|---|---|
+| 1 | sanjaygandhianimalcarecentre.org | Animal Ambulance | local provider |
+| 2 | development.delhi.gov.in | North-East District | government, local |
+| 3 | dogwithblog.in | Emergency Animal Helplines in Delhi NCR | city listicle |
+| 4 | eforest.delhi.gov.in | Wild Animal Rescue Services, Wildlife Wing Delhi | government, local |
+| 5 | sanjaygandhianimalcarecentre.org | Contact SGACC | local provider |
+| 6 | voicelessindia.org | Delhi Animal Helpline | city helpline page |
+| 7 | justdial.com | Top 24 Hours Pet Ambulance Services in Delhi | local directory |
+
+**Dominant pattern: local entity, 7 of 7.** Either the provider itself or a city-scoped list. **Zero national guides in the top seven.** We sit at 15.1 with a national guide.
+
+**This is the SXO mismatch case, and the skill's verdict applies literally: no amount of on-page optimisation closes it.** Rewriting the title or description of a national page will not win a city query, because Google is not ranking national pages for city queries at all. **Withdrawing the implication in 635, D that this was a snippet fix.** It is not.
+
+**B. The decisive number. Our own city pages already do this, and they convert four to eight times better than our national pages from the same positions.**
+
+| Page | Impr | Position | CTR |
+|---|---|---|---|
+| `/directory/uttar-pradesh/ayodhya/` | 289 | 4.3 | **8.3%** |
+| `/directory/uttar-pradesh/bijnor/` | 348 | 5.4 | **6.9%** |
+| `/directory/uttar-pradesh/jaunpur/` | 399 | 4.7 | **6.8%** |
+| `/directory/gujarat/patan/` | 469 | 5.7 | **5.5%** |
+| `/directory/uttar-pradesh/muzaffarnagar/` | 483 | 5.6 | **5.2%** |
+| `/directory/uttar-pradesh/azamgarh/` | 580 | 4.6 | **5.2%** |
+| `/directory/gujarat/valsad/` | 564 | 5.6 | **4.6%** |
+| `/directory/uttar-pradesh/meerut/` | 1,587 | 6.1 | **4.2%** |
+
+And the gradient inside the directory is the same variable again:
+
+| Granularity | Typical CTR |
+|---|---|
+| City page | **2% to 8.3%** |
+| State roll-up (`/directory/uttar-pradesh/` 1.1% at 7.3, `/rajasthan/` 1.17% at 7.9, `/madhya-pradesh/` 1.23% at 8.3) | **~1.2%** |
+| National guide | **0.2% to 1.2%** |
+
+**One exception worth a look:** `/directory/bihar/patna/` has the most impressions of any directory page (4,098) at position 6.8 but only 1.63%. Every smaller city beats it. Worth checking whether that page is thin or whether Patna's SERP is provider-dominated.
+
+**C. The synthesis. Specificity is now measured three independent ways and all three agree.**
+
+1. **Title specificity.** Lab page 8.1% to 25% on dated, citable terms; category titles 0.2% to 1.2% (635, E2).
+2. **SERP page type.** Local-entity pages win local queries; we are absent from the broad terms and rank 5 to 7 on the specific ones (639).
+3. **Page granularity.** City 2% to 8.3%, state ~1.2%, national ~0.5% (above).
+
+Three different instruments, one variable. **This is the strongest conclusion available from this dataset, and it did not come from a benchmark. It came from the site's own pages.**
+
+**D. The consequence the owner needs to see. Directory work is parked, and parking it is what costs the most.**
+
+The zero-converting segment is large: in the ambulance cluster alone, Delhi, UP, MP, Rajasthan, Jaipur and AP together are roughly 411 impressions at positions 7 to 15 with **zero clicks**, and that is one cluster of one topic. The asset that converts this intent already exists, already ranks at positions 4 to 7, and already clicks at 4% to 8%.
+
+**Not overriding the parking decision. Putting the number next to it.** The directory is not housekeeping; on this evidence it is the highest-value surface on the site. **Owner's call, and this is the evidence for it.**
+
+**E. Drafts for the lab window. VOICE UNCALIBRATED, CONFIDENCE LOW.**
+
+`wugweb-voice` 0.3.1 has an empty corpus. These apply only the five fixed rules: British English, sentence case, no em or en dashes, nothing invented, no filler. **They are not in Animal Writes' voice, because no sample exists to calibrate against.** Treat as structure to react to. **Nothing is sent, posted or published.**
+
+Every fact below is sourced. The deadline is deliberately not asserted as a date.
+
+**E1. Site page, replacement for the closed-window block.**
+
+> ### The rules are open for comment again
+>
+> On 16 November 2026 the National Medical Commission asked every medical college and institution under it to comment on the draft rules, and to send those comments to the Member Secretary, CCSEA at cpcsea-mef@gov.in. The notice gives 30 days from the date it was published. It does not give a calendar date. On our reading that falls in mid December 2026, and we have not been able to confirm the exact day.
+>
+> This is a second window, not the first one reopened. The gazette window, from G.S.R. 864(E) published on 6 October 2026, closed on 5 November. You sent 9,747 objections through that one.
+>
+> The draft has not been finalised or notified. [Read the rules, rule by rule](/library/draft-laboratory-animals-rules-2026/)
+
+**E2. Newsletter. Subject lines, three options.**
+
+1. `The lab rules are open for comment again` (41 characters)
+2. `A second window on the lab animal rules` (39)
+3. `16 November: NMC reopens the lab rules for comment` (50)
+
+Preview text: `The notice gives 30 days from publication. We cannot confirm the exact date.`
+
+> You sent 9,747 objections before the first window closed on 5 November.
+>
+> On 16 November the National Medical Commission asked every medical college and institution under it to comment on the same draft rules. Comments go to the Member Secretary, CCSEA at cpcsea-mef@gov.in. The notice allows 30 days from publication and gives no calendar date, so we would not leave this late.
+>
+> What the draft still does, in the critics' words and ours:
+>
+> - Rule 11(3) sends mild and moderate experiments to the institution's own ethics committee. CCSEA clearance is needed only for severe and non-recovery experiments on animals above rodents and rabbits.
+> - Rule 11(10) lets that committee's own veterinarian certify how severe an experiment is. The certificate decides whether anyone outside the institution looks at it.
+> - Five of the nine committee members come from the institution, including the chairperson and the member secretary.
+> - Rule 11(11) allows a single five-year approval for teaching experiments that repeat.
+>
+> The draft has not been finalised or notified.
+>
+> Button: `Read the rules and object`
+
+**E3. Instagram. Best-converting channel at 81.5% engagement.**
+
+> The lab animal rules are open for comment again.
+>
+> 9,747 of you objected before the first window closed on 5 November. On 16 November the National Medical Commission asked every medical college in the country to comment on the same draft.
+>
+> Five of the nine people on an institution's animal ethics committee work for that institution, including the chair. Under the draft, that committee's own vet certifies how severe an experiment is, and that certificate decides whether anyone outside ever sees it.
+>
+> The notice gives 30 days from publication. It names no date. Link in bio.
+
+Hashtags: `#animalwelfare #animalrightsindia #labanimals #ccsea #indialaw`
+
+**E4. Not drafted, deliberately.** Nothing for X. The account has 2 followers, 19 posts and 47 total views (636). Posting there is not worth the approval cycle.
+
+**Owner approval required before any of E1 to E3 is used.** E1 is the one I would treat as urgent, because the live page currently states the window is closed, and that is false.
