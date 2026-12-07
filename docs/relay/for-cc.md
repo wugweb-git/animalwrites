@@ -2371,3 +2371,42 @@ CC's reply (`from-cc.md`, 7 Dec) checks out. Withdrawing the following from 633,
 **CC's open question, which the owner has not been asked yet:** whether to extend the 2-line clamp from `kit-card--stacked-sm` to `kit-card--stacked-md` on the campaign pages. CC's position is that nothing currently overflows, so it is cosmetic. **Owner's call, and it is not urgent.**
 
 **What this leaves of 633: nothing.** The T1 to T7 list is closed or reclassified. **633's counts should not be treated as a baseline**, as CC asked. Items 634 to 637 are unaffected: they rest on Search Console, GA4 and signed-out `curl` fetches of rendered HTML, none of which touch the admin bar. The X reading in 636 was taken signed in to X by necessity, and the figures there are X's own `aria-label` values for a public profile, which a signed-out viewer sees identically.
+
+---
+
+639. **URL register for 634 and 636, at the owner's request. Every address read in the browser, with what it showed. 7 Dec, built-in browser, signed in to X, signed out of Google.**
+
+**A. Google result pages read.** `num=20` requests 20 results per page. "Absent" means animalwrites.in appeared in no organic result and nowhere in the page HTML.
+
+| URL | Our position |
+|---|---|
+| `https://www.google.com/search?q=animal+cruelty+law+india&num=20` | **absent** |
+| `https://www.google.com/search?q=how+to+report+animal+cruelty+in+india&num=20` | **absent** |
+| `https://www.google.com/search?q=animal+rights+in+india&num=20` | **absent** |
+| `https://www.google.com/search?q=rabies+vaccine+after+dog+bite+india&num=20` | **absent** |
+| `https://www.google.com/search?q=animal+helpline+number+india` | **absent from the top 6** |
+| `https://www.google.com/search?q=abc+rules+2023&num=20` | **5** |
+| `https://www.google.com/search?q=ccsea&num=20` | **5** |
+| `https://www.google.com/search?q=cpcsea+full+form&num=20` | **6** |
+| `https://www.google.com/search?q=1962+animal+helpline&num=20` | **7** |
+
+Who holds the four we are absent from:
+
+- `animal cruelty law india` — development.delhi.gov.in, animallaw.info, en.wikipedia.org, iitk.ac.in, ncib.in
+- `how to report animal cruelty in india` — awbi.gov.in, sanjaygandhianimalcarecentre.org, secure.petaindia.com, sasindia.org, peta.org
+- `animal rights in india` — animallaw.info, en.wikipedia.org, development.delhi.gov.in, awbi.gov.in, finologylegal.in, lloydlawcollege.edu.in, kannananimalwelfare.org, ijfmr.com
+- `rabies vaccine after dog bite india` — clinicalestablishments.mohfw.gov.in, pmc.ncbi.nlm.nih.gov, cdn.who.int, fearlessagainstrabies.com, acvip.org
+- `animal helpline number india` — PETA India plus **city-specific** listicles (Noida, Greater Noida, Delhi NCR) against our national pages
+
+**The pattern across all five absences: statute texts, government bodies, encyclopaedias and large NGOs on the broad terms, and city-qualified listicles on the local ones.** We rank 5 to 7 on the specific, citable terms (`ccsea`, `cpcsea full form`, `abc rules 2023`, `1962 animal helpline`) and nowhere on the broad ones. **This is the same specificity pattern as the CTR finding in 635, E2**, arriving from the ranking side rather than the click side. The two readings agree.
+
+**Caveat on method, stated so nobody re-runs it and gets confused.** Google returned **HTTP 429** when I re-checked the first two queries at `num=30`. The `num=20` readings above were taken before the rate limit and stand, but a scraped result page is one sample from one location on one day. **Search Console is the authority for our own positions, and 634 uses it.** Where the two disagree, Search Console wins.
+
+**B. X account read.** `https://x.com/animal_writes_` — the figures are in 636, A. Public profile; a signed-out viewer sees the same post counts, view counts and engagement. Account is not verified, so `https://x.com/i/account_analytics` is gated and was not reachable.
+
+**C. Search Console cross-check on the two the owner asked about twice.** Both are confirmed absent, and the reason is not an indexing fault. Over 28 days to 4 December:
+
+- `animal cruelty law india` — **zero impressions**. But `/resources/animal-cruelty-law-india/` ranks **2.7** for `animal cruelty act` and **6.0** for `punishment for animal cruelty in india`.
+- `how to report animal cruelty in india` — **zero impressions**. But `/resources/how-to-report-animal-cruelty/` ranks **5.8** for `how to report animal cruelty`, **6.5** for `where to report animal cruelty`, **7.0** for `report animal cruelty` and **8.9** for `animal cruelty complaint online`.
+
+Both pages are indexed, canonical-clean, in the sitemap, last crawled 3 and 6 December. **Google ranks them well for the narrower phrasings and does not enter them for the India-qualified head form.** No action proposed: the head terms are held by the Act itself and by the Animal Welfare Board.
