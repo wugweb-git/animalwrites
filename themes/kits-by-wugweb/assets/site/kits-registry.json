@@ -1472,11 +1472,32 @@
       "name": "India Writes for Its Community Dogs",
       "type": "pattern",
       "status": "live",
-      "classes": [],
-      "states": [
-        "default"
+      "classes": [
+        "aw-ed-story",
+        "aw-ed-story-cols",
+        "aw-ed-story-text",
+        "aw-ed-story-media",
+        "aw-ed-story-photos",
+        "aw-ed-story-figures",
+        "aw-ed-story-num",
+        "aw-ed-story-dates",
+        "aw-ed-story-when",
+        "aw-ed-story-stamp",
+        "aw-ed-story-actions",
+        "kit-datecard",
+        "kit-dateline"
       ],
-      "tokens": [],
+      "states": [
+        "default (as on staging.animalwrites.in, 1 Dec 2026, the last Home section): a full-width dark cover (core Cover, is-dark) in the campaign's amber and ink (aw-camp--community-dogs), two columns: left the H2 (India Writes for Its Community Dogs), one paragraph (people across India wrote by hand to the Supreme Court in Nov 2025 and walked to their post offices on 29 Nov), four figures each marked as the campaign's own count (2.5 lakh letters delivered to the Supreme Court; 10,000+ citizens committed; 100+ cities; 100+ volunteer coordinators), a four-step dated timeline of completed date cards (Nov 1 2025 Campaign launched; Nov 10 2025 10,000 citizens committed across 50+ cities; Nov 29 2025 National day of action at post offices; Dec 2 2025 Letters delivered to the Supreme Court) and one button (Read the full story, to the campaign page); right two photographs (the letters, and the street dog portrait)"
+      ],
+      "tokens": [
+        "--camp-primary",
+        "--camp-primary-ink",
+        "--camp-accent",
+        "--camp-surface",
+        "--kit-btn-brand-bg",
+        "--kit-btn-brand-fg"
+      ],
       "a11y": {
         "element": "pattern (Editor \u2192 Patterns, \"Animal Writes\")",
         "aria": "none",
@@ -1901,7 +1922,8 @@
         "1200 and up: four columns; 112 two by two; injured animal two wide; 1962 + AWBI; report cruelty, find a vet, find an organisation two wide",
         "hover: tile lifts (--kit-motion-lift), border and shadow stronger; 112 lifts higher, brightens and glows; Call 112 pill grows and darkens",
         "pressed: tile scales to 98%; Call 112 pill to 96%",
-        "load: tiles fade up one after another when the grid scrolls into view (aw.js; not when already on screen)"
+        "load: tiles fade up one after another when the grid scrolls into view (aw.js; not when already on screen)",
+        "as on staging.animalwrites.in (1 Dec 2026, Home section 2): the dark band (secondary background) with the H2 Animal in trouble? and the line Call first. Then get the right help nearby., then the seven tiles: Emergency 112 (Call 112), Found an injured animal?, Mobile vet 1962, Cruelty complaints 0129-2555700 (Animal Welfare Board of India), Report cruelty, Find a vet, Find an organisation"
       ],
       "tokens": [],
       "a11y": {
@@ -1937,6 +1959,58 @@
         "schema": "none"
       },
       "block": "animal-writes/help-now"
+    },
+    {
+      "name": "Home section 1: Lab campaign band, wait state",
+      "type": "pattern",
+      "status": "live",
+      "classes": [
+        "aw-camp-band",
+        "aw-camp-band-inner",
+        "aw-camp-band-art",
+        "aw-camp-band-pill",
+        "aw-camp-band-text",
+        "aw-camp-band-title",
+        "aw-camp-band-actions",
+        "aw-camp-band-ghost",
+        "aw-ed-hero",
+        "aw-ed-hero--campaign",
+        "aw-ed-hero--wait",
+        "aw-ed-hero-chip",
+        "aw-ed-hero-keyline",
+        "aw-ed-hero-steps",
+        "aw-ed-hero-help",
+        "kit-datecard",
+        "kit-dateline"
+      ],
+      "states": [
+        "wait (as on staging.animalwrites.in, 1 Dec 2026, Home section 1): the lab rules campaign after its close day, on the ash-black band (#1d1418) with the papers-and-stamp artwork (lab-rules-2026-home-band.avif) fading into it on the right; a crimson status chip (Decision awaited, letters still going in), the H1 (Labs could soon approve their own animal experiments.), the keyline (Draft lab animal rules 2026, G.S.R. 864(E), often called the animal testing bill), the wait timeline of four date cards joined by a line (Oct 6 2026 Completed: Draft published in the Gazette; Nov 5 2026 Completed: Objection window closed; Now, Current: The Centre considers the objections; No date set: Final rules in the Gazette), two buttons (See what happens next, to the campaign page; Read what the rules say, to #rules), and the help line (Need help for an animal now? Find help near you, to #need-help)",
+        "open: the campaign with a live close date, the countdown and the opened / last-day dates in place of the wait timeline (see Campaign hero (Home))"
+      ],
+      "tokens": [
+        "--camp-primary",
+        "--camp-primary-ink",
+        "--camp-dark",
+        "--camp-art-bg",
+        "--kit-btn-brand-bg",
+        "--kit-btn-brand-fg"
+      ],
+      "a11y": {
+        "element": "pattern (Editor \u2192 Patterns, \"Animal Writes\") and the home-hero block; section with one H1",
+        "aria": "section aria-labelledby its heading; each date card carries its state as hidden text (Completed, Current, Date not set)",
+        "keyboard": "Tab to the three links, in reading order",
+        "focus": "theme focus ring (:focus-visible)",
+        "target": "44px buttons",
+        "motion": "none",
+        "sr": "Chip, H1, keyline, the four timeline steps with their state, the buttons, the help line; the artwork is decorative"
+      },
+      "seo": {
+        "heading": "H1 (one per page)",
+        "link": "the campaign page, its #rules anchor and the Find help anchor",
+        "alt": "decorative",
+        "schema": "none"
+      },
+      "block": "animal-writes/campaign-hero-home"
     },
     {
       "name": "Help call bar",
