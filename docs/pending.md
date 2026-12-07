@@ -4,6 +4,8 @@ Check this list against git and the live site before acting on it. Refer to item
 
 - **28 Nov, trustedvets.in import (drafts only, full):** 1,669 drafts (1,614 vet clinics tagged `veterinary-clinic`, 55 shelters/rescues/NGOs) with address, coordinates, phones, hours, animals, services, website and gallery picture, source "trustedvets.in"; ratings and reviews not imported (owner). Not queued for enrichment (queue takes published, unchecked listings only): needs a small code change to queue named IDs. Owner's idea to merge the veterinary types into one with animal-type filters is recorded, not built. Audit, schema, structure, disclaimers, shop and blog notes in `docs/plans/catlas-vs-directory-report-2026-11-28.md` sections 7 to 15.
 
+- **7 Dec, coordinator 633 to 646, what is left (owner decides):** (1) the lab page's hero `[aw_camp_status]` line still says objections "have closed" beside the new "open again" text; (2) the `#compare` table `scope` and caption additions (646 D); (3) the letter form does not restore the "Yes, I sent it" box when a phone reloads on return from the mail app, and both opt-in boxes ship pre-ticked (644); (4) title wording: sentence case on five titles (needs voice samples) and the exotic-pets suffix (B2, B4; the separator is now ` | `); (5) which page owns "animal rights in india" (634), line length (T1), inline-link tap targets (T2). Done today: clamp on campaign card titles, 301 for the short who-to-call address (rule 5539), ` | Animal Writes` title ending everywhere, rabies Find help picture (post meta `aw_findhelp_image`), lab page content update.
+
 ## Repository & Architectural Partitioning (22 Nov 2026)
 Pending tasks are strictly partitioned by domain:
 1. **Kits Platform & Component Roadmaps**:
