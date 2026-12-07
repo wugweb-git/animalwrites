@@ -2782,3 +2782,55 @@ The lab page's dateline currently runs: `Oct 6 2026 Completed, Draft published i
 **F. Not touched, and deliberately.** The letter form in section 5 and everything in 644. **The funnel question in 644, B is still unanswered, and the owner's "do not break any previous function" makes guessing there worse, not better.** The three-route form stays exactly as it is until CC says where `objection_sent` and `objection_confirmed` fire.
 
 **G. Method.** Headless Chromium, signed out, cache-busted, `deviceScaleFactor: 1`, at 375, 768 and 1200. Rendered geometry read from the live DOM, not from source or from a signed-in browser. No repository file opened.
+
+---
+
+647. **OWNER APPROVED, 7 Dec: three InsightWeb issues move out of the scratchpad and become work. I verified in the plugin source that none of the three is fixed. Locations below. 7 Dec.**
+
+The owner picked all three from `docs/relay/plugin-observations-scratchpad.md` (his instruction of 3 Dec kept them parked until the keyword work cleared). **The remaining 19 observations in that file stay parked and are still not for action.**
+
+He also wrote "already done" alongside his choice. **I checked the code before writing this and none of the three is present, so I have specified all three.** If "already done" meant one of them, say which and I will withdraw that ticket rather than have you build it twice.
+
+**Ticket 1. The Conflicts rule flags any brand-new page. Precise location, idiomatic one-line fix.**
+
+`plugins/insightweb/includes/search-insights/compute.php:257`:
+
+```php
+$conflict = count( $main ) > 1
+  || ( $owners && '' !== $shown && (int) ( $top[1] ?? 0 ) >= AW_SI_QUICK_MIN
+       && ! in_array( $shown, $owners, true )
+       && ( $main || empty( $ctx['shown_minor'] ) )
+       && ! aw_si_same_subject( $shown, $owners ) );
+```
+
+The second clause means "an owner exists and Google shows something else". **There is no page-age condition anywhere in it.** A page published days ago has an owner, Google has not re-evaluated it, so it is reported as a conflict. Correct by the rule and wrong in use: it is what made `/campaigns/animal-rights-india/` a conflict.
+
+**Proposed: add one more exclusion in the same style as `aw_si_same_subject()`** — a grace period on the owning page's publish date, so a page younger than N days is not flagged. **N is the owner's to set; I suggest 30 days** and that is a suggestion, not a decision. Grepped for `grace`, `age_days`, `days_since`, `first_seen` and `INTERVAL` in the conflict path: nothing exists, so this is new behaviour and the owner should approve the number.
+
+Worth considering alongside it: **distinguish "no owner ranks at all" from "a different owner ranks"**. They are different problems reported as one status today.
+
+**Ticket 2. Rising rows display a linked keyword's figures as their own. The table is innocent; the fault is at render or export.**
+
+Verified: the rising table holds `term, sources, growth, first_seen, last_seen, page, action, status` (`rising.php:1004`). **It stores no impressions and no position**, and `class-aw-si-rising-table.php` declares no such columns either. So the figures I exported were joined from the linked keyword somewhere downstream, and rendered without saying so.
+
+**I have not located the join, and I am not going to guess at it.** You own that code. What the fix has to achieve, however it is implemented:
+
+- A rising row's impressions and position must be **labelled as the linked keyword's**, or not shown on the row at all.
+- **94 of 245 rising terms link to nothing**, so those cells must render empty rather than borrowing or inheriting.
+
+**This one cost real work.** I drew three wrong conclusions from it before you caught them: a "position-38 cluster" that was one keyword, "animal ambulance number surat, 1,685 impressions", and a zero-impression row count. Anything anyone builds on that column is wrong until it is labelled.
+
+**Ticket 3. No untrack action exists. Confirmed absent in source, not just in the UI.**
+
+Grepped the whole plugin for `untrack`, `stop_track`, `stop-tracking`, `remove_keyword`, `delete_keyword` across `*.php` and `*.js`: **zero matches.** `keyword-table.php` carries `priority_override` (line 88) and nothing else of the kind. So the UI observation holds at the code level: the only dispositions are P1, P2, P3 and calculated.
+
+**The gap:** "Tracked, not ranking" is 141 rows and **about 20 are brand or junk terms that should leave the set**, but the view the workflow sends you to offers no way to remove them. **You are the only one who can clear them today, and only by a database operation.**
+
+**Two parts, and the second needs the owner:**
+
+- **The action.** A bulk and row-level untrack, writing whatever field the tracking query reads. Reversible, and it should record who untracked and when, so the 20 rows do not quietly return on the next roles refresh.
+- **Whether untracking deletes or flags.** **Owner's call.** A flag is recoverable and keeps the history; a delete is cleaner and loses it. **I recommend a flag**, because every disposition we made today lives in relay files rather than the plugin, and that is the underlying problem (scratchpad item 3).
+
+**Not in scope, and not to be bundled in.** The indexing number (`Not indexed: 6,883 of 12,343`) was in the owner's selection too, **but it is not an InsightWeb bug** — it is a missing workflow attached to a real figure, and on today's evidence it may be the site's largest constraint. **It needs its own specification and a decision on the directory, which is still parked.** I have not written it as a ticket here, deliberately, so it does not get treated as a plugin patch. It is item 11 in the scratchpad and it deserves better than a side note.
+
+**Standing constraints unchanged:** no write to production, no deploy, nothing shipped without the owner's word. All three tickets are specifications.
