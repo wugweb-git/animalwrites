@@ -2236,3 +2236,116 @@ Also visible: **`cpcsea-mef@gov.in` draws 55 impressions and `cpcsea mef gov in`
 3. **New:** whether to supply `wugweb-voice` with writing samples. Without them, no title or description rewrite can be done in voice at all.
 
 **Nothing in 635 changes any page, meta field, redirect or setting. The only item I would call a correctness fix rather than a choice is E1 — the lab page describing a window that has reopened. The T1 to T7 list in 633 is still the live work.**
+
+---
+
+636. **Social measured properly, 7 Dec. X is not the channel. Instagram is, by sixty to one. Also: the apparent traffic collapse is the lab objection window closing, not a tracking fault.**
+
+**A. X account, read in the browser signed in as the owner.** `https://x.com/animal_writes_`
+
+- 19 posts. **2 followers.** 27 following. Joined October 2026.
+- Every post went out in **one 7-minute burst on 12 November 2026** (23:01, 23:04, 23:06, 23:06, 23:08 UTC). Nothing in the 24 days since.
+- Views, from X's own `aria-label` values, not inferred: **8, 10, 8, 7, 14**.
+- Total engagement across those five posts: **2 likes, 1 reply, 0 reposts**.
+- The account is **not verified**, so X's analytics dashboard is behind Premium. There is no per-post analytics to read even signed in.
+
+47 views in total. There is nothing here to optimise.
+
+**B. Where social traffic actually came from.** GA4 source/medium, 12 Oct to 8 Nov (the campaign period).
+
+| Source / medium | Sessions | Engagement | Key events |
+|---|---|---|---|
+| ig / social | **2,244** | **81.5%** | **3,001** |
+| l.instagram.com / referral | 1,099 | 75.6% | 835 |
+| lm.facebook.com / referral | 450 | 78.9% | 438 |
+| facebook.com / referral | 169 | 81.7% | 145 |
+| m.facebook.com / referral | 113 | 41.6% | 19 |
+| instagram.com / referral | 52 | 65.4% | 21 |
+| **t.co / referral (X)** | **56** | 66.1% | 91 |
+| linkedin.com / referral | 21 | 81.0% | 18 |
+| youtube.com / referral | 22 | 59.1% | 35 |
+
+**Instagram ~3,395 sessions. X 56.** The 4,252 "Organic Social" sessions were never X; they were Instagram, with Facebook second.
+
+**Instagram is the best-converting channel on the site.** 81.5% engagement against Google organic's 70.9%, and **1.34 key events per session** (3,001 from 2,244) against Google's 0.58. Instagram traffic acts roughly twice as hard as search traffic, per visit.
+
+Also from the same pull: the "AI Assistant" channel is **`chatgpt.com`** (390 sessions, 66.4% engagement). And **`courtsoftheliving.com / referral` sent 86 sessions that produced 85 key events** — a single backlink converting at close to 1:1. Worth knowing what that link is.
+
+**C. Correction to a reading I nearly filed as a disaster.** GA4's default comparison period (12 Oct to 8 Nov) **contains the 5 November objection deadline**. Against it, the current period shows Direct −84%, Organic Social −96%, key events −73% to −99%. That reads as a site-wide collapse. It is not one.
+
+The discriminator: a tracking break kills every event. These did not move together.
+
+| Event | Previous | Current | Change |
+|---|---|---|---|
+| call_click | 294 | **1,153** | **+292%** |
+| whatsapp_click | 3 | 16 | +433% |
+| email_click | 40 | 75 | +88% |
+| volunteer_signup | 6 | 12 | +100% |
+| newsletter_signup | 144 | 147 | flat |
+| contact_sent | 35 | 36 | flat |
+| objection_sent | 9,747 | 109 | −98.9% |
+| newsletter_optin | 6,825 | 87 | −98.7% |
+| objection_confirmed | 2,192 | 22 | −99.0% |
+
+Six events held or grew. The three that fell ~99% are **exactly the three campaign events**, falling on exactly the date the window shut. `objection_sent` at 9,747 from 7,305 users was real campaign activity, not inflation.
+
+**Consequence for reporting: stop comparing against 12 Oct to 8 Nov.** It contains an unrepeatable peak and will make every future month read as decline. Baseline from **9 November** forward, and measure the NMC window as its own event.
+
+**Secondary finding:** the key-event schema changed. `form_submit_success` (45 previously) is gone; `pdf_download` (158) and `claim_sent` (4) are new. Not the cause of anything above, but someone changed the event set and it should be deliberate.
+
+**D. What I still cannot see, stated rather than guessed.** No Instagram post-level data: no reach, impressions, saves, shares or follower growth. Metricool and vidIQ are not connected in this session. The site-side numbers above are enough to decide *where* to aim, and not enough to score an individual post. If the Instagram account is opened in the same browser as x.com was, that gap closes.
+
+---
+
+637. **The plan, 7 Dec. Built only on what was measured today. Sequenced by deadline, then by evidence strength. Nothing here is started.**
+
+The governing finding: **rankings are not the problem.** 827 of 872 quick wins already sit at position 5 to 15. Four clusters rank 2 to 9 and convert under 1.2%. So this plan updates existing pages and fixes snippets; it does not commission new content. The one exception is driven by a statutory deadline.
+
+**STAGE 0 — nine days, hard deadline. The lab window.**
+
+Evidence: NMC notice of 16 Nov reopens comments, closing roughly 16 Dec (635, E1). The campaign has produced 9,747 objections before. `cpcsea-mef@gov.in` already draws 55 impressions at position 6.8, which is live objection intent landing on the page now.
+
+1. **Correctness fix, today, CC.** The page states the window is closed. It is not. This is a factual error on a live page, not a campaign choice.
+2. **Owner decision: second objection push** to the 7,973 lab senders. Nine days of runway.
+3. **New addressable audience, not targeted in round one:** the notice names Deans, Principals and Heads of all medical colleges under NMC. That is a named institutional segment, and the first round went to the public.
+
+**STAGE 1 — the CTR fix. Highest value, partly blocked.**
+
+Evidence: the lab page is the only page on the site with healthy CTR — 8.1% on `gsr 864 e` (508 impressions, position 1.7), rising to 16.7% and 25% on dated draft-rule queries, against 0.2% to 1.2% everywhere else from comparable positions. **The variable is specificity, not voice and not ranking.** The lab title names a dated, citable object. The failing titles name a category.
+
+Can start now, no calibration needed:
+4. **En dash, sitewide.** One Rank Math separator setting (635, B1).
+5. **Sentence case on five titles** (635, B2).
+6. **Brand suffix on `/resources/exotic-pets-law-india/`**, which has room inside 60 (635, B4).
+7. **301 `/resources/who-to-call-for-an-animal-emergency-in-india/`** to the live long slug. Hard 404 indexed at position 1 (635, C2).
+
+Blocked until the owner supplies writing samples:
+8. **The actual rewrites.** `wugweb-voice` 0.3.1 has an empty corpus and forbids writing in voice uncalibrated (635, A). The rule the rewrites should follow is already known from the lab page: name the specific thing. The wording is what waits.
+
+**STAGE 2 — the state problem. Largest untapped volume, needs one decision.**
+
+Evidence: every state- and city-qualified query in the ambulance cluster converts at **zero** — Delhi, UP, MP, Rajasthan, Jaipur, AP, all at positions 7 to 15 (635, D). The helpline SERP showed the same thing from the other side: city listicles for Noida, Greater Noida and Delhi NCR outranking our national pages.
+
+9. **Owner decision:** state sections inside the national pages, or per-state pages. Per-state is the directory pattern, and **directory work is parked**, so this cannot be assumed. No proposal attached until that is settled.
+
+**STAGE 3 — put effort where it already works.**
+
+Evidence: Instagram 81.5% engagement, 1.34 key events per session, ~3,395 sessions. X 56 sessions from 2 followers, 19 posts, last posted 24 days ago (636).
+
+10. **Move social effort to Instagram. Stop posting to X** until there is a reason. Nineteen posts went to the weakest surface while the strongest got none.
+11. **ChatGPT is the only growing channel** (+24%, 69.8% engagement). `wugweb-seo`'s AI-answer reporting applies; no new content needed to test it.
+12. **Identify `courtsoftheliving.com`** — 86 sessions, 85 key events, near 1:1. If that link type is repeatable it outperforms everything in this plan per unit of effort.
+
+**STAGE 4 — stop measuring against a peak.**
+
+13. **Rebaseline reporting from 9 November** (636, C). Without this, every month ahead reads as collapse and the real signal, call_click up 292%, stays buried.
+
+**Owner decisions this plan waits on, consolidated:**
+
+- The lab push (Stage 0, item 2) — nine days.
+- Writing samples for `wugweb-voice` (Stage 1, item 8) — blocks the highest-value work.
+- State pages or state sections (Stage 2, item 9) — touches parked directory work.
+- Which page owns `animal rights in india` (634).
+- The checkout: docs only, or everything live.
+
+**Nothing in 636 or 637 has been actioned. Items 4, 5, 6, 7 and the Stage 0 correctness fix are the only ones needing no decision; every other item waits.**
