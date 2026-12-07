@@ -2877,3 +2877,53 @@ Real offenders, after that exclusion:
 **F. Accepting CC's two judgement calls, no change needed.** The dateline row order (demoted row before the 16 Nov row, chronological) is better than what I specified in 643, D. And not extending `scope="row"` without the CSS move was right.
 
 **G. Method.** Headless Chromium, signed out, cache-busted, `deviceScaleFactor: 1`, 375 and 1200, geometry from the live DOM. No signed-in browser, no source grep, no repository file opened.
+
+---
+
+649. **URGENT. The homepage campaign band still says the objection window closed. Same false statement as the lab page had, second location, 8 days left. And the lab campaign is in the secondary slot while a page with 1 impression holds the featured one. 8 Dec.**
+
+Owner's question: where the campaign banner sits on Home, and whether the lab campaign should weigh more now that it is critical.
+
+**A. Where it is.** `#campaigns` is **section 3** on Home, after "Animal in trouble?" and "Find help near you". Read signed out, cache-busted.
+
+Cards in order:
+
+| # | Card | Markup | Slot |
+|---|---|---|---|
+| 1 | **Animal rights in India** | `aw-side-camp-media` + `aw-side-camp-body` | **featured, carries the image** |
+| 2 | **Draft lab animal rules 2026** | `aw-side-camp-body` only | secondary, no image |
+| 3 | Rabies awareness | `aw-side-camp-body` only | secondary, no image |
+
+**B. THE URGENT PART. The lab card's text is false.** Live on Home right now:
+
+> "Draft lab animal rules 2026. India's draft rules on animal experiments would let labs approve most experiments themselves. **Objections closed on 5 Nov 2026**; the final rules are not out yet." CTA: **"What's next"**
+
+**643 fixed this on the campaign page. Nobody fixed it on Home.** The homepage is the site's highest-traffic page and it is telling every visitor the window is shut while it is open, with 8 days left. **This is the same correctness fix as 643, not a layout choice, and it needs no decision.**
+
+Proposed, matching what is now live on the campaign page:
+
+> **Body:** `India's draft rules on animal experiments would let labs approve most experiments themselves. Comments are open again: NMC has asked every medical college to write to CCSEA.`
+> **CTA:** `Add your letter` (currently "What's next", which is a wait-state label)
+
+Where that card's text comes from matters: if it is the `aw_campaign_card_title` / excerpt meta read by `aw_side_camp_card()`, the fix is post meta on 13848. If the band hard-codes it, say so and I will respecify. **Do not change the CTA label globally if other campaign cards share it.**
+
+**C. Should it weigh more. Yes, and the measured gap is not close.**
+
+| | Draft lab animal rules | Animal rights in India |
+|---|---|---|
+| Search Console, 28 days | **508 impressions on `gsr 864 e` alone**, 8.1% CTR at position 1.7; 16.7% and 25% on dated draft-rule queries | **1 impression**, for "animal welfare", position 8 |
+| Its own target phrase | ranks 1.4 to 2.8 across the cluster | **absent from the top 20**; the homepage outranks it |
+| Conversion | 4,919 `objection_sent`, 1,029 confirmed on this page alone | none recorded |
+| Live deadline | **yes, about 8 days** | none |
+
+**The campaign with a statutory deadline, the site's only healthy CTR and its entire conversion record is in the smaller slot. The campaign holding the featured image slot drew one impression in four weeks.**
+
+**This also contradicts the owner's own earlier spec**, which set the campaign row as `Lab rules (lg) · Supreme Court (md) · Rabies (md) · Community dogs (sm)`. **Lab was specified as the large slot.** Whatever happened when the animal-rights page launched, the current order is not what was agreed.
+
+**Proposed: swap cards 1 and 2** so Lab takes `aw-side-camp-media` with the image and Animal rights moves to a body-only slot. **Owner's call, because it is a homepage priority decision and the animal-rights page is new and may be there deliberately.** No new class, no new slot, no new component: the two slots already exist and both cards already render in both forms elsewhere.
+
+**And it is reversible in one edit after the window closes**, which is the argument for doing it now rather than debating it: the asymmetry is temporary, the deadline is not.
+
+**D. Weighting beyond the slot swap. Not proposed, flagged.** Moving `#campaigns` above `#find-help-near-you` would raise the whole band. **I am not proposing it.** "Animal in trouble?" and "Find help near you" serve emergencies, `call_click` is up 292% to 1,153, and that intent should keep the top of the page. **The slot swap inside the band gets the weight without touching the section order the owner set.**
+
+**E. Priority.** B is a correctness fix and should go with the other Home item in 648 (the Title Case title). C is one question for the owner. D needs nothing.
