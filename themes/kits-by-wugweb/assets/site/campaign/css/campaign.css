@@ -1276,3 +1276,6 @@
 /* Rabies hero (7 Dec 2026, item 614 D): "It's preventable." is a block-level em so it always breaks onto its own line; the three steps sit in one row from 768. */
 .aw-camp--rabies .aw-camp-hero h1 em { display: block; font-style: normal; }
 @media (min-width: 768px) { .aw-camp--rabies .kit-hero .aw-hero-tips { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Card titles on the campaign pages (coordinator 633, O5, 7 Dec 2026): a stacked-md card title is two lines at most, as the stacked-sm and Home cards already are (kit.css, 617), so the cards of a row stay near one height; the full title stays in the link text. */
+.aw-camp .kit-card--stacked-md .kit-card-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
