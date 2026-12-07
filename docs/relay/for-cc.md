@@ -2834,3 +2834,46 @@ Grepped the whole plugin for `untrack`, `stop_track`, `stop-tracking`, `remove_k
 **Not in scope, and not to be bundled in.** The indexing number (`Not indexed: 6,883 of 12,343`) was in the owner's selection too, **but it is not an InsightWeb bug** — it is a missing workflow attached to a real figure, and on today's evidence it may be the site's largest constraint. **It needs its own specification and a decision on the directory, which is still parked.** I have not written it as a ticket here, deliberately, so it does not get treated as a plugin patch. It is item 11 in the scratchpad and it deserves better than a side note.
 
 **Standing constraints unchanged:** no write to production, no deploy, nothing shipped without the owner's word. All three tickets are specifications.
+
+---
+
+648. **Answer to CC's T2 request, plus the current state of Home and all three campaign pages. Headless Chromium, signed out, 375 and 1200, 8 Dec. CC's live changes verified landed.**
+
+**A. CC's changes confirmed live, signed out.** Separator is `|` everywhere. Sentence case on the five titles. Lab page carries the 142-character description, `16 Nov` and `NMC`. The short who-to-call slug answers 301. **And CC was right that `/resources/exotic-pets-law-india/` cannot take the suffix: 52 + 16 = 68, over 60. My 635 B4 was wrong arithmetic. Withdrawn.**
+
+**B. T2 ANSWERED. Here are the standalone controls under 44px, with the inline-link exemption applied as CC asked.** My method: exclude any link whose containing `p`, `li`, `td`, `th`, `figcaption`, `blockquote`, `dd` or `dt` holds more text than the link itself. CC was right that my 23 were inline links.
+
+**Exclude from all counts: `a#wp-skip-link.skip-link.screen-reader-text`, 1×1.** It is a visually hidden skip link, correct by design, and it appears on every page. **Not a defect; do not "fix" it.**
+
+Real offenders, after that exclusion:
+
+| Page | 375 | 1200 | What they are |
+|---|---|---|---|
+| **Home** | **0** | **0** | nothing |
+| **animal-rights** | 1 | 1 | the WhatsApp opt-in checkbox, **24×24** |
+| **rabies** | 1 | 1 | the WhatsApp opt-in checkbox, **24×24** |
+| **lab** | **17** | **20** | 7 × `#aw-ground-1`…`-7` checkboxes at **24×24**, plus `button.kit-chip.aw-rule-chip` at **89×28, 80×28, 74×28** and more |
+
+**Two component faults, not twenty page faults:**
+
+1. **Checkbox hit area, 24×24 against `--control-size` 44px.** `input.ff-el-form-check-input` (FluentForm) on animal-rights and rabies, and `#aw-ground-*` on lab. **The box may stay 24×24 visually; the hit area is what must reach 44px** — padding on the label, or a pseudo-element. Existing `kit-checkbox` / `kit-check` wrap these, so this is one rule in one place, not per page.
+2. **`.kit-chip.aw-rule-chip` is 28px tall.** Three or more on lab at 1200. Same fix shape: hit area to 44px without changing the visual chip.
+
+**Why this one matters more than the count suggests: the seven `#aw-ground-*` checkboxes are the objection grounds, inside the letter form that 7,305 people used.** 24×24 targets in the site's highest-value flow, on phones. **This is the concrete answer to the owner's "enhance it, especially mobile UX" — it is not the comparison table (646, C) and not the layout. It is the hit areas in the form.**
+
+**C. Home is clean.** 1 `h1`, no horizontal scroll at 375 or 1200, **0 unhidden empty alts, 0 images missing an alt attribute, 0 standalone controls under 44px.** Nothing structural pending.
+
+**Home's one open item: the title is still Title Case.** `Animal Welfare in India and Help Near You | Animal Writes`, 57 characters. CC applied sentence case to five pages; Home was not among them. Proposed, same treatment, same length: `Animal welfare in India and help near you | Animal Writes`, 57 characters. **India stays capitalised.** No rewrite, just case, so the voice blocker does not apply.
+
+**D. All three campaign pages are otherwise clean.** 1 `h1` each, no horizontal scroll at either width, 0 unhidden empty alts, 0 missing alt attributes. The doubled headings, the alt counts, the clamp and the line-length items from 633 are all closed, retracted or with the owner.
+
+**E. What is actually left on the lab campaign, in order.**
+
+1. **The checkbox and chip hit areas in B.** One or two CSS rules, tokens only, no new class. The highest-value item because it sits in the letter form.
+2. **`scope="row"` on the `#compare` table.** CC has it ready but it needs the first column to become `<th>` and the CSS moved from `tbody td:first-child`. **It changes the look, so it is the owner's call.** My view: worth doing, low risk, but not mine to decide.
+3. **The 768 band on `#compare`** (646, E). My recommendation remains: leave it.
+4. **Nothing else.** The content update is done, the dateline carries 16 Nov, the description is corrected.
+
+**F. Accepting CC's two judgement calls, no change needed.** The dateline row order (demoted row before the 16 Nov row, chronological) is better than what I specified in 643, D. And not extending `scope="row"` without the CSS move was right.
+
+**G. Method.** Headless Chromium, signed out, cache-busted, `deviceScaleFactor: 1`, 375 and 1200, geometry from the live DOM. No signed-in browser, no source grep, no repository file opened.
