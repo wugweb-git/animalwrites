@@ -76,7 +76,7 @@ function aw_seo_item_title_rules( $post ) {
 		return '';
 	}
 	if ( (int) get_option( 'page_on_front' ) === (int) $post->ID ) {
-		return 'Animal Writes – Animal welfare news, law and help in India';
+		return 'Animal Writes | Animal welfare news, law and help in India';
 	}
 	if ( in_array( $post->post_type, array( 'aw_legal', 'post' ), true ) ) {
 		return aw_seo_resource_title( $post ); // Library and Resources (helpers.php)
@@ -237,7 +237,7 @@ function aw_seo_var_post( $args = null ) {
 	return $post ? $post : ( is_singular() ? get_queried_object() : null );
 }
 
-/** %aw_title%: the item's title by the rules above; a hub or an untitled draft: "{Title} – Animal Writes". */
+/** %aw_title%: the item's title by the rules above; a hub or an untitled draft: "{Title} | Animal Writes". */
 function aw_seo_var_title( $var_args = '', $args = null ) {
 	$post  = aw_seo_var_post( $args );
 	$title = $post ? aw_seo_item_title( $post ) : '';
@@ -263,10 +263,10 @@ add_action(
 			'aw_title',
 			array(
 				'name'        => 'Animal Writes title',
-				'description' => 'The title by the site\'s rules: one separator, " – Animal Writes" only at the end',
+				'description' => 'The title by the site\'s rules: one separator, " | Animal Writes" only at the end',
 				'variable'    => 'aw_title',
 				'nocache'     => true, // one value per post (Rank Math caches a template's result for the whole request otherwise)
-				'example'     => $post ? aw_seo_var_title( '', $post ) : 'Supreme Court Order on Community Dogs – Animal Writes',
+				'example'     => $post ? aw_seo_var_title( '', $post ) : 'Supreme Court Order on Community Dogs | Animal Writes',
 			),
 			'aw_seo_var_title'
 		);
@@ -350,7 +350,7 @@ function aw_seo_list_title() {
 	}
 	if ( ( is_tag() || aw_seo_is_category_page() ) && function_exists( 'aw_seo_term_title' ) ) { // a tag or category page: its written title (programmatic.php)
 		$what = aw_seo_term_title( get_queried_object() );
-		return aw_seo_page_number() > 1 ? aw_seo_fit( array( $what, preg_replace( '/ – ' . preg_quote( get_bloginfo( 'name' ), '/' ) . '$/u', '', $what ) ), 60 - mb_strlen( aw_seo_page_suffix() ) ) : $what;
+		return aw_seo_page_number() > 1 ? aw_seo_fit( array( $what, preg_replace( '/ [–|] ' . preg_quote( get_bloginfo( 'name' ), '/' ) . '$/u', '', $what ) ), 60 - mb_strlen( aw_seo_page_suffix() ) ) : $what;
 	}
 	return AW_HUB_TITLES[ $hub ] ?? '';
 }
@@ -492,7 +492,8 @@ add_filter(
 		$ours = wp_get_document_title();
 		aw_seo_building_title( false );
 		$ours  = trim( html_entity_decode( wp_strip_all_tags( $ours ), ENT_QUOTES, 'UTF-8' ) );
-		$brand = ' – ' . get_bloginfo( 'name' );
+		$brand = aw_seo_brand_sep() . get_bloginfo( 'name' );
+		$ours  = aw_seo_brand_pipe( $ours );
 		if ( mb_strlen( $ours ) > 60 && aw_seo_page_number() > 1 && false !== mb_strpos( $ours, $brand ) ) {
 			$ours = str_replace( $brand, '', $ours ); // later pages: the page number before the site name
 		}
@@ -607,7 +608,7 @@ add_filter(
 	'rank_math/frontend/title',
 	function ( $title ) {
 		$id = function_exists( 'aw_claim_listing' ) ? aw_claim_listing() : 0;
-		return $id ? 'Claim ' . html_entity_decode( get_the_title( $id ), ENT_QUOTES ) . ' – Animal Writes' : $title;
+		return $id ? 'Claim ' . html_entity_decode( get_the_title( $id ), ENT_QUOTES ) . ' | Animal Writes' : $title;
 	},
 	30
 );
@@ -620,7 +621,7 @@ add_filter(
 /** A printed title without hyphens, except in the Directory (organisation and place names are official names, owner 18 Oct 2026). */
 function aw_seo_printed_title( $t ) {
 	$dir = is_singular( 'aw_listing' ) || ( function_exists( 'aw_hub_type' ) && 'aw_listing' === aw_hub_type() ) || ( function_exists( 'aw_is_directory_view' ) && aw_is_directory_view() );
-	return $dir ? $t : aw_seo_no_hyphens_title( $t );
+	return $dir ? aw_seo_brand_pipe( $t ) : aw_seo_no_hyphens_title( $t ); // either way the site name follows " | ", also on a title stored with the old en dash
 }
 add_filter( 'rank_math/frontend/title', fn( $t ) => aw_seo_printed_title( html_entity_decode( (string) $t, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ), 9999 ); // and no hyphen joining two words (owner, 18 Oct 2026)
 add_filter( 'rank_math/opengraph/facebook/og_title', fn( $t ) => aw_seo_printed_title( html_entity_decode( (string) $t, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ), 9999 );

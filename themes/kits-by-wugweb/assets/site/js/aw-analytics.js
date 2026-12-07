@@ -209,7 +209,7 @@
 	/* ---------- Money: sponsored blocks and pages, donate links ---------- */
 	function sponsored(el) { return { sponsor: el.getAttribute('data-sponsor') || 'sponsored', sponsored_type: el.getAttribute('data-sponsored-type') || '', item: (el.getAttribute('data-sponsored-item') || '').slice(0, 100) }; }
 	ready(function () {
-		if (page.sponsor) track('sponsored_view', { sponsor: page.sponsor, sponsored_type: page.page_type === 'directory' ? 'listing' : 'page', item: document.title.split(' – ')[0].slice(0, 100) });
+		if (page.sponsor) track('sponsored_view', { sponsor: page.sponsor, sponsored_type: page.page_type === 'directory' ? 'listing' : 'page', item: document.title.split(/ [–|] /)[0].slice(0, 100) });
 		var blocks = document.querySelectorAll('[data-sponsored-type]');
 		if (!blocks.length || !('IntersectionObserver' in window)) return;
 		Array.prototype.forEach.call(blocks, function (el) {

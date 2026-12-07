@@ -65,11 +65,12 @@ function aw_seo_page_suffix() {
  * else at the end; unchanged when it already names the page.
  */
 function aw_seo_title_with_page( $text ) {
-	$n = aw_seo_page_number();
+	$text = aw_seo_brand_pipe( $text );
+	$n    = aw_seo_page_number();
 	if ( $n < 2 || false !== stripos( $text, 'Page ' . $n ) ) {
 		return $text;
 	}
-	$brand = ' – ' . get_bloginfo( 'name' );
+	$brand = aw_seo_brand_sep() . get_bloginfo( 'name' );
 	return mb_substr( $text, -mb_strlen( $brand ) ) === $brand ? mb_substr( $text, 0, -mb_strlen( $brand ) ) . ' Page ' . $n . $brand : $text . ' Page ' . $n;
 }
 
@@ -145,10 +146,10 @@ function aw_seo_no_hyphens( $text, $case = true ) {
 	return $back( trim( (string) preg_replace( '/\s+/u', ' ', $t ) ) );
 }
 
-/** A title (with or without " – Animal Writes" at the end) without hyphens; the separator before the site name stays. */
+/** A title (with or without " | Animal Writes" at the end) without hyphens; the separator before the site name stays. */
 function aw_seo_no_hyphens_title( $title, $case = true ) {
-	$brand = ' – ' . get_bloginfo( 'name' );
-	$title = (string) $title;
+	$brand = aw_seo_brand_sep() . get_bloginfo( 'name' );
+	$title = aw_seo_brand_pipe( (string) $title );
 	if ( mb_substr( $title, -mb_strlen( $brand ) ) === $brand ) {
 		return aw_seo_no_hyphens( mb_substr( $title, 0, -mb_strlen( $brand ) ), $case ) . $brand;
 	}
@@ -335,9 +336,22 @@ foreach ( array( 'save_post', 'deleted_post', 'set_object_terms' ) as $aw_seo_ho
 }
 unset( $aw_seo_hook );
 
-/** "{Text} – Animal Writes". */
+/** "{Text} | Animal Writes". */
 function aw_seo_branded( $text ) {
-	return $text . ' – ' . get_bloginfo( 'name' );
+	return $text . aw_seo_brand_sep() . get_bloginfo( 'name' );
+}
+
+/**
+ * The one separator before the site name: " | " (owner, 7 Dec 2026; it was " – " from 15 Oct 2026). Titles typed or stored
+ * with the old en dash are read as the new one by aw_seo_brand_pipe(), so no stored title has to be edited.
+ */
+function aw_seo_brand_sep() {
+	return ' | ';
+}
+
+/** $text with a trailing " – {site name}" (the old separator) as " | {site name}". */
+function aw_seo_brand_pipe( $text ) {
+	return (string) preg_replace( '/\s[–—]\s(' . preg_quote( get_bloginfo( 'name' ), '/' ) . ')$/u', aw_seo_brand_sep() . '$1', (string) $text );
 }
 
 /** Words a cut title must not end on ("… rescued in", "… rabies prevention &"). */

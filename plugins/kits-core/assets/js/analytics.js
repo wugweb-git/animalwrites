@@ -141,7 +141,7 @@
 		// (chat.whatsapp.com) or a channel is not a contact and counts as an outbound click below.
 		if (/(^|\/\/|\.)wa\.me\/\+?\d/i.test(href) || /whatsapp\.com\/send\?(.*&)?phone=\d/i.test(href)) { track('whatsapp_click', who); return; }
 		if (/^mailto:/i.test(href)) { track('email_click', who); return; }
-		if (/\.pdf(\?|#|$)/i.test(href) || a.hasAttribute('download')) { track('pdf_download', { item: document.title.split(' – ')[0].slice(0, 100), issuer: page.issuer || '' }); }
+		if (/\.pdf(\?|#|$)/i.test(href) || a.hasAttribute('download')) { track('pdf_download', { item: document.title.split(/ [–|] /)[0].slice(0, 100), issuer: page.issuer || '' }); }
 		var li = a.closest('.wp-block-post-template > li');
 		if (li) {
 			// position among the cards; the card's post ID and title

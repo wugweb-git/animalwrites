@@ -1279,3 +1279,9 @@
 
 /* Card titles on the campaign pages (coordinator 633, O5, 7 Dec 2026): a stacked-md card title is two lines at most, as the stacked-sm and Home cards already are (kit.css, 617), so the cards of a row stay near one height; the full title stays in the link text. */
 .aw-camp .kit-card--stacked-md .kit-card-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+
+/* Find help near you with a picture beside the list (a campaign that sets aw_findhelp_image; Rabies, owner 7 Dec 2026): two columns from 782px, the picture cropped to the card ratio, never the list */
+.aw-findhelp-split { display: grid; gap: var(--kit-space-5); align-items: center; }
+@media (min-width: 782px) {
+	.aw-findhelp-split { grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); }
+}

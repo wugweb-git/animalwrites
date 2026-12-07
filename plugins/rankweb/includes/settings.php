@@ -35,13 +35,13 @@ function aw_seo_modules(): array {
 			'fields' => array(
 				'AW_SEO_DESC_MAX' => array( 'type' => 'int', 'label' => 'Longest description (characters)', 'help' => 'Search descriptions are cut at a word before this.', 'default' => 155 ),
 				'AW_HUB_TITLES' => array( 'type' => 'map', 'label' => 'Section hub titles', 'help' => 'One per line: post type | title.', 'default' => array(
-						'aw_news'        => 'Animal Welfare News from India – Animal Writes',
-						'aw_legal'       => 'Animal Laws and Court Orders in India – Animal Writes',
-						'post'           => 'Animal Welfare Guides & Research in India – Animal Writes',
+						'aw_news'        => 'Animal Welfare News from India | Animal Writes',
+						'aw_legal'       => 'Animal Laws and Court Orders in India | Animal Writes',
+						'post'           => 'Animal Welfare Guides & Research in India | Animal Writes',
 						'aw_listing'     => 'Directory of 5,000+ Animal Welfare NGOs in India',
 						'aw_opportunity' => 'Animal Welfare Volunteering and Jobs in India',
 						'aw_press'       => 'Animal Writes in the News',
-						'aw_campaign'    => 'Animal Welfare Campaigns in India – Animal Writes',
+						'aw_campaign'    => 'Animal Welfare Campaigns in India | Animal Writes',
 					) ),
 				'AW_HUB_DESCRIPTIONS' => array( 'type' => 'map', 'label' => 'Section hub descriptions', 'help' => 'One per line: post type | description. %s is the number of listings (Directory).', 'default' => array(
 						'aw_opportunity' => 'Volunteer, foster, intern or find a job with animal welfare organisations across India. Each opportunity lists its role, location and how to apply.',

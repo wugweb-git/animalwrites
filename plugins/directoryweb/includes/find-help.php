@@ -387,7 +387,24 @@ add_filter(
 		if ( ! $states ) {
 			return $html;
 		}
-		$band = '<section class="wp-block-group alignfull is-style-kits-section aw-camp-section aw-camp-tint aw-findhelp-band kit-section has-global-padding is-layout-constrained" id="find-help">' . aw_findhelp_html( $id, $states, 'aw-findhelp-head', false ) . '</section>';
+		$inner = aw_findhelp_html( $id, $states, 'aw-findhelp-head', false );
+		// A campaign may carry one picture beside the list: post meta aw_findhelp_image (attachment ID) and aw_findhelp_image_alt
+		// (its description). Unset on every other campaign, so they are unchanged (owner, 7 Dec 2026: Rabies only).
+		$img = (int) get_post_meta( $id, 'aw_findhelp_image', true );
+		if ( $img && wp_attachment_is_image( $img ) ) {
+			$art   = wp_get_attachment_image(
+				$img,
+				'large',
+				false,
+				array(
+					'alt'      => (string) get_post_meta( $id, 'aw_findhelp_image_alt', true ),
+					'loading'  => 'lazy',
+					'decoding' => 'async',
+				)
+			);
+			$inner = '<div class="aw-findhelp-split">' . $inner . '<figure class="aw-camp-art aw-findhelp-art">' . $art . '</figure></div>';
+		}
+		$band = '<section class="wp-block-group alignfull is-style-kits-section aw-camp-section aw-camp-tint aw-findhelp-band kit-section has-global-padding is-layout-constrained" id="find-help">' . $inner . '</section>';
 		if ( function_exists( 'kits_group_html' ) ) { // a core Group with the Section style, so its padding comes from Styles
 			$band = kits_group_html(
 				$band,
