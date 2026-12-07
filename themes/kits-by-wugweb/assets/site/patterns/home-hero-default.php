@@ -2,9 +2,9 @@
 /**
  * Title: Home hero (default)
  * Slug: animal-writes/home-hero-default
- * Categories: animal-writes
+ * Categories: animal-writes, animal-writes-banners
  * Description: The Home default hero (S1): the street dog photograph on an ink overlay, the H1 Help for India\u2019s animals, in one place., the line with the live count of vets, shelters and rescue groups and states, a strip of two tel: links (Emergency 112, Animal helpline 1962, Mobile vet units) and the ribbon: the featured campaign in one line with its state dot. The words {{count}}, {{states}} and the ribbon are filled in by the Home hero block (animal-writes/home-hero); a campaign Active with a live deadline replaces the whole hero with its band. The Hero pattern (animal-writes/hero) is kept and is no longer the Home default.
- * Inserter: no
+ * Inserter: yes
  *
  * @package animal-writes
  */

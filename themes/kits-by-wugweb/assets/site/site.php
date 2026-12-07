@@ -231,6 +231,7 @@ add_action( 'wp_enqueue_scripts', 'kits_site_enqueue', 20 );
 if ( ! function_exists( 'kits_site_pattern_category' ) ) {
 function kits_site_pattern_category() {
 	register_block_pattern_category( 'animal-writes', array( 'label' => __( 'Animal Writes', 'kits-by-wugweb' ) ) );
+	register_block_pattern_category( 'animal-writes-banners', array( 'label' => __( 'Animal Writes: Banners', 'kits-by-wugweb' ) ) );
 }
 }
 

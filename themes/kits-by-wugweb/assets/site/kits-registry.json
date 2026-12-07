@@ -3492,7 +3492,7 @@
     },
     {
       "name": "Campaign hero: Animal rights",
-      "type": "component",
+      "type": "pattern",
       "status": "live",
       "classes": [
         "kit-hero",
@@ -3510,7 +3510,7 @@
         "--kit-btn-brand-fg"
       ],
       "a11y": {
-        "element": "section in the campaign page's content (core Group slot aw-camp-slot--hero holding the Kits hero block); one H1; not in the inserter: it is page content",
+        "element": "pattern (Editor \u2192 Patterns, \"Animal Writes: Banners\"); the hero as the campaign page uses it",
         "aria": "section aria-labelledby the H1 (top-heading)",
         "keyboard": "Tab to the two buttons, in reading order",
         "focus": "theme focus ring (:focus-visible)",
@@ -3524,11 +3524,11 @@
         "alt": "the photo described in full",
         "schema": "none"
       },
-      "block": "kits/hero"
+      "block": "animal-writes/banner-animal-rights"
     },
     {
       "name": "Campaign hero: Rabies",
-      "type": "component",
+      "type": "pattern",
       "status": "live",
       "classes": [
         "kit-hero",
@@ -3548,7 +3548,7 @@
         "--kit-btn-brand-fg"
       ],
       "a11y": {
-        "element": "section in the campaign page's content (core Group slot aw-camp-slot--hero holding the Kits hero block); one H1; not in the inserter: it is page content",
+        "element": "pattern (Editor \u2192 Patterns, \"Animal Writes: Banners\"); the hero as the campaign page uses it",
         "aria": "section aria-labelledby the H1 (top-heading)",
         "keyboard": "Tab to the two buttons, in reading order",
         "focus": "theme focus ring (:focus-visible)",
@@ -3562,11 +3562,11 @@
         "alt": "the photo described in full; the tip icons are decorative (aria-hidden)",
         "schema": "none"
       },
-      "block": "kits/hero"
+      "block": "animal-writes/banner-rabies"
     },
     {
       "name": "Campaign hero: Diwali",
-      "type": "component",
+      "type": "pattern",
       "status": "live",
       "classes": [
         "kit-hero",
@@ -3588,7 +3588,7 @@
         "--kit-btn-brand-fg"
       ],
       "a11y": {
-        "element": "section in the campaign page's content (core Group slot aw-camp-slot--hero holding the Kits hero block); one H1; not in the inserter: it is page content",
+        "element": "pattern (Editor \u2192 Patterns, \"Animal Writes: Banners\"); the hero as the campaign page uses it",
         "aria": "section aria-labelledby the H1 (top-heading)",
         "keyboard": "Tab to the two buttons, in reading order",
         "focus": "theme focus ring (:focus-visible)",
@@ -3602,11 +3602,11 @@
         "alt": "the photo described in full; the tip icons are decorative (aria-hidden)",
         "schema": "none"
       },
-      "block": "kits/hero"
+      "block": "animal-writes/banner-diwali"
     },
     {
       "name": "Campaign hero: Supreme Court stray dogs",
-      "type": "component",
+      "type": "pattern",
       "status": "live",
       "classes": [
         "aw-camp-section",
@@ -3633,7 +3633,7 @@
         "--kit-btn-brand-fg"
       ],
       "a11y": {
-        "element": "section in the campaign page's content (core Group slot aw-camp-slot--hero); one H1; not in the inserter: it is page content",
+        "element": "pattern (Editor \u2192 Patterns, \"Animal Writes: Banners\"); the hero as the campaign page uses it",
         "aria": "section aria-labelledby the H1",
         "keyboard": "Tab to the two buttons, in reading order",
         "focus": "theme focus ring (:focus-visible)",
@@ -3647,11 +3647,11 @@
         "alt": "background photo, decorative",
         "schema": "none"
       },
-      "block": "core/group"
+      "block": "animal-writes/banner-supreme-court"
     },
     {
       "name": "Campaign hero: Community dogs (India Writes)",
-      "type": "component",
+      "type": "pattern",
       "status": "live",
       "classes": [
         "aw-camp-section",
@@ -3678,7 +3678,7 @@
         "--camp-on-mark"
       ],
       "a11y": {
-        "element": "section in the campaign page's content (core Group, id hero); one H1; not in the inserter: it is page content",
+        "element": "pattern (Editor \u2192 Patterns, \"Animal Writes: Banners\"); the hero as the campaign page uses it",
         "aria": "section aria-labelledby the H1",
         "keyboard": "no buttons in the hero",
         "focus": "theme focus ring (:focus-visible)",
@@ -3692,7 +3692,41 @@
         "alt": "the photo described",
         "schema": "none"
       },
-      "block": "core/group"
+      "block": "animal-writes/banner-community-dogs"
+    },
+    {
+      "name": "Campaign hero: Lab animal rules 2026",
+      "type": "pattern",
+      "status": "live",
+      "classes": [
+        "aw-camp-slot",
+        "aw-camp-hero",
+        "aw-camp-band"
+      ],
+      "states": [
+        "the Draft Lab Animal Rules 2026 (G.S.R. 864(E)) campaign page hero as the page uses it: status, headline, countdown or wait timeline, and buttons, in the crimson campaign palette (aw-camp--lab-rules); the Home version is Home section 1: Lab campaign band, wait state"
+      ],
+      "tokens": [
+        "--camp-primary",
+        "--camp-primary-ink",
+        "--camp-dark"
+      ],
+      "a11y": {
+        "element": "pattern (Editor \u2192 Patterns, \"Animal Writes: Banners\"); one H1",
+        "aria": "section aria-labelledby its heading",
+        "keyboard": "Tab to the buttons",
+        "focus": "theme focus ring (:focus-visible)",
+        "target": "44px buttons",
+        "motion": "none",
+        "sr": "status, H1, line, timeline, buttons"
+      },
+      "seo": {
+        "heading": "H1 (one per page)",
+        "link": "the campaign's own anchors",
+        "alt": "decorative",
+        "schema": "none"
+      },
+      "block": "animal-writes/banner-lab-rules"
     },
     {
       "name": "Listing: activity",
