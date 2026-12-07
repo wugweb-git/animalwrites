@@ -542,7 +542,7 @@
 .aw-camp--lab-rules .kit-stack > .wp-block-cover.kit-photo-card { min-height: 420px; } /* the Take action pattern's photo cards */
 .aw-camp--lab-rules .rank-math-question { font-size: inherit; }
 .aw-camp--lab-rules a.aw-camp-more { margin-top: var(--kit-space-8); }
-.aw-camp--lab-rules .kit-chip::after { inset: calc((var(--s-8) - var(--kit-size-target)) / 2) 0; }
+.aw-camp--lab-rules .kit-chip::after { inset: calc((100% - var(--kit-size-target)) / 2) 0; } /* the 44px hit area from the chip's own height (kit-primitives); the fixed base here gave a 28px chip 38px (coordinator, 8 Dec) */
 
 /* Lab rules page: no sideways rows (owner, 2 Nov 2026: "revert the page as it was - not side ways"). The two card rows
    (On social media, In the news) stack in the card grid: one column on phones, two from 768, three from 1200; the

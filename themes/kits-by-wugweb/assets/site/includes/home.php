@@ -44,6 +44,21 @@ add_filter(
 	2
 );
 
+// Home: two inner <section>s repeat the name of the section that holds them (People: .kit-people-bento inside the
+// "People who make a difference" section; Questions: .kit-faq inside the Questions section; each pair labelled by the same
+// H2), so a screen reader announced each region twice (coordinator 649, 8 Dec 2026). The outer section keeps its name; the
+// inner one loses its label and is no longer a landmark. Home only: the FAQ and the bento are the same markup elsewhere.
+add_filter(
+	'the_content',
+	function ( $html ) {
+		if ( ! is_front_page() || false === strpos( (string) $html, 'aria-labelledby' ) ) {
+			return $html;
+		}
+		return (string) preg_replace( '/(<section\b[^>]*\bclass="(?:kit-people-bento|kit-faq)"[^>]*?)\s+aria-labelledby="[^"]*"/', '$1', (string) $html );
+	},
+	100
+);
+
 /* ---------- Hero ---------- */
 
 /** The campaign the home hero shows (the draft lab animal rules, 2026). */
