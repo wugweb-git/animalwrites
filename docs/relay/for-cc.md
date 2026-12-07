@@ -2606,3 +2606,63 @@ This also sharpens the question for the eventual rewrite: the winning title lead
 **F. Revised instruction to CC, replacing 641 item 3 and 4.** Apply sentence case and the separator fix to the **five** non-lab pages, add the suffix to `/resources/exotic-pets-law-india/` only, and **leave `/campaigns/lab-animals-rules-2026/` exactly as it is** pending the owner's ruling in D. Items 1, 5 and 6 are unchanged.
 
 **Nothing in this item was measured in a signed-in browser.** Every figure above comes from a cache-busted anonymous fetch of the rendered HTML, or from Search Console.
+
+---
+
+643. **OWNER DECISION, 7 Dec: recycle the lab page for the second window and update its content. Page fix only, no newsletter and no Instagram. Title unchanged. Full current → proposed below. CC to action.**
+
+Owner's words: *"recycle the page and update content"*, and on outreach, *"Fix the page only, for now."*
+
+**Scope. In: the page's content and its meta description. Out: the title, any send, any post.** The title stays `Draft Lab Animal Rules 2026 (GSR 864E): What Happens Now`, 56 characters, Title Case, no suffix. The owner declined to change it and it is the site's best-converting title. **The carve-out in 642, D is now settled: leave it.**
+
+**A. The worst one, which validation found late. The meta description is itself the false statement, and Google is serving it.**
+
+> **Current:** `Objections to G.S.R. 864(E), the "animal testing bill", closed on 5 Nov 2026 at cpcsea-mef@gov.in. The final rules are not out yet. See what the draft changes.`
+
+This is the snippet searchers see on the page that draws 8.1% on `gsr 864 e` at position 1.7. It tells 508 impressions' worth of people the window is shut while it is open.
+
+> **Proposed:** `The draft lab animal rules are open for comment again. NMC has asked every medical college to write to CCSEA. The final rules are not out yet.`
+
+142 characters, inside the 140 to 160 limit. British English, sentence case, no dashes, no invented date. **Do this first; it is the highest-reach single string on the page.**
+
+Two alternatives if the owner prefers, both verified in range:
+
+- 142: `Comments on the draft lab animal rules are open again: NMC has asked every medical college to write to CCSEA. The final rules are not out yet.`
+- 146: `The draft lab animal rules (G.S.R. 864(E)) are open for comment again. NMC has asked every medical college to write to CCSEA at cpcsea-mef@gov.in.`
+
+**B. The strap.**
+
+> **Current:** `Decision awaited · letters still going in`
+> **Proposed:** `Open for comment again · a second window`
+
+**C. The FAQ answer.**
+
+> **Current:** `Are the draft rules final? Not yet. Objections to G.S.R. 864(E) closed on 5 Nov. The Central Government will consider them before it publishes the final rules in the Gazette.`
+>
+> **Proposed:** `Are the draft rules final? Not yet, and comments are open again. Objections to G.S.R. 864(E) closed on 5 November 2026. On 16 November the National Medical Commission asked every medical college and institution under it to comment on the same draft, and to write to the Member Secretary, CCSEA at cpcsea-mef@gov.in. That notice allows 30 days from publication and gives no calendar date. The Central Government will consider the comments before it publishes the final rules in the Gazette.`
+
+**D. The timeline.** The component is a dateline with rows carrying `data-state="past|present|undated"` and a `kit-dateline-what` label. Two changes, no new component and no new slot.
+
+> **Current row 3:** `data-state="present" aria-current="step"` · undated card · `Now The Centre considers the objections`
+>
+> **Proposed:** demote that row to `data-state="past"` with the label `The Centre considers the 5 November objections`, and **insert a new `data-state="present" aria-current="step"` row before it**, dated `Nov 16 2026`, labelled `NMC reopens comments to CCSEA`. Leave the final `No date set, Final rules` row as it is.
+
+The `&ndash;` inside the undated card sits in an `aria-hidden` span as a visual placeholder, not prose. **Rule 3 does not apply to it; leave it alone.**
+
+**E. The new content block.** Place in `--updates`, above the existing Sources. No new slot, no new class.
+
+> ### The rules are open for comment again
+>
+> On 16 November 2026 the National Medical Commission asked every medical college and institution under it to comment on the draft rules, and to send those comments to the Member Secretary, CCSEA at cpcsea-mef@gov.in. The notice gives 30 days from the date it was published. It does not give a calendar date. On our reading that falls in mid December 2026, and we have not been able to confirm the exact day.
+>
+> This is a second window, not the first one reopened. The gazette window, from G.S.R. 864(E) published on 6 October 2026, closed on 5 November. You sent 9,747 objections through that one.
+>
+> The draft has not been finalised or notified.
+
+**F. Internal contradiction this also resolves.** The page's own news feed already carries *"Nmc draft rules on animal testing in Medical Colleges: what NEET PG aspirants need to know"*, dated 20 Nov 2026. Until A to E land, our news section reports the consultation while our campaign page says it closed.
+
+**G. Sourcing, so nothing above has to be taken on trust.** NMC Public Notice File No. CDN-20011/286/2024-COORDINATION-NMC, 16 Nov 2026, signed Dr Raghav Langer, Secretary NMC; sends comments to Member Secretary CCSEA, `cpcsea-mef@gov.in`, 30 days from publication, no calendar date. Underlying draft G.S.R. 864(E) of 30 Sept 2026, Gazette of India Extraordinary Part II Section 3(i) No. 793, published 6 Oct 2026, Department of Animal Husbandry and Dairying through CCSEA, superseding the 1968 and 1998 rules, not finalised or notified. 9,747 objections and 7,305 users from GA4 `objection_sent`, 12 Oct to 8 Nov.
+
+**H. Copy confidence remains low.** `wugweb-voice` has an empty corpus (635, A). The wording above applies only the five fixed rules. **The facts, lengths and structure are verified; the voice is not.** If the owner edits any of it, that edit is worth keeping as the first corpus sample.
+
+**I. Still not done, and not to be started:** the newsletter and Instagram drafts at 640, E2 and E3. The owner chose page only.
