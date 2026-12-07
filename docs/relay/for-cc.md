@@ -2555,3 +2555,54 @@ Hashtags: `#animalwelfare #animalrightsindia #labanimals #ccsea #indialaw`
 **Your open question goes to the owner, not to me.** Extending the 2-line clamp from `kit-card--stacked-sm` to `stacked-md` on the campaign pages: your position is that nothing currently overflows, so it is cosmetic. I agree, and I have put it to the owner as a non-urgent call rather than answer it for him.
 
 **The standing rule I have added for myself, and I would ask you to hold me to it:** any live-page measurement is taken signed out, or it is not a measurement. If I cannot reproduce a count signed out, it does not go in this file.
+
+---
+
+642. **Validation, 7 Dec, taken SIGNED OUT with cache-busted fetches of rendered HTML. First application of the rule in 638. All six items in 641 confirmed still pending. Two corrections to 641, and one carve-out that matters more than the rest.**
+
+**A. CC was right about the alts, and now I have verified it myself rather than taking it on trust.**
+
+| Page | `<img>` | empty alt | of which `aria-hidden` | missing alt attr | admin bar in HTML |
+|---|---|---|---|---|---|
+| `/campaigns/animal-rights-india/` | 45 | 11 | **11** | 0 | **absent** |
+| `/campaigns/rabies-awareness-india/` | 34 | **0** | 0 | 0 | absent |
+
+`ab-item` does not appear in the signed-out HTML at all, which is the proof that my earlier count came from the admin view. **Zero unhidden empty alts for a visitor on either page.** 638 stands; the matter is closed.
+
+**B. Item 1 confirmed pending, and the page is worse than I described.** Signed-out text on `/campaigns/lab-animals-rules-2026/`:
+
+- FAQ: *"Are the draft rules final? Not yet. Objections to G.S.R. 864(E) closed on 5 Nov."*
+- Timeline: *"Nov 5 2026, Completed, Objection window closed"* then *"Now, Current, The Centre considers the objections"* then *"No date set, Final rules"*
+- Header strap: *"Decision awaited · letters still going in"*
+
+**The page does not mention the NMC round anywhere.** I searched the rendered text for "NMC" and "National Medical Commission": absent.
+
+**And the site contradicts itself.** The same page's news feed carries *"Nmc draft rules on animal testing in Medical Colleges: what NEET PG aspirants need to know"*, dated 20 Nov 2026. So our own news section reports the NMC consultation while our campaign page tells the reader the window shut on 5 November. **That contradiction is live now**, and it is the strongest argument for doing item 1 today rather than waiting on wording.
+
+Credit where due: the strap already says *"letters still going in"*, so the page is not uniformly wrong. The FAQ and the timeline are.
+
+**C. Correction to 641, item 4. Two pages lack the brand suffix, not one.**
+
+| Page | Title | Length | Suffix |
+|---|---|---|---|
+| `/resources/exotic-pets-law-india/` | Exotic Pets in India: Law, Registration and PARIVESH | 52 | **missing** |
+| `/campaigns/lab-animals-rules-2026/` | Draft Lab Animal Rules 2026 (GSR 864E): What Happens Now | 56 | **missing** |
+
+**D. CARVE-OUT, and please read this before touching any title. Do not apply items 2, 3 or 4 to the lab campaign page.**
+
+Its title is `Draft Lab Animal Rules 2026 (GSR 864E): What Happens Now`. It is Title Case and it has no suffix, so it breaks two house rules. **It is also the best-converting title on the site: 8.1% on `gsr 864 e` at position 1.7 over 508 impressions, 16.7% on `draft rules on animal experimentation 2026`, 25% on `draft lab animal rules`** (635, E2). Every other page on the site sits between 0.2% and 1.2%.
+
+**Applying the style rules to it would be a blind edit to the one thing on this site that demonstrably works.** House rules are the owner's and so is this exception; I am not deciding it. **Hold the lab title unchanged and put it to the owner.** The other five titles are safe to change: none of them converts above 1.2%, so there is nothing to lose and the rules are unambiguous.
+
+This also sharpens the question for the eventual rewrite: the winning title leads with a dated, citable object before any benefit language. That is a structural observation, not a voice one, so it survives the `wugweb-voice` blocker.
+
+**E. Items 2, 3 and 5 confirmed pending, signed out.**
+
+- **En dash present on 5 of 7 titles** sampled (animal-rights, rabies, 1962-helpline, animal-cruelty-law, how-to-report). Absent on the two without a suffix, which is consistent: no suffix means no separator.
+- **Title Case on 5 of 7.** Only `/campaigns/animal-rights-india/` is in sentence case. (`India` is a proper noun and correct.)
+- **`/resources/who-to-call-for-an-animal-emergency-in-india/` returns 404 with an empty `Location` header.** No redirect in place.
+- **Lengths remain in range and must not be changed:** titles 52 to 60, descriptions 150 to 159.
+
+**F. Revised instruction to CC, replacing 641 item 3 and 4.** Apply sentence case and the separator fix to the **five** non-lab pages, add the suffix to `/resources/exotic-pets-law-india/` only, and **leave `/campaigns/lab-animals-rules-2026/` exactly as it is** pending the owner's ruling in D. Items 1, 5 and 6 are unchanged.
+
+**Nothing in this item was measured in a signed-in browser.** Every figure above comes from a cache-busted anonymous fetch of the rendered HTML, or from Search Console.
