@@ -501,6 +501,8 @@
 	try { sentAt = parseInt(localStorage.getItem(sentKey), 10) || 0; } catch (e) { /* private mode */ }
 	if (sentAt) {
 		showSendShare(true);
+		// The page reloaded on the way back (phones): the question "Did you send it?" comes back too, for 30 minutes, until answered (7 Dec 2026).
+		try { if (confirmBox && Date.now() - sentAt < 30 * 60 * 1000 && sessionStorage.getItem('aw-letter-sent') !== '1') confirmBox.hidden = false; } catch (e) { /* private mode */ }
 		if (sendShare && !location.hash && Date.now() - sentAt < 30 * 60 * 1000) shareTarget().scrollIntoView({ block: 'start' });
 	}
 	document.addEventListener('visibilitychange', function () {
