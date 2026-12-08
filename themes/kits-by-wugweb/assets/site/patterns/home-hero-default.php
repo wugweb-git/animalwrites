@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 ?>
 <!-- wp:cover {"url":"/wp-content/uploads/2026/10/aw-category-street-dog.jpg","id":8747,"alt":"A street dog lying on patterned paving","dimRatio":60,"overlayColor":"foreground","isUserOverlayColor":true,"focalPoint":{"x":0.35,"y":0.5},"minHeight":560,"contentPosition":"top left","isDark":true,"className":"kit-hero","metadata":{"name":"S1 Hero"},"align":"full","style":{"spacing":{"padding":{"right":"var(--wp--style--root--padding-right)","left":"var(--wp--style--root--padding-left)"}}},"layout":{"type":"constrained","contentSize":"1200px"}} -->
-<div class="wp-block-cover alignfull is-dark has-custom-content-position is-position-top-left kit-hero" style="padding-right:var(--wp--style--root--padding-right);padding-left:var(--wp--style--root--padding-left);min-height:560px"><span aria-hidden="true" class="wp-block-cover__background has-foreground-background-color has-background-dim-60 has-background-dim"></span><img class="wp-block-cover__image-background wp-image-8747" alt="A street dog lying on patterned paving" src="/wp-content/uploads/2026/10/aw-category-street-dog.jpg" style="object-position:35% 50%" data-object-fit="cover" data-object-position="35% 50%"/><div class="wp-block-cover__inner-container"><!-- wp:heading {"level":1,"className":"kit-hero-title"} -->
+<div class="wp-block-cover alignfull has-custom-content-position is-position-top-left is-dark kit-hero" style="padding-right:var(--wp--style--root--padding-right);padding-left:var(--wp--style--root--padding-left);min-height:560px"><img class="wp-block-cover__image-background wp-image-8747" alt="A street dog lying on patterned paving" src="/wp-content/uploads/2026/10/aw-category-street-dog.jpg" style="object-position:35% 50%" data-object-fit="cover" data-object-position="35% 50%"/><span aria-hidden="true" class="wp-block-cover__background has-foreground-background-color has-background-dim-60 has-background-dim"></span><div class="wp-block-cover__inner-container"><!-- wp:heading {"level":1,"className":"kit-hero-title"} -->
 <h1 class="wp-block-heading kit-hero-title">Help for India’s animals, in one place.</h1>
 <!-- /wp:heading -->
 
@@ -25,11 +25,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- wp:group {"metadata":{"name":"Helpline strip"},"className":"aw-hero-strip","layout":{"type":"default"}} -->
 <div class="wp-block-group aw-hero-strip"><!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button {"className":"is-style-kits-secondary"} -->
-<div class="wp-block-button is-style-kits-secondary"><a class="wp-block-button__link wp-element-button" href="tel:112" aria-label="Call 112, emergency">Emergency · 112</a></div>
+<div class="wp-block-button is-style-kits-secondary"><a class="wp-block-button__link wp-element-button" href="tel:112">Emergency · 112</a></div>
 <!-- /wp:button -->
 
 <!-- wp:button {"className":"is-style-kits-secondary"} -->
-<div class="wp-block-button is-style-kits-secondary"><a class="wp-block-button__link wp-element-button" href="tel:1962" aria-label="Call 1962, animal helpline and mobile vet units">Animal helpline · 1962</a></div>
+<div class="wp-block-button is-style-kits-secondary"><a class="wp-block-button__link wp-element-button" href="tel:1962">Animal helpline · 1962</a></div>
 <!-- /wp:button -->
 
 <!-- wp:button {"className":"is-style-kits-secondary"} -->
