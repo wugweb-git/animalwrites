@@ -1,35 +1,50 @@
-# Staging batch 1: make hard-coded copy editable (plan and findings)
+# Staging batch 2: make hard-coded copy editable
 
-Read-only findings checked on staging on 9 Dec 2026. Apply kit: `apply.sh` (dry run by default).
-Run: `SSH_TARGET=… SSH_PORT=… SSH_KEY=… bash tools/staging-editable/apply.sh` (dry run); add `--apply` to change staging; `--rollback <backup-dir>` to undo.
+Checked on staging on 9 Dec 2026, read-only. Kit: `apply.sh` (dry run by default). Payload in `payload/`.
 
-## 1. Footer: what is editable today
-- `parts/footer.html` is a template part with two blocks: `advads/gblock` (ad slot) and `kits/footer`.
-- The footer text is NOT in the template part. `blocks/footer/render.php` loads the theme pattern `kits-by-wugweb/footer-blocks` through PHP and prints its block markup. Site Editor cannot edit that text.
-- No `wp_template_part` row overrides `footer` in the database (checked). Only `newsletter` has a row (ID 35233).
-- PHP prints only the logo URL (`get_theme_file_uri`) inside the pattern. No footer text is PHP-printed.
-- **Correction to the brief:** the helplines 112 and 1962 are not in the footer. They are in `blocks/help/render.php` (the Help block, used by help-now). The footer has only a "Find helplines near you" link.
-- Fix needed for editability: the footer's text and links move into a synced pattern (wp_block) or into `wp_navigation` (links), so editors change them in Patterns or Navigation. Not done in batch 1.
+    SSH_TARGET=user@host SSH_PORT=port SSH_KEY=path bash apply.sh            # dry run
+    SSH_TARGET=… SSH_PORT=… SSH_KEY=… bash apply.sh --apply                  # change staging (backup first)
+    SSH_TARGET=… SSH_PORT=… SSH_KEY=… bash apply.sh --rollback ~/aw-backups/batch2-<ts>
 
-## 2. Copyright year: least-code option
-- Chosen: one must-use file, `wp-content/mu-plugins/aw-footer-year.php`, with a `render_block` filter that replaces "© 2026 Animal Writes" with the current year (`wp_date('Y')`). ~12 lines, no theme edit, rollback = delete the file.
-- Rejected: `<?php echo date() ?>` in the pattern. Patterns run PHP once at registration, so the year would freeze.
-- Rejected: a core block. Core has no "current year" block.
-- Note: the filter matches the typed string. If the footer text is later moved to a synced pattern, the filter still works on the rendered HTML.
+## What batch 2 changes on staging (nothing applied yet)
+1. **Footer, editable.** `parts/footer.html` now holds the footer's block markup inline (`payload/footer-part.html`), not `kits/footer` printing the pattern through PHP. Site Editor → Template parts → Footer then edits it. The text is now editable there; the look is unchanged except as noted below.
+2. **Year, site layer.** `includes/footer-inline.php` (new) holds (a) the footer block's stylesheet, which must be enqueued because block styles load only when the block renders, and (b) a `render_block` filter that replaces "© 2026 Animal Writes" with the current year. One `require_once` line goes in `site.php`, directly after the `robots-tags.php` line. No mu-plugin.
+3. **help-now hidden from the inserter.** `patterns/help-now.php` header: `Inserter: yes` → `Inserter: no`. The file stays registered (so nothing that names it breaks).
 
-## 3. Dated campaign banners: the named files do not exist on staging
-- Named but not found on staging: `banner-supreme-court`, `banner-lab-rules`, `banner-diwali`, `banner-community-dogs`, `banner-rabies`.
-- Files that do exist (`wp-content/themes/kits-by-wugweb/patterns/`): `banner.php`, `rabies-card.php`, `aw-lab.php`, `campaign-lab-rules-2026.php`, `volunteer-banner.php`. The Supreme Court card is `aw-sc.php` (used by `aw-pair`). No Diwali or community-dogs file exists.
-- Usage (DB and theme): no database content references the banner slugs. The theme references `banner-*` nowhere. Banner usage in the theme: `templates/single-profile.html` mentions "banner" (profile banner, not these files).
-- Proposal (not applied): for each file that is a dated campaign banner, create a wp_block from its current markup, keep the theme pattern as the seed, and point users to the wp_block. Needs the owner to confirm which banners are dated. Batch 1 makes no change here.
+## Render check (done, read-only)
+Old part and new part were both rendered with `do_blocks` on staging, nonces and id counters normalised, and diffed (script ran outside the web root; nothing on the site changed):
+- Same markup except three differences:
+  1. The `kits/footer` wrapper `<div class="kits-footer wp-block-kits-footer">` is gone. The footer group now carries `kits-footer`, which keeps the `width:100%` rule.
+  2. The logo `src` is host-relative (`/wp-content/themes/kits-by-wugweb/wordmark-light.svg`); the old one was an absolute `http://` URL to the same file.
+  3. Class order differs.
+- A browser screenshot before and after is still needed to confirm the look; the render diff can't show CSS.
 
-## 4. help-now vs wp_block 12750: now one live source, one leftover
-- wp_block 12750 (`need-help-now`) now holds the full Help markup (6,801 bytes after decoding). Boy 1 expanded it.
-- Theme pattern `patterns/help-now.php` (slug `animal-writes/help-now`) decodes to the same markup. I compared them after normalising whitespace and escaping: identical.
-- Which one renders: staging `templates/front-page.html` now renders `wp:post-content`, so the home page shows page 57's content, and page 57 references wp_block 12750 (`"ref":12750`). Page 28162 (Help an animal now) also references 12750.
-- No render path uses the theme pattern any more: no `wp:pattern` reference to `animal-writes/help-now` in staging templates. It remains registered (inserter, slug). `config.php:42` and `includes/home.php:29` refer to the section by its anchor only.
-- Recommendation: keep 12750 as the source of truth. Remove the theme pattern's inserter entry (or keep it as a seed and say so in the file). Deleting the theme file is a code change, so it goes through a PR, not batch 1.
+## Corrections to batch 1 notes
+- **Helplines are in the footer pattern.** The current staging `footer-blocks` pattern has 112, 1962 and 0129-2555700 in a Helplines list. My batch-1 note said otherwise; I had read an older copy.
+- **Footer template-part rows:** none in the database (the query returned no rows). Only `newsletter` (ID 35233) has a row.
+- **Front page** renders page 57's content (`wp:post-content`), and page 57 references wp_block 12750 (`need-help-now`) directly.
 
-## Notes for the owner
-- The live copy I extracted earlier (`docs/staging-live/`) is out of date: staging's `front-page.html` has changed to `wp:post-content`. Earlier front-page findings in the inventory doc are stale for that reason.
-- Option values are not read in this kit. Keys (`aw_ai_*`, `*_key`, `*_token`, `*secret*`) are never selected.
+## help-now: retirement candidate
+- wp_block 12750 is the source of truth: identical markup to the theme pattern `animal-writes/help-now` after decoding.
+- After batch 2 the theme pattern is hidden from the inserter and used by no render path. Candidate to delete via PR, after the owner confirms.
+
+## Banners (no change; list for the owner)
+Files that exist on staging, with the dates and numbers in them and where they are used:
+
+| File (slug) | Dates / numbers in it | Used where |
+|---|---|---|
+| `patterns/banner.php` (`kits-by-wugweb/banner`) | none | generic image banner; no page or post uses the slug (checked) |
+| `patterns/rabies-card.php` (`animal-writes/rabies-card`) | "70% 70%" (image position); image `2026/11/` | page 57 (Home) content; the registry lists it as a Home card |
+| `patterns/aw-lab.php` (`animal-writes/aw-lab`) | none in the file | `includes/home.php` renders its own "aw-lab-card" markup (line 168–176); pattern not used in content |
+| `patterns/campaign-lab-rules-2026.php` (`animal-writes/campaign-lab-rules-2026`) | "5 Nov 2026" (objection close), "16 Oct 2026", "58%/42%", "6 Oct 2026", "2022/2023", campaign 13848 copy dated 18 Nov 2026 | a copy of the campaign page; no DB content uses the slug |
+| `patterns/volunteer-banner.php` (`animal-writes/volunteer-banner`) | "12 Oct 2026" (in the description); image `2026/10/` | wp_block 12749 (`volunteer-banner`) |
+| `patterns/aw-sc.php` (`animal-writes/aw-sc`) | none in the file | `includes/home.php` renders the Supreme Court card in PHP: lines 255–259 hold **"SMWP (C) 5/2025"** and **"first reports due 17 Nov 2026"**; the `aw-sc` slug also matches posts 19048, 13842, 29272 by text (not checked further) |
+
+Notes:
+- The five names in the brief that are not files: `banner-supreme-court`, `banner-lab-rules`, `banner-diwali`, `banner-community-dogs`, `banner-rabies`. The real Supreme Court card is `aw-sc.php`; there is no Diwali or community-dogs file.
+- `includes/home.php` holds dated copy in PHP (the Supreme Court dates above). Those dates are the first thing to move into data if the owner wants them editable.
+- Decision for the owner: which of these are dated. No wp_block conversion until then.
+
+## Owner notes
+- Option values are not read by this kit. The key options (`aw_ai_*`, `*_key`, `*_token`, `*secret*`) are never selected; only option names are listed when needed.
+- The staging theme has changed since `docs/staging-live/`; the payload here is built from the current staging files.
