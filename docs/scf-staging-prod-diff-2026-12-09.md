@@ -2,7 +2,7 @@
 
 Source: the two ACF exports the staging audit session made (staging 50 definitions, prod 46). Names and types only; no values. The export folders are not committed (owner to check them for anything sensitive first).
 
-**Rule for any import (owner's "plugin gets first vote" rule and the import tool's no-delete rule):** a staging-to-prod import must not rename a prod key. Where staging has a `directoryweb_*` field and prod has the `aw_*` twin, prod keeps `aw_*`, because the DirectoryWeb plugin reads `aw_*`. The `directoryweb_*` definitions are retired on staging, not pushed to prod.
+**Rule for any import (owner's "plugin gets first vote" rule and the import tool's no-delete rule):** a staging-to-prod import must not rename a prod key. On prod, DirectoryWeb 1.2.0 reads `aw_*` (`directoryweb_meta_prefix()` returns `aw_`, checked in this repo), so prod keeps `aw_*`. Staging's DirectoryWeb 1.7.0 reads `directoryweb_*` instead, per the staging audit (not in this repo; not checked here), and staging's data is half-migrated across both prefixes. Which name the listing uses long-term is the owner's decision, pending. Until that is decided, no `directoryweb_*` definition is pushed to prod, and no copy or retirement runs on either side. See `docs/scf-plan-removals-2026-12-09.md`.
 
 ## Post types and taxonomies
 

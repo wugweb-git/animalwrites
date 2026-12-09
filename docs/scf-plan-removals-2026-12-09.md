@@ -8,14 +8,20 @@ No SCF field in the dump duplicates a Rank Math key (`rank_math_title`, `rank_ma
 
 ## DirectoryWeb: SCF `directoryweb_*` twins of `aw_*` listing fields
 
-The dump has 46 pairs. Each `directoryweb_X` SCF field stores a second copy of the `aw_X` data the DirectoryWeb plugin reads. The plugin reads `aw_X` for 44 of them. Two (`upi`, `wikidata`) have no plugin reader, so those are the owner's decision, not the plugin's.
+The dump has 46 pairs: each `directoryweb_X` SCF field has an `aw_X` twin. **Which prefix the plugin reads depends on the site, and this changes the plan:**
 
-Plan for the 44 plugin-owned pairs (after the owner's yes):
-1. Copy: where `directoryweb_X` has a value and `aw_X` is empty, copy the value into `aw_X`. Never delete a meta row.
-2. Conflicts: where both are set and differ, report them (count in `tools/acf-sync/duplicates-report.php`); the plugin's `aw_X` stays, the owner reviews the differing values.
-3. Retire: remove the `directoryweb_X` SCF field definition from its group. The `directoryweb_X` meta rows stay in the database.
+- **Prod (DirectoryWeb 1.2.0):** `directoryweb_meta_prefix()` returns `aw_` (checked in this repo: `plugins/directoryweb/includes/listing-meta.php`, line 29). The plugin reads `aw_X`. Prod keeps `aw_X`; the `directoryweb_X` SCF fields are retired.
+- **Staging (DirectoryWeb 1.7.0, per the staging audit; not in this repo, not checked here):** `directoryweb_meta_prefix()` returns `directoryweb_`. The plugin reads `directoryweb_X`. The data is half-migrated, and **there are no conflicts** (both set and different: 0 for every pair). From the staging report:
+  - only in `directoryweb_*` (the plugin reads these): `email` 2201, `website` 1430, `lat`/`lng` 1684, `gallery` 1479, `instagram` 632, `facebook` 805, `place_id` 708, `maps_url` 715, `services_on` 1075, `area` 6490, `animals` 1991, and others.
+  - only in `aw_*` (invisible to the staging plugin): `address` 7612, `phones` 4154, `opening_hours` 1605, `source_name`/`source_date`/`source_url` about 6800 each, `areas_served` 280, `linkedin` 169, `aliases` 166, `adopt_url` 156, `reg_type` 143, `upi` 20, `wikidata` 33.
 
-The counts per pair come from `wp eval-file tools/acf-sync/duplicates-report.php` on staging (read-only).
+**Plan (the owner decides the long-term name first; no copy script until then):**
+1. Staging, the owner's listing-name decision (`directoryweb_*` or `aw_*` long-term) is pending. Under either choice the rows in the second list need copying into the plugin's key: copy only, where the plugin's key is empty; never delete a meta row.
+2. Conflicts: none on staging; report any that appear when the copy runs.
+3. Retire the SCF definition of the field the plugin does NOT read (after the copy). Meta rows stay in the database.
+4. Prod: no copy needed for the plugin's own keys. Check the remaining `directoryweb_*` rows on prod before retiring anything there.
+
+The read-only counts come from `wp eval-file tools/acf-sync/duplicates-report.php`, which reads the `aw_*` side and the `directoryweb_*` side. It was run on staging; the output is at `~/aw-dup-report.txt` on the server, and the figures above are from it.
 
 | SCF group | Field | SCF key | SCF name | Plugin key | Plugin owner |
 |---|---|---|---|---|---|
@@ -67,6 +73,9 @@ The counts per pair come from `wp eval-file tools/acf-sync/duplicates-report.php
 | Online | YouTube | `field_directoryweb_listing_youtube` | `directoryweb_youtube` | `aw_youtube` | DirectoryWeb |
 
 ## Notes and open decisions
+
+- **The table is the prod view.** The "Plugin key" column is the `aw_*` key the plugin reads on prod. On staging the plugin reads the `directoryweb_*` twin instead (see above), so the table's "retire" direction is reversed there.
+- **Taxonomy v2 #7 (empty content types):** `kits_content_type` has 26 terms on staging (per the staging audit). Several have a count of 0, including Fellowship, Grant and Guidance. Empty terms are to be reviewed with the owner before any removal; none is removed by this plan.
 
 - **`aw_source_url`, `aw_source_date`, `aw_source_name`** are read by DirectoryWeb, RankWeb and the News group. Retiring `directoryweb_source_*` is safe, but the `aw_source_*` SCF definitions in the News group must stay, because they are the editor for news too. Owner to confirm.
 - **`directoryweb_upi`, `directoryweb_wikidata`**: no plugin reader for `aw_upi` or `aw_wikidata`. The owner decides which name the field keeps.
