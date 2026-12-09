@@ -8,6 +8,8 @@ No SCF field in the dump duplicates a Rank Math key (`rank_math_title`, `rank_ma
 
 ## DirectoryWeb: SCF `directoryweb_*` twins of `aw_*` listing fields
 
+**PARKED, owner: "skip plugins" (9 Dec 2026).** No copy script, no retiring of `directoryweb_*` SCF definitions, no listing field changes. The staging finding below (the plugin on staging reads `directoryweb_*`; the data is split across both prefixes; no conflicts) is kept as the record. Everything under this heading is parked.
+
 The dump has 46 pairs: each `directoryweb_X` SCF field has an `aw_X` twin. **Which prefix the plugin reads depends on the site, and this changes the plan:**
 
 - **Prod (DirectoryWeb 1.2.0):** `directoryweb_meta_prefix()` returns `aw_` (checked in this repo: `plugins/directoryweb/includes/listing-meta.php`, line 29). The plugin reads `aw_X`. Prod keeps `aw_X`; the `directoryweb_X` SCF fields are retired.
