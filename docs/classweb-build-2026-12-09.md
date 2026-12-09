@@ -82,7 +82,7 @@ restores all five backed-up files, and removes the plugin copy (restoring any pr
 
 ## Apply order (staging)
 
-1. `sh classweb-deploy.sh apply <wp-root> <path-to-plugins/classweb-parent>` (the plugin source is the `classweb` folder).
+1. `sh classweb-deploy.sh apply <wp-root> <folder-that-contains-classweb>` (default: `plugins/` of this checkout, relative to the script).
 2. `sh classweb-deploy.sh check <wp-root>` (add `AW_COOKIE` for the HTTP lines).
 3. Review the 69 press items, then the press page in a browser while signed in.
 

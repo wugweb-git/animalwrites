@@ -8,13 +8,13 @@
 #
 # Safety: refuses unless the site is staging; refuses to apply twice (marker file); every anchor must occur exactly once;
 # every patched PHP file must pass php -l or it is restored; per-file backups are kept under <wp-root>/backups/classweb-<stamp>.
-# Plugin source defaults to ../../plugins/classweb relative to this script.
+# Plugin source is the folder that contains classweb/ (default: ../../plugins relative to this script).
 set -eu
 
 MODE=${1:-}
 WP=${2:-}
 HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-SRC=${3:-$HERE/../../plugins/classweb}
+SRC=${3:-$HERE/../../plugins}
 MARK=""
 die() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
 [ -n "$MODE" ] && [ -n "$WP" ] || die "usage: classweb-deploy.sh apply|check|rollback <wp-root> [plugin-src]"
@@ -55,7 +55,7 @@ lint() { php -l "$1" >/dev/null 2>&1 || { printf 'php -l failed: %s\n' "$1" >&2;
 case "$MODE" in
 apply)
   [ ! -e "$MARK" ] || die "already applied (marker $MARK). Run rollback first."
-  [ -d "$SRC/classweb" ] || die "plugin source not found: $SRC/classweb"
+  [ -d "$SRC/classweb" ] || die "plugin source not found: $SRC/classweb (pass the folder that contains classweb/)"
   STAMP=$(date +%Y%m%d-%H%M%S)
   BK="$WP/backups/classweb-$STAMP"
   mkdir -p "$BK"
