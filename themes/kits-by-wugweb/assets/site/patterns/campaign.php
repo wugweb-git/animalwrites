@@ -2,7 +2,7 @@
 /**
  * Title: Campaign page (letters, countdown, live count, upload)
  * Slug: animal-writes/campaign
- * Categories: featured
+ * Categories: aw-campaign
  * Post Types: aw_campaign, page
  * Description: Full campaign layout. Replace the campaign slug "my-campaign" and the date in the shortcodes.
  * Keywords: campaign, layout, page

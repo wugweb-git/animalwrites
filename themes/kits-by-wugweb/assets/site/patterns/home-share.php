@@ -2,7 +2,7 @@
 /**
  * Title: Home share
  * Slug: animal-writes/home-share
- * Categories: animal-writes
+ * Categories: aw-home
  * Description: Share Animal Writes: the one Share section (block animal-writes/share, campaign-tools.php), the same as on every campaign (owner, 13 Nov 2026: one version, one size), in black, white and grey on the Home picture. Home only.
  * Inserter: no
  *

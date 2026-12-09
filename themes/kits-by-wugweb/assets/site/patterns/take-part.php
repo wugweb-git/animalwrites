@@ -2,7 +2,7 @@
 /**
  * Title: Take part
  * Slug: animal-writes/take-part
- * Categories: animal-writes
+ * Categories: aw-home
  * Description: The Take part band (owner, 2 Nov 2026): the three Take part cards (Volunteer, Run an organisation?, Get updates) in a full-width section. No section heading; each card has its own H2. Home and the end of every campaign page.
  * Inserter: yes
  * Keywords: take part, volunteer, claim, updates

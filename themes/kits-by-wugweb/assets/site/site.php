@@ -230,7 +230,15 @@ add_action( 'wp_enqueue_scripts', 'kits_site_enqueue', 20 );
 /** Reusable sections (patterns) appear under their own category in the block inserter. */
 if ( ! function_exists( 'kits_site_pattern_category' ) ) {
 function kits_site_pattern_category() {
+	// Named groups for the Appearance → Patterns gallery (owner, 9 Dec 2026): a Campaign group (holds the hero banner),
+	// a Home group, Cards, and the Hubs query lists. 'animal-writes' is kept as a catch-all; 'system' is registered
+	// here too so it resolves even when Kits Core is inactive (its own registration is gated on KITS_CORE_LOADED).
+	register_block_pattern_category( 'aw-campaign', array( 'label' => __( 'Animal Writes — Campaign', 'kits-by-wugweb' ) ) );
+	register_block_pattern_category( 'aw-home', array( 'label' => __( 'Animal Writes — Home', 'kits-by-wugweb' ) ) );
+	register_block_pattern_category( 'aw-cards', array( 'label' => __( 'Animal Writes — Cards', 'kits-by-wugweb' ) ) );
+	register_block_pattern_category( 'aw-hubs', array( 'label' => __( 'Animal Writes — Hubs (lists)', 'kits-by-wugweb' ) ) );
 	register_block_pattern_category( 'animal-writes', array( 'label' => __( 'Animal Writes', 'kits-by-wugweb' ) ) );
+	register_block_pattern_category( 'system', array( 'label' => __( 'System', 'kits-by-wugweb' ) ) );
 }
 }
 
