@@ -94,18 +94,25 @@ $samples = array( 'aw_campaign', 'aw_legal', 'aw_press' );
 
 // Item 4: plugin-owned rows. Each one's proof is the plugin's own registration in this repo.
 $retire = array(
-	array( 'kind' => 'acf-post-type', 'post_name' => 'post_type_planweb_entry', 'type' => 'planweb_entry', 'plugin' => 'planweb', 'proof' => 'plugins/planweb/includes/store.php:30 register_post_type(PLANWEB_TYPE); gated by planweb_on() at store.php:27-29' ),
-	array( 'kind' => 'acf-taxonomy', 'post_name' => 'taxonomy_planweb_type', 'type' => 'planweb_type', 'plugin' => 'planweb', 'proof' => 'plugins/planweb/includes/store.php:55 register_taxonomy over PLANWEB_TAXONOMIES (store.php:19)' ),
-	array( 'kind' => 'acf-taxonomy', 'post_name' => 'taxonomy_planweb_channel', 'type' => 'planweb_channel', 'plugin' => 'planweb', 'proof' => 'plugins/planweb/includes/store.php:55 register_taxonomy over PLANWEB_TAXONOMIES (store.php:20)' ),
-	array( 'kind' => 'acf-taxonomy', 'post_name' => 'taxonomy_planweb_owner', 'type' => 'planweb_owner', 'plugin' => 'planweb', 'proof' => 'plugins/planweb/includes/store.php:55 register_taxonomy over PLANWEB_TAXONOMIES (store.php:21)' ),
+	array( 'kind' => 'acf-post-type', 'post_name' => 'post_type_planweb_entry', 'type' => 'planweb_entry', 'guard' => 'planweb_on', 'proof' => 'plugins/planweb/includes/store.php:30 register_post_type(PLANWEB_TYPE); gated by planweb_on() at store.php:27-29' ),
+	array( 'kind' => 'acf-taxonomy', 'post_name' => 'taxonomy_planweb_type', 'type' => 'planweb_type', 'guard' => 'planweb_on', 'proof' => 'plugins/planweb/includes/store.php:55 register_taxonomy over PLANWEB_TAXONOMIES (store.php:19)' ),
+	array( 'kind' => 'acf-taxonomy', 'post_name' => 'taxonomy_planweb_channel', 'type' => 'planweb_channel', 'guard' => 'planweb_on', 'proof' => 'plugins/planweb/includes/store.php:55 register_taxonomy over PLANWEB_TAXONOMIES (store.php:20)' ),
+	array( 'kind' => 'acf-taxonomy', 'post_name' => 'taxonomy_planweb_owner', 'type' => 'planweb_owner', 'guard' => 'planweb_on', 'proof' => 'plugins/planweb/includes/store.php:55 register_taxonomy over PLANWEB_TAXONOMIES (store.php:21)' ),
+	array( 'kind' => 'acf-post-type', 'post_name' => 'post_type_directoryweb_listing', 'type' => 'directoryweb_listing', 'guard' => 'plugin_active', 'plugin_file' => 'directoryweb/directoryweb.php', 'proof' => 'DirectoryWeb 1.7.0 registers directoryweb_listing at plugins/directoryweb/includes/core/bootstrap.php:42 (peer, staging read; not in this repo). Guard: the plugin is active.' ),
+	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_listing', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'DirectoryWeb 1.7.0 ships acf-json/group_directoryweb_listing.json (peer, staging read). Guard: that file is in ACF load_json from a directoryweb folder at apply time.' ),
+	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_about', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'DirectoryWeb 1.7.0 ships acf-json/group_directoryweb_about.json (peer, staging read). Guard: that file is in ACF load_json from a directoryweb folder at apply time.' ),
+	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_address', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'DirectoryWeb 1.7.0 ships acf-json/group_directoryweb_address.json (peer, staging read). Guard: that file is in ACF load_json from a directoryweb folder at apply time.' ),
+	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_claimed', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'DirectoryWeb 1.7.0 ships acf-json/group_directoryweb_claimed.json (peer, staging read). Guard: that file is in ACF load_json from a directoryweb folder at apply time.' ),
+	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_hours', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'DirectoryWeb 1.7.0 ships acf-json/group_directoryweb_hours.json (peer, staging read). Guard: that file is in ACF load_json from a directoryweb folder at apply time.' ),
+	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_online', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'DirectoryWeb 1.7.0 ships acf-json/group_directoryweb_online.json (peer, staging read). Guard: that file is in ACF load_json from a directoryweb folder at apply time.' ),
+	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_photos', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'DirectoryWeb 1.7.0 ships acf-json/group_directoryweb_photos.json (peer, staging read). Guard: that file is in ACF load_json from a directoryweb folder at apply time.' ),
+	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_registrations', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'DirectoryWeb 1.7.0 ships acf-json/group_directoryweb_registrations.json (peer, staging read). Guard: that file is in ACF load_json from a directoryweb folder at apply time.' ),
 );
 // Plugin-owned rows that stay SCF rows, with the reason. Not retired by this script.
 $flags = array(
-	'post_type_directoryweb_listing (row 35508)' => 'no plugin registers this name in the repo: plugins/directoryweb/includes/bootstrap.php:20 registers aw_listing. Staging DirectoryWeb is 1.7.0, which is not in the repo.',
-	'group_directoryweb_listing* (8 published groups)' => 'the repo registers only the aw_ keys (plugins/directoryweb/directoryweb.php:120, DIRECTORYWEB_SCF_GROUPS). These keys are not in the repo.',
-	'group_aw_listing_registrations_in, group_aw_listing_removed_in' => 'not in DIRECTORYWEB_SCF_GROUPS (directoryweb.php:120); no plugin registration found.',
-	'taxonomy_kits_place (row 35498)' => 'registered by plugins/directoryweb/includes/content-places.php:25 in 1.2.0. Staging runs 1.7.0, so the registration is unverified here.',
-	'taxonomy_kits_media_group, _content_type, _source, _animal, _campaign_link' => 'registered by Kits Core (plugins/kits-core/includes/content-taxonomies.php:43,64,85; media-groups.php:29; campaign-links.php:28). Kits Core is not active on staging, so retiring would remove these taxonomies.',
+	'taxonomy_kits_place (row 35498)' => 'no hit in DirectoryWeb 1.7.0 (peer, staging read). Registered in the repo by plugins/directoryweb/includes/content-places.php:25 (1.2.0 only). Kept as a FLAG.',
+	'taxonomy_kits_media_group, _content_type, _source, _animal, _campaign_link' => 'Kits Core is a must-use plugin on staging (mu-plugins/animalwrites-kits-core/, peer staging read). Its includes/campaign-links.php registers kits_campaign_link. The repo copy registers these at plugins/kits-core/includes/content-taxonomies.php:43,64,85, media-groups.php:29, campaign-links.php:28. Kept as FLAGs.',
+	'group_aw_listing_registrations_in, group_aw_listing_removed_in' => 'not in the DirectoryWeb JSON list (directoryweb.php:120, 1.2.0); no plugin registration found. Kept as a FLAG.',
 );
 // Item 6: the aw_item_codes stand-in in the theme's shim file (anchored; the whole anchor must match exactly once).
 $shim_old = "foreach ( array( 'aw_item_codes', 'aw_open_opportunities_meta_query'";
@@ -175,15 +182,39 @@ function add_home_card( $target, $home_card ) {
 	}
 }
 
+/** True when ACF loads $key from a DirectoryWeb acf-json folder (the plugin's, not the theme's). */
+function json_group_loaded( $key ) {
+	foreach ( (array) acf_get_setting( 'load_json' ) as $dir ) {
+		if ( false !== strpos( (string) $dir, 'directoryweb' ) && is_file( trailingslashit( $dir ) . $key . '.json' ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
 /** The retire candidates with their live row, guard and object count. Counts come before any change. */
 function retire_candidates( $retire ) {
 	global $wpdb;
 	$res = array();
 	foreach ( $retire as $r ) {
 		$row = (int) $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = %s AND post_name = %s", $r['kind'], $r['post_name'] ) );
-		$on  = function_exists( $r['plugin'] . '_on' ) && call_user_func( $r['plugin'] . '_on' );
+		switch ( $r['guard'] ) {
+			case 'planweb_on':
+				$on = function_exists( 'planweb_on' ) && planweb_on();
+				break;
+			case 'plugin_active':
+				$on = in_array( $r['plugin_file'], (array) get_option( 'active_plugins', array() ), true );
+				break;
+			case 'json_loaded':
+				$on = json_group_loaded( $r['post_name'] );
+				break;
+			default:
+				$on = false;
+		}
 		if ( 'acf-post-type' === $r['kind'] ) {
 			$count = array_sum( array_map( 'intval', (array) wp_count_posts( $r['type'] ) ) );
+		} elseif ( 'acf-field-group' === $r['kind'] ) {
+			$count = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'acf-field' AND post_parent = %d", $row ) );
 		} else {
 			$c     = wp_count_terms( array( 'taxonomy' => $r['type'], 'hide_empty' => false ) );
 			$count = is_wp_error( $c ) ? 0 : (int) $c;
@@ -491,6 +522,15 @@ foreach ( $retired as $rid => $rname ) {
 	} else {
 		$pass = false;
 		say( "CHECK {$rname}: not acf-disabled" );
+	}
+	if ( 0 === strpos( $rname, 'group_' ) ) {
+		$rg = acf_get_field_group( $rname );
+		if ( $rg && 'json' === ( $rg['local'] ?? '' ) ) {
+			say( "CHECK {$rname}: still resolves from the plugin JSON" );
+		} else {
+			$pass = false;
+			say( "CHECK {$rname}: does NOT resolve from the plugin JSON (fields would be hidden)" );
+		}
 	}
 }
 if ( false === strpos( (string) file_get_contents( $shim ), 'function aw_item_codes( ...$args )' ) ) {
