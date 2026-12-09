@@ -30,7 +30,7 @@ category archive links in the content.
 
 ## 2. Findings
 
-1. **Orphans:** Press (`/press-coverage/`) has no link from the home page or from any other hub except the About page (1 link).
+1. **Orphans:** Press (`/press-coverage/`) is not linked from the home page or from any rendered hub other than itself (the About page's rendered links do not include it).
    Its item type (aw_press) is private (public=0), so the press items have no URLs at all. The hub is reachable, the items are not.
 2. **Dead ends:** Press hub links only to itself and contact. Opportunities hub has no link to directory, news, or home.
    Library has no link to News or Resources.
