@@ -1,7 +1,7 @@
 #!/bin/sh
-# rename-titles-staging.sh: change the "Title:" header line of theme block-pattern files.
-# Only the Title line changes. Slug, Categories, Inserter and Description are untouched,
-# so no pattern is renamed in a way that breaks existing inserted content.
+# rename-titles-staging.sh: change the "Title:" and optionally the "Categories:" header
+# lines of theme block-pattern files. Slug, Inserter and Description are never touched,
+# so existing inserted content keeps working.
 # POSIX sh, no perl.
 #
 # Usage:
@@ -10,8 +10,10 @@
 #   sh rename-titles-staging.sh rollback <THEME_DIR> <STAMP>
 #
 # THEME_DIR  staging theme root (contains patterns/).
-# NAMES_TSV  tab-separated: file<TAB>old_title<TAB>new_title (header row skipped).
-#            file is relative to THEME_DIR, e.g. patterns/hero.php.
+# NAMES_TSV  tab-separated: file<TAB>old_title<TAB>new_title[<TAB>old_categories<TAB>new_categories]
+#            (header row skipped). file is relative to THEME_DIR, e.g. patterns/hero.php.
+#            Categories are optional: a row with no last two columns, or with
+#            new_categories equal to old_categories, leaves the Categories line alone.
 # Backups go to $HOME/aw-pattern-names-<STAMP>/ (outside the web root).
 # Apply refuses a row whose current Title differs from old_title, so a file that
 # changed since the audit is left alone and reported.
@@ -29,14 +31,14 @@ die() { echo "ERROR: $*" >&2; exit 1; }
 
 TAB=$(printf '\t')
 
-# rewrite the Title line of $1 from $2 to $3; prints the new content to stdout; returns 1 if old title not found
-rewrite_title() {
-  awk -v old="$2" -v new="$3" '
-    BEGIN { done = 0; bad = 0 }
-    !done && /^ \* Title: / {
-      cur = substr($0, 11)
-      if (cur == old) { print " * Title: " new; done = 1; next }
-      bad = 1
+# rewrite_header FILE KEY OLD NEW: replace " * KEY: OLD" with " * KEY: NEW" (first match only)
+# prints the new content to stdout; exits 1 if the header line with OLD is not found
+rewrite_header() {
+  awk -v key="$2" -v old="$3" -v new="$4" '
+    BEGIN { done = 0; prefix = " * " key ": "; n = length(prefix) }
+    !done && index($0, prefix) == 1 {
+      cur = substr($0, n + 1)
+      if (cur == old) { print prefix new; done = 1; next }
     }
     { print }
     END { if (!done) exit 1 }
@@ -54,24 +56,35 @@ check|apply)
     mkdir -p "$BK" || die "cannot create $BK"
   fi
   ok=0; skip=0; n=0
-  tail -n +2 "$NAMES" | while IFS="$TAB" read -r file old new; do
-    n=$((n + 1))
+  tail -n +2 "$NAMES" | while IFS="$TAB" read -r file old new oldc newc; do
     target="$THEME/$file"
     if [ ! -f "$target" ]; then echo "SKIP missing $file"; continue; fi
-    if ! tmp=$(mktemp "${TMPDIR:-/tmp}/rename.XXXXXX" 2>/dev/null); then die "mktemp failed"; fi
-    if rewrite_title "$target" "$old" "$new" > "$tmp" 2>/dev/null; then
-      if [ "$MODE" = check ]; then
-        echo "OK   $file: '$old' -> '$new'"
+    tmp1=$(mktemp "${TMPDIR:-/tmp}/rename.XXXXXX") || die "mktemp failed"
+    tmp2=$(mktemp "${TMPDIR:-/tmp}/rename.XXXXXX") || die "mktemp failed"
+    if ! rewrite_header "$target" Title "$old" "$new" > "$tmp1" 2>/dev/null; then
+      echo "SKIP $file: Title is not '$old' (changed since the audit)"
+      rm -f "$tmp1" "$tmp2"; continue
+    fi
+    cats_note=""
+    if [ -n "${newc:-}" ] && [ "$newc" != "$oldc" ]; then
+      if rewrite_header "$tmp1" Categories "$oldc" "$newc" > "$tmp2" 2>/dev/null; then
+        cats_note=" + categories '$oldc' -> '$newc'"
       else
-        flat=$(echo "$file" | sed 's#/#__#g')
-        cp -p "$target" "$BK/$flat"
-        cp "$tmp" "$target"
-        echo "DONE $file -> '$new' (backup $BK/$flat)"
+        echo "SKIP $file: Categories is not '$oldc'"
+        rm -f "$tmp1" "$tmp2"; continue
       fi
     else
-      echo "SKIP $file: Title is not '$old' (changed since the audit)"
+      cp "$tmp1" "$tmp2"
     fi
-    rm -f "$tmp"
+    if [ "$MODE" = check ]; then
+      echo "OK   $file: '$old' -> '$new'$cats_note"
+    else
+      flat=$(echo "$file" | sed 's#/#__#g')
+      cp -p "$target" "$BK/$flat"
+      cp "$tmp2" "$target"
+      echo "DONE $file -> '$new'$cats_note (backup $BK/$flat)"
+    fi
+    rm -f "$tmp1" "$tmp2"
   done
   if [ "$MODE" = apply ]; then
     echo "applied. backups: $BK"
