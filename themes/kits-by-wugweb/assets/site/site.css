@@ -369,6 +369,7 @@ body:has(:is(input:not([type="checkbox"], [type="radio"], [type="submit"], [type
 @media (pointer: coarse) {
 	:root :is(.wp-block-button__link, .wp-element-button, .kit-btn, .wp-block-button.kit-btn, .kit-share-btn, .kit-follow-btn) { min-height: var(--kit-size-control); }
 	:root :is(.wp-block-button__link, .kit-btn, .kit-share-btn) { min-width: var(--kit-size-control); }
+	:root :is(.wp-block-navigation__responsive-container-open, .wp-block-navigation__responsive-container-close) { min-width: var(--kit-size-control); min-height: var(--kit-size-control); }
 }
 
 /* 4. Large text (Android font size, browser zoom, WCAG 1.4.4): card dates, meta rows and tags wrap instead of being
