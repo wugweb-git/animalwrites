@@ -1,0 +1,93 @@
+[
+ {
+  "slug": "news-list",
+  "title": "News list",
+  "file": "blocks/news-list.html",
+  "ship": true,
+  "prod_md5": "c9de26e885d1893305271c4fc87af16f"
+ },
+ {
+  "slug": "resources-list",
+  "title": "Resources list",
+  "file": "blocks/resources-list.html",
+  "ship": true,
+  "prod_md5": "e1df5b59c6f42afb13c57985041a4577"
+ },
+ {
+  "slug": "library-list",
+  "title": "Library list",
+  "file": "blocks/library-list.html",
+  "ship": true,
+  "prod_md5": "bd7024807922ce2be880a9ab2ed992ae"
+ },
+ {
+  "slug": "campaigns-list",
+  "title": "Campaigns list",
+  "file": "blocks/campaigns-list.html",
+  "ship": true,
+  "prod_md5": "47fcdb1836b4512a987b127b51cac7ff"
+ },
+ {
+  "slug": "directory-list",
+  "title": "Directory list",
+  "file": "blocks/directory-list.html",
+  "ship": true,
+  "prod_md5": "85d3ce1903f4a6beaea2c51577814b56"
+ },
+ {
+  "slug": "aw-home-content",
+  "title": "AW home content",
+  "file": "blocks/aw-home-content.html",
+  "ship": true,
+  "prod_md5": null
+ },
+ {
+  "slug": "aw-side-default-card",
+  "title": "AW side default card",
+  "file": "blocks/aw-side-default-card.html",
+  "ship": true,
+  "prod_md5": null
+ },
+ {
+  "slug": "opportunities-list",
+  "title": "Opportunities list",
+  "file": "blocks/opportunities-list.html",
+  "ship": false,
+  "reason": "same as staging (md5 5362f2df)"
+ },
+ {
+  "slug": "press-list",
+  "title": "Press list",
+  "file": "blocks/press-list.html",
+  "ship": false,
+  "reason": "same as staging (md5 5475a9d0)"
+ },
+ {
+  "slug": "volunteer-banner",
+  "title": "Volunteer banner",
+  "file": "blocks/volunteer-banner.html",
+  "ship": false,
+  "reason": "same as staging (md5 d3f3a91f)"
+ },
+ {
+  "slug": "campaign-event-date-strip",
+  "title": "Campaign event date strip",
+  "file": "blocks/campaign-event-date-strip.html",
+  "ship": false,
+  "reason": "same as staging (md5 34f0c37b)"
+ },
+ {
+  "slug": "event-date-strip",
+  "title": "Event date strip",
+  "file": "blocks/event-date-strip.html",
+  "ship": false,
+  "reason": "same as staging (md5 eb661d86)"
+ },
+ {
+  "slug": "need-help-now",
+  "title": "Need help now",
+  "file": "blocks/need-help-now.html",
+  "ship": false,
+  "reason": "held by owner: staging is the expanded Option A markup, prod is a 54-byte pattern reference. Shipping would change prod Help/Home. Set ship true to include."
+ }
+]
