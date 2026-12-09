@@ -71,7 +71,13 @@ Pending tasks are strictly partitioned by domain:
 
 ### Campaign blocks (9 Dec 2026, branch claude/campaign-blocks-a64382)
 - Built: 13 named Campaign blocks (`animal-writes/campaign-*`, "Campaign · <Name>", inserter category Campaign) in `themes/kits-by-wugweb/blocks/campaign/`, registered by `inc/campaign-blocks.php` with no Kits Core. Lab page 13848 still holds its old markup; converting it is a DB write, not done.
-- Not done: read-meta and badges still need their helper chain (kits_icon, aw_card_meta, aw_card_chips and about ten more) to register without Kits Core; the UI audit is not run; the lab page conversion is not done.
+- Helpers lifted without Kits Core (9 Dec 2026): `assets/site/includes/card-helpers.php` (kits_icon, kits_badge and the aw_* source, place and publisher wrappers) and `inc/site-shims.php` (stand-ins), loaded from `assets/site/site.php` on both paths. The hub block list also passes through `rankweb_hub_blocks`, so RankWeb 2.7.0's `animal-writes/item-faq` registers on staging (it was missing: RankWeb renamed the filter).
+- Still open: the UI audit is not run; the lab page conversion is not done; the "after" renders are for the orchestrator after deploy.
+
+#### mu-plugin retirement: passthroughs to remove
+(No mu-plugin retirement section existed in this file, so this is the first entry.) The card-helper wrappers in `assets/site/includes/card-helpers.php` pass calls on to these plugin functions when present, and return null otherwise. When the `animalwrites-*` mu-plugins are retired, decide each one first:
+- `directoryweb_item_place`, `directoryweb_item_places` (called by `aw_item_place`, `aw_item_places`): DirectoryWeb; not in this repo, found on staging.
+- `sourceweb_favicon_url`, `sourceweb_host`, `sourceweb_published_ts`, `sourceweb_publisher_of`, `sourceweb_publishers`, `sourceweb_sources_config`: SourceWeb (`plugins/sourceweb/includes/attribution.php`, `sources-config.php`; `sourceweb_host` and `sourceweb_publishers` are not defined in this repo's copy).
 
 ### Plan files (`docs/plans/`, checked 24 Nov 2026)
 Eight open plans remain in [`docs/plans/`](plans/) (index: [`docs/plans/README.md`](plans/README.md)):

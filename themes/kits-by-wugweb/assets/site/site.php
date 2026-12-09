@@ -15,6 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once __DIR__ . '/includes/law-tiles.php'; // static markup, no Kits Core calls: the Animal law pattern keeps its tiles without Kits Core
+require_once __DIR__ . '/includes/card-helpers.php'; // The card icon, badge and source helpers, guarded: they work without Kits Core, and Kits Core's own copies win when it is active.
 
 // This site's campaign pages, Home sections and item heads (moved from Animal Writes Core, 19 Nov 2026; function, block,
 // shortcode, post-type and option names unchanged). The campaign link engine and the letter statistics are Kits Core's; the campaign stylesheets and scripts are in campaign/.
@@ -29,8 +30,24 @@ if ( defined( 'KITS_CORE_LOADED' ) ) { // these files call Kits Core's functions
 		require_once __DIR__ . '/includes/' . $kits_site_file . '.php';
 	}
 	unset( $kits_site_file );
-} else { // without Kits Core: the short links still load (campaign-short calls no Kits Core function at load), so /lab and /diwali resolve and the share links keep their short URL
-	require_once __DIR__ . '/includes/campaign-short.php';
+} else { // Without Kits Core: the site still loads its card blocks (read-meta, badges, the hub blocks) and the short links, as the staging site does.
+	require_once __DIR__ . '/includes/campaign-short.php'; // Calls no Kits Core function at load: /lab and /diwali resolve and the share links keep their short URL.
+	require_once get_template_directory() . '/inc/site-shims.php'; // Stand-ins for the Kits Core names the content files call.
+	foreach ( array( 'systems', 'content-types', 'category-moves', 'tags', 'meta', 'summary-display', 'news-article', 'also-reported', 'display', 'sections', 'hubs', 'hub-blocks', 'term-page', 'faq-data', 'model', 'helpers-public', 'related', 'law-links', 'near-opps', 'entity-links' ) as $kits_site_content_file ) {
+		try {
+			require_once __DIR__ . '/content/' . $kits_site_content_file . '.php';
+		} catch ( \Throwable $kits_e ) { // A file that needs Kits Core is left out, not fatal.
+			continue;
+		}
+	}
+	foreach ( array( 'press', 'item-head' ) as $kits_site_file ) { // The press and item helpers the cards read.
+		try {
+			require_once __DIR__ . '/includes/' . $kits_site_file . '.php';
+		} catch ( \Throwable $kits_e ) {
+			continue;
+		}
+	}
+	unset( $kits_site_content_file, $kits_site_file, $kits_e );
 }
 
 /**
