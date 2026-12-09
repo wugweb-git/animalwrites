@@ -13,6 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
+<!-- wp:animal-writes/campaign-hero {"tone":"none"} -->
 <!-- wp:group {"align":"full","className":"aw-camp-hero","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"backgroundColor":"surface","layout":{"type":"constrained","contentSize":"900px"}} -->
 <div class="wp-block-group alignfull aw-camp-hero has-surface-background-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:shortcode -->
 [aw_countdown date="2026-11-29" label="Posting day"]
@@ -28,6 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->
+<!-- /wp:animal-writes/campaign-hero -->
 
 <!-- wp:heading -->
 <h2 class="wp-block-heading">How to take part</h2>

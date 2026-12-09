@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "animal-writes/campaign-pain-scale",
+	"title": "Campaign · Pain scale",
+	"category": "aw-campaign",
+	"description": "One section of a campaign page: Pain scale. Put its content inside; the background is a setting, and the open, closed and pre states come from the block's class.",
+	"keywords": [ "campaign", "pain-scale", "section" ],
+	"textdomain": "kits-by-wugweb",
+	"attributes": {
+		"tone": {
+			"type": "string",
+			"default": "white"
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"customClassName": true,
+		"className": true
+	},
+	"editorScript": "kits-campaign-blocks-editor",
+	"render": "file:../render.php"
+}
