@@ -44,17 +44,20 @@ add_filter(
 	2
 );
 
-// Home: two inner <section>s repeat the name of the section that holds them (People: .kit-people-bento inside the
-// "People who make a difference" section; Questions: .kit-faq inside the Questions section; each pair labelled by the same
-// H2), so a screen reader announced each region twice (coordinator 649, 8 Dec 2026). The outer section keeps its name; the
-// inner one loses its label and is no longer a landmark. Home only: the FAQ and the bento are the same markup elsewhere.
+// Home: three inner <section>s repeat the name of the section that holds them (People: .kit-people-bento inside the
+// "People who make a difference" section; Questions: .kit-faq inside the Questions section; Newsletter: .kit-nl-band-inner
+// inside the .kit-nl-band section; each pair labelled by the same H2), so a screen reader announced each region twice
+// (coordinator 649, 651; 8 and 9 Dec 2026). The outer section keeps its name; the inner one loses its label and is no longer
+// a landmark. Home only: the FAQ, the bento and the newsletter band are the same markup elsewhere. The Home sections are
+// blocks and shortcodes of the front-page template, not of the page's own content, so this runs on every block's output
+// (render_block, after Kits Core's section labelling at 99), not on the_content, which never holds them.
 add_filter(
-	'the_content',
+	'render_block',
 	function ( $html ) {
 		if ( ! is_front_page() || false === strpos( (string) $html, 'aria-labelledby' ) ) {
 			return $html;
 		}
-		return (string) preg_replace( '/(<section\b[^>]*\bclass="(?:kit-people-bento|kit-faq)"[^>]*?)\s+aria-labelledby="[^"]*"/', '$1', (string) $html );
+		return (string) preg_replace( '/(<section\b[^>]*\bclass="(?:[^"]*\s)?(?:kit-people-bento|kit-faq|kit-nl-band-inner)(?:\s[^"]*)?"[^>]*?)\s+aria-labelledby="[^"]*"/', '$1', (string) $html );
 	},
 	100
 );
