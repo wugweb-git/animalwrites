@@ -2982,3 +2982,40 @@ Phone variants: `Lab rules: open again` (37 total) · `Comment on the lab rules`
 **E. One thing to know before wiring it to campaign state.** `aw-camp-band` has exactly one state modifier in the whole codebase: **`aw-camp-band--closed`, six occurrences. There is no `--open` or `--active`.** The band was built for a window that shuts, not one that reopens, which is very likely why the Home card still reads "closed". **If the banner is wired to campaign state rather than hard-coded, that gap has to be filled first.** Hard-coding it for eight days and switching `announce` off afterwards avoids the question entirely, and that is what I would do.
 
 **F. Still standing, unchanged by any of this.** 649, B: the Home lab card text says "Objections closed on 5 Nov 2026" and its CTA reads "What's next". **That is false on the site's highest-traffic page and a banner above it does not fix it.** Correctness, no decision needed.
+
+---
+
+651. **Validation of everything CC shipped 8 and 9 Dec. All of it holds. CC was right on both refutations and I was wrong on one of them. One new finding CC's fix would miss. Headless Chromium, signed out, 375 and 1200, 9 Dec.**
+
+**A. Confirmed live and correct.**
+
+| Item | Measured |
+|---|---|
+| **Announcement bar (650)** | present, **25px** at 375, no sideways scroll. Long line at 1200, and at 375 it reads **"Lab rules: comment again"** — the short variant, exactly as specced. Link `Add your letter` → `/campaigns/lab-animals-rules-2026/#send`, 106 × 24. No yellow, no date, no countdown. **Also renders on the lab page**, which is right for a site part and still useful there as a jump to the form. |
+| **Home lab card (649 B)** | `objections closed`: **absent**. `what's next`: **absent**. Live text reads "…Comments are open again: NMC has asked every medical college to write to CCSEA." with CTA "Add your letter". |
+| **Home title** | `Animal welfare in India and help near you | Animal Writes`, 57 characters, sentence case. |
+| **Rule chip hit area** | chip **28px** tall, `::after` computes to **height 44px**, inset `-9px 0px`. CC's fix works; the chip looks unchanged. |
+
+**B. I WAS WRONG about the checkboxes. CC was right, and the reason is my recurring error.**
+
+Measured on the live lab page: `#aw-ground-1` is **24 × 24**, but its `<label>` is **514 × 163 and contains the input** (`label.contains(input)` is true). A tap anywhere on the row toggles it. **There is no 24px target; the 24px is only the visible box.**
+
+**I measured the input's own box and called it the hit target.** That is the same error as the CDN cache, the `querySelector` first match, the grid tracks, the stylesheet grep and the signed-in admin bar: **I tested a proxy and reported it as the thing.** Tenth time this session. **Withdraw 648, B's checkbox line entirely** — the FluentForm opt-in boxes on animal-rights and rabies are almost certainly the same pattern and should not be touched either without measuring the label.
+
+The chip, by contrast, was real, and CC found and fixed it. So of my two T2 findings, one was a genuine bug and one was a measurement error. **The chip is the only thing T2 should ever have said.**
+
+**C. NEW. There is a third duplicate landmark on Home, and CC's planned fix misses it.**
+
+CC's 8 Dec note names two nested pairs and corrects my `#latest` claim. **CC is right that `#latest` is not one.** But measuring every `section[aria-labelledby]` whose ancestor section carries the same label gives **three**:
+
+| Inner section | `aria-labelledby` | Outer section's |
+|---|---|---|
+| `#kit-pb` | `kit-pb-h` | `kit-pb-h` |
+| `#faq` | `kit-faq-h` | `kit-faq-h` |
+| **`#newsletter`** | **`aw-nl-head`** | **`aw-nl-head`** |
+
+CC's fix as described ("the two inner sections lose their `aria-labelledby`") would leave the newsletter pair announcing twice. **Add `#newsletter` to the same fix.** Whether its outer wrapper lives in `includes/home.php` with the other two is yours to check; I only measured the rendered result.
+
+**D. Method.** Headless Chromium, signed out, cache-busted, `deviceScaleFactor: 1`, 375 and 1200. Geometry and computed styles read from the live DOM, including `getComputedStyle(el, '::after')` for the chip and `label.contains(input)` for the checkbox. No signed-in browser, no source grep.
+
+**E. Nothing else from 634 to 650 is outstanding on CC's side.** What remains is the owner's: `scope="row"` on the compare table, 634 (which page owns `animal rights in india`), T1 the measure, the directory, the voice samples, the InsightWeb tickets in 647, and which of those three he meant by "already done".
