@@ -49,9 +49,6 @@ if ( ! in_array( $mode, array( 'dry', 'apply', 'rollback', 'verify' ), true ) ) 
 if ( false === strpos( home_url(), 'staging.animalwrites.in' ) ) {
 	fail_now( 'not staging (' . home_url() . '). Stop.' );
 }
-if ( ! function_exists( 'acf_get_field_group' ) ) {
-	fail_now( 'ACF/SCF is not active' );
-}
 if ( $writes || 'verify' === $mode ) {
 	if ( '' === $out || false !== strpos( $out, '/public_html' ) ) {
 		fail_now( 'SCF_OUT must be a backup folder outside the web root' );
@@ -140,20 +137,21 @@ $retire = array(
 	array( 'kind' => 'acf-taxonomy', 'post_name' => 'taxonomy_planweb_type', 'type' => 'planweb_type', 'guard' => 'planweb_on', 'proof' => 'plugins/planweb/includes/store.php:55 register_taxonomy over PLANWEB_TAXONOMIES (store.php:19)' ),
 	array( 'kind' => 'acf-taxonomy', 'post_name' => 'taxonomy_planweb_channel', 'type' => 'planweb_channel', 'guard' => 'planweb_on', 'proof' => 'plugins/planweb/includes/store.php:55 register_taxonomy over PLANWEB_TAXONOMIES (store.php:20)' ),
 	array( 'kind' => 'acf-taxonomy', 'post_name' => 'taxonomy_planweb_owner', 'type' => 'planweb_owner', 'guard' => 'planweb_on', 'proof' => 'plugins/planweb/includes/store.php:55 register_taxonomy over PLANWEB_TAXONOMIES (store.php:21)' ),
-	array( 'kind' => 'acf-post-type', 'post_name' => 'post_type_directoryweb_listing', 'type' => 'directoryweb_listing', 'guard' => 'plugin_active', 'plugin_file' => 'directoryweb/directoryweb.php', 'proof' => 'DirectoryWeb 1.7.0 registers directoryweb_listing at plugins/directoryweb/includes/core/bootstrap.php:42 (peer, staging read; not in this repo). Guard: the plugin is active.' ),
-	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_listing', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'DirectoryWeb 1.7.0 ships acf-json/group_directoryweb_listing.json (peer, staging read). Guard: that file is in ACF load_json from a directoryweb folder at apply time.' ),
-	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_about', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'DirectoryWeb 1.7.0 ships acf-json/group_directoryweb_about.json (peer, staging read). Guard: that file is in ACF load_json from a directoryweb folder at apply time.' ),
-	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_address', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'DirectoryWeb 1.7.0 ships acf-json/group_directoryweb_address.json (peer, staging read). Guard: that file is in ACF load_json from a directoryweb folder at apply time.' ),
-	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_claimed', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'DirectoryWeb 1.7.0 ships acf-json/group_directoryweb_claimed.json (peer, staging read). Guard: that file is in ACF load_json from a directoryweb folder at apply time.' ),
-	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_hours', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'DirectoryWeb 1.7.0 ships acf-json/group_directoryweb_hours.json (peer, staging read). Guard: that file is in ACF load_json from a directoryweb folder at apply time.' ),
-	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_online', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'DirectoryWeb 1.7.0 ships acf-json/group_directoryweb_online.json (peer, staging read). Guard: that file is in ACF load_json from a directoryweb folder at apply time.' ),
-	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_photos', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'DirectoryWeb 1.7.0 ships acf-json/group_directoryweb_photos.json (peer, staging read). Guard: that file is in ACF load_json from a directoryweb folder at apply time.' ),
-	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_registrations', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'DirectoryWeb 1.7.0 ships acf-json/group_directoryweb_registrations.json (peer, staging read). Guard: that file is in ACF load_json from a directoryweb folder at apply time.' ),
+	array( 'kind' => 'acf-taxonomy', 'post_name' => 'taxonomy_kits_campaign_link', 'type' => 'kits_campaign_link', 'guard' => 'kits_campaign_link_const', 'proof' => 'Kits Core mu-plugin includes/campaign-links.php:28 register_taxonomy(KITS_CAMPAIGN_LINK, ...); KITS_CAMPAIGN_LINK is set from kits_taxonomy_current() at taxonomy-rename.php:69-70. Guard: the constant equals kits_campaign_link at apply time.' ),
+	array( 'kind' => 'acf-post-type', 'post_name' => 'post_type_directoryweb_listing', 'type' => 'directoryweb_listing', 'guard' => 'plugin_active', 'plugin_file' => 'directoryweb/directoryweb.php', 'proof' => 'DirectoryWeb 1.7.0 registers directoryweb_listing at plugins/directoryweb/includes/core/bootstrap.php:42 (staging grep). Plugin file directoryweb/directoryweb.php (staging grep). Guard: the plugin is active.' ),
+	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_listing', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'plugins/directoryweb/directoryweb.php:139 acf/settings/load_json (DirectoryWeb 1.7.0, staging grep); ships acf-json/group_directoryweb_listing.json. Guard: the key is loaded from a directoryweb acf-json folder at apply time.' ),
+	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_about', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'plugins/directoryweb/directoryweb.php:139 acf/settings/load_json (DirectoryWeb 1.7.0, staging grep); ships acf-json/group_directoryweb_about.json. Guard: the key is loaded from a directoryweb acf-json folder at apply time.' ),
+	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_address', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'plugins/directoryweb/directoryweb.php:139 acf/settings/load_json (DirectoryWeb 1.7.0, staging grep); ships acf-json/group_directoryweb_address.json. Guard: the key is loaded from a directoryweb acf-json folder at apply time.' ),
+	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_claimed', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'plugins/directoryweb/directoryweb.php:139 acf/settings/load_json (DirectoryWeb 1.7.0, staging grep); ships acf-json/group_directoryweb_claimed.json. Guard: the key is loaded from a directoryweb acf-json folder at apply time.' ),
+	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_hours', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'plugins/directoryweb/directoryweb.php:139 acf/settings/load_json (DirectoryWeb 1.7.0, staging grep); ships acf-json/group_directoryweb_hours.json. Guard: the key is loaded from a directoryweb acf-json folder at apply time.' ),
+	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_online', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'plugins/directoryweb/directoryweb.php:139 acf/settings/load_json (DirectoryWeb 1.7.0, staging grep); ships acf-json/group_directoryweb_online.json. Guard: the key is loaded from a directoryweb acf-json folder at apply time.' ),
+	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_photos', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'plugins/directoryweb/directoryweb.php:139 acf/settings/load_json (DirectoryWeb 1.7.0, staging grep); ships acf-json/group_directoryweb_photos.json. Guard: the key is loaded from a directoryweb acf-json folder at apply time.' ),
+	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_registrations', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'plugins/directoryweb/directoryweb.php:139 acf/settings/load_json (DirectoryWeb 1.7.0, staging grep); ships acf-json/group_directoryweb_registrations.json. Guard: the key is loaded from a directoryweb acf-json folder at apply time.' ),
 );
 // Plugin-owned rows that stay SCF rows, with the reason. Not retired by this script.
 $flags = array(
 	'taxonomy_kits_place (row 35498)' => 'no hit in DirectoryWeb 1.7.0 (peer, staging read). Registered in the repo by plugins/directoryweb/includes/content-places.php:25 (1.2.0 only). Kept as a FLAG.',
-	'taxonomy_kits_media_group, _content_type, _source, _animal, _campaign_link' => 'Kits Core is a must-use plugin on staging (mu-plugins/animalwrites-kits-core/, peer staging read). Its includes/campaign-links.php registers kits_campaign_link. The repo copy registers these at plugins/kits-core/includes/content-taxonomies.php:43,64,85, media-groups.php:29, campaign-links.php:28. Kept as FLAGs.',
+	'taxonomy_kits_media_group, _content_type, _source, _animal' => 'Kits Core is a must-use plugin on staging (mu-plugins/animalwrites-kits-core/, peer staging read). Its includes/campaign-links.php registers kits_campaign_link. The repo copy registers these at plugins/kits-core/includes/content-taxonomies.php:43,64,85, media-groups.php:29, campaign-links.php:28. Kept as FLAGs.',
 	'group_aw_listing_registrations_in, group_aw_listing_removed_in' => 'not in the DirectoryWeb JSON list (directoryweb.php:120, 1.2.0); no plugin registration found. Kept as a FLAG.',
 );
 // Item 6: the aw_item_codes stand-in in the theme's shim file (anchored; the whole anchor must match exactly once).
@@ -293,6 +291,9 @@ function retire_candidates( $retire ) {
 			case 'json_loaded':
 				$on = json_group_loaded( $r['post_name'] );
 				break;
+			case 'kits_campaign_link_const':
+				$on = defined( 'KITS_CAMPAIGN_LINK' ) && 'kits_campaign_link' === KITS_CAMPAIGN_LINK;
+				break;
 			default:
 				$on = false;
 		}
@@ -349,6 +350,11 @@ function merge_group( $m, $json, $out ) {
 		acf_write_json_field_group( acf_get_field_group( $m['target'] ) ); // JSON is the source of truth (owner)
 	}
 	return null;
+}
+
+// The apply, dry and verify paths need ACF (rollback above does not).
+if ( ! function_exists( 'acf_get_field_group' ) ) {
+	fail_now( 'ACF/SCF is not active' );
 }
 
 // ---------- dry, apply, verify: plan and read-only samples ----------
