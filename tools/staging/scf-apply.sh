@@ -32,7 +32,7 @@ OUT=${SCF_OUT:-$HOME/aw-scf-apply-$STAMP}
 case "$OUT" in *public_html*) die "backup folder is under the web root: $OUT" ;; esac
 
 run() { # $1 = SCF_MODE
-  (cd "$WP" && SCF_MODE=$1 SCF_OUT="$OUT" SCF_PROD_TAX="${SCF_PROD_TAX:-}" SCF_TERMS="${SCF_TERMS:-}" php "$WPBIN" --user=1 eval-file "$HERE/scf-apply.php")
+  (cd "$WP" && SCF_MODE=$1 SCF_OUT="$OUT" SCF_PROD_TAX="${SCF_PROD_TAX:-}" SCF_TERMS="${SCF_TERMS:-}" SCF_SKIP="${SCF_SKIP:-}" php "$WPBIN" --user=1 eval-file "$HERE/scf-apply.php")
 }
 
 case "$MODE" in

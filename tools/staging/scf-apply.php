@@ -13,6 +13,7 @@
  *      this repo registers it, so it stays.
  *
  * Trashed source groups are trashed, never deleted. Env:
+ *   SCF_SKIP   comma list of retire-row names to leave alone (for example taxonomy_planweb_owner)
  *   SCF_MODE   dry (default: plan and read-only samples) | apply | rollback | verify
  *   SCF_OUT    backup folder, outside the web root (required for apply and rollback)
  *   SCF_PROD_TAX  path to prod's acf-taxonomy-kits_media_type.json (apply)
@@ -123,6 +124,8 @@ $home_card = array(
 );
 $imports = array( 'group_aw_press', 'group_kits_campaign' ); // Local JSON in acf-json/, moved into the DB
 $samples = array( 'aw_campaign', 'aw_legal', 'aw_press' );
+// SCF_SKIP=<comma list of retire-row names> leaves those rows as they are at run time (for example taxonomy_planweb_owner).
+$skip = array_values( array_filter( array_map( 'trim', explode( ',', (string) getenv( 'SCF_SKIP' ) ) ) ) );
 
 // Item 4: plugin-owned rows. Each one's proof is the plugin's own registration in this repo.
 $retire = array(
@@ -130,7 +133,6 @@ $retire = array(
 	array( 'kind' => 'acf-taxonomy', 'post_name' => 'taxonomy_planweb_type', 'type' => 'planweb_type', 'guard' => 'planweb_on', 'proof' => 'plugins/planweb/includes/store.php:55 register_taxonomy over PLANWEB_TAXONOMIES (store.php:19)', 'plugin_args' => array( 'object_type' => array( 'planweb_entry' ), 'public' => false, 'publicly_queryable' => false, 'show_ui' => false, 'show_in_rest' => true, 'hierarchical' => false, 'rewrite' => false, 'query_var' => false, 'capabilities' => array( 'manage_terms' => 'manage_options', 'edit_terms' => 'manage_options', 'delete_terms' => 'manage_options', 'assign_terms' => 'edit_planweb_entries' ) ) ),
 	array( 'kind' => 'acf-taxonomy', 'post_name' => 'taxonomy_planweb_channel', 'type' => 'planweb_channel', 'guard' => 'planweb_on', 'proof' => 'plugins/planweb/includes/store.php:55 register_taxonomy over PLANWEB_TAXONOMIES (store.php:20)', 'plugin_args' => array( 'object_type' => array( 'planweb_entry' ), 'public' => false, 'publicly_queryable' => false, 'show_ui' => false, 'show_in_rest' => true, 'hierarchical' => false, 'rewrite' => false, 'query_var' => false, 'capabilities' => array( 'manage_terms' => 'manage_options', 'edit_terms' => 'manage_options', 'delete_terms' => 'manage_options', 'assign_terms' => 'edit_planweb_entries' ) ) ),
 	array( 'kind' => 'acf-taxonomy', 'post_name' => 'taxonomy_planweb_owner', 'type' => 'planweb_owner', 'guard' => 'planweb_on', 'proof' => 'plugins/planweb/includes/store.php:55 register_taxonomy over PLANWEB_TAXONOMIES (store.php:21)', 'plugin_args' => array( 'object_type' => array( 'planweb_entry' ), 'public' => false, 'publicly_queryable' => false, 'show_ui' => false, 'show_in_rest' => true, 'hierarchical' => false, 'rewrite' => false, 'query_var' => false, 'capabilities' => array( 'manage_terms' => 'manage_options', 'edit_terms' => 'manage_options', 'delete_terms' => 'manage_options', 'assign_terms' => 'edit_planweb_entries' ) ) ),
-	array( 'kind' => 'acf-taxonomy', 'post_name' => 'taxonomy_kits_campaign_link', 'type' => 'kits_campaign_link', 'guard' => 'kits_campaign_link_const', 'proof' => 'Kits Core mu-plugin includes/campaign-links.php:28 register_taxonomy(KITS_CAMPAIGN_LINK, ...); KITS_CAMPAIGN_LINK set at taxonomy-rename.php:69-70', 'plugin_args' => array( 'object_type' => array( 'aw_news', 'aw_legal', 'post', 'aw_press', 'aw_opportunity', 'aw_campaign' ), 'public' => false, 'publicly_queryable' => false, 'show_ui' => true, 'show_in_menu' => true, 'show_admin_column' => true, 'show_in_rest' => true, 'show_in_nav_menus' => false, 'show_tagcloud' => false, 'hierarchical' => false, 'rewrite' => false, 'query_var' => false ) ),
 	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_listing', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'plugins/directoryweb/directoryweb.php:139 acf/settings/load_json (DirectoryWeb 1.7.0, staging grep). Compared: DB field names vs the plugin JSON field names.' ),
 	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_listing_about', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'plugins/directoryweb/directoryweb.php:139 acf/settings/load_json (DirectoryWeb 1.7.0, staging grep). Compared: DB field names vs the plugin JSON field names.' ),
 	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_listing_address', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'plugins/directoryweb/directoryweb.php:139 acf/settings/load_json (DirectoryWeb 1.7.0, staging grep). Compared: DB field names vs the plugin JSON field names.' ),
@@ -142,6 +144,7 @@ $retire = array(
 );
 // Plugin-owned rows that stay SCF rows, with the reason. Not retired by this script.
 $flags = array(
+	'taxonomy_kits_campaign_link (row 35494)' => "not retired. SCF's object_type includes aw_social; the Kits Core mu-plugin's KITS_CAMPAIGN_LINK_TYPES (campaign-links.php: line 23 in the repo copy; line 4 in the staging copy) does not. Retiring the SCF row would detach social posts from their campaign links.",
 	'post_type_directoryweb_listing (row 35508)' => "not retired. SCF's definition is the one in effect (has_archive is false live). The plugin sets has_archive 'directory' (plugins/directoryweb/includes/core/bootstrap.php:36), so retiring SCF's copy would make /directory/ the post-type archive and shadow the Directory page. Listings also get kits_animal through SCF's definition. Plugin territory: the owner decides.",
 	'taxonomy_kits_place (row 35498)' => 'no hit in DirectoryWeb 1.7.0 (peer, staging read). Registered in the repo by plugins/directoryweb/includes/content-places.php:25 (1.2.0 only). Kept as a FLAG.',
 	'taxonomy_kits_media_group, _content_type, _source, _animal' => 'Kits Core is a must-use plugin on staging (mu-plugins/animalwrites-kits-core/, peer staging read). Its includes/campaign-links.php registers kits_campaign_link. The repo copy registers these at plugins/kits-core/includes/content-taxonomies.php:43,64,85, media-groups.php:29, campaign-links.php:28. Kept as FLAGs.',
@@ -443,7 +446,7 @@ if ( 'dry' === $mode || 'verify' === $mode ) {
 	final_plan( $merges, $json, $home_card );
 	foreach ( retire_candidates( $retire ) as $c ) {
 		say( sprintf( 'RETIRE PLAN %s: row %s, guard %s, objects %d, proof %s', $c['post_name'], $c['row'] ? 'found' : 'MISSING', $c['on'] ? 'on' : 'off', $c['count'], $c['proof'] ) );
-		say( "COMPARE {$c['post_name']}: " . ( $c['diff'] ? 'DIFFERS (not retired): ' . implode( '; ', $c['diff'] ) : 'args match the plugin registration' ) );
+		say( "COMPARE {$c['post_name']}" . ( in_array( $c['post_name'], $skip, true ) ? ' (SCF_SKIP)' : '' ) . ': ' . ( $c['diff'] ? 'DIFFERS (not retired): ' . implode( '; ', $c['diff'] ) : 'args match the plugin registration' ) );
 	}
 	foreach ( $flags as $what => $why ) {
 		say( "FLAG (not retired) {$what}: {$why}" );
@@ -502,6 +505,10 @@ $retired = array();
 foreach ( retire_candidates( $retire ) as $c ) {
 	if ( ! $c['row'] ) {
 		say( "RETIRE none: {$c['post_name']} is not in the DB" );
+		continue;
+	}
+	if ( in_array( $c['post_name'], $skip, true ) ) {
+		say( "SKIPPED {$c['post_name']} (SCF_SKIP)" );
 		continue;
 	}
 	if ( ! $c['on'] ) {
