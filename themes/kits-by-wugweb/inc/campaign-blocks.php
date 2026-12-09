@@ -19,26 +19,41 @@ function kits_campaign_block_slugs(): array {
 	return array( 'hero', 'next-steps', 'context', 'why-it-matters', 'pain-scale', 'compare', 'how-to-help', 'people', 'news', 'library', 'faq', 'partners', 'share' );
 }
 
-/** The inserter category: "Campaign" (slug aw-campaign). */
+/**
+ * The inserter category: "Campaign" (slug aw-campaign).
+ *
+ * @param array $categories Block categories.
+ * @return array
+ */
 function kits_campaign_block_category( array $categories ): array {
 	foreach ( $categories as $category ) {
 		if ( 'aw-campaign' === ( $category['slug'] ?? '' ) ) {
 			return $categories;
 		}
 	}
-	array_unshift( $categories, array( 'slug' => 'aw-campaign', 'title' => __( 'Campaign', 'kits-by-wugweb' ), 'icon' => null ) );
+	array_unshift(
+		$categories,
+		array(
+			'slug'  => 'aw-campaign',
+			'title' => __( 'Campaign', 'kits-by-wugweb' ),
+			'icon'  => null,
+		)
+	);
 	return $categories;
 }
 add_filter( 'block_categories_all', 'kits_campaign_block_category' );
 
 /** Registers the shared editor script and every Campaign block. */
 function kits_campaign_blocks_register() {
-	$dir      = get_template_directory() . '/blocks/campaign';
-	$editor   = 'kits-campaign-blocks-editor';
-	$list     = array();
-	$slugs    = kits_campaign_block_slugs();
+	$dir    = get_template_directory() . '/blocks/campaign';
+	$editor = 'kits-campaign-blocks-editor';
+	$list   = array();
+	$slugs  = kits_campaign_block_slugs();
 	foreach ( $slugs as $slug ) {
-		$list[] = array( 'slug' => $slug, 'name' => 'animal-writes/campaign-' . $slug );
+		$list[] = array(
+			'slug' => $slug,
+			'name' => 'animal-writes/campaign-' . $slug,
+		);
 	}
 	wp_register_script( $editor, get_template_directory_uri() . '/blocks/campaign/campaign-edit.js', array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n' ), (string) filemtime( $dir . '/campaign-edit.js' ), true );
 	wp_add_inline_script( $editor, 'window.awCampaignBlocks = ' . wp_json_encode( $list ) . ';', 'before' );

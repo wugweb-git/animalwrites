@@ -14,13 +14,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$aw_camp_slug = preg_replace( '#^animal-writes/campaign-#', '', (string) ( $block->name ?? '' ) );
-$aw_camp_tone = $attributes['tone'] ?? 'white';
-if ( ! in_array( $aw_camp_tone, array( 'white', 'grey', 'dark', 'tint', 'none' ), true ) ) {
-	$aw_camp_tone = 'white';
+$kits_camp_slug = preg_replace( '#^animal-writes/campaign-#', '', (string) ( $block->name ?? '' ) );
+$kits_camp_tone = $attributes['tone'] ?? 'white';
+if ( ! in_array( $kits_camp_tone, array( 'white', 'grey', 'dark', 'tint', 'none' ), true ) ) {
+	$kits_camp_tone = 'white';
 }
-$aw_camp_extra = trim( preg_replace( '/[^A-Za-z0-9_\- ]/', '', (string) ( $attributes['className'] ?? '' ) ) );
-$aw_camp_id    = ! empty( $attributes['anchor'] ) ? ' id="' . esc_attr( $attributes['anchor'] ) . '"' : '';
-$aw_camp_class = trim( 'aw-camp-section' . ( 'none' === $aw_camp_tone ? '' : ' aw-camp-' . $aw_camp_tone ) . ( '' !== $aw_camp_extra ? ' ' . $aw_camp_extra : '' ) );
+$kits_camp_extra = trim( preg_replace( '/[^A-Za-z0-9_\- ]/', '', (string) ( $attributes['className'] ?? '' ) ) );
+$kits_camp_id    = ! empty( $attributes['anchor'] ) ? ' id="' . esc_attr( $attributes['anchor'] ) . '"' : '';
+$kits_camp_class = trim( 'aw-camp-section' . ( 'none' === $kits_camp_tone ? '' : ' aw-camp-' . $kits_camp_tone ) . ( '' !== $kits_camp_extra ? ' ' . $kits_camp_extra : '' ) );
 ?>
-<div<?php echo $aw_camp_id; // phpcs:ignore WordPress.Security.EscapeOutput -- esc_attr above ?> class="aw-camp-slot aw-camp-slot--<?php echo esc_attr( $aw_camp_slug ); ?>"><div class="<?php echo esc_attr( $aw_camp_class ); ?>" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput -- inner blocks, already rendered by WordPress ?></div></div>
+<div<?php echo $kits_camp_id; // phpcs:ignore WordPress.Security.EscapeOutput -- esc_attr above ?> class="aw-camp-slot aw-camp-slot--<?php echo esc_attr( $kits_camp_slug ); ?>"><div class="<?php echo esc_attr( $kits_camp_class ); ?>" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput -- inner blocks, already rendered by WordPress ?></div></div>
