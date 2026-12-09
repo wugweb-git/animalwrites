@@ -1021,10 +1021,10 @@ function aw_side_default_card() {
 	wp_enqueue_style( 'aw-camp-tokens', kits_site_uri( 'campaign/css/aw-camp-tokens.css' ), array(), (string) filemtime( kits_site_path( 'campaign/css/aw-camp-tokens.css' ) ) );
 	$img = wp_get_attachment_image( 8747, 'medium_large', false, array( 'alt' => '', 'loading' => 'lazy' ) );
 	$url = home_url( '/help/' );
-	// Synced pattern (owner-editable) with the picture and the help link as tokens; the markup below is the fallback.
+	// Native blocks (batch 4 item 2). The one dynamic slot: the /help/ link becomes absolute with this site's host.
 	$tpl = function_exists( 'aw_block_template' ) ? aw_block_template( 'aw-side-default-card' ) : '';
-	if ( '' !== $tpl && '' !== $img ) {
-		return strtr( $tpl, array( '{{IMG}}' => $img, '{{HELP_URL}}' => esc_url( $url ) ) );
+	if ( '' !== $tpl ) {
+		return str_replace( 'href="/help/"', 'href="' . esc_url( $url ) . '"', $tpl );
 	}
 	return '<section class="kit-card aw-side-camp aw-camp aw-side-camp--default" aria-labelledby="aw-side-camp-default">'
 		. ( $img ? '<div class="aw-side-camp-media">' . $img . '</div>' : '' )
