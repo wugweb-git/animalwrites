@@ -80,7 +80,7 @@ if ( 'rollback' === $mode ) {
 		copy( $out . '/acf-json/' . $name, $json . '/' . $name );
 	}
 	// The import originals, copied before any import. Not the moved/ copies: ACF re-saved them during the import.
-	foreach ( $imports as $k ) {
+	foreach ( array( 'group_aw_press', 'group_kits_campaign' ) as $k ) {
 		if ( is_file( $out . '/import-originals/' . $k . '.json' ) ) {
 			copy( $out . '/import-originals/' . $k . '.json', $json . '/' . $k . '.json' );
 			say( 'restored import original ' . $k . '.json' );
@@ -219,13 +219,29 @@ function add_home_card( $target, $home_card ) {
 	$pid     = (int) $g['ID'];
 	$tab_key = 'field_tab_aw_campaign_home_card';
 	$order   = count( (array) acf_get_fields( $g ) );
-	if ( ! acf_get_field( $tab_key ) ) {
+	// Existence is checked by row, not by key: a row with the same key under another parent (an orphan) must stop the run.
+	$rows_for = function ( $key ) {
+		global $wpdb;
+		return array_map( 'intval', (array) $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'acf-field' AND post_name = %s", $key ) ) );
+	};
+	$parent_of = function ( $id ) {
+		global $wpdb;
+		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT post_parent FROM {$wpdb->posts} WHERE ID = %d", $id ) );
+	};
+	foreach ( array_merge( array( $tab_key ), array_map( fn( $n ) => 'field_' . $n, array_keys( $home_card ) ) ) as $k ) {
+		foreach ( $rows_for( $k ) as $rid ) {
+			if ( $parent_of( $rid ) !== $pid ) {
+				fail_now( "key {$k} already has row ID {$rid} under parent " . $parent_of( $rid ) . " (not {$pid}); not touched. Resolve by hand." );
+			}
+		}
+	}
+	if ( ! $rows_for( $tab_key ) ) {
 		acf_update_field( array( 'key' => $tab_key, 'label' => 'Home card', 'name' => '', 'type' => 'tab', 'parent' => $pid, 'placement' => 'top', 'endpoint' => 0, 'menu_order' => $order++ ) );
 	}
 	foreach ( $home_card as $name => $label ) {
 		$key = 'field_' . $name;
-		if ( acf_get_field( $key ) ) {
-			continue;
+		if ( $rows_for( $key ) ) {
+			continue; // already under pid (checked above)
 		}
 		acf_update_field( array( 'key' => $key, 'label' => $label, 'name' => $name, 'type' => 'text', 'instructions' => 'Optional. Leave empty and the theme shows its current text.', 'required' => 0, 'default_value' => '', 'parent' => $pid, 'menu_order' => $order++ ) );
 	}
@@ -382,6 +398,20 @@ function retire_candidates( $retire ) {
 }
 
 /** Create the tab and move the parts' fields into the target group. */
+/** Read-only: acf-field rows whose parent is missing or not a group/field, and keys held by more than one row. Not touched. */
+function orphan_report() {
+	global $wpdb;
+	$orph = $wpdb->get_results( "SELECT f.ID, f.post_name, f.post_excerpt, f.post_parent FROM {$wpdb->posts} f LEFT JOIN {$wpdb->posts} p ON p.ID = f.post_parent WHERE f.post_type = 'acf-field' AND (p.ID IS NULL OR p.post_type NOT IN ('acf-field-group', 'acf-field'))", ARRAY_A );
+	say( 'ORPHAN acf-field rows (listed, not touched): ' . count( $orph ) );
+	foreach ( $orph as $o ) {
+		say( "ORPHAN ID {$o['ID']} key {$o['post_name']} name {$o['post_excerpt']} parent {$o['post_parent']}" );
+	}
+	$dups = $wpdb->get_results( "SELECT post_name, COUNT(*) AS n, GROUP_CONCAT(ID) AS ids FROM {$wpdb->posts} WHERE post_type = 'acf-field' GROUP BY post_name HAVING n > 1", ARRAY_A );
+	foreach ( $dups as $d ) {
+		say( "DUPLICATE key {$d['post_name']}: IDs {$d['ids']} (listed, not touched)" );
+	}
+}
+
 function merge_group( $m, $json, $out ) {
 	global $wpdb;
 	$target = group_db( $m['target'] );
@@ -399,18 +429,23 @@ function merge_group( $m, $json, $out ) {
 		if ( ! $src ) {
 			continue; // already merged on an earlier run
 		}
-		foreach ( (array) acf_get_fields( $src ) as $f ) {
+		// By post ID, never by key: duplicate rows can share a key (see orphan_report()).
+		$fids = array_map( 'intval', (array) $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'acf-field' AND post_parent = %d ORDER BY menu_order, ID", (int) $src['ID'] ) ) );
+		foreach ( $fids as $fid ) {
+			$f = acf_get_field_post( $fid );
+			if ( ! $f ) {
+				return "field ID {$fid} under {$src_key} could not be read";
+			}
 			if ( 'tab' === ( $f['type'] ?? '' ) || '' === ( $f['name'] ?? '' ) ) {
 				continue;
 			}
-			$old             = (int) $f['parent'];
-			$f['parent']     = $pid;
-			$f['menu_order'] = $order++;
-			acf_update_field( $f );
-			$rb = (int) $wpdb->get_var( $wpdb->prepare( "SELECT post_parent FROM {$wpdb->posts} WHERE post_type = 'acf-field' AND post_name = %s", $f['key'] ) );
-			say( "FIELD {$src_key} > {$f['name']} ({$f['key']}): old parent {$old}, passed {$pid}, read back {$rb}" );
+			$old = (int) $wpdb->get_var( $wpdb->prepare( "SELECT post_parent FROM {$wpdb->posts} WHERE ID = %d", $fid ) );
+			$wpdb->update( $wpdb->posts, array( 'post_parent' => $pid, 'menu_order' => $order++ ), array( 'ID' => $fid ) );
+			clean_post_cache( $fid );
+			$rb = (int) $wpdb->get_var( $wpdb->prepare( "SELECT post_parent FROM {$wpdb->posts} WHERE ID = %d", $fid ) );
+			say( "FIELD {$src_key} > {$f['name']} (ID {$fid}, {$f['key']}): old parent {$old}, passed {$pid}, read back {$rb}" );
 			if ( $rb !== $pid ) {
-				return "field {$f['key']} has parent {$rb} in the DB after the update, expected {$pid}";
+				return "field ID {$fid} ({$f['key']}) has parent {$rb} in the DB after the update, expected {$pid}";
 			}
 		}
 		if ( $src_key !== $m['target'] ) {
@@ -468,6 +503,7 @@ foreach ( array( 'group_aw_press' => 11, 'group_kits_campaign' => 1 ) as $gk => 
 }
 }
 
+orphan_report();
 if ( 'dry' === $mode ) {
 	foreach ( $merges as $m ) {
 		say( sprintf( 'PLAN merge %s -> %s "%s" (%d parts)', implode( ' + ', array_keys( $m['parts'] ) ), $m['target'], $m['title'], count( $m['parts'] ) ) );
