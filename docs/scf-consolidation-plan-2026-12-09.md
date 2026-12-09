@@ -57,8 +57,8 @@ Risk: the press group's `post_object` (`kits_press_about`) and `relationship` fi
 | Item | What | Status | Proposed decision |
 |---|---|---|---|
 | **#2** `kits_media_type` | Duplicates the attachment MIME type (Image 83, Icon 1 on prod), no reader in the repo, not on staging. | Prod only. | Owner decision: unregister on prod once kits-core registration is confirmed not needed. Terms stay in the database. |
-| **#7** empty content types | `kits_content_type` near-empty terms. Staging (peer): 26 terms, Fellowship 0, Grant 0, Guidance 0 (count from the staging report, not yet seen here). Prod audit: Fellowship 0, Grant 0, Opportunity 0, Guidance 0, Event 2, Order 1, Internship 1, Profile 1, FAQ 1. | Open. The report's full counts are not in this worktree. | Owner decision per term: keep for the planned set, or trim. Nothing is removed by this plan. |
-| **#8** staging test terms | `kits_content_type`: Form, Page, Survey, Timeline. `kits_media_group`: five extra names (not named in the audit). | Open. The five `kits_media_group` names are not confirmed. | Remove on staging only, after the owner names the five and confirms. Never on prod. |
+| **#7** empty content types | `kits_content_type`: 26 terms on staging (report, `docs/staging-live/aw-dup-report.txt`). **Count 0:** Fellowship (term 1330), Grant (1331), Guidance (1322). **Count 1–3:** Opportunity 3, Event 2, Order 1, Internship 1, Profile 1, FAQ 1. | Open. Counts are the report's; the audit's prod counts differ (Opportunity 0 there, 3 on staging). | Owner decision per term: keep for the planned set, or trim. Nothing is removed by this plan. |
+| **#8** staging test terms | The audit named Form, Page, Survey, Timeline in `kits_content_type`. The report checked them in **`kits_media_group`** and found **no term** for any of the four. Those four names were never checked in `kits_content_type`. `kits_media_group` has **17 terms**; the report does not list them. | Open. Not confirmed on either taxonomy. | Remove on staging only, after the owner confirms the names. Never on prod. Needs the two term lists below. |
 
 ## 4. Open decisions for the owner
 
@@ -66,11 +66,20 @@ Risk: the press group's `post_object` (`kits_press_about`) and `relationship` fi
 2. Approve moving the Press coverage and Linked campaigns groups into SCF.
 3. Approve trash of the two trashed duplicate groups (35315 Library document, 35385 Profile details), each with no fields. Not before a yes.
 4. #2: unregister `kits_media_type` on prod?
-5. #7: which empty `kits_content_type` terms to keep (Fellowship, Grant, Opportunity, Guidance, and the others under 3 objects)?
-6. #8: which `kits_media_group` names are the five staging test terms?
+5. #7: which `kits_content_type` terms to keep? Count 0: Fellowship, Grant, Guidance. Count 1–3: Opportunity (3), Event (2), Order, Internship, Profile, FAQ (1 each). Keep or trim each.
+6. #8: which staging test terms to remove? The four names from the audit (Form, Page, Survey, Timeline) are not in `kits_media_group`. Confirm where they exist, or confirm there are none, once the term lists below are in.
+
+**Term lists to run on staging (read-only) before #8 is decided:**
+
+```bash
+wp --path=<public_html> term list kits_media_group --fields=term_id,name,slug,count --format=csv
+wp --path=<public_html> term list kits_content_type --fields=term_id,name,slug,count --format=csv
+```
+
+The second command also confirms whether Form, Page, Survey and Timeline exist in `kits_content_type`.
 
 ## 5. Next steps
 
-1. Get the report counts for #7 and #8 (the staging report at `~/aw-dup-report.txt`, copied into the worktree).
+1. Done: #7 counts from the staging report (`docs/staging-live/aw-dup-report.txt`). #8 still needs the two term lists above.
 2. Dry run of the two PHP-only groups on staging (read-only): each field's stored values are read through the SCF definition before and after.
 3. Apply script with backup (outside the web root) and rollback, after the owner's answers above.
