@@ -2,6 +2,7 @@
 # press-public-deploy.sh: make the press type public through SCF, add the tag-noindex include, the press item template,
 # the press card link, the Rank Math sitemap option and the tag 301s. STAGING ONLY.
 #
+# ALREADY APPLIED on staging 9 Dec 2026 by the owner. Do not re-run: apply refuses when the marker exists.
 # Usage:
 #   sh press-public-deploy.sh apply    <wp-root> <repo-theme-dir>   (repo-theme-dir = themes/kits-by-wugweb of a checkout)
 #   sh press-public-deploy.sh check    <wp-root>
@@ -22,11 +23,12 @@ die() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
 case "$WP" in *public_html*) ;; *) die "expected the web root (public_html) as <wp-root>: $WP" ;; esac
 WPC="wp --path=$WP"
 THEME="$WP/wp-content/themes/kits-by-wugweb"
-SITE="$THEME/assets/site"
+# Staging is FLAT: repo assets/site/X is staging X (no assets/site/ on the server; checked on staging 9 Dec).
+SITE="$THEME"
 STATE="$HOME/aw-press-public-applied"
 SCF_ID=35502
 # Theme files this script may change, relative to the theme root. Backed up before any change; restored on rollback.
-FILES="templates/single-aw_press.html assets/site/content/hubs.php assets/site/site.php assets/site/robots-tags.php"
+FILES="templates/single-aw_press.html content/hubs.php site.php robots-tags.php"
 
 home=$($WPC option get home 2>/dev/null || echo none)
 case "$home" in https://staging.animalwrites.in*) ;; *) die "not staging (home=$home). Stop." ;; esac
