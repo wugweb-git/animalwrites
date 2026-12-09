@@ -89,9 +89,8 @@ attribute, and the `term-page.php` taxonomy whitelist (its code takes the taxono
    animals 156 / 149). `category` also has "Courts and Judgments" and "Laws and Rules", which overlap the content
    types Judgment and Rule. Topic (category), kind (content type) and animal are three different questions. Only
    the name overlap is the problem.
-5. **Campaign as a taxonomy.** `kits_campaign_link` has 6 terms, each one a campaign name (for example "Rabies
-   Awareness India", 140 objects). Each term is a campaign post (`aw_campaign`) in another form. The owner rule
-   favours a single post-ID meta field.
+5. **Campaign link (kept, owner 9 Dec).** `kits_campaign_link` is a real many-to-many mapping of items to the 6
+   campaigns: 473 links on prod (438 distinct objects), 429 on staging (409). Owner decision: keep it exactly as it is.
 6. **Media type duplicates core.** `kits_media_type` (Image 83, Icon 1) repeats the attachment MIME type, and
    "Icon" repeats `kits_media_group` (Logo, Favicon, Source icon). It exists only on prod, with no registration in
    the repo.
@@ -116,6 +115,7 @@ attribute, and the `term-page.php` taxonomy whitelist (its code takes the taxono
 | `kits_media_group` terms | Document | Opportunity image, Page image, Profile photo, Resource image, Share image | Each side has terms the other lacks. |
 | `wp_pattern_category` | campaign, System, test | System, test | `campaign` exists on prod only. |
 | `advanced_ads_groups` | not registered | registered (0 terms) | Staging-only plugin. |
+| `kits_campaign_link` links | 473 (438 objects) | 429 (409 objects) | **Kept as it is (owner, 9 Dec).** Not a drift to fix; the counts differ only by content. |
 | `category` objects | 2,967 | 2,644 | Content drift, not a taxonomy change. |
 
 ---
@@ -133,7 +133,7 @@ type instead of a taxonomy. **Retire** = unregister and keep the data. Nothing h
 | `kits_source` | **Keep** | Real reader (sourceweb). Normalised publisher list | none | low | sourceweb |
 | `kits_animal` | **Replace** (meta first) or **Retire** | Copy of `aw_animals` text. No reader. 1,884 objects | Owner choice. (a) Keep `aw_animals` as the source and unregister `kits_animal`, data stays. (b) Keep it as a derived index only if a page needs it. Resolve the Wildlife/Birds overlap with category first. | medium (a listing filter might use it) | listing-template, sourceweb |
 | `kits_place` | **Replace** with meta | Second place system. Directory already uses place codes in meta. Prod has no objects yet | Store `aw_state_code` and `aw_district_code` on content items (same as listings). Build district pages from the meta query. Remove 4,820 staging tags (owner yes). Unregister taxonomy after. | **medium**; cheapest now | content-places.php, places.php, district pages |
-| `kits_campaign_link` | **Replace** with post-ID meta | Each term is a campaign post. 438 objects | One meta field `aw_campaign_id` on each item. Map the 6 names to campaign post IDs. Update social-posts.php. Keep the term until done. | medium | social-posts.php, campaign templates (`campaign-blocks` branch: coordinate first) |
+| `kits_campaign_link` | **Keep** (owner decision, 9 Dec) | Real many-to-many mapping to the 6 campaigns: 473 links on prod (438 objects), 429 on staging (409). Kept exactly as it is: no change to meta or mapping. | None. | low | social-posts.php, edit-screen-map.json |
 | `kits_media_group` | **Keep, trim** | Real reader (rankweb media columns); 7,922 attachments | Merge "Document" (0) and "Email banner" (2) when owner agrees. Reconcile staging's extra terms. | low | rankweb |
 | `kits_media_type` | **Retire** (prod) | Duplicates attachment MIME type. 84 objects, no code reader | Unregister on prod once kits-core registration is confirmed as not needed. Terms stay in the DB. | low | kits-core version check |
 | `aw_city` (orphan) | **Keep data**, check redirects | Unregistered. Replaced by place codes. Backup exists | Verify the 301s for old `aw_city` term URLs on staging and prod. Then decide on a DB cleanup (owner). | medium (old URLs) | places.php, redirects |
@@ -142,8 +142,8 @@ type instead of a taxonomy. **Retire** = unregister and keep the data. Nothing h
 | `planweb_type`, `planweb_channel`, `planweb_owner` | **Keep** | Internal to planweb, no front end | Later candidate: meta on `planweb_entry`. Low priority. | low | planweb |
 | `wp_pattern_category`, `wp_theme`, `wp_template_part_area`, `nav_menu`, `link_category`, `post_format`, `web_story_media_source` | **Keep** | Core or plugin-owned | none | — | — |
 
-Template types instead of taxonomies: there are **no** new taxonomies proposed. The "campaign" and "place"
-candidates are meta fields, not taxonomies, and campaign pages keep their template-type approach.
+Template types instead of taxonomies: there are **no** new taxonomies proposed. The "place"
+candidate is a meta field, not a taxonomy. Campaign pages keep their template-type approach.
 
 ---
 
@@ -155,8 +155,7 @@ candidates are meta fields, not taxonomies, and campaign pages keep their templa
 2. Retire `kits_media_type` on prod (duplicate of MIME type, 84 objects, no reader).
 3. Replace `kits_place` with the place-code meta on content, now, while prod has no tagged content. This removes the
    second place system.
-4. Replace `kits_campaign_link` with a single `aw_campaign_id` meta field.
-5. Merge the 11 content-type tags into `kits_content_type`, with 301s for the indexed tag URLs.
+4. Merge the 11 content-type tags into `kits_content_type`, with 301s for the indexed tag URLs.
 
 **Risky**
 - Tag removal (indexed URLs, needs 301s; no content-type archive exists to redirect to).
@@ -171,8 +170,7 @@ candidates are meta fields, not taxonomies, and campaign pages keep their templa
 4. Empty content types (Fellowship, Grant, Opportunity, Guidance): keep for the planned set, or trim now?
 5. Staging test terms (`kits_content_type`: Form, Page, Survey, Timeline; `kits_media_group`: five extra names):
    remove on staging before the next deploy?
-6. Campaign link: switch `kits_campaign_link` to a post-ID meta field? (Coordinate with the campaign-blocks session.)
-7. Approve the orphan cleanup (section 5) after the backup and redirect checks.
+6. Approve the orphan cleanup (section 5) after the backup and redirect checks.
 
 No deletions proposed without a merge and a redirect. Nothing in `docs/pending.md` was changed.
 
@@ -202,7 +200,7 @@ aw_opportunity 16; aw_campaign 6; aw_message 20 (private, internal).
 | `aw_opportunity` | None (`single.html`). | `single-aw_opportunity`: deadline, apply link, eligibility. | Replaces the opportunity kinds in `kits_content_type` (Job, Internship, Fellowship, Grant, Volunteer, Opportunity). Deadline and apply link are meta. | **4th** (16 publish; build after the kinds are settled). |
 | `post` (blog) | `single.html`, plus the archive, category, tag and search templates. | `single` (unchanged). Guide and Research stay a term or a pattern, not a template, unless the owner makes them a post type. | Only if the owner makes "Guide" and "Research" post types; otherwise no template. | none new |
 | `page` | `page`, `page-wide`, `page-hub`, `page-volunteer`, `blank` and `no-title` (staging only). Drift: prod lacks `blank` and `no-title`. | Three: `page`, `page-wide`, `page-hub`. `page-volunteer` goes if the volunteer page can be a block pattern inside `page-wide`. `blank` and `no-title` are options, not templates. | None. | Cleanup, after the templates above. |
-| `aw_campaign` | `campaign-page` (Type 1, theme); `campaign-type-2` (plugin; staging only, not yet deployed). | Same two, no more. Each campaign's colour is set at creation, per the owner's rule. | `kits_campaign_link` (6 terms) is replaced by a post-ID meta field on items, not by a template. | Done (Type 1 and 2). Deploy Type 2 with the site layer. |
+| `aw_campaign` | `campaign-page` (Type 1, theme); `campaign-type-2` (plugin; staging only, not yet deployed). | Same two, no more. Each campaign's colour is set at creation, per the owner's rule. | `kits_campaign_link` is kept as it is (owner, 9 Dec); no template change. | Done (Type 1 and 2). Deploy Type 2 with the site layer. |
 | `aw_social` | None. | None; internal to the social posting flow. | none | none |
 | `aw_volunteer`, `aw_claim`, `aw_report`, `aw_message`, `user_request`, `planweb_entry` | None; internal. | None. Keep them out of public templates. | none | none |
 | `attachment` | None. | None. | `kits_media_type` (retire) and `kits_media_group` stay as meta or taxonomy. No template. | none |
@@ -210,8 +208,8 @@ aw_opportunity 16; aw_campaign 6; aw_message 20 (private, internal).
 
 **Build order (summary)**
 0. Reconcile the listing post type name (prod `aw_listing`, staging `directoryweb_listing`).
-1. Finish the taxonomy simplification that the templates depend on: `kits_place` to meta, `kits_campaign_link` to
-   meta, the tag merge. Templates should not be built on taxonomies that are about to change.
+1. Finish the taxonomy simplification that the templates depend on: `kits_place` to meta and the tag
+   merge. Templates should not be built on taxonomies that are about to change.
 2. `single-aw_news`.
 3. `single-aw_legal`.
 4. `single-aw_press`.
