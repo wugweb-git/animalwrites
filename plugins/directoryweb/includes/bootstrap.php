@@ -17,7 +17,7 @@ function directoryweb_register_listing_type(): void {
 	if ( ! function_exists( 'aw_content_type_args' ) ) {
 		return;
 	}
-	if ( ! post_type_exists( 'aw_listing' ) ) { // SCF's Local JSON (post_type_aw_listing.json, init 5) registers it first when SCF is active; this is the fallback
+	if ( ! post_type_exists( 'aw_listing' ) && ! ( function_exists( 'kits_content_type_is_off' ) && kits_content_type_is_off( 'aw_listing' ) ) ) { // SCF's Local JSON (post_type_aw_listing.json, init 5) registers it first when SCF is active; this is the fallback
 		register_post_type( 'aw_listing', aw_content_type_args( 'aw_listing' ) );
 	}
 	register_taxonomy_for_object_type( 'category', 'aw_listing' );
