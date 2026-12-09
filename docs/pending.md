@@ -26,6 +26,13 @@ Pending tasks are strictly partitioned by domain:
 
 ## Open
 
+### Shipped to live, 9 Dec 2026 (owner's go)
+- PRs #197 (blocks import kit), #198 (SCF: campaign 9 fields and legal 7 fields merged, 7 source groups removed, taxonomy map `docs/scf-taxonomy-map-2026-12-09.md`) and #199 (staging theme changes) merged; live at `0d4b2dc` via `tools/kits-ship.sh`. Campaign editor on live shows the one Campaign box with 9 fields.
+- Blocks import on live: 5 list blocks updated, `aw-home-content` and `aw-side-default-card` created. Backup `~/aw-backups/blocks-import-20261209-181805/backup.json`.
+- `need-help-now` (wp_block 12750) on live replaced with the staging markup (owner yes). Backup `~/aw-backups/prod-need-help-now-20261209-141250/`. Live uses it on Home (57) and Resources (8937); live Help page uses the pattern directly, not the block. The yellow emergency card on staging comes from staging CSS, not the block.
+- Staging (owner yes): 116 orphan acf-field rows, SCF's `post_type_planweb_entry` (35509) and `post_type_directoryweb_listing` (35508) set to `acf-disabled`, nothing deleted. Before-state `~/aw-backups/owner-decisions-20261209-141022/status-before.tsv`. Tested: PlanWeb entries still registered (115, caps mapped); `/directory/` and the kits_animal archive render the same bytes as before.
+- Still open (owner): the old campaign-blocks branch (673f9cc3, 44 files changed on both sides); the live listing value `field_aw_listing_sectors` with no group (plugin-owned, wait for DirectoryWeb on live). Decided: keep SCF's `kits_campaign_link` copy (it adds `aw_social`).
+
 ### Staging changes to wordpress-dev (PR, 9 Dec 2026)
 - Done in this PR (code): footer part (staging version, Advanced Ads line left out; wordmark path to assets/site); press item template; site.php requires for footer-inline and native-blocks; 10 aw-* pattern categories; inc/blocks.php labels; Home native block branch and Supreme Court card meta reads (home.php); pattern header relabels that apply cleanly.
 - Not in this PR: batch 4 item 1 shims and the else-branch (follow-up, runs only without Kits Core); campaign-tools.php (no diff); 65 pattern files that are not in the repo; 43 pattern relabels whose context differs in the repo; held kits (social-posts, sponsored-blocks, profile, campaign-record); Advanced Ads (skipped).
