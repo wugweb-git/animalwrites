@@ -82,6 +82,13 @@ $merges = array(
 		),
 	),
 );
+// Home card: a tab with four optional text fields added to the merged Campaign group. New keys; no data is written.
+$home_card = array(
+	'aw_campaign_sc_case'         => 'Case',
+	'aw_campaign_sc_heading_open' => 'Heading while open',
+	'aw_campaign_sc_heading_past' => 'Heading after close',
+	'aw_campaign_sc_line'         => 'Line',
+);
 $imports = array( 'group_aw_press', 'group_kits_campaign' ); // Local JSON in acf-json/, moved into the DB
 $samples = array( 'aw_campaign', 'aw_legal', 'aw_press' );
 
@@ -150,6 +157,22 @@ function expected_names( $merges, $imports, $json ) {
 		$exp[ $k ] = $d ? array_values( array_filter( array_map( fn( $f ) => $f['name'] ?? '', (array) ( $d['fields'] ?? array() ) ) ) ) : array();
 	}
 	return $exp;
+}
+
+/** Add the Home card tab and its four optional text fields to the target group. Skips any field that already exists. */
+function add_home_card( $target, $home_card ) {
+	$tab_key = 'field_tab_aw_campaign_home_card';
+	$order   = count( (array) acf_get_fields( $target ) );
+	if ( ! acf_get_field( $tab_key ) ) {
+		acf_update_field( array( 'key' => $tab_key, 'label' => 'Home card', 'name' => '', 'type' => 'tab', 'parent' => $target, 'placement' => 'top', 'endpoint' => 0, 'menu_order' => $order++ ) );
+	}
+	foreach ( $home_card as $name => $label ) {
+		$key = 'field_' . $name;
+		if ( acf_get_field( $key ) ) {
+			continue;
+		}
+		acf_update_field( array( 'key' => $key, 'label' => $label, 'name' => $name, 'type' => 'text', 'instructions' => 'Optional. Leave empty and the theme shows its current text.', 'required' => 0, 'default_value' => '', 'parent' => $target, 'menu_order' => $order++ ) );
+	}
 }
 
 /** The retire candidates with their live row, guard and object count. Counts come before any change. */
@@ -224,6 +247,7 @@ foreach ( $samples as $pt ) {
 	say( sprintf( 'SAMPLES %s: posts %s, fields captured %d each', $pt, implode( ',', $before[ $pt ]['ids'] ), count( reset( $before[ $pt ]['values'] ) ?: array() ) ) );
 }
 $expected = expected_names( $merges, $imports, $json );
+$expected['group_aw_campaign'] = array_merge( $expected['group_aw_campaign'], array_keys( $home_card ) );
 // Refuse to go on unless each import reads its real field list (press 11, linked campaigns 1).
 foreach ( array( 'group_aw_press' => 11, 'group_kits_campaign' => 1 ) as $gk => $want ) {
 	$got = count( $expected[ $gk ] ?? array() );
@@ -250,6 +274,7 @@ if ( 'dry' === $mode || 'verify' === $mode ) {
 	}
 	say( 'PLAN item 5 kits_media_type: no plugin in this repo registers it (no register_taxonomy hit in plugins/ or themes/, none in git history). Kept.' );
 	say( 'PLAN item 6 shim: anchor count ' . ( is_file( $shim ) ? substr_count( (string) file_get_contents( $shim ), $shim_old ) : 'NO FILE' ) . ' (expected 1)' );
+	say( 'PLAN home card: tab + ' . count( $home_card ) . ' optional text fields in group_aw_campaign (' . implode( ', ', array_keys( $home_card ) ) . '). New keys, no data.' );
 	say( 'DRY: nothing written.' );
 	say( 'RESULT:' . ( 'dry' === $mode ? 'DRY' : 'OK' ) );
 	exit( 0 );
@@ -337,6 +362,8 @@ foreach ( $merges as $m ) {
 	}
 	say( 'MERGED ' . $m['target'] );
 }
+add_home_card( 'group_aw_campaign', $home_card );
+say( 'HOME CARD tab and ' . count( $home_card ) . ' fields added to group_aw_campaign' );
 foreach ( $imports as $k ) {
 	$path = $json . '/' . $k . '.json';
 	$d    = is_file( $path ) ? json_decode( (string) file_get_contents( $path ), true ) : null;
