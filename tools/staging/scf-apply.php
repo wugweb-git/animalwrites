@@ -144,17 +144,10 @@ $retire = array(
 	array( 'kind' => 'acf-taxonomy', 'post_name' => 'taxonomy_planweb_type', 'type' => 'planweb_type', 'guard' => 'planweb_on', 'proof' => 'plugins/planweb/includes/store.php:55 register_taxonomy over PLANWEB_TAXONOMIES (store.php:19)', 'plugin_args' => array( 'object_type' => array( 'planweb_entry' ), 'public' => false, 'publicly_queryable' => false, 'show_ui' => false, 'show_in_rest' => true, 'hierarchical' => false, 'rewrite' => false, 'query_var' => false, 'capabilities' => array( 'manage_terms' => 'manage_options', 'edit_terms' => 'manage_options', 'delete_terms' => 'manage_options', 'assign_terms' => 'edit_planweb_entries' ) ) ),
 	array( 'kind' => 'acf-taxonomy', 'post_name' => 'taxonomy_planweb_channel', 'type' => 'planweb_channel', 'guard' => 'planweb_on', 'proof' => 'plugins/planweb/includes/store.php:55 register_taxonomy over PLANWEB_TAXONOMIES (store.php:20)', 'plugin_args' => array( 'object_type' => array( 'planweb_entry' ), 'public' => false, 'publicly_queryable' => false, 'show_ui' => false, 'show_in_rest' => true, 'hierarchical' => false, 'rewrite' => false, 'query_var' => false, 'capabilities' => array( 'manage_terms' => 'manage_options', 'edit_terms' => 'manage_options', 'delete_terms' => 'manage_options', 'assign_terms' => 'edit_planweb_entries' ) ) ),
 	array( 'kind' => 'acf-taxonomy', 'post_name' => 'taxonomy_planweb_owner', 'type' => 'planweb_owner', 'guard' => 'planweb_on', 'proof' => 'plugins/planweb/includes/store.php:55 register_taxonomy over PLANWEB_TAXONOMIES (store.php:21)', 'plugin_args' => array( 'object_type' => array( 'planweb_entry' ), 'public' => false, 'publicly_queryable' => false, 'show_ui' => false, 'show_in_rest' => true, 'hierarchical' => false, 'rewrite' => false, 'query_var' => false, 'capabilities' => array( 'manage_terms' => 'manage_options', 'edit_terms' => 'manage_options', 'delete_terms' => 'manage_options', 'assign_terms' => 'edit_planweb_entries' ) ) ),
-	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_listing', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'plugins/directoryweb/directoryweb.php:139 acf/settings/load_json (DirectoryWeb 1.7.0, staging grep). Compared: DB field names vs the plugin JSON field names.' ),
-	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_listing_about', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'plugins/directoryweb/directoryweb.php:139 acf/settings/load_json (DirectoryWeb 1.7.0, staging grep). Compared: DB field names vs the plugin JSON field names.' ),
-	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_listing_address', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'plugins/directoryweb/directoryweb.php:139 acf/settings/load_json (DirectoryWeb 1.7.0, staging grep). Compared: DB field names vs the plugin JSON field names.' ),
-	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_listing_claimed', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'plugins/directoryweb/directoryweb.php:139 acf/settings/load_json (DirectoryWeb 1.7.0, staging grep). Compared: DB field names vs the plugin JSON field names.' ),
-	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_listing_hours', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'plugins/directoryweb/directoryweb.php:139 acf/settings/load_json (DirectoryWeb 1.7.0, staging grep). Compared: DB field names vs the plugin JSON field names.' ),
-	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_listing_online', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'plugins/directoryweb/directoryweb.php:139 acf/settings/load_json (DirectoryWeb 1.7.0, staging grep). Compared: DB field names vs the plugin JSON field names.' ),
-	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_listing_photos', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'plugins/directoryweb/directoryweb.php:139 acf/settings/load_json (DirectoryWeb 1.7.0, staging grep). Compared: DB field names vs the plugin JSON field names.' ),
-	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_listing_registrations', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'plugins/directoryweb/directoryweb.php:139 acf/settings/load_json (DirectoryWeb 1.7.0, staging grep). Compared: DB field names vs the plugin JSON field names.' ),
 );
 // Plugin-owned rows that stay SCF rows, with the reason. Not retired by this script.
 $flags = array(
+	'group_directoryweb_listing* (8 groups)' => "not retired in this run. Already shadowed: ACF loads them from plugins/directoryweb/acf-json (local=json, local_file set), so the DB rows are inert and disabling them changes nothing the editor sees.",
 	'taxonomy_kits_campaign_link (row 35494)' => "not retired. SCF's object_type includes aw_social; the Kits Core mu-plugin's KITS_CAMPAIGN_LINK_TYPES (campaign-links.php: line 23 in the repo copy; line 4 in the staging copy) does not. Retiring the SCF row would detach social posts from their campaign links.",
 	'post_type_directoryweb_listing (row 35508)' => "not retired. SCF's definition is the one in effect (has_archive is false live). The plugin sets has_archive 'directory' (plugins/directoryweb/includes/core/bootstrap.php:36), so retiring SCF's copy would make /directory/ the post-type archive and shadow the Directory page. Listings also get kits_animal through SCF's definition. Plugin territory: the owner decides.",
 	'taxonomy_kits_place (row 35498)' => 'no hit in DirectoryWeb 1.7.0 (peer, staging read). Registered in the repo by plugins/directoryweb/includes/content-places.php:25 (1.2.0 only). Kept as a FLAG.',
@@ -398,6 +391,17 @@ function retire_candidates( $retire ) {
 }
 
 /** Create the tab and move the parts' fields into the target group. */
+/** Every *.json in $dir, grouped by its 'key' field (not its file name). */
+function json_files_by_key( $dir ) {
+	$map = array();
+	foreach ( glob( rtrim( $dir, '/' ) . '/*.json' ) ?: array() as $f ) {
+		$d   = json_decode( (string) file_get_contents( $f ), true );
+		$k   = is_array( $d ) && isset( $d['key'] ) ? (string) $d['key'] : '?' . basename( $f );
+		$map[ $k ][] = $f;
+	}
+	return $map;
+}
+
 /** Read-only: acf-field rows whose parent is missing or not a group/field, and keys held by more than one row. Not touched. */
 function orphan_report() {
 	global $wpdb;
@@ -450,21 +454,36 @@ function merge_group( $m, $json, $out ) {
 		}
 		if ( $src_key !== $m['target'] ) {
 			wp_trash_post( (int) $src['ID'] );           // trashed, never deleted
-			$jf = $json . '/' . $src_key . '.json';
-			if ( is_file( $jf ) ) {
-				rename( $jf, $out . '/moved/' . $src_key . '.json'); // so ACF does not load the old group
-			}
 		}
 	}
 	$target          = group_db( $m['target'] );
 	$target['title'] = $m['title'];
 	acf_update_field_group( $target );
 	if ( function_exists( 'acf_write_json_field_group' ) ) {
-		acf_write_json_field_group( group_db( $m['target'] ) ); // JSON is the source of truth (owner): written from the DB group
-		$dir = rtrim( (string) acf_get_setting( 'save_json' ), '/' );
-		foreach ( glob( $dir . '/*' . $m['target'] . '*.json' ) ?: array() as $wf ) {
+		$g           = group_db( $m['target'] );
+		$g['fields'] = acf_get_fields( (int) $g['ID'] ); // the fields are part of the file; by DB ID, after the moves
+		acf_write_json_field_group( $g ); // JSON is the source of truth (owner)
+		if ( rtrim( (string) acf_get_setting( 'save_json' ), '/' ) !== rtrim( $json, '/' ) ) {
+			return "save_json is not {$json}: refusing to write the target JSON elsewhere";
+		}
+		$tf = json_files_by_key( $json )[ $m['target'] ] ?? array();
+		foreach ( $tf as $wf ) {
 			$wd = json_decode( (string) file_get_contents( $wf ), true );
-			say( "JSON WRITE {$m['target']}: {$wf}, top-level fields " . count( (array) ( $wd['fields'] ?? array() ) ) );
+			say( "JSON WRITE {$m['target']}: {$wf}, fields " . count( (array) ( $wd['fields'] ?? array() ) ) );
+		}
+		if ( count( $tf ) !== 1 ) {
+			return "expected one JSON file for {$m['target']} after the write, found " . count( $tf );
+		}
+	}
+	// Source JSON (found by key): backed up to moved/, then removed, so ACF does not load the old groups.
+	$srcs = array_diff( array_keys( $m['parts'] ), array( $m['target'] ) );
+	foreach ( json_files_by_key( $json ) as $key => $paths ) {
+		if ( in_array( $key, $srcs, true ) ) {
+			foreach ( $paths as $jf ) {
+				copy( $jf, $out . '/moved/' . basename( $jf ) );
+				unlink( $jf );
+				say( "JSON REMOVED source {$key}: " . basename( $jf ) . ' (backup in moved/)' );
+			}
 		}
 	}
 	return null;
@@ -719,8 +738,14 @@ foreach ( $retired as $rid => $rname ) {
 	}
 }
 foreach ( $merges as $m ) {
-	$jf = $json . '/' . $m['target'] . '.json';
-	$d  = is_file( $jf ) ? json_decode( (string) file_get_contents( $jf ), true ) : null;
+	$map = json_files_by_key( $json );
+	$tf  = $map[ $m['target'] ] ?? array();
+	if ( 1 !== count( $tf ) ) {
+		$pass = false;
+		say( "CHECK {$m['target']} JSON: " . count( $tf ) . ' files with this key (want 1)' );
+		continue;
+	}
+	$d  = json_decode( (string) file_get_contents( $tf[0] ), true );
 	$jn = array();
 	foreach ( (array) ( $d['fields'] ?? array() ) as $f ) {
 		if ( 'tab' !== ( $f['type'] ?? '' ) && '' !== ( $f['name'] ?? '' ) ) {
@@ -732,7 +757,13 @@ foreach ( $merges as $m ) {
 		$pass = false;
 		say( "CHECK {$m['target']} JSON: missing " . implode( ',', $jmiss ) );
 	} else {
-		say( "CHECK {$m['target']} JSON: " . count( $jn ) . ' fields in the file' );
+		say( "CHECK {$m['target']} JSON: " . count( $jn ) . ' fields in ' . basename( $tf[0] ) );
+	}
+	foreach ( array_diff( array_keys( $m['parts'] ), array( $m['target'] ) ) as $src ) {
+		if ( ! empty( $map[ $src ] ) ) {
+			$pass = false;
+			say( "CHECK {$src} JSON: source file still present (" . basename( $map[ $src ][0] ) . ')' );
+		}
 	}
 }
 file_put_contents( $out . '/samples-after.json', json_encode( $after_all ) );
