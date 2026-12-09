@@ -50,6 +50,15 @@ Also noted, lower in the list: `templates/single.html:4` "Apply" (opportunity ap
 3. **Helpline numbers (112, 1962)** appear in the footer, the Home hero, the help band, the district helplines and the find-help copy. One options field would cover all of them.
 4. **Staging theme differs from the repo** (see scope). Re-run this inventory against staging's live files before planning changes.
 
+## Pattern rules that limit the proposed homes (wp-block-themes, wp-patterns)
+
+- **Pattern files run PHP once, at registration, not at render** (wp-patterns guardrail 3). Any `{{count}}`, `{{states}}` or `{{ribbon}}` placeholder in `home-hero-default.php` and any `date(...)` or `get_posts()` in a pattern is filled when the pattern is registered, so it is not live. Values that must stay current (counts, campaign dates, hearing dates) belong in the database (campaign meta, options, Query Loop), not in a pattern file.
+- **Patterns are block markup only** (guardrail 1). Copy inside `<p>` or `<span>` tags written by hand in a pattern is static. The only editor-facing homes for it are block attributes, a synced pattern (`wp_block`), or a template part. This is why items 5, 12 and 18 go to synced blocks or the DB, not to a new pattern.
+- **Templates reference patterns** (wp-block-themes, templates/patterns). `templates/front-page.html` is a list of `wp:pattern` slugs, so the front-page order and content come from the theme, which matches the finding in note 2.
+- **Parts are not nested** (wp-block-themes). The footer and newsletter are single-level template parts, so a footer change applies to every page with no per-page copy.
+- **Preset slugs and text domain:** the copy in patterns uses no preset slugs that were checked against `theme.json` in this inventory. Re-check before moving any item into a pattern.
+- **Not verified:** the staging copies of these patterns and parts, which may differ from the repo (see scope).
+
 ## Proposed order (for the owner to decide; not planned here)
 
 1. Helpline numbers and the footer nav into one options page and the Site Editor navigation (items 1, 2, 3, 18). Highest visibility, low risk.
