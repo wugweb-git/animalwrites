@@ -88,3 +88,10 @@ Recommendation: **B.** It keeps the template and its dynamic blocks in code, and
 
 - The Home word is added by CSS (`content: "Home"`) on the link whose `aria-label` is already "Home". The SVG is `aria-hidden`. Screen readers get the label from `aria-label`, so the words are not duplicated. Accepted as a stop-gap: the markup comes from RankWeb and cannot be changed from the theme. The root fix is upstream.
 - The trail is a `nav` with `aria-label="Breadcrumb"` and `aria-current="page"` on the last item, which matches web-quality-accessibility 4.1.2 and ui-ux-pro-max `breadcrumb-web` (three levels).
+
+## 10. Prod facts (read by the staging audit session, read-only; recorded here)
+
+- Prod: `show_on_front` = page, `page_on_front` = 57, front-page template from the theme, no post content in the template, no DB template copy.
+- Prod has **7** patterns in the front page; staging has **9**. Which two differ is not yet known. Before any build, compare the two lists by name and checksum.
+- Prod page 57 is 15,586 bytes; staging page 57 is 16,381 bytes. Prod page 57 also never renders.
+- Status: **on hold.** The owner is deciding option A or B. Nothing is built until they answer.
