@@ -11,8 +11,6 @@
  *      FLAGGED and left alone (see $flags). Nothing is deleted and no meta is touched.
  *   5. kits_media_type: prod's definition (SCF_PROD_TAX) created on staging; prod's terms (SCF_TERMS) copied. No plugin in
  *      this repo registers it, so it stays.
- *   6. aw_item_codes stand-in in inc/site-shims.php returns two empty lists (stops the related.php warnings). Anchored and
- *      backed up; rollback restores it.
  *
  * Trashed source groups are trashed, never deleted. Env:
  *   SCF_MODE   dry (default: plan and read-only samples) | apply | rollback | verify
@@ -31,7 +29,6 @@ if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
 $mode   = getenv( 'SCF_MODE' ) ? getenv( 'SCF_MODE' ) : 'dry';
 $out    = (string) getenv( 'SCF_OUT' );
 $json   = get_stylesheet_directory() . '/acf-json';
-$shim   = get_stylesheet_directory() . '/inc/site-shims.php';
 $writes = in_array( $mode, array( 'apply', 'rollback' ), true );
 
 function say( $m ) {
@@ -89,10 +86,6 @@ if ( 'rollback' === $mode ) {
 		wp_delete_term( (int) $t['term_id'], 'kits_media_type' );
 	}
 	say( 'terms removed: ' . count( (array) $terms ) );
-	if ( is_file( $out . '/site-shims.php.before' ) ) {
-		copy( $out . '/site-shims.php.before', $shim );
-		say( 'SHIM restored' );
-	}
 	say( 'RESULT:OK' );
 	exit( 0 );
 }
@@ -138,30 +131,22 @@ $retire = array(
 	array( 'kind' => 'acf-taxonomy', 'post_name' => 'taxonomy_planweb_channel', 'type' => 'planweb_channel', 'guard' => 'planweb_on', 'proof' => 'plugins/planweb/includes/store.php:55 register_taxonomy over PLANWEB_TAXONOMIES (store.php:20)' ),
 	array( 'kind' => 'acf-taxonomy', 'post_name' => 'taxonomy_planweb_owner', 'type' => 'planweb_owner', 'guard' => 'planweb_on', 'proof' => 'plugins/planweb/includes/store.php:55 register_taxonomy over PLANWEB_TAXONOMIES (store.php:21)' ),
 	array( 'kind' => 'acf-taxonomy', 'post_name' => 'taxonomy_kits_campaign_link', 'type' => 'kits_campaign_link', 'guard' => 'kits_campaign_link_const', 'proof' => 'Kits Core mu-plugin includes/campaign-links.php:28 register_taxonomy(KITS_CAMPAIGN_LINK, ...); KITS_CAMPAIGN_LINK is set from kits_taxonomy_current() at taxonomy-rename.php:69-70. Guard: the constant equals kits_campaign_link at apply time.' ),
-	array( 'kind' => 'acf-post-type', 'post_name' => 'post_type_directoryweb_listing', 'type' => 'directoryweb_listing', 'guard' => 'plugin_active', 'plugin_file' => 'directoryweb/directoryweb.php', 'proof' => 'DirectoryWeb 1.7.0 registers directoryweb_listing at plugins/directoryweb/includes/core/bootstrap.php:42 (staging grep). Plugin file directoryweb/directoryweb.php (staging grep). Guard: the plugin is active.' ),
 	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_listing', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'plugins/directoryweb/directoryweb.php:139 acf/settings/load_json (DirectoryWeb 1.7.0, staging grep); ships acf-json/group_directoryweb_listing.json. Guard: the key is loaded from a directoryweb acf-json folder at apply time.' ),
-	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_about', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'plugins/directoryweb/directoryweb.php:139 acf/settings/load_json (DirectoryWeb 1.7.0, staging grep); ships acf-json/group_directoryweb_about.json. Guard: the key is loaded from a directoryweb acf-json folder at apply time.' ),
-	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_address', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'plugins/directoryweb/directoryweb.php:139 acf/settings/load_json (DirectoryWeb 1.7.0, staging grep); ships acf-json/group_directoryweb_address.json. Guard: the key is loaded from a directoryweb acf-json folder at apply time.' ),
-	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_claimed', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'plugins/directoryweb/directoryweb.php:139 acf/settings/load_json (DirectoryWeb 1.7.0, staging grep); ships acf-json/group_directoryweb_claimed.json. Guard: the key is loaded from a directoryweb acf-json folder at apply time.' ),
-	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_hours', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'plugins/directoryweb/directoryweb.php:139 acf/settings/load_json (DirectoryWeb 1.7.0, staging grep); ships acf-json/group_directoryweb_hours.json. Guard: the key is loaded from a directoryweb acf-json folder at apply time.' ),
-	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_online', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'plugins/directoryweb/directoryweb.php:139 acf/settings/load_json (DirectoryWeb 1.7.0, staging grep); ships acf-json/group_directoryweb_online.json. Guard: the key is loaded from a directoryweb acf-json folder at apply time.' ),
-	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_photos', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'plugins/directoryweb/directoryweb.php:139 acf/settings/load_json (DirectoryWeb 1.7.0, staging grep); ships acf-json/group_directoryweb_photos.json. Guard: the key is loaded from a directoryweb acf-json folder at apply time.' ),
-	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_registrations', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'plugins/directoryweb/directoryweb.php:139 acf/settings/load_json (DirectoryWeb 1.7.0, staging grep); ships acf-json/group_directoryweb_registrations.json. Guard: the key is loaded from a directoryweb acf-json folder at apply time.' ),
+	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_listing_about', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'plugins/directoryweb/directoryweb.php:139 acf/settings/load_json (DirectoryWeb 1.7.0, staging grep); ships acf-json/group_directoryweb_about.json. Guard: the key is loaded from a directoryweb acf-json folder at apply time.' ),
+	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_listing_address', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'plugins/directoryweb/directoryweb.php:139 acf/settings/load_json (DirectoryWeb 1.7.0, staging grep); ships acf-json/group_directoryweb_address.json. Guard: the key is loaded from a directoryweb acf-json folder at apply time.' ),
+	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_listing_claimed', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'plugins/directoryweb/directoryweb.php:139 acf/settings/load_json (DirectoryWeb 1.7.0, staging grep); ships acf-json/group_directoryweb_claimed.json. Guard: the key is loaded from a directoryweb acf-json folder at apply time.' ),
+	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_listing_hours', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'plugins/directoryweb/directoryweb.php:139 acf/settings/load_json (DirectoryWeb 1.7.0, staging grep); ships acf-json/group_directoryweb_hours.json. Guard: the key is loaded from a directoryweb acf-json folder at apply time.' ),
+	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_listing_online', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'plugins/directoryweb/directoryweb.php:139 acf/settings/load_json (DirectoryWeb 1.7.0, staging grep); ships acf-json/group_directoryweb_online.json. Guard: the key is loaded from a directoryweb acf-json folder at apply time.' ),
+	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_listing_photos', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'plugins/directoryweb/directoryweb.php:139 acf/settings/load_json (DirectoryWeb 1.7.0, staging grep); ships acf-json/group_directoryweb_photos.json. Guard: the key is loaded from a directoryweb acf-json folder at apply time.' ),
+	array( 'kind' => 'acf-field-group', 'post_name' => 'group_directoryweb_listing_registrations', 'guard' => 'json_loaded', 'plugin' => 'directoryweb', 'proof' => 'plugins/directoryweb/directoryweb.php:139 acf/settings/load_json (DirectoryWeb 1.7.0, staging grep); ships acf-json/group_directoryweb_registrations.json. Guard: the key is loaded from a directoryweb acf-json folder at apply time.' ),
 );
 // Plugin-owned rows that stay SCF rows, with the reason. Not retired by this script.
 $flags = array(
+	'post_type_directoryweb_listing (row 35508)' => "not retired. SCF's definition is the one in effect (has_archive is false live). The plugin sets has_archive 'directory' (plugins/directoryweb/includes/core/bootstrap.php:36), so retiring SCF's copy would make /directory/ the post-type archive and shadow the Directory page. Listings also get kits_animal through SCF's definition. Plugin territory: the owner decides.",
 	'taxonomy_kits_place (row 35498)' => 'no hit in DirectoryWeb 1.7.0 (peer, staging read). Registered in the repo by plugins/directoryweb/includes/content-places.php:25 (1.2.0 only). Kept as a FLAG.',
 	'taxonomy_kits_media_group, _content_type, _source, _animal' => 'Kits Core is a must-use plugin on staging (mu-plugins/animalwrites-kits-core/, peer staging read). Its includes/campaign-links.php registers kits_campaign_link. The repo copy registers these at plugins/kits-core/includes/content-taxonomies.php:43,64,85, media-groups.php:29, campaign-links.php:28. Kept as FLAGs.',
 	'group_aw_listing_registrations_in, group_aw_listing_removed_in' => 'not in the DirectoryWeb JSON list (directoryweb.php:120, 1.2.0); no plugin registration found. Kept as a FLAG.',
 );
-// Item 6: the aw_item_codes stand-in in the theme's shim file (anchored; the whole anchor must match exactly once).
-$shim_old = "foreach ( array( 'aw_item_codes', 'aw_open_opportunities_meta_query'";
-$shim_new = <<<'TXT'
-if ( ! function_exists( 'aw_item_codes' ) ) {
-	eval( 'function aw_item_codes( ...$args ) { return array( array(), array() ); }' ); // phpcs:ignore Squiz.PHP.Eval.Discouraged -- stand-in: related.php destructures two empty lists
-}
-foreach ( array( 'aw_open_opportunities_meta_query'
-TXT;
 
 /** Values of every field on each of 3 sample posts of a type, raw (format false). */
 function sample_values( $pt ) {
@@ -385,13 +370,12 @@ if ( 'dry' === $mode || 'verify' === $mode ) {
 	say( 'PLAN backup: acf-field-group, acf-field, acf-taxonomy rows and acf-json files to ' . $out );
 	final_plan( $merges, $json, $home_card );
 	foreach ( retire_candidates( $retire ) as $c ) {
-		say( sprintf( 'RETIRE PLAN %s: row %s, plugin %s, objects %d, proof %s', $c['post_name'], $c['row'] ? 'found' : 'MISSING', $c['on'] ? 'on' : 'OFF (would be FLAG)', $c['count'], $c['proof'] ) );
+		say( sprintf( 'RETIRE PLAN %s: row %s, plugin %s, objects %d, proof %s', $c['post_name'], $c['row'] ? 'found' : 'MISSING', $c['on'] ? 'guard on' : 'guard off', $c['count'], $c['proof'] ) );
 	}
 	foreach ( $flags as $what => $why ) {
 		say( "FLAG (not retired) {$what}: {$why}" );
 	}
 	say( 'PLAN item 5 kits_media_type: no plugin in this repo registers it (no register_taxonomy hit in plugins/ or themes/, none in git history). Kept.' );
-	say( 'PLAN item 6 shim: anchor count ' . ( is_file( $shim ) ? substr_count( (string) file_get_contents( $shim ), $shim_old ) : 'NO FILE' ) . ' (expected 1)' );
 	say( 'PLAN home card: tab + ' . count( $home_card ) . ' optional text fields in group_aw_campaign (' . implode( ', ', array_keys( $home_card ) ) . '). New keys, no data.' );
 	say( 'DRY: nothing written.' );
 	say( 'RESULT:' . ( 'dry' === $mode ? 'DRY' : 'OK' ) );
@@ -417,20 +401,6 @@ foreach ( glob( $json . '/*.json' ) ?: array() as $f ) {
 file_put_contents( $out . '/acf-json-files.json', json_encode( array( 'before' => $files_before ) ) );
 say( 'BACKUP rows ' . count( $rows ) . ', acf-json files ' . count( $files_before ) . ' -> ' . $out );
 
-// Item 6: the aw_item_codes stand-in (anchored; the file is copied to the backup before it changes).
-if ( ! is_file( $shim ) ) {
-	fail_now( 'no inc/site-shims.php in the active theme' );
-}
-$shim_src = (string) file_get_contents( $shim );
-if ( false !== strpos( $shim_src, 'function aw_item_codes( ...$args )' ) ) {
-	say( 'SHIM already patched, not changed' );
-} elseif ( 1 !== substr_count( $shim_src, $shim_old ) ) {
-	fail_now( 'shim anchor count is ' . substr_count( $shim_src, $shim_old ) . ', expected 1' );
-} else {
-	copy( $shim, $out . '/site-shims.php.before' );
-	file_put_contents( $shim, str_replace( $shim_old, $shim_new, $shim_src ) );
-	say( 'SHIM patched inc/site-shims.php: aw_item_codes returns two empty lists' );
-}
 foreach ( $merges as $m ) {
 	$err = merge_group( $m, $json, $out );
 	if ( $err ) {
@@ -577,12 +547,6 @@ foreach ( $retired as $rid => $rname ) {
 			say( "CHECK {$rname}: does NOT resolve from the plugin JSON (fields would be hidden)" );
 		}
 	}
-}
-if ( false === strpos( (string) file_get_contents( $shim ), 'function aw_item_codes( ...$args )' ) ) {
-	$pass = false;
-	say( 'CHECK shim: aw_item_codes not patched' );
-} else {
-	say( 'CHECK shim: aw_item_codes patched' );
 }
 foreach ( $merges as $m ) {
 	$jf = $json . '/' . $m['target'] . '.json';
