@@ -1,11 +1,27 @@
 {
     "key": "group_aw_campaign",
-    "title": "Campaign details",
+    "title": "Campaign",
     "fields": [
         {
-            "key": "field_aw_campaign_event_date",
-            "label": "Event date",
-            "name": "aw_event_date",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "allow_in_bindings": false,
+            "selected": 0,
+            "key": "field_tab_group_aw_campaign",
+            "label": "Details",
+            "name": ""
+        },
+        {
             "aria-label": "",
             "type": "date_picker",
             "instructions": "The day it happens. Makes the page an Event in search results.",
@@ -18,12 +34,13 @@
             },
             "display_format": "j F Y",
             "return_format": "Y-m-d",
-            "first_day": 1
+            "first_day": 1,
+            "default_to_current_date": 0,
+            "key": "field_aw_campaign_event_date",
+            "label": "Event date",
+            "name": "aw_event_date"
         },
         {
-            "key": "field_aw_campaign_event_place",
-            "label": "Event place",
-            "name": "aw_event_place",
             "aria-label": "",
             "type": "text",
             "instructions": "e.g. All GPOs and HPOs",
@@ -38,12 +55,12 @@
             "maxlength": "",
             "placeholder": "",
             "prepend": "",
-            "append": ""
+            "append": "",
+            "key": "field_aw_campaign_event_place",
+            "label": "Event place",
+            "name": "aw_event_place"
         },
         {
-            "key": "field_aw_campaign_campaign_close",
-            "label": "Closes on",
-            "name": "aw_campaign_close",
             "aria-label": "",
             "type": "date_picker",
             "instructions": "Last day to take part.",
@@ -57,12 +74,12 @@
             "display_format": "j F Y",
             "return_format": "Y-m-d",
             "first_day": 1,
-            "default_to_current_date": 0
+            "default_to_current_date": 0,
+            "key": "field_aw_campaign_campaign_close",
+            "label": "Closes on",
+            "name": "aw_campaign_close"
         },
         {
-            "key": "field_aw_campaign_campaign_doc",
-            "label": "Campaign document",
-            "name": "aw_campaign_doc",
             "aria-label": "",
             "type": "post_object",
             "instructions": "The Library item with the campaign's document.",
@@ -83,7 +100,247 @@
             "allow_null": 1,
             "bidirectional": 0,
             "ui": 1,
-            "bidirectional_target": []
+            "bidirectional_target": [],
+            "key": "field_aw_campaign_campaign_doc",
+            "label": "Campaign document",
+            "name": "aw_campaign_doc"
+        },
+        {
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Optional. Leave empty and the theme shows its current text.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "key": "field_aw_campaign_sc_case",
+            "label": "Case",
+            "name": "aw_campaign_sc_case"
+        },
+        {
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Optional. Leave empty and the theme shows its current text.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "key": "field_aw_campaign_sc_heading_open",
+            "label": "Heading while open",
+            "name": "aw_campaign_sc_heading_open"
+        },
+        {
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Optional. Leave empty and the theme shows its current text.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "key": "field_aw_campaign_sc_heading_past",
+            "label": "Heading after close",
+            "name": "aw_campaign_sc_heading_past"
+        },
+        {
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Optional. Leave empty and the theme shows its current text.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "allow_in_bindings": false,
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "key": "field_aw_campaign_sc_line",
+            "label": "Line",
+            "name": "aw_campaign_sc_line"
+        },
+        {
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "allow_in_bindings": false,
+            "selected": 0,
+            "key": "field_tab_group_aw_campaign_dates",
+            "label": "Dates and state",
+            "name": ""
+        },
+        {
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "allow_in_bindings": false,
+            "selected": 0,
+            "key": "field_tab_group_aw_campaign_document",
+            "label": "Document",
+            "name": ""
+        },
+        {
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "allow_in_bindings": false,
+            "selected": 0,
+            "key": "field_tab_group_aw_campaign_orgs",
+            "label": "Organisations",
+            "name": ""
+        },
+        {
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "allow_in_bindings": false,
+            "selected": 0,
+            "key": "field_tab_group_aw_campaign_outcome",
+            "label": "Outcome",
+            "name": ""
+        },
+        {
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "allow_in_bindings": false,
+            "selected": 0,
+            "key": "field_tab_group_aw_campaign_share",
+            "label": "Letters and share",
+            "name": ""
+        },
+        {
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "allow_in_bindings": false,
+            "selected": 0,
+            "key": "field_tab_group_aw_campaign_social",
+            "label": "Social search terms",
+            "name": ""
+        },
+        {
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "One per line: a hashtag (#name) or a phrase in quotes (\"two words\"). Used by the weekly collection and the workers to find posts about this campaign.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "rows": 4,
+            "placeholder": "",
+            "new_lines": "",
+            "key": "field_aw_campaign_social_terms",
+            "label": "Hashtags and search strings",
+            "name": "aw_social_terms"
+        },
+        {
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "allow_in_bindings": false,
+            "selected": 0,
+            "key": "field_tab_aw_campaign_home_card",
+            "label": "Home card",
+            "name": ""
         }
     ],
     "location": [
@@ -104,5 +361,8 @@
     "active": true,
     "description": "Campaign event details.",
     "show_in_rest": 0,
-    "modified": 1796112906
+    "display_title": "",
+    "enable_acf_abilities": true,
+    "ai_description": "",
+    "modified": 1796805377
 }
