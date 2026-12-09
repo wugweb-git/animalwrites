@@ -53,7 +53,7 @@ const AWS_BLOCK_KEYS = array( 'id', 'ref', 'mediaId', 'imageId', 'attachmentId',
 $aws_mode = 'plan';
 $aws_out  = '';
 $aws_hash = '';
-$aws_fix  = false;
+$aws_fix  = true; // Default on: the remapped IDs of the two hand-synced campaigns must resolve. Pass no-fix-manual-refs to skip.
 foreach ( $args as $a ) {
 	if ( 'plan' === $a || 'apply' === $a ) {
 		$aws_mode = $a;
@@ -63,6 +63,8 @@ foreach ( $args as $a ) {
 		$aws_hash = substr( $a, 7 );
 	} elseif ( 'fix-manual-refs' === $a ) {
 		$aws_fix = true;
+	} elseif ( 'no-fix-manual-refs' === $a ) {
+		$aws_fix = false;
 	} else {
 		WP_CLI::error( "Unknown argument $a" );
 	}
@@ -299,6 +301,21 @@ $overview = aws_q( $src, "SELECT post_type, post_status, SUM(ID > $b) AS added, 
 
 // Candidates: new items in scope, and pre-clone items (incl. attachments) prod changed since the clone.
 $cands = aws_q( $src, "SELECT * FROM wp_posts WHERE (post_type IN ($types_in) AND ID > $b AND post_status IN ($status_in)) OR (post_type IN ($types_in, 'attachment') AND ID <= $b AND post_modified_gmt > '$clone') ORDER BY ID" );
+
+/**
+ * True when synced content mentions this upload by path or by its size-variant stem (conservative: a stem can match a longer name).
+ *
+ * @param string $blob Concatenated content of synced items.
+ * @param string $rel  _wp_attached_file (e.g. 2026/10/aw1-im5-scaled.jpeg).
+ */
+function aws_url_used( $blob, $rel ) {
+	if ( false !== strpos( $blob, 'wp-content/uploads/' . $rel ) ) {
+		return true;
+	}
+	$dir  = dirname( $rel );
+	$stem = preg_replace( '/(-scaled)?(-\d+x\d+)?(\.[a-z0-9]+)$/i', '', basename( $rel ) );
+	return '' !== $stem && false !== strpos( $blob, 'wp-content/uploads/' . $dir . '/' . $stem );
+}
 
 /* ------------------------------------------------------------------ read staging ------------------------------------------------------------------ */
 
@@ -707,6 +724,82 @@ if ( 'plan' === $aws_mode ) {
 	} ) ) - count( $att_rows );
 	$o[] = '';
 	$o[] = "- Post-clone prod attachments not used by any synced item (not copied): $unused";
+
+	// Audit: why each post-clone prod attachment is not copied (see the report).
+	// Universe: prod attachments added after the boundary, plus older ones prod changed after the clone (candidates).
+	$univ = array_keys( array_filter( $prod_new, function ( $t ) {
+		return 'attachment' === $t;
+	} ) );
+	foreach ( $cands as $c ) {
+		if ( 'attachment' === $c['post_type'] ) {
+			$univ[] = (int) $c['ID'];
+		}
+	}
+	$att_new_ids = array_values( array_diff( array_unique( $univ ), array_keys( $att_rows ) ) );
+	$drop_rows = array();
+	foreach ( array_chunk( $att_new_ids, 500 ) as $chunk ) {
+		foreach ( aws_q( $src, "SELECT ID, post_parent FROM wp_posts WHERE post_type = 'attachment' AND ID IN (" . aws_in( $chunk ) . ')' ) as $r ) {
+			$drop_rows[ (int) $r['ID'] ] = (int) $r['post_parent'];
+		}
+	}
+	$drop_meta = $att_new_ids ? aws_meta( $src, $att_new_ids ) : array();
+	$synced_blob = '';
+	foreach ( $adds as $p ) {
+		$synced_blob .= "\n" . $p['post_content'];
+	}
+	foreach ( $updates as $u ) {
+		$synced_blob .= "\n" . $u[0]['post_content'];
+	}
+	$synced_prod_ids = array_merge( array_keys( $updates ), array_keys( $adds ) );
+	$why = array( 'file already on staging' => array(), 'URL in synced content, no ID (BROKEN-IMAGE RISK)' => array(), 'parent synced, attachment not copied' => array(), 'not referenced by a synced item' => array() );
+	foreach ( $drop_rows as $id => $parent ) {
+		$rel = '';
+		foreach ( $drop_meta[ $id ] ?? array() as $m ) {
+			if ( '_wp_attached_file' === $m[0] ) {
+				$rel = $m[1];
+			}
+		}
+		$have = $rel ? (int) $wpdb->get_var( $wpdb->prepare( "SELECT p.ID FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_key = '_wp_attached_file' AND m.meta_value = %s AND p.post_type = 'attachment' LIMIT 1", $rel ) ) : 0;
+		if ( $have ) {
+			$why['file already on staging'][] = $id;
+		} elseif ( $rel && aws_url_used( $synced_blob, $rel ) ) {
+			$why['URL in synced content, no ID (BROKEN-IMAGE RISK)'][] = $id;
+		} elseif ( in_array( $parent, $synced_prod_ids, true ) ) {
+			$why['parent synced, attachment not copied'][] = $id;
+		} else {
+			$why['not referenced by a synced item'][] = $id;
+		}
+	}
+	$o[] = '';
+	$o[] = '## Attachments: why the other post-clone prod attachments are not copied';
+	$o[] = '';
+	$o[] = 'Rule: an attachment is copied only when a synced item references its ID (content, block attributes, meta) or when it is attached to an added item. Matching to staging is by _wp_attached_file path, never by GUID (GUIDs carry the domain).';
+	$o[] = '';
+	$o[] = '| reason | count | first IDs |';
+	$o[] = '|---|---:|---|';
+	foreach ( $why as $k => $ids ) {
+		$o[] = "| $k | " . count( $ids ) . ' | ' . implode( ', ', array_slice( $ids, 0, 20 ) ) . ' |';
+	}
+	$o[] = '';
+	$o[] = 'Prod attachments added or changed after the clone (not counting those copied): ' . count( $att_new_ids ) . '; copied: ' . count( $att_adds ) . '. Universe size ' . count( array_unique( $univ ) ) . '.';
+	$o[] = '';
+	// wp_block copies: how the 33 were matched.
+	$bl_n = 0; $bl_title = 0; $bl_content = 0;
+	foreach ( $cands as $p ) {
+		$pid = (int) $p['ID'];
+		if ( 'wp_block' !== $p['post_type'] || empty( $from_staging[ $pid ] ) ) {
+			continue;
+		}
+		$bl_n++;
+		$sb = get_post( $from_staging[ $pid ] );
+		if ( $sb && $sb->post_title === $p['post_title'] ) {
+			$bl_title++;
+		}
+		if ( $sb && md5( (string) $sb->post_content ) === md5( aws_swap( (string) $p['post_content'] ) ) ) {
+			$bl_content++;
+		}
+	}
+	$o[] = "- wp_block 'copies' matched by prod meta _aw_imported_from_staging = 'date:stagingID' (then checked): $bl_n; same title on staging: $bl_title; same content after domain swap: $bl_content.";
 	$o[] = '';
 	$o[] = '## Conflicts, skips and red flags (every row)';
 	$o[] = '';

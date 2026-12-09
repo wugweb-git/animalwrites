@@ -1,5 +1,31 @@
 # Bulk dry run, second pass, 9 Dec 2026
 
+## Third pass: attachments and wp_block accounting (current plan **ce7a5e660b9c**)
+
+Supersedes plan 798c41818b6b. `fix-manual-refs` is now on by default, so the plan hash changed. Read-only on both sites.
+
+**Why 1,609 is not a gap.** Prod has 1,945 attachments with post_date after 28 Nov 12:00 (local). 1,071 of those are rows with IDs ≤ 35053 that staging already has unchanged (the clone copied them). That leaves 874 with IDs above the boundary, plus 2 older ones changed after the clone. The universe of new or changed attachments is therefore **876**, not 1,945. The post_date filter also mixes in pre-clone rows; the clone was at 11:42 GMT (17:12 IST).
+
+| attachments (universe 876) | count | rule |
+|---|---:|---|
+| copied (add) | 336 | referenced by a synced item (content, block attributes, meta) or attached to an added item |
+| file already on staging, mapped by `_wp_attached_file` | 2 | IDs 23370, 23397 (not copied again) |
+| not copied, **URL in synced content** (BROKEN-IMAGE RISK) | **0** | checked by path and size-variant stem, against every synced item's content |
+| not copied, parent synced but attachment not | 0 | |
+| not copied, **not referenced by any synced item** | **538** | nothing in a synced item points at them; they stay on prod only |
+
+Matching is by `_wp_attached_file` path, not GUID (GUIDs carry the domain). The 538 are the only prod attachments the plan leaves out, and none is referenced by a synced post.
+
+**wp_block accounting.** Prod post-clone wp_block: 35. Plan: 2 added + 33 "copies" = 35.
+- The 33 copies are matched by prod postmeta `_aw_imported_from_staging = 'date:stagingID'` (the ID of the staging block prod was copied from). Each is then checked: same title on staging 33/33; same content after domain swap 32/33. **One content mismatch is not yet identified.** It stays skipped; check it before the apply.
+- Staging has 39 wp_block rows: the 33 copies, the 2 adds (they get new IDs), and 4 staging-only.
+
+**Also fixed in this pass:** `fix-manual-refs` is on by default in `sync.php` (opt out with `no-fix-manual-refs`). Campaign 38079 (14 refs) and 31896 (2 refs) are rewritten by the plan, so the remapped IDs resolve.
+
+The next section of this file (second pass) is unchanged apart from the counts above.
+
+---
+
 Read-only on both sites. Nothing written. Plan files are on the server in `~/aw-sync-dryrun/state/` (report, actions, plan json, touch ids, backup, tables plan).
 
 ## Red flags (read first)

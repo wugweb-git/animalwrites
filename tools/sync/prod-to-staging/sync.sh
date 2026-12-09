@@ -5,7 +5,8 @@
 #   bash sync.sh backup HASH          # targeted mysqldump of every staging row the plan would change (+ term tables)
 #   bash sync.sh apply  HASH          # refuses unless the plan still has HASH and backup-HASH.sql exists
 #   bash sync.sh verify               # a fresh plan: expect adds=0 updates=0 files=0 terms=0
-# Add "fix-manual-refs" after the mode to also rewrite prod IDs inside the two hand-synced campaigns (38079, 31896).
+# fix-manual-refs is ON by default: prod IDs inside the two hand-synced campaigns (38079, 31896) are rewritten to the remapped IDs.
+# Pass "no-fix-manual-refs" after the mode to skip that.
 #
 # Output goes to $AW_SYNC_OUT (default ~/aw-sync/state). Rollback of an apply: see README.md.
 set -euo pipefail
@@ -29,7 +30,7 @@ export AW_SRC_DB_NAME="$(cfg "$PROD_ROOT" DB_NAME)"
 export AW_SRC_DB_USER="$(cfg "$PROD_ROOT" DB_USER)"
 export AW_SRC_DB_PASSWORD="$(cfg "$PROD_ROOT" DB_PASSWORD)"
 EXTRA=()
-for a in "${@:2}"; do [ "$a" = fix-manual-refs ] && EXTRA+=(fix-manual-refs); done
+for a in "${@:2}"; do [ "$a" = no-fix-manual-refs ] && EXTRA+=(no-fix-manual-refs); done
 # The site's own code runs (plugins register the taxonomies the plan checks). The staging guard blocks mail and
 # outside requests; WP cron is off on staging.
 run() { wp --path="$STAGING_ROOT" eval-file "$HERE/sync.php" "$@" ${EXTRA[@]+"${EXTRA[@]}"}; }
