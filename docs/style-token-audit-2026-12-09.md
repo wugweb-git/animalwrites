@@ -295,6 +295,167 @@ Summary: the core surfaces (page, card, ink) are tokenised and mapped to Styles.
 
 ---
 
+## Part 2: mobile-first, accessibility and Android app (scope addition, 9 Dec 2026)
+
+**Primary target:** 375px in an Android WebView. **Method:** the same staging renders, loaded in headless Chrome with mobile emulation (375×800, DPR 2, touch on), then:
+- each visible text node walked for its real colour against its real backdrop;
+- each focusable element focused in script;
+- every tap target measured;
+- the 320px reflow tested;
+- every font size doubled, to stand in for Android's system font scale at 200%.
+
+**Skills used:**
+- `web-quality-accessibility` for the WCAG 2.2 AA criteria and thresholds;
+- `wp-block-themes` for the order in which Global Styles, theme.json and theme CSS take effect.
+
+`sleek-design-mobile-apps` was loaded but only drives an external design service, so it was not used. Nothing was sent outside.
+
+### A. Typography at 375 first
+
+| Measure at 375 | Value | Verdict |
+|---|---|---|
+| Body | 15px / 24px (1.6), Inter 400, −0.006em | Good. Android's guide is ≥14sp body; 1.6 suits long reading. |
+| Measure (chars per line) | ~343px column ÷ ~7.5px per char ≈ **45–48 ch** | Good (45–75). Desktop single pages cap at `--kit-measure: 68ch`. |
+| h1 | 32px / 700, lh 1.06 (34px); Home 1.2, Lab 800 / 1.05 | Size is fine. **lh 1.06 is too tight for two-line titles on a phone** (and for Devanagari, below). |
+| h2 | 24px / 700, lh 1.2 | Good |
+| h3 | 20px / 600, lh 1.25; Lab 20px fixed | Good |
+| Card titles (h3) | 18px / 600, fixed | **Only 2px below h3 and equal to h4 to h6.** The hierarchy flattens on phones. |
+| Small text | caption 10, label 12, meta 12, small 13, `time` 12 (px) | **12px is the real floor.** Measured minimums were never below 12px, but 46 paragraphs on Animal rights and 39 on Lab are 12px (card meta and excerpts). Android's minimum readable size is ~12sp, so 12px is the floor, not a size to repeat at volume. The `caption` preset (10px at 375) exists and is below the floor. |
+| Ratio per step | 12 → 13 → 15 → 16 → 17 → 18 → 20 → 24 → 32 | **Seven sizes sit between 12 and 18px.** Readers can't tell them apart: the scale is dense at the small end and jumps from 24 to 32. |
+| Letter-spacing | h1 −0.035em, h2/h3 −0.02em | Fine for Latin at 32px. Too tight at 24px and below on low-DPI Android screens. Wrong for Devanagari (below). |
+| Fluid sizing | Hand-written clamps; `fluid: false`. `.has-small-font-size` is overridden by `--kit-type-sm` (a different clamp) with `!important` | Works, but the Styles UI does not set what renders (§3 item 7) |
+
+**Hindi / Devanagari.** 9 published items contain Devanagari: 4 posts (13798, 17307, 17308, 20472) and 5 directory listings with Hindi in the **title** (18093, 18117, 18201, 18248, 18316). Only 2 of the 9 mark it with `lang="hi"`.
+- The theme ships **only `inter-latin.woff2`** (48 KB). Devanagari falls back to the system font, which is Noto Sans Devanagari on Android. That is acceptable, but:
+  1. Inter's negative tracking (−0.02 to −0.035em) is applied to Devanagari headings. That squeezes conjuncts and matras.
+  2. h1 lh 1.06 clips the upper matras (ि ी ें) and lower marks (ु ृ) on two-line Hindi titles. Listing titles are h1.
+  3. Mixed Latin/Devanagari titles render in two fonts with different x-heights.
+- Fix (CSS-only): `:lang(hi), :where(h1,h2,h3):has(:lang(hi)) { letter-spacing: 0; line-height: 1.35 }`, and mark Hindi text with `lang="hi"` at source (content). A real fix for listing titles needs `lang` in the listing template (owner/content).
+
+**Font loading on mobile.** One preloaded file (`inter-latin.woff2`, 48 KB, variable 100–900, `font-display: swap`) on every page. That is a light cost. However, the "Inter Fallback" metric-matched face is defined (`kits-inter-fallback-inline-css`) but **never used**, because Global Styles drops it from the font stack (§1a). So every first visit shifts layout when Inter swaps in.
+
+### B. Accessibility, WCAG 2.2 AA (staging, 375)
+
+**Contrast: token pairs** (ratio; ✘ = fails 4.5:1 for normal text):
+
+| text \ bg | background #FFF | canvas #F4F4F4 | surface #efe4cf | secondary #141414 | primary #FFBE1A | soft tints |
+|---|---|---|---|---|---|---|
+| foreground #1e1e1e | 16.7 | 15.2 | 13.2 | ✘ 1.1 | 10.0 | 14.7–15.5 |
+| secondary #141414 | 18.4 | 16.8 | 14.6 | – | 11.1 | 16.2–17.1 |
+| text-muted #5f5f5f | 6.4 | 5.8 | 5.1 | ✘ **2.9** | ✘ 3.8 | 5.6–5.9 |
+| primary-dark #0062b8 (link hover) | 6.1 | 5.6 | 4.9 | ✘ 3.0 | ✘ 3.7 | 5.4–5.7 |
+| error #c8102e | 5.9 | 5.4 | 4.7 | ✘ 3.1 | ✘ 3.5 | 5.2–5.5 |
+| success #137a3b | 5.4 | 4.9 | ✘ **4.30** | ✘ 3.4 | ✘ 3.3 | 4.8–5.0 |
+| warning #8a5a00 | 5.9 | 5.4 | 4.7 | ✘ 3.1 | ✘ 3.6 | 5.2–5.5 |
+| primary #FFBE1A (yellow as text) | ✘ 1.7 | ✘ 1.5 | ✘ 1.3 | 11.1 | – | ✘ ~1.5 |
+| on-ink #FFF | – | – | – | 18.4 | ✘ 1.7 | – |
+
+- White on `whatsapp` 5.4, on `error` 5.9, on `success` 5.4, on `primary-dark` 6.1: all pass.
+- **Rules the palette implies:**
+  - `text-muted`, status colours and `primary-dark` must never sit on `secondary` (ink) or `primary` (yellow).
+  - `success` must not sit on `surface`.
+  - Yellow is never text on light backgrounds.
+  - The CSS already uses `color-mix(on-ink …)` for muted text on dark. Keep that; there is no "muted on ink" token, and one would help (`on-ink-muted` ≈ white at 0.8 = 11.9:1).
+- **Non-text (1.4.11, 3:1 needed):**
+  - `border` #e4ddd0 is **1.35:1 on white and 1.23:1 on canvas**. Fine for decorative card edges, but it must not be the only edge of a control. Fields use `--kit-field-border` = `--neutral-5` #7D7D7D (≈4.1:1). That passes.
+  - Focus `#0062b8`: 6.1 on white, 5.6 on canvas, 4.9 on kraft. On ink it is only **3.0:1**, right at the limit. Dark sections switch the focus colour to yellow (`.kit-dark { --kit-color-focus: yellow }`, 11.1:1). Good.
+
+**Contrast: campaign tones and overlays:**
+
+| Pair | Lab | Diwali | SC stray dogs | Community dogs |
+|---|---|---|---|---|
+| campaign primary on white / grey / tint | 7.8 / 7.1 / 6.9 | 6.0 / 5.5 / 5.4 | 15.6 / 14.2 / 13.7 | **#ffa500: never text** (2.0 on white) |
+| white on campaign primary | 7.8 | 6.0 | 15.6 | ✘ **1.97** (uses ink text, 9.3: OK) |
+| white on `--camp-dark` | 18.0 | 17.3 | 15.6 | – |
+| white @0.8 opacity on dark | 11.7 | 11.3 | 10.4 | – |
+| `--camp-meta` on white / grey / tint | 8.0 / 7.3 / 7.0 | 8.5 / 7.7 / 7.6 | 8.5 / 7.8 / 7.5 | – |
+
+- SC status dot `#b06a10` on `#fde9b0`: 3.55. Decorative only. OK as a graphic; fails if it is ever text.
+- **Image overlays, worst case (white area of the photo behind the text):**
+  - ink scrim 25% → white text **1.7** ✘;
+  - 60% → 4.8 (just passes);
+  - 78% → 9.2; 85–92% → 11.9–14.9.
+  - Core cover `dim-60` with `foreground` (Home hero) → **4.4** ✘ for normal-size text. The Home hero's caption-size line ("India Writes for Its Community Dogs…", 10–12px) sits on that cover.
+  - site.css:290 uses the 25% scrim. It is safe only while no text sits on the light part of the photo.
+  - The probe found **30 text nodes on images on Home, 11 on Lab and 4 on Animal rights**. Their contrast depends on the photo and needs a visual check per image.
+- **Measured failures on rendered pages:** none on Home, Help, news single or Animal rights (after resolving `color-mix()` backgrounds). Lab has one: a 12px white date "16 Oct 2026" whose computed backdrop is white. It is probably a timeline label positioned over the dark band, so it needs a visual check.
+
+**Focus visible (2.4.7) and not obscured (2.4.11):**
+- Every focusable element checked (up to 80 per page) shows a ring: either its own 3px outline, or the ring on the card or tile around it (`:has(:focus-visible)`). **Pass.**
+- **Risk:** the fixed bottom bars sit over the lower 60–70px of the screen: `.kit-sticky-help` (z 50) on phones, `.aw-sticky-cta` on campaigns, `.aw-help-bar` (sticky) on Help.
+  - `scroll-padding-bottom` is set for the campaign CTAs, but not for `.kit-sticky-help` or `.aw-help-bar`.
+  - When the Android keyboard opens, the WebView resizes and the bars ride up with it. The focused newsletter or letter-tool field can then be covered.
+  - Nothing in the theme hides the bars while a field has focus. There is no `visualViewport` or `interactive-widget` handling.
+
+**Target size (2.5.8 AA 24px; Android 48dp):**
+
+| Target | Size at 375 | AA 24 | Android 48dp |
+|---|---|---|---|
+| Footer social icons (5 per page, every page) | **22×22** | ✘ | ✘ |
+| Footer "Wugweb (external site)" credit | 64×**19** | ✘ (not inline in a sentence) | ✘ |
+| Help: "Injured street dog / Injured bird / Wild animal" links | 88–137×**20** | ✘ unless the whole tile is the target | ✘ |
+| News: "Read the original ↗", "World Wildlife Day 2026" | 128×22, 226×23 | ✘ | ✘ |
+| Lab: rule chips (`aw-rule-chip`) | ×**28** | ✔ | ✘ |
+| Buttons (`.wp-block-button__link`), follow/share buttons | ×**44** | ✔ | ✘ (44 < 48) |
+| Header small button | ×46 | ✔ | ✘ |
+| Find-help buttons, form submit | ×48 | ✔ | ✔ |
+
+`--kit-size-target` is 44px (iOS HIG). For an Android-first app, **48px** is the target.
+
+**Other checks:**
+- **Heading order (1.3.1):** no skipped levels on any page. Each page has one h1. On Home that h1 is the campaign band, not the page's own title (§3).
+- **Link text (2.4.4):** no empty or generic link text ("read more", "here") found. External links carry "(external site)" / "(opens in a new tab)". **Pass.**
+- **Images:** 0 `<img>` without `alt`. `<html lang="en-IN">` is set.
+- **Reflow (1.4.10):** no horizontal scroll at 375 or 320. **Pass.**
+- **Text resize 200% (1.4.4) / Android font scale:** with every font size doubled at 375, there is still no horizontal overflow. But text is clipped by `overflow: hidden` / `line-clamp`: 42 elements on Home, 13 on Help, 44 on news, 75 on Lab, 102 on Animal rights. Examples: card meta rows (dates), `kit-tag-text` chips, card excerpts (`kit-minicard-line`), and the Home campaign band ("Decision awaited · letter"). Card excerpts are also reachable through their link, but **dates, tags and the band status lose content**. That is a 1.4.4 failure at large Android font scale.
+- **Reduced motion (2.3.3):** 85 `prefers-reduced-motion` blocks, and view transitions are gated. **But** the theme.json block `css` (button lift, `core/cover` lift, `core/post-template` card lift, `core/image` 1.02 zoom) is printed by Global Styles **without** a reduced-motion guard.
+- **Hover on touch:** the same theme.json hover rules are not wrapped in `@media (hover: hover)`. The theme CSS uses that guard 304 times. On Android a tap can leave a card "lifted" (sticky hover).
+- **Dark mode:** no `prefers-color-scheme` anywhere. `styles/dark.json` (staging) is a manual style variation only. Android "force dark" in WebView may auto-darken the site unpredictably unless the app disables it.
+
+### C. Capacitor / Android app UX
+
+**Capacitor config: not found.** There is no `capacitor.config.*`, `android/` folder, `AndroidManifest.xml` or `@capacitor` dependency in this repo (all worktrees), on the staging or prod server, or in the sibling Animal Writes folders. Other projects on this Mac (ikan2, musiclinkd-app) have Capacitor configs, but they are different apps and were not used. **Ask the owner where the app project lives.** Until then, everything below is what the *website* does that the app shell will inherit.
+
+| Topic | What the site does today | Problem in an Android WebView | Fix |
+|---|---|---|---|
+| Safe areas | `env(safe-area-inset-*)` is used 24× (sticky help bar, campaign CTAs, mobile menu top/bottom) | The viewport meta is `width=device-width, initial-scale=1`, **without `viewport-fit=cover`**, so every `env(safe-area-inset-*)` resolves to 0. The sticky header has no top inset. On Android 15+ (edge-to-edge enforced), the app must either pad natively or the page needs `viewport-fit=cover`. | Add `viewport-fit=cover` (theme `wp_head`; CSS/PHP, not theme.json). Add `padding-top: env(safe-area-inset-top)` to the sticky header. Or set Capacitor's Android edge-to-edge/margins option in the app config (owner/app). |
+| Status bar / theme colour | No `<meta name="theme-color">` | Chrome/PWA and the Capacitor status bar default to white or grey, not the brand ink/yellow | Add `theme-color` #141414 (or #F4F4F4) and set Capacitor StatusBar to match |
+| PWA / offline | No `<link rel="manifest">`, no service worker registered. Leftover `pwa-amp-manifest.json`, `pwa-amp-sw.js` and `pwa-amp-sw.html` at the web root on staging and prod, from an old "pwa-for-wp" plugin (not active), with an icon URL under that plugin | No offline page and no install prompt. The stray files are dead weight and may confuse audits. | Decide PWA vs Capacitor-only. Remove or replace the stray `pwa-amp-*` files (owner; server change). A minimal offline fallback page matters for a help site ("Call 112/1962" must work offline). |
+| 100vh vs dvh | No `100vh`. Uses `100svh` (hero height) and `100dvh` (mobile menu) | Correct | Keep |
+| Tap highlight / `:active` | `-webkit-tap-highlight-color` set in only 2 places; `:active` styles in 64 rules (help bar has a scale press state) | Android's default grey/blue tap flash shows on most links and cards, on top of the theme's own pressed states | Set `-webkit-tap-highlight-color: transparent` globally **only where** a visible `:active` style exists |
+| Overscroll | `overscroll-behavior: contain` on the menu, directory and campaign drawers | Fine. The body keeps the default glow. | Optional `overscroll-behavior-y: none` on `html` inside the app only |
+| Sticky bars vs keyboard | Fixed bottom bars with hide-on-scroll JS; nothing reacts to the keyboard | Bars ride up over the focused field (2.4.11) | Hide `.kit-sticky-help`, `.aw-sticky-cta` and `.aw-help-bar` while `body:has(input:focus, textarea:focus, select:focus)` (CSS-only). Or use `interactive-widget=resizes-visual` in the viewport meta. |
+| Hardware back button | No handling in the theme (expected) | Must be handled in the app: Capacitor `App.addListener('backButton')` → `history.back()`, else exit | App config/code (owner) |
+| `tel:` and external links | Help uses `tel:` links (112, 1962, helplines). External links open in a new tab. | In a WebView, `tel:` and `target=_blank` do nothing unless the app forwards them (Capacitor allowNavigation / Browser plugin / intent handling) | App config: route `tel:`, `mailto:`, `whatsapp:` and external hosts to the system |
+| Font scaling | Fonts in rem/clamp, so they follow `textZoom` | WebView `textZoom` follows the system font size, depending on the app's WebView settings. At 200%, dates, tags and the campaign band clip (B). | Fix the clipping (CSS). Decide `textZoom` behaviour in the app. |
+| Dark mode | None | WebView may force-darken | App: disable algorithmic darkening, or ship real dark tokens later |
+| Hover | 304 `@media (hover: hover)` guards in CSS; theme.json block hovers unguarded | Sticky hover after a tap on cards, covers and buttons | Wrap theme.json block `css` hovers in `@media (hover: hover)` (theme.json; owner) |
+
+### D. Ranked fix list (mobile and a11y blockers first)
+
+| # | Issue | Evidence | Fix | Where | Effort |
+|---|---|---|---|---|---|
+| 1 | Safe-area insets are dead (`env()` = 0) | Viewport meta has no `viewport-fit=cover`; 24 `env()` uses; sticky header has no top inset | Add `viewport-fit=cover` + header `padding-top: env(safe-area-inset-top)` (or native insets in the app) | CSS/PHP (`wp_head`) + app | S |
+| 2 | Sticky bottom bars cover focused fields when the keyboard is open | `.kit-sticky-help` fixed, z 50; `.aw-sticky-cta`; `.aw-help-bar` sticky; no keyboard handling | Hide the bars on `:has(:focus)` in a field; add `scroll-padding-bottom` for help bars | CSS-only | S |
+| 3 | Text clipped at large Android font sizes | 200% text: 42–102 clipped elements per page (dates, tags, campaign band status) | Drop `overflow: hidden` / fixed heights on meta rows, chips and the band; allow wrap; line-clamp only on excerpts | CSS-only | M |
+| 4 | Tap targets under 24px | Footer social 22×22 (every page); credit 64×19; Help tile links ×20; news source links ×22–23 | 44–48px minimum on social and credit; make the Help tiles the target; pad source links | CSS-only | S |
+| 5 | Targets under Android 48dp | Buttons ×44, follow/share ×44, chips ×28, header ×46 | `--kit-size-target: 48px` (and chips ≥40 with spacing) | CSS token (`kit-tokens`) | S |
+| 6 | No offline fallback; stray PWA files | No manifest/SW; `pwa-amp-*` files at root (staging + prod) | Offline page with helplines (app or SW); remove the stray files | App + server (owner) | M |
+| 7 | `tel:` / external links / back button in the app | No Capacitor config found | Route `tel:` / `mailto:` / externals to the system; back button → history | App config (owner) | S–M |
+| 8 | Home hero caption on a 60% dim cover: 4.4:1 worst case | `dim-60` foreground cover; caption-size text over the photo | Dim 70% or a bottom scrim ≥78% behind text; caption ≥ small | Block setting (content) + CSS | S |
+| 9 | "Inter Fallback" unused → layout shift on every first visit | Global Styles font list drops it (both sites) | Reset the Styles font families | **Global Styles (owner)** | XS |
+| 10 | Hover lift and zoom ignore reduced motion, and stick after a tap | theme.json block `css` on button, cover, post-template, image | Wrap in `@media (hover:hover) and (prefers-reduced-motion:no-preference)`; fix the `&:hover,` rule | **theme.json (owner)** | S |
+| 11 | Devanagari: negative tracking + tight h1 line-height; 7 of 9 items lack `lang="hi"` | 9 items; 5 Hindi listing titles are h1 | `:lang(hi)` tracking 0 / lh ≥1.35; add `lang` at source | CSS + content (owner) | S |
+| 12 | Small sizes too dense; 12px used at volume; 10px `caption` preset | 46× 12px paragraphs (Animal rights), 39× (Lab); 7 sizes between 12 and 18px | Floor at 13px (meta/label) on phones; retire `caption` or set it to 12; merge label/small/meta | **theme.json presets (owner)** + CSS | M |
+| 13 | Card titles = h4 = h5 = h6 = 18px; flat hierarchy at 375 | §3 | Card title → `x-large` at 375 = 17 → keep but raise h3 to 21–22; h5 → 16 preset | **theme.json (owner)** | S |
+| 14 | h1 line-height 1.06 on two-line phone titles | h1 32/34px | h1 lh 1.15 below 768 | theme.json/CSS | XS |
+| 15 | `text-muted`/status on ink and `success` on kraft fail contrast | Table B | Document the pair rules; add `on-ink-muted` | theme.json token (owner) | XS |
+| 16 | No `theme-color`; no dark-mode policy | Head has neither | Add `theme-color`; disable WebView force-dark in the app | PHP + app | XS |
+| 17 | Global tap highlight | 2 rules only | `-webkit-tap-highlight-color: transparent` where `:active` exists | CSS-only | XS |
+| 18 | Lab 12px white date on a computed white backdrop | Lab, 375, 1:1 measured | Visual check; set an explicit backdrop | CSS | XS |
+
+Part 1's sync items (§6a: Global Styles reset, the 10px button border, porting staging's theme.json) remain prerequisites for every theme.json row above.
+
 ## Questions for the owner
 
 1. Global Styles button edit on staging (29 Nov: 16px text, 16px side padding, **10px transparent border**, shadow at rest): keep it (move it into theme.json) or reset it?
@@ -305,3 +466,7 @@ Summary: the core surfaces (page, card, ink) are tokenised and mapped to Styles.
 6. h5/h6: use the existing `h5` "Placard" (16px) and `medium` presets, or keep all three at 18px?
 7. Content width: is it 720px (`custom.kits.layout.content`) or 1200px (`layout.contentSize`)?
 8. May `.has-small-font-size` / `.has-large-font-size` stop overriding the Styles presets? Small text would grow about 1px at ≥768.
+9. Where does the Android (Capacitor) app project live? It is not in this repo or on the server, so the config (edge-to-edge, status bar, back button, `tel:`/external link routing, textZoom, force-dark) could not be checked.
+10. Is the app Capacitor-only, or should the site also be a PWA (manifest + offline page with the helplines)? And may the stray `pwa-amp-*` files at the web root be removed?
+11. Tap target standard: 48px (Android) instead of today's 44px?
+12. Smallest text on phones: is 13px the floor (retiring the 10px `caption` preset and most 12px meta)?
