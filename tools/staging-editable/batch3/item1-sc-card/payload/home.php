@@ -258,7 +258,7 @@ function aw_block_home_sc() {
 		return '' !== $v ? $v : $default;
 	};
 	$sc_case   = $sc_meta( 'aw_campaign_sc_case', 'SMWP (C) 5/2025' );
-	$sc_h_open = $sc_meta( 'aw_campaign_sc_heading_open', 'Supreme Court stray dogs case: first reports due' );
+	$sc_h_open = $sc_meta( 'aw_campaign_sc_heading_open', 'First reports are due' );
 	$sc_h_past = $sc_meta( 'aw_campaign_sc_heading_past', 'Supreme Court stray dogs case: where it stands' );
 	$sc_line   = $sc_meta( 'aw_campaign_sc_line', 'Every High Court must tell the Supreme Court what its state has done about stray dogs.' );
 	$out  = '<section class="aw-content aw-sc" aria-labelledby="aw-sc-t">' . $img . '<div class="aw-content-body">';

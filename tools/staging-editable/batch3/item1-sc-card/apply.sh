@@ -9,6 +9,8 @@ HERE="$(cd "$(dirname "$0")" && pwd)"; P="$HERE/payload"
 MODE="dry"; RB=""
 case "${1:-}" in --apply) MODE="apply" ;; --rollback) MODE="rollback"; RB="${2:?server backup dir}" ;; "") ;; *) echo "usage: $0 [--apply | --rollback DIR]" >&2; exit 2 ;; esac
 : "${SSH_TARGET:?set SSH_TARGET}"; : "${SSH_PORT:?set SSH_PORT}"; : "${SSH_KEY:?set SSH_KEY}"
+# The payload must be the reviewed file (its hash is recorded in payload/payload-sha256.txt).
+[ "$(sha256sum "$P/home.php" | cut -c1-64)" = "$(cut -c1-64 "$P/payload-sha256.txt")" ] || { echo "ABORT: payload/home.php does not match its reviewed hash" >&2; exit 1; }
 ssh_run() { ssh -o LogLevel=ERROR -i "$SSH_KEY" -p "$SSH_PORT" "$SSH_TARGET" "$@"; }
 TS="$(date +%Y%m%d-%H%M%S)"; BK="batch3-item1-$TS"
 echo "== mode: $MODE"

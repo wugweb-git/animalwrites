@@ -5,7 +5,7 @@ Staging only, over SSH. Dry run by default (`apply.sh`). Backup outside the web 
 ## What changes
 - `includes/home.php`, `aw_block_home_sc()`: the four strings are read from campaign 23225 meta, with the owner's text as the fallback.
   - `aw_campaign_sc_case` (fallback `SMWP (C) 5/2025`)
-  - `aw_campaign_sc_heading_open` (fallback `Supreme Court stray dogs case: first reports due`)
+  - `aw_campaign_sc_heading_open` (fallback `First reports are due`, owner's wording, 9 Dec 2026)
   - `aw_campaign_sc_heading_past` (fallback `Supreme Court stray dogs case: where it stands`)
   - `aw_campaign_sc_line` (fallback `Every High Court must tell the Supreme Court what its state has done about stray dogs.`)
 - The date `17 Nov 2026` is removed from the heading text. The countdown and the pre / active / past logic (from `aw_campaign_close`) are unchanged.
@@ -16,15 +16,19 @@ Staging only, over SSH. Dry run by default (`apply.sh`). Backup outside the web 
 
 | State | Before: heading | After: heading | Countdown | Button |
 |---|---|---|---|---|
-| pre (before open) | Supreme Court stray dogs case: first reports due 17 Nov 2026 | Supreme Court stray dogs case: first reports due | none | none |
-| active (open, before close) | Supreme Court stray dogs case: first reports due 17 Nov 2026 | Supreme Court stray dogs case: first reports due | shown (unchanged) | Check your state (unchanged) |
+| pre (before open) | Supreme Court stray dogs case: first reports due 17 Nov 2026 | First reports are due | none | none |
+| active (open, before close) | Supreme Court stray dogs case: first reports due 17 Nov 2026 | First reports are due | shown (unchanged) | Check your state (unchanged) |
 | past (after close) | Supreme Court stray dogs case: where it stands | Supreme Court stray dogs case: where it stands | none | Check your state (unchanged) |
 
 Case number and line are the same in all three states: `SMWP (C) 5/2025` and `Every High Court must tell the Supreme Court what its state has done about stray dogs.` (the line never had a date).
 
-**Wording to review:** without the date, the open heading ends in "first reports due". The owner asked for the date to go; the wording after it is a decision for the owner or the editor who sets the meta field.
+**Wording (owner, 9 Dec 2026):** the open heading reads "First reports are due". That drops the case name from the open heading (the past heading keeps it); the editor can set `aw_campaign_sc_heading_open` to change it.
 
 **Current staging state:** campaign 23225 is past its close (17 Nov 2026, today 9 Dec 2026), so the card shows the past heading now. The open heading is only visible while the campaign is open.
+
+## Reviewed hashes
+- `payload/home.php` sha256: `767de1dde9fff28864db1934f576adaa522a783da155baebcb37353537c89a91` (in `payload/payload-sha256.txt`; `apply.sh` refuses any other payload)
+- Staging `includes/home.php` expected before apply: `02cc3fede1c2d04e2bf72b5e51ef2005b44621d361182afd7a86a6e875f77f38`
 
 ## Kit
     SSH_TARGET=… SSH_PORT=… SSH_KEY=… bash apply.sh               # dry run
