@@ -447,7 +447,7 @@ Summary: the core surfaces (page, card, ink) are tokenised and mapped to Styles.
 | 10 | Hover lift and zoom ignore reduced motion, and stick after a tap | theme.json block `css` on button, cover, post-template, image | Wrap in `@media (hover:hover) and (prefers-reduced-motion:no-preference)`; fix the `&:hover,` rule | **theme.json (owner)** | S |
 | 11 | Devanagari: negative tracking + tight h1 line-height; 7 of 9 items lack `lang="hi"` | 9 items; 5 Hindi listing titles are h1 | `:lang(hi)` tracking 0 / lh ≥1.35; add `lang` at source | CSS + content (owner) | S |
 | 12 | Small sizes too dense; 12px used at volume; 10px `caption` preset | 46× 12px paragraphs (Animal rights), 39× (Lab); 7 sizes between 12 and 18px | Floor at 13px (meta/label) on phones; retire `caption` or set it to 12; merge label/small/meta | **theme.json presets (owner)** + CSS | M |
-| 13 | Card titles = h4 = h5 = h6 = 18px; flat hierarchy at 375 | §3 | Card title → `x-large` at 375 = 17 → keep but raise h3 to 21–22; h5 → 16 preset | **theme.json (owner)** | S |
+| 13 | Card titles = h4 = h5 = h6 = 18px; flat hierarchy at 375 | §3 | Card titles use the `x-large` preset (17px at 375, 18 at 1280) instead of a fixed 18px; raise the h3 preset floor to 21–22px at 375 so h3 clears card titles; h5 → the 16px `h5` preset, h6 → `medium` | **theme.json (owner)** | S |
 | 14 | h1 line-height 1.06 on two-line phone titles | h1 32/34px | h1 lh 1.15 below 768 | theme.json/CSS | XS |
 | 15 | `text-muted`/status on ink and `success` on kraft fail contrast | Table B | Document the pair rules; add `on-ink-muted` | theme.json token (owner) | XS |
 | 16 | No `theme-color`; no dark-mode policy | Head has neither | Add `theme-color`; disable WebView force-dark in the app | PHP + app | XS |
