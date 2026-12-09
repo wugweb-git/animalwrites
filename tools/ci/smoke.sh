@@ -387,7 +387,11 @@ screen() {
   jsok "$1&ui=next" "$3" /tmp/rw.out
   want 200 "admin.php?page=$1 (default)" -b /tmp/cj-ci "$H/wp-admin/admin.php?page=$1"
   if grep -q "id=\"$2\"" /tmp/rw.out; then echo "ok   $1: the new screen is the default"; else echo "FAIL $1: the new screen is not the default"; FAIL=1; fi
-  want 403 "admin.php?page=$1&ui=next (subscriber)" -b /tmp/cj-rw-sub "$H/wp-admin/admin.php?page=$1&ui=next"
+  # A subscriber is refused: 403 on a page registered for everyone, 404 on one registered only for users with its capability
+  # (MailWeb): WordPress core answers an unregistered admin page with 404 since changeset 64351 (the CI installs the latest
+  # WordPress, so the answer changed on its own, 9 Dec 2026). Both refuse; a 200 or a redirect still fails.
+  c=$(curl -s -o /tmp/rw.out -w '%{http_code}' -b /tmp/cj-rw-sub "$H/wp-admin/admin.php?page=$1&ui=next")
+  if [ "$c" = "403" ] || [ "$c" = "404" ]; then echo "ok   $c admin.php?page=$1&ui=next (subscriber)"; else echo "FAIL $c admin.php?page=$1&ui=next (subscriber) (want 403 or 404)"; head -c 300 /tmp/rw.out; echo; FAIL=1; fi
 }
 # route NAMESPACE/PATH: GET checks.
 route() {
