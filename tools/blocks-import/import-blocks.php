@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $mode   = getenv( 'IMPORT_MODE' ) ? getenv( 'IMPORT_MODE' ) : 'dry-run';
 $backup = (string) getenv( 'IMPORT_BACKUP' );
-$kit    = __DIR__ . '/blocks';
+$kit    = __DIR__; // manifest 'file' entries already start with blocks/
 $manifest_file = __DIR__ . '/manifest.json';
 $staging_host = 'https://staging.animalwrites.in';
 
@@ -124,37 +124,37 @@ $failed      = false;
 foreach ( $items as $item ) {
 	$slug = $item['slug'];
 	if ( empty( $item['ship'] ) ) {
-		$report[] = array( $slug, 'skip', $item['reason'] ?? 'not shipped' );
+		$report[] = array( 'slug' => $slug, 'action' => 'skip', 'detail' => $item['reason'] ?? 'not shipped' );
 		continue;
 	}
 	$markup = (string) file_get_contents( $kit . '/' . $item['file'] );
 	$new    = aw_import_rewrite( $markup, $staging_host );
 	if ( is_wp_error( $new ) ) {
-		$report[] = array( $slug, 'FAIL', $new->get_error_message() );
+		$report[] = array( 'slug' => $slug, 'action' => 'FAIL', 'detail' => $new->get_error_message() );
 		$failed   = true;
 		continue;
 	}
 	$existing = get_page_by_path( $slug, OBJECT, 'wp_block' );
 	if ( $existing && 'publish' !== $existing->post_status ) {
-		$report[] = array( $slug, 'FAIL', 'exists with status ' . $existing->post_status );
+		$report[] = array( 'slug' => $slug, 'action' => 'FAIL', 'detail' => 'exists with status ' . $existing->post_status );
 		$failed   = true;
 		continue;
 	}
 	if ( $existing ) {
 		if ( ! empty( $item['prod_md5'] ) && md5( $existing->post_content ) !== $item['prod_md5'] ) {
-			$report[] = array( $slug, 'FAIL', 'live content changed since the audit; re-audit before import' );
+			$report[] = array( 'slug' => $slug, 'action' => 'FAIL', 'detail' => 'live content changed since the audit; re-audit before import' );
 			$failed   = true;
 			continue;
 		}
 		if ( md5( $existing->post_content ) === md5( $new ) ) {
-			$report[] = array( $slug, 'same', 'identical after rewrite' );
+			$report[] = array( 'slug' => $slug, 'action' => 'same', 'detail' => 'identical after rewrite' );
 			continue;
 		}
-		$report[] = array( $slug, 'update', 'id ' . $existing->ID . ', ' . strlen( $existing->post_content ) . ' -> ' . strlen( $new ) . ' bytes' );
+		$report[] = array( 'slug' => $slug, 'action' => 'update', 'detail' => 'id ' . $existing->ID . ', ' . strlen( $existing->post_content ) . ' -> ' . strlen( $new ) . ' bytes' );
 		$plan[]   = array( 'action' => 'update', 'slug' => $slug, 'id' => $existing->ID, 'old' => $existing->post_content, 'new' => $new );
 		continue;
 	}
-	$report[] = array( $slug, 'create', strlen( $new ) . ' bytes, status publish' );
+	$report[] = array( 'slug' => $slug, 'action' => 'create', 'detail' => strlen( $new ) . ' bytes, status publish' );
 	$plan[]   = array( 'action' => 'create', 'slug' => $slug, 'title' => $item['title'], 'new' => $new );
 }
 
