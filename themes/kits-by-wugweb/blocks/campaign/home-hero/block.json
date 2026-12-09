@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "animal-writes/campaign-home-hero",
+	"title": "Campaign · Home hero",
+	"category": "aw-campaign",
+	"description": "The Home page hero for the current campaign: the headline, its status line and actions. Put the hero's content inside; the background is a setting.",
+	"keywords": [
+		"campaign",
+		"home-hero",
+		"section"
+	],
+	"textdomain": "kits-by-wugweb",
+	"attributes": {
+		"tone": {
+			"type": "string",
+			"default": "none"
+		},
+		"anchor": {
+			"type": "string"
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"customClassName": true,
+		"className": true
+	},
+	"editorScript": "kits-campaign-blocks-editor",
+	"render": "file:../render.php"
+}

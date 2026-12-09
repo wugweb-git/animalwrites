@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( ! function_exists( 'aw_hub_blocks' ) ) {
 function aw_hub_blocks() {
 	$type_attr = array( 'postType' => array( 'type' => 'string', 'default' => '' ) );
-	return (array) apply_filters( 'aw_hub_blocks', array( // term-page.php adds the category and tag page blocks
+	$kits_hub_blocks = (array) apply_filters( 'aw_hub_blocks', array( // term-page.php adds the category and tag page blocks
 		// breadcrumb: RankWeb registers animal-writes/breadcrumb (an alias of rankweb/breadcrumbs, breadcrumbs-render.php).
 		'section-head'  => array( 'Head band', 'aw_block_section_head', $type_attr ),
 		'hub-count'     => array( 'Section page count', 'aw_block_hub_count', $type_attr ),
@@ -65,6 +65,8 @@ function aw_hub_blocks() {
 		'claim-cta'             => array( 'Claim your listing', 'aw_block_claim_cta', array() ), // the sidebar's claim box
 		'share'                 => array( 'Share section', 'aw_block_share', array( 'heading' => array( 'type' => 'string', 'default' => '' ), 'line' => array( 'type' => 'string', 'default' => '' ) ) ), // campaign-tools.php: one Share section on every campaign and Home
 	) );
+	// RankWeb's FAQ module adds animal-writes/item-faq through rankweb_hub_blocks (RankWeb 2.7.0); pass the list through it too.
+	return (array) apply_filters( 'rankweb_hub_blocks', $kits_hub_blocks );
 }
 }
 

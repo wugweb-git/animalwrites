@@ -2,7 +2,7 @@
 /**
  * Title: Find help
  * Slug: animal-writes/find-help
- * Categories: animal-writes
+ * Categories: aw-home
  * Description: Section head with the live organisation and state counts, the Directory search bar (name, every state, Search, Use my location), the six organisation types with the most listings as Quick filters, then Browse all states and Claim or update your listing.
  * Inserter: yes
  * Keywords: directory, search, location, help

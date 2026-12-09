@@ -2,7 +2,7 @@
 /**
  * Title: List: resources
  * Slug: animal-writes/hub-resources
- * Categories: animal-writes
+ * Categories: aw-hubs
  * Description: The list on the resources hub page (a Query Loop of the section's items in cards). Replaces the synced pattern "Resources list" that was kept only in the database (26 Nov 2026); the page now points at this file.
  * Inserter: no
  *

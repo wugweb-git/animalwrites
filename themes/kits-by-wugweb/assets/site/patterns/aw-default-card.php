@@ -2,7 +2,7 @@
 /**
  * Title: Card: standard
  * Slug: animal-writes/aw-default-card
- * Categories: animal-writes
+ * Categories: aw-cards
  * Description: The Animal Writes default banner as a Home card (medium size; the large is the Hero pattern, the small the sidebar card, plus a 1080x1080 share picture): the theme photo card (core Cover, kit-photo-card) on the street dog lying on patterned paving (Media 8747, a sharp 1600x900 photo; owner, 14 Nov 2026, in place of 23313, which was too compressed to stay sharp at card size) in brand greys (duotone), the hero's words as H2 and line, and one Kits button (one button per card). The photo is clear (no dim); the words sit on the Kits action-card ink band (--kit-action-scrim-mix) that fades out --kit-space-7 below them, and the whole card is the button's link (kit-action-card). A card in the Home campaign row (aw-pair), not a section.
  * Inserter: yes
  * Keywords: animal writes, card, banner
