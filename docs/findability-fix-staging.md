@@ -69,3 +69,45 @@ has no pattern for either, and adding one would be a new block (outside "existin
 2. Breadcrumbs and related items for single pages: is a new pattern wanted (it needs a design decision), or leave single pages as they are?
 3. Can you check the mobile view (375 px) and the Android app while signed in? The map here could not do it.
 4. Home page: does the owner want Opportunities and Media & PR linked from the home page, or only from the menu?
+
+## 5. Curated main menu (owner, 9 Dec: curate by hand, item 5)
+
+Today the menu is `wp:page-list`: every published page, including utility and empty pages (Thank you, Update,
+Business Directory with 19 characters of content, Categories, Claim). Curate it by hand: replace the page-list with
+explicit navigation links in the header's navigation block.
+
+**Order is by 12-month demand, mobile first** (375 px, the menu must fit on one screen; seven top-level items at most):
+
+| # | Label | Target | Why this place (evidence) |
+|---|---|---|---|
+| 1 | Directory | `/directory/` | Place pages at least 5,415 clicks and listings at least 2,393: the largest demand on the site |
+| 2 | Campaigns | `/campaigns/` | At least 3,020 clicks over 6 pages |
+| 3 | News | `/news/` | At least 1,107 clicks; the largest content type (2,382 items) |
+| 4 | Library | `/library/` | At least 853 clicks from the top five items alone |
+| 5 | Media & PR | `/press-coverage/` | Owner: \"our PR and coverage\", going public (plan: content-model-v2 section 8). 0 clicks today, so it stays in the menu only once the items are public |
+| 6 | Opportunities | `/opportunities/` | 10 clicks in 12 months. Kept in the menu while the fold-in question (#6) is open; the owner may drop it |
+| 7 | Get help | `/help/` | The entry for people who need an animal helped (\"Help an animal now\"): a task, not a type |
+
+**Secondary (under \"More\", or in the footer):** Resources (`/resources/`), About (`/about/`), Volunteer
+(`/volunteer/`), Contact (`/contact/`), Search.
+
+**Leave out of the main menu:** Adoption (thin: 3 links), Corrections, Editorial policy, Disclaimer, Privacy policy,
+Terms of use (footer, as legal links), Categories, Business Directory (empty content), Claim this listing (a
+function, reached from listings), Thank you, Update your volunteer details (functional pages, not for navigation),
+Sitemap (footer), Sitemap and Search pages are unchanged.
+
+**Mobile checks (to do with the owner's sign-in):** the seven items fit one row at 375 px or wrap inside the
+menu button; each label is short (one or two words). The \"Media & PR\" label is the owner's own name for the
+hub, so it stays.
+
+**Steps:** (1) in the header template part on staging, replace the page-list with the seven links (existing navigation
+link block, no new styles); (2) the secondary links under More, or in the footer part; (3) check at 375 px and 1280 px;
+(4) keep a copy of the current navigation content (`wp post get <id> --field=post_content` on `wp_navigation`) so it can
+be restored. The script in section 3 backs up the three hub pages; add the navigation post to the backup before applying.
+
+## 6. Other findability items (not in the menu change)
+
+- **Single pages:** a breadcrumb back to the hub and a related-items block are missing for news, library,
+  opportunities, campaigns, press and listings. They need the block templates in content-model-v2 section 9.
+- **Home page:** add a link to Opportunities and to Media & PR (section 3, step 2a).
+- **Mobile and Android:** not verified. The owner checks with a signed-in session before the change is applied.
