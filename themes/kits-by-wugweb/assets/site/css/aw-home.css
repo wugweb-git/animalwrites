@@ -126,6 +126,8 @@
 .aw-ed-help .kit-sec-head p { color: inherit; }
 .aw-ed-help { container: aw-help / inline-size; }
 .aw-bento { display: grid; gap: var(--kit-space-5); grid-template-columns: minmax(0, 1fr); grid-template-areas: "sos" "injured" "vet1962" "awbi" "cruelty" "vets" "orgs"; }
+/* The bento is a synced block (core groups): global flow styles would add a block-gap top margin to every tile and to each tile's children. The bento's spacing comes from its own gap, so cancel it here (theme.json and Global Styles unchanged). */
+:root .aw-bento > *, :root .aw-bento-tile > * { margin-block-start: 0; }
 .aw-bento--sos { grid-area: sos; }
 .aw-bento--injured { grid-area: injured; }
 .aw-bento--vet1962 { grid-area: vet1962; }
