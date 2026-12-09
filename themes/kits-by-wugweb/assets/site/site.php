@@ -29,6 +29,8 @@ if ( defined( 'KITS_CORE_LOADED' ) ) { // these files call Kits Core's functions
 		require_once __DIR__ . '/includes/' . $kits_site_file . '.php';
 	}
 	unset( $kits_site_file );
+} else { // without Kits Core: the short links still load (campaign-short calls no Kits Core function at load), so /lab and /diwali resolve and the share links keep their short URL
+	require_once __DIR__ . '/includes/campaign-short.php';
 }
 
 /**

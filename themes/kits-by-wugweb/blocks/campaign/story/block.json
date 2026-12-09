@@ -5,12 +5,19 @@
 	"title": "Campaign · Story",
 	"category": "aw-campaign",
 	"description": "A campaign story band: the story and its figures, with a link to the full story. Put the story's content inside; the background is a setting.",
-	"keywords": [ "campaign", "story", "section" ],
+	"keywords": [
+		"campaign",
+		"story",
+		"section"
+	],
 	"textdomain": "kits-by-wugweb",
 	"attributes": {
 		"tone": {
 			"type": "string",
 			"default": "dark"
+		},
+		"anchor": {
+			"type": "string"
 		}
 	},
 	"supports": {

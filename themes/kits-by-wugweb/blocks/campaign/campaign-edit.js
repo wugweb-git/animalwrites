@@ -59,7 +59,7 @@
 				);
 			},
 			save: function () {
-				return null;
+				return el( InnerBlocks.Content, null ); // the inner content is stored in the post; render.php prints it
 			}
 		} );
 	} );

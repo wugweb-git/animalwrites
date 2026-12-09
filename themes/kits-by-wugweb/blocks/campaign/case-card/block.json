@@ -5,12 +5,19 @@
 	"title": "Campaign · Case card",
 	"category": "aw-campaign",
 	"description": "A campaign case card for Home: a court case, its status tag, a short summary and a Check your state button. Put the card's content inside; the background is a setting.",
-	"keywords": [ "campaign", "case-card", "section" ],
+	"keywords": [
+		"campaign",
+		"case-card",
+		"section"
+	],
 	"textdomain": "kits-by-wugweb",
 	"attributes": {
 		"tone": {
 			"type": "string",
 			"default": "tint"
+		},
+		"anchor": {
+			"type": "string"
 		}
 	},
 	"supports": {

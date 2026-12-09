@@ -5,13 +5,34 @@
 	"title": "Error page · Centre",
 	"category": "widgets",
 	"description": "The centre of an error page (400, 404, 500): the code, a heading, a line of text, a search box and links to the sections. Set the code, heading and line; the 404 page uses its defaults.",
-	"keywords": [ "error", "404", "500", "400", "not found" ],
+	"keywords": [
+		"error",
+		"404",
+		"500",
+		"400",
+		"not found"
+	],
 	"textdomain": "kits-by-wugweb",
 	"attributes": {
-		"code": { "type": "string", "default": "404" },
-		"heading": { "type": "string", "default": "Page not found" },
-		"lead": { "type": "string", "default": "This page doesn’t exist or has moved. Search the site, or go to a section." },
-		"showSearch": { "type": "boolean", "default": true }
+		"code": {
+			"type": "string",
+			"default": "404"
+		},
+		"heading": {
+			"type": "string",
+			"default": "Page not found"
+		},
+		"lead": {
+			"type": "string",
+			"default": "This page doesn’t exist or has moved. Search the site, or go to a section."
+		},
+		"showSearch": {
+			"type": "boolean",
+			"default": true
+		},
+		"anchor": {
+			"type": "string"
+		}
 	},
 	"supports": {
 		"anchor": true,
