@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "animal-writes/campaign-story",
+	"title": "Campaign · Story",
+	"category": "aw-campaign",
+	"description": "A campaign story band: the story and its figures, with a link to the full story. Put the story's content inside; the background is a setting.",
+	"keywords": [ "campaign", "story", "section" ],
+	"textdomain": "kits-by-wugweb",
+	"attributes": {
+		"tone": {
+			"type": "string",
+			"default": "dark"
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"customClassName": true,
+		"className": true
+	},
+	"editorScript": "kits-campaign-blocks-editor",
+	"render": "file:../render.php"
+}

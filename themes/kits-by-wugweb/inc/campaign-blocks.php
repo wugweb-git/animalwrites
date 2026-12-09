@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /** The campaign section slugs (blocks/campaign/<slug>/), in page order. */
 function kits_campaign_block_slugs(): array {
-	return array( 'hero', 'next-steps', 'context', 'why-it-matters', 'pain-scale', 'compare', 'how-to-help', 'people', 'news', 'library', 'faq', 'partners', 'share' );
+	return array( 'hero', 'next-steps', 'context', 'why-it-matters', 'pain-scale', 'compare', 'how-to-help', 'people', 'news', 'library', 'faq', 'partners', 'share', 'story' );
 }
 
 /**
