@@ -112,9 +112,10 @@ class AW_SI_Keywords_Table extends WP_List_Table {
 		return 'label';
 	}
 
-	/** Priority overrides: the only change this list makes, to its own table. */
+	/** Priority overrides and Stop tracking: the only changes this list makes, to its own table. */
 	protected function get_bulk_actions() {
 		return array(
+			'untrack'        => __( 'Stop tracking', 'insightweb' ),
 			'override_p1'    => __( 'Set priority P1', 'insightweb' ),
 			'override_p2'    => __( 'Set priority P2', 'insightweb' ),
 			'override_p3'    => __( 'Set priority P3', 'insightweb' ),
@@ -477,6 +478,9 @@ class AW_SI_Keywords_Table extends WP_List_Table {
 		}
 		if ( '' !== $item->priority_override ) {
 			$actions['clear'] = '<a href="' . esc_url( aw_si_kw_action_url( 'override_clear', (int) $item->id ) ) . '">' . esc_html__( 'Use calculated', 'insightweb' ) . '</a>';
+		}
+		if ( (int) $item->roles & AW_SI_ROLE_TRACKED ) {
+			$actions['untrack'] = '<a href="' . esc_url( aw_si_kw_action_url( 'untrack', (int) $item->id ) ) . '">' . esc_html__( 'Stop tracking', 'insightweb' ) . '</a>';
 		}
 		return $out . $this->row_actions( $actions );
 	}

@@ -46,7 +46,7 @@ function aw_si_return_url( string $tab = 'overview' ): string {
 /**
  * Nonce'd link for a priority row action.
  *
- * @param string $action override_p1 … override_clear.
+ * @param string $action override_p1 … override_clear, or untrack.
  * @param int    $id     Keyword record.
  */
 function aw_si_kw_action_url( string $action, int $id ): string {
@@ -167,12 +167,17 @@ function aw_si_overview_boxes(): array {
 	);
 }
 
-/** Bulk and row priority overrides. The only write this screen makes, and only to Search Insights' own table. */
+/**
+ * Bulk and row priority overrides, and Stop tracking (coordinator 647, ticket 3: brand and junk terms had no way out of the
+ * Tracked set short of a database edit). Writes only to Search Insights' own table: an override sets priority_override, Stop
+ * tracking removes the Tracked role through aw_kw_set_roles(), the one role setter. The record, its figures and its other
+ * roles stay; it only leaves the Tracked set and the "Tracked, not ranking" view.
+ */
 function aw_si_handle_overrides(): void {
 	$action = '';
 	foreach ( array( 'aw_si_kw', 'action', 'action2' ) as $field ) {
 		$v = isset( $_REQUEST[ $field ] ) ? sanitize_key( wp_unslash( $_REQUEST[ $field ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification -- checked below before any change.
-		if ( 0 === strpos( $v, 'override_' ) ) {
+		if ( 0 === strpos( $v, 'override_' ) || 'untrack' === $v ) {
 			$action = $v;
 			break;
 		}
@@ -187,6 +192,17 @@ function aw_si_handle_overrides(): void {
 	$ids = array_filter( array_map( 'intval', (array) wp_unslash( $_REQUEST['kw'] ?? array() ) ) );
 	if ( ! $ids ) {
 		wp_safe_redirect( add_query_arg( 'none', 1, aw_si_return_url( 'keywords' ) ) );
+		exit;
+	}
+	if ( 'untrack' === $action ) {
+		$done = 0;
+		foreach ( $ids as $id ) {
+			if ( ! is_wp_error( aw_kw_set_roles( $id, 0, AW_SI_ROLE_TRACKED ) ) ) {
+				++$done;
+			}
+		}
+		$back = remove_query_arg( array( 'aw_si_kw', 'kw', '_wpnonce', '_wp_http_referer', 'action', 'action2' ), wp_get_referer() ? wp_get_referer() : aw_si_url( 'keywords' ) );
+		wp_safe_redirect( add_query_arg( 'updated', $done, $back ) );
 		exit;
 	}
 	$set = array(

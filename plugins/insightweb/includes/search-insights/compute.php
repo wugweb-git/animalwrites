@@ -232,6 +232,42 @@ function aw_si_view_sql( string $view = '' ) {
 }
 
 /**
+ * Days a page is left alone by the Conflicts rule after it is published (coordinator 647, ticket 1; the owner sets the
+ * number: 30 is the coordinator's suggestion, change it with the aw_si_conflict_grace_days filter). Google has not had time
+ * to re-choose the page for a phrase, so "an owner exists and Google shows something else" is expected, not a conflict.
+ */
+const AW_SI_CONFLICT_GRACE_DAYS = 30;
+
+/**
+ * Whether every owning page is younger than the grace period. A path with no matching published page is not in grace.
+ *
+ * @param string[] $owners Owner paths.
+ */
+function aw_si_owners_in_grace( array $owners ): bool {
+	if ( ! $owners || ! function_exists( 'url_to_postid' ) || ! function_exists( 'get_post_time' ) ) {
+		return false;
+	}
+	$days = (int) apply_filters( 'aw_si_conflict_grace_days', AW_SI_CONFLICT_GRACE_DAYS );
+	if ( $days < 1 ) {
+		return false;
+	}
+	static $age = array(); // path => seconds since publication, or null when unknown (one lookup per path per run).
+	$now = time();
+	foreach ( $owners as $path ) {
+		$path = (string) $path;
+		if ( ! array_key_exists( $path, $age ) ) {
+			$id          = url_to_postid( home_url( $path ) );
+			$t           = $id ? get_post_time( 'U', true, $id ) : false;
+			$age[ $path ] = $t ? $now - (int) $t : null;
+		}
+		if ( null === $age[ $path ] || $age[ $path ] >= $days * DAY_IN_SECONDS ) {
+			return false;
+		}
+	}
+	return true;
+}
+
+/**
  * Priority, status and suggested action of one keyword (used by the daily calculation and by the dry run).
  *
  * @param int|null   $trends   Trends index.
@@ -255,7 +291,7 @@ function aw_si_decide( ?int $trends, int $impr, ?float $pos28, ?float $live, arr
 	// News items and archives share topic phrases by nature, so only other pages count as two owners. When only News
 	// items or archives own it, Google showing another News item or archive is no conflict either.
 	$conflict = count( $main ) > 1
-		|| ( $owners && '' !== $shown && (int) ( $top[1] ?? 0 ) >= AW_SI_QUICK_MIN && ! in_array( $shown, $owners, true ) && ( $main || empty( $ctx['shown_minor'] ) ) && ! aw_si_same_subject( $shown, $owners ) ); // the owner's own Directory type or Library item is no conflict
+		|| ( $owners && '' !== $shown && (int) ( $top[1] ?? 0 ) >= AW_SI_QUICK_MIN && ! in_array( $shown, $owners, true ) && ( $main || empty( $ctx['shown_minor'] ) ) && ! aw_si_same_subject( $shown, $owners ) && ! aw_si_owners_in_grace( $owners ) ); // the owner's own Directory type; a page too new for Google to have re-chosen or Library item is no conflict
 	$priority = aw_si_priority( $trends, $impr, $pos, $has_page );
 	$status   = $conflict ? 'conflict' : ( $has_page ? 'has-page' : ( 'P2' === $priority ? 'gap' : '' ) );
 	$label    = (string) ( $ctx['label'] ?? '' );
