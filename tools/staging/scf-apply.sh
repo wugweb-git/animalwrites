@@ -1,0 +1,70 @@
+#!/bin/sh
+# scf-apply.sh: STAGING ONLY. SCF consolidation for our own types (campaign 7->1, library 2->1, press and linked campaigns
+# from Local JSON into the DB) and kits_media_type as an SCF taxonomy with prod's terms. Runs scf-apply.php.
+#
+# Usage:
+#   sh scf-apply.sh dry      <wp-root>     plan + read-only samples. Default. Writes nothing.
+#   sh scf-apply.sh verify   <wp-root>     read-only check of the current state against the samples.
+#   OWNER_YES=1 CONFIRM_HOST=<site host> SCF_PROD_TAX=<acf-taxonomy-kits_media_type.json> SCF_TERMS=<prod terms.json> \
+#     sh scf-apply.sh apply <wp-root>     backup first; on any failed check it rolls back by itself.
+#   SCF_OUT=<backup folder> sh scf-apply.sh rollback <wp-root>
+#
+# Backup: $HOME/aw-scf-apply-<stamp>/ (outside public_html): acf-rows.json (the acf-field-group, acf-field and acf-taxonomy
+# rows as they were), acf-json/ (the theme's Local JSON as it was), samples-before/after.json, terms-created.json.
+set -eu
+
+MODE=${1:-dry}
+WP=${2:-}
+die() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
+[ -n "$WP" ] || die "usage: scf-apply.sh dry|verify|apply|rollback <wp-root>"
+case "$WP" in *public_html*) ;; *) die "expected the web root (public_html) as <wp-root>: $WP" ;; esac
+WPBIN=$(command -v wp) || die "wp not found"
+HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+[ -f "$HERE/scf-apply.php" ] || die "missing $HERE/scf-apply.php"
+
+home=$(cd "$WP" && php "$WPBIN" --user=1 option get home 2>/dev/null || echo none)
+case "$home" in https://staging.animalwrites.in*) ;; *) die "not staging (home=$home). Stop." ;; esac
+HOST=$(printf '%s' "$home" | sed 's|https://||; s|/.*||')
+
+STAMP=$(date +%Y%m%d-%H%M%S)
+OUT=${SCF_OUT:-$HOME/aw-scf-apply-$STAMP}
+case "$OUT" in *public_html*) die "backup folder is under the web root: $OUT" ;; esac
+
+run() { # $1 = SCF_MODE
+  (cd "$WP" && SCF_MODE=$1 SCF_OUT="$OUT" SCF_PROD_TAX="${SCF_PROD_TAX:-}" SCF_TERMS="${SCF_TERMS:-}" php "$WPBIN" --user=1 eval-file "$HERE/scf-apply.php")
+}
+
+case "$MODE" in
+dry|verify)
+  run "$MODE"
+  ;;
+
+apply)
+  [ "${OWNER_YES:-}" = 1 ] || die "apply needs OWNER_YES=1 (the owner's yes)"
+  [ "${CONFIRM_HOST:-}" = "$HOST" ] || die "CONFIRM_HOST must be $HOST"
+  [ -f "${SCF_PROD_TAX:-/nonexistent}" ] || die "SCF_PROD_TAX must point to prod's acf-taxonomy-kits_media_type.json"
+  [ -f "${SCF_TERMS:-/nonexistent}" ] || die "SCF_TERMS must point to prod's kits_media_type terms JSON"
+  [ ! -e "$OUT" ] || die "backup folder already exists: $OUT"
+  mkdir -p "$OUT" && chmod 700 "$OUT"
+  cp "$HERE/scf-apply.php" "$OUT/scf-apply.php"
+  if run apply >"$OUT/apply.log" 2>&1; then
+    cat "$OUT/apply.log"
+    echo "APPLIED. Backup (outside the web root): $OUT"
+  else
+    cat "$OUT/apply.log"
+    echo "A check failed. Rolling back from $OUT"
+    if (cd "$WP" && SCF_MODE=rollback SCF_OUT="$OUT" php "$WPBIN" --user=1 eval-file "$HERE/scf-apply.php"); then
+      die "rolled back; see $OUT/apply.log"
+    fi
+    die "rollback also failed; restore by hand from $OUT"
+  fi
+  ;;
+
+rollback)
+  [ -n "${SCF_OUT:-}" ] || die "rollback needs SCF_OUT=<the backup folder>"
+  [ -f "$SCF_OUT/acf-rows.json" ] || die "no backup in $SCF_OUT"
+  (cd "$WP" && SCF_MODE=rollback SCF_OUT="$SCF_OUT" php "$WPBIN" --user=1 eval-file "$HERE/scf-apply.php")
+  ;;
+
+*) die "unknown mode: $MODE (dry|verify|apply|rollback)" ;;
+esac
