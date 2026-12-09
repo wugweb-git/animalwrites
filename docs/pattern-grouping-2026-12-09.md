@@ -140,3 +140,23 @@ No "Directory" category is used: the directory list patterns are hidden and sit 
 Duplicates stay in the same category, so the inserter shows them together. Merges are still listed in section 5 for the owner to decide.
 
 Apply order on staging: (1) deploy `site.php`, so the new labels exist; (2) run the TSV with `rename-titles-staging.sh apply`. A Categories line that names an unregistered slug would show the raw slug, so the order matters.
+
+## 7. Kits labels on staging (9 Dec 2026)
+
+Staging still registers `kits-components` ("Kits: Components"), `kits-lists` ("Kits: Lists") and `kits-pages` ("Kits: Pages") from the theme's `inc/blocks.php`. Kits Core is not coming back, so these labels are changed here in the theme, slugs kept:
+
+| Slug | Label before | Label now |
+|---|---|---|
+| `kits-components` | Kits: Components | Building blocks |
+| `kits-lists` | Kits: Lists | Lists |
+| `kits-pages` | Kits: Pages | Starter pages |
+
+The repo copy of `inc/blocks.php` has only the first two lines; staging has all three. `relabel-kits-categories-staging.sh` treats the pages line as optional. After section 6 is applied, no pattern uses these three slugs, so the labels only matter for any pattern added later.
+
+Apply order on staging:
+1. `sh tools/patterns/relabel-kits-categories-staging.sh apply <THEME_DIR>` (anchored, backup in `$HOME/aw-kits-labels-<STAMP>/`; rollback printed on success).
+2. Deploy `site.php` (new labels and the six new categories).
+3. `sh tools/patterns/rename-titles-staging.sh apply <THEME_DIR> docs/pattern-categories-2026-12-09.tsv` (97 rows; backup in `$HOME/aw-pattern-names-<STAMP>/`).
+4. Check the Patterns screen: no "Kits:" label, and the aw-* labels read Campaign, Home, Cards, Lists, Hero, Help, News & library, Starter pages, Header & footer, Sections.
+
+The TSV's `aw-pair` row no longer changes Inserter; staging already has `Inserter: no`.

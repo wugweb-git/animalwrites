@@ -10,11 +10,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Pattern categories (Editor → Patterns): Kits: Components and Kits: Lists.
+ * Pattern categories (Editor → Patterns). Plain labels; slugs unchanged so existing pattern headers still resolve.
  */
 function kits_pattern_categories() {
-	register_block_pattern_category( 'kits-components', array( 'label' => __( 'Kits: Components', 'kits-by-wugweb' ) ) );
-	register_block_pattern_category( 'kits-lists', array( 'label' => __( 'Kits: Lists', 'kits-by-wugweb' ) ) );
+	register_block_pattern_category( 'kits-components', array( 'label' => __( 'Building blocks', 'kits-by-wugweb' ) ) );
+	register_block_pattern_category( 'kits-lists', array( 'label' => __( 'Lists', 'kits-by-wugweb' ) ) );
 }
 add_action( 'init', 'kits_pattern_categories' );
 

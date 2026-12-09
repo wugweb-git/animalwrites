@@ -5,7 +5,7 @@ patterns/author-box.php	Author box	Author box	kits-components	aw-news
 patterns/aw-content.php	Card: community dogs letter drive	Card: community dogs letter drive	aw-cards	aw-cards		
 patterns/aw-default-card.php	Card: standard	Card: standard	aw-cards	aw-cards		
 patterns/aw-lab.php	Card: lab rules campaign	Card: lab rules campaign	aw-campaign	aw-campaign		
-patterns/aw-pair.php	Campaign cards: row of two	Campaign cards: row of two	aw-campaign	aw-campaign	yes	no
+patterns/aw-pair.php	Campaign cards: row of two	Campaign cards: row of two	aw-campaign	aw-campaign		
 patterns/aw-sc.php	Card: Supreme Court campaign	Card: Supreme Court campaign	aw-campaign	aw-campaign		
 patterns/aw1-story.php	Story: India writes for its community dogs	Story: India writes for its community dogs	aw-home	aw-home		
 patterns/banner.php	Banner	Banner	kits-components	aw-hero		
