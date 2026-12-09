@@ -1118,7 +1118,7 @@
 .aw-camp .wp-block-table table thead th { background: color-mix(in srgb, var(--camp-mark) 10%, var(--kit-color-surface)); border-bottom-color: var(--camp-mark); }
 .aw-camp .wp-block-table table tr:last-child :is(td, th) { border-bottom: 0; }
 .aw-camp .wp-block-table td:first-child { white-space: nowrap; font-weight: var(--kit-weight-strong); }
-@media (max-width: 600px) { .aw-camp .wp-block-table td:first-child { white-space: normal; } }
+@media (max-width: 767px) { .aw-camp .wp-block-table td:first-child { white-space: normal; } }
 .aw-camp .wp-block-table a[href^="tel:"] { display: inline-block; min-height: var(--kit-size-target); line-height: var(--kit-size-target); text-decoration-thickness: var(--kit-underline-thickness-strong); }
 .aw-camp .aw-camp-section > .wp-block-buttons { justify-content: flex-start; }
 
