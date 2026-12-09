@@ -47,7 +47,6 @@ done < "$FILES"
 [ "$bad" = 0 ] || { echo "stop: local lint failed"; exit 1; }
 echo "local php -l: all PHP files pass"
 
-B64=$(base64 < "$TAR" | tr -d '\n')
 MODE=dry
 [ "${APPLY:-}" = 1 ] && MODE=apply
 [ -n "${ROLLBACK:-}" ] && MODE=rollback
@@ -70,16 +69,20 @@ REMOTE
   exit 0
 fi
 
-# 1. Staging check and comparison (read-only until APPLY=1). The payload is extracted to a scratch dir.
-"${SSH[@]}" "SITE_DIR='$SITE' TH='$TH' BK='$BACKUP' MODE='$MODE' FILES_B64='$(base64 < "$FILES" | tr -d '\n')' TAR_B64='$B64' bash -s" <<'REMOTE'
+# 1. Upload the payload over stdin (never in the command string), then run the check with short variables only.
+STAGE_ID="$STAMP"
+WORK="$(mktemp -d)"
+cp "$TAR" "$WORK/payload.tar"
+cp "$FILES" "$WORK/files.txt"
+tar -cf - -C "$WORK" payload.tar files.txt | "${SSH[@]}" "mkdir -p ~/aw-stage/$STAGE_ID && tar -x -C ~/aw-stage/$STAGE_ID"
+"${SSH[@]}" "SITE_DIR='$SITE' TH='$TH' BK='$BACKUP' MODE='$MODE' STAGE_ID='$STAGE_ID' bash -s" <<'REMOTE'
 set -euo pipefail
 cd ~/"$SITE_DIR"
 test "$(wp option get home)" = "https://staging.animalwrites.in" || { echo "NOT STAGING, stop"; exit 1; }
 test -d "$TH" || { echo "theme folder missing: $TH"; exit 1; }
-SCRATCH=~/aw-stage/campaign-port-$(date +%Y%m%d-%H%M%S)
+SCRATCH=~/aw-stage/$STAGE_ID
 mkdir -p "$SCRATCH/new"
-printf '%s' "$TAR_B64" | base64 -d | tar -x --strip-components=2 -C "$SCRATCH/new"
-printf '%s' "$FILES_B64" | base64 -d > "$SCRATCH/files.txt"
+tar -x --strip-components=2 -C "$SCRATCH/new" -f "$SCRATCH/payload.tar"
 bad=0
 while IFS= read -r f; do
   rel="$f"

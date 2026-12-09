@@ -30,6 +30,10 @@ CHECK=1 bash docs/staging-campaign-port/apply-campaign-port.sh
 
 For a login-gated staging, set `AW_COOKIE` to a staging session cookie before the render check. Without it, a login-gated staging reports `UNVERIFIED-login-gate`, not `PASS`.
 
+## Transfer
+
+The payload and `files.txt` go to staging as one tar on stdin, into `~/aw-stage/<stamp>/`. Nothing large is passed in the ssh command string (that failed on the first dry run with a broken pipe).
+
 ## Checks
 
 1. Local `php -l` on every PHP file in the payload, before anything reaches staging.
