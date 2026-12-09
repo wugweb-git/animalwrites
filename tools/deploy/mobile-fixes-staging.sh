@@ -2,6 +2,10 @@
 # mobile-fixes-staging.sh: apply, check or roll back the CSS-only and head-meta
 # mobile fixes on the STAGING theme (kits-by-wugweb 2.2.2). POSIX sh, no perl.
 #
+# Staging's theme is FLATTENED: the site layer sits at the theme root
+# ($THEME/site.css, $THEME/site.php, $THEME/includes/). The source files stay in
+# the repo's assets/site/ layout.
+#
 # Usage:
 #   sh mobile-fixes-staging.sh check    <SRC_ASSETS_SITE> [THEME_DIR]
 #   sh mobile-fixes-staging.sh apply    <SRC_ASSETS_SITE> [THEME_DIR]
@@ -13,15 +17,21 @@
 #                  $HOME/domains/staging.animalwrites.in/public_html/wp-content/themes/kits-by-wugweb
 # STAMP            backup stamp printed by apply (e.g. 20261209-120000).
 #
+# Backups are written to $HOME/aw-mobile-fixes-<STAMP>/, OUTSIDE the web root,
+# so no PHP source is downloadable from the theme directory. Temporary files are
+# written there too, never inside the theme.
+#
 # Env: WP_PATH (WordPress root for wp-cli purge; default: the staging public_html),
 #      WP_BIN (default: wp), SKIP_PURGE=1 to skip the cache purge.
 #
 # Anchors checked before apply (apply refuses otherwise):
-#   - assets/site/site.css md5 = 876f6f923e2dac6b6eaa44867b04ea4a and no end marker yet
-#   - assets/site/site.php has the law-tiles anchor exactly once and no mobile-shell line
-#   - assets/site/includes/mobile-shell.php is absent
-# Rollback restores the .bak-<STAMP> copies of the three files, removes
-# mobile-shell.php if it was added, and purges the cache.
+#   - site.css md5 = 876f6f923e2dac6b6eaa44867b04ea4a and no end marker yet
+#   - site.php has the law-tiles anchor exactly once and no mobile-shell line
+#   - includes/mobile-shell.php is absent
+# The require line is inserted directly after the law-tiles anchor line; any line
+# that follows the anchor (for example the campaign/templates.php require) is kept.
+# Rollback restores site.css and site.php from the backup directory, removes
+# includes/mobile-shell.php, and purges the cache.
 
 set -eu
 
@@ -58,20 +68,29 @@ purge() {
 
 [ -n "$MODE" ] || die "usage: $0 check|apply <SRC_ASSETS_SITE> [THEME_DIR] | rollback <THEME_DIR> <STAMP>"
 
+# Refuse a backup location inside the theme (web-root exposure).
+bk_dir_for() {
+  bk="$HOME/aw-mobile-fixes-$1"
+  case "$bk" in
+    "$THEME"|"$THEME"/*) die "backup directory $bk is inside the theme; refusing" ;;
+  esac
+  echo "$bk"
+}
+
 case "$MODE" in
 check|apply)
   [ -n "$SRC" ] || die "SRC_ASSETS_SITE required"
   [ -f "$SRC/site.css" ] && [ -f "$SRC/site.php" ] && [ -f "$SRC/includes/mobile-shell.php" ] \
     || die "source files missing under $SRC"
-  SITE_CSS="$THEME/assets/site/site.css"
-  SITE_PHP="$THEME/assets/site/site.php"
-  SHELL_PHP="$THEME/assets/site/includes/mobile-shell.php"
-  [ -f "$SITE_CSS" ] && [ -f "$SITE_PHP" ] || die "staging files not found under $THEME"
+  SITE_CSS="$THEME/site.css"
+  SITE_PHP="$THEME/site.php"
+  SHELL_PHP="$THEME/includes/mobile-shell.php"
+  [ -f "$SITE_CSS" ] && [ -f "$SITE_PHP" ] || die "staging files not found under $THEME (expected $THEME/site.css and $THEME/site.php)"
 
   # --- anchor checks ---
   [ "$(md5_of "$SITE_CSS")" = "$SITE_CSS_MD5" ] \
     || die "site.css md5 differs from $SITE_CSS_MD5 (live file changed or already patched)"
-  if grep -q "$BLOCK_END" "$SITE_CSS"; then die "site.css already has the end marker"; fi
+  if grep -qF "$BLOCK_END" "$SITE_CSS"; then die "site.css already has the end marker"; fi
   n=$(grep -cF "$ANCHOR" "$SITE_PHP" || true)
   [ "$n" = 1 ] || die "site.php law-tiles anchor found $n times (need exactly 1)"
   if grep -qF 'mobile-shell.php' "$SITE_PHP"; then die "site.php already requires mobile-shell.php"; fi
@@ -82,27 +101,29 @@ check|apply)
   php -l "$SRC/includes/mobile-shell.php" >/dev/null 2>&1 || die "source mobile-shell.php fails php -l"
 
   if [ "$MODE" = check ]; then
-    echo "check OK: anchors match; apply would patch $THEME"
+    echo "check OK: anchors match; apply would patch $THEME (backups in $HOME/aw-mobile-fixes-<stamp>/)"
     exit 0
   fi
 
   STAMP=$(date +%Y%m%d-%H%M%S)
-  cp -p "$SITE_CSS" "$SITE_CSS.bak-$STAMP"
-  cp -p "$SITE_PHP" "$SITE_PHP.bak-$STAMP"
+  BK=$(bk_dir_for "$STAMP")
+  mkdir -p "$BK" || die "cannot create $BK"
+  cp -p "$SITE_CSS" "$BK/site.css"
+  cp -p "$SITE_PHP" "$BK/site.php"
 
   # 1. append the CSS block (only the marked block, from the source checkout)
-  sed -n "/$BLOCK_START/,/$BLOCK_END/p" "$SRC/site.css" > "$THEME/.mobile-block.tmp"
-  { printf '\n'; cat "$THEME/.mobile-block.tmp"; } >> "$SITE_CSS"
-  rm -f "$THEME/.mobile-block.tmp"
+  sed -n "/$BLOCK_START/,/$BLOCK_END/p" "$SRC/site.css" > "$BK/mobile-block.tmp"
+  { printf '\n'; cat "$BK/mobile-block.tmp"; } >> "$SITE_CSS"
 
-  # 2. copy the PHP shell file
+  # 2. copy the PHP shell file (includes/ may not exist on a flattened theme)
+  mkdir -p "$THEME/includes"
   cp "$SRC/includes/mobile-shell.php" "$SHELL_PHP"
 
-  # 3. insert the require line after the anchor line
+  # 3. insert the require line directly after the anchor line
   awk -v anchor="$ANCHOR" -v line="$SHELL_LINE" '
     { print }
     index($0, anchor) && !done { print line; done = 1 }
-  ' "$SITE_PHP" > "$SITE_PHP.new" && mv "$SITE_PHP.new" "$SITE_PHP"
+  ' "$SITE_PHP" > "$BK/site.php.new" && mv "$BK/site.php.new" "$SITE_PHP"
 
   # 4. lint
   if ! php -l "$SITE_PHP" >/dev/null 2>&1 || ! php -l "$SHELL_PHP" >/dev/null 2>&1; then
@@ -112,25 +133,26 @@ check|apply)
   fi
 
   purge
-  echo "applied. backup stamp: $STAMP"
+  echo "applied. backup stamp: $STAMP (backups in $BK)"
   echo "rollback: sh $0 rollback $THEME $STAMP"
   ;;
 
 rollback)
-  STAMP=${3:-}
   THEME=${2:-}
+  STAMP=${3:-}
   [ -n "$THEME" ] && [ -n "$STAMP" ] || die "usage: $0 rollback <THEME_DIR> <STAMP>"
-  SITE_CSS="$THEME/assets/site/site.css"
-  SITE_PHP="$THEME/assets/site/site.php"
-  SHELL_PHP="$THEME/assets/site/includes/mobile-shell.php"
-  [ -f "$SITE_CSS.bak-$STAMP" ] || die "no backup $SITE_CSS.bak-$STAMP"
-  [ -f "$SITE_PHP.bak-$STAMP" ] || die "no backup $SITE_PHP.bak-$STAMP"
-  cp -p "$SITE_CSS.bak-$STAMP" "$SITE_CSS"
-  cp -p "$SITE_PHP.bak-$STAMP" "$SITE_PHP"
+  BK=$(bk_dir_for "$STAMP")
+  SITE_CSS="$THEME/site.css"
+  SITE_PHP="$THEME/site.php"
+  SHELL_PHP="$THEME/includes/mobile-shell.php"
+  [ -f "$BK/site.css" ] || die "no backup $BK/site.css"
+  [ -f "$BK/site.php" ] || die "no backup $BK/site.php"
+  cp -p "$BK/site.css" "$SITE_CSS"
+  cp -p "$BK/site.php" "$SITE_PHP"
   rm -f "$SHELL_PHP"
   [ "$(md5_of "$SITE_CSS")" = "$SITE_CSS_MD5" ] || echo "WARN: restored site.css md5 differs from the original"
   purge
-  echo "rolled back to backup $STAMP"
+  echo "rolled back from $BK"
   ;;
 
 *) die "unknown mode: $MODE" ;;
