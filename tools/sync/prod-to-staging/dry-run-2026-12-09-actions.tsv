@@ -1,0 +1,854 @@
+type	prod_id	staging_id	action	reason	title	status
+page	57	57	update	prod 2026-12-06 18:31:14	Home	publish
+post	126	126	update	prod 2026-12-03 01:54:05	Found an injured animal: what to do and who to call	publish
+post	127	127	update	prod 2026-12-03 03:42:36	How to report animal cruelty and file an FIR	publish
+aw_news	138	138	update	prod 2026-11-28 16:46:02	Wildlife photography exhibition opens at Hawa Mahal in Visakhapatnam	private
+aw_news	139	139	update	prod 2026-11-28 16:46:04	Wildlife photography exhibition to showcase Andhra Pradesh biodiversit	publish
+aw_news	140	140	update	prod 2026-11-28 16:46:06	Wildlife week at Vizag zoo: Workshops, competitions and conservation a	publish
+aw_legal	142	142	update	prod 2026-11-28 16:42:37	Observance of World Animal Day on 4 Oct 2026	publish
+aw_legal	143	143	update	prod 2026-11-28 16:42:39	Observance of World Rabies Day - 28 Sep 2026	publish
+aw_legal	144	144	conflict	both changed (prod 2026-11-28 16:45:37, staging 2026-12-01 06:07:48)	Renew AWBI recognition: final opportunity	publish
+aw_legal	145	145	conflict	both changed (prod 2026-11-28 16:45:39, staging 2026-12-01 06:07:50)	AWBI warns against misuse of its name	publish
+aw_news	8866	8866	update	prod 2026-11-28 16:46:00	From the brink to a comeback, hope for India’s wildlife	publish
+aw_news	8871	8871	update	prod 2026-11-28 16:45:58	Two cheetahs released into tiger reserve, their third habitat in Madhy	publish
+aw_news	8879	8879	update	prod 2026-11-28 16:46:12	'ASI lost credibility': Supreme Court lambasts agency after Lodhi era 	publish
+post	9031	9031	update	prod 2026-12-03 04:11:43	Who to call for an animal emergency in India (112, 1962, local groups)	publish
+aw_legal	9557	9557	update	prod 2026-11-28 16:42:41	Illegal transport and slaughter: AWBI circular, 14 Sep 2026	publish
+aw_legal	9558	9558	update	prod 2026-11-28 16:42:43	Flood rescue of animals in Assam and Gujarat: AWBI advisory	publish
+aw_legal	9559	9559	update	prod 2026-11-28 16:42:45	Illegal transport and slaughter: AWBI circular, 11 Aug 2026	publish
+aw_legal	9560	9560	update	prod 2026-11-28 16:42:47	Application of Fines Rules, 1978: AWBI circular, 31 Jul 2026	publish
+aw_legal	9561	9561	update	prod 2026-11-28 16:42:50	Stray dog orders and ABC Rules: AWBI compliance circular	publish
+aw_legal	9562	9562	update	prod 2026-11-28 16:42:51	Shelter for stray animals in the monsoon: AWBI, 14 Jul 2026	publish
+aw_legal	9563	9563	update	prod 2026-11-28 16:42:53	Illegal transport and slaughter: AWBI circular, 2 Jul 2026	publish
+aw_legal	9564	9564	update	prod 2026-11-28 16:42:56	Illegal transport and slaughter: AWBI circular, 22 May 2026	publish
+aw_legal	9565	9565	update	prod 2026-11-28 16:42:57	Protect animals from extreme heat: AWBI circular, 4 May 2026	publish
+aw_legal	9566	9566	update	prod 2026-11-28 16:43:00	Illegal transport and slaughter: AWBI circular, 8 Apr 2026	publish
+aw_legal	9567	9567	update	prod 2026-11-28 16:43:03	Illegal transport and slaughter: AWBI circular, 17 Mar 2026	publish
+aw_legal	9568	9568	update	prod 2026-11-28 16:43:07	Kambala races in Karnataka, 2026: AWBI circular	publish
+aw_legal	9569	9569	update	prod 2026-11-28 16:43:09	Advisory on Humane and Compassionate Celebration of Holi	publish
+aw_legal	9570	9570	update	prod 2026-11-28 16:43:12	Colony Animal Caretaker authorisation moves to states	publish
+aw_legal	9571	9571	update	prod 2026-11-28 16:43:14	District SPCAs in every state: AWBI circular, 12 Feb 2026	publish
+aw_legal	9572	9572	update	prod 2026-11-28 16:43:17	Animal Welfare Fortnight 2026 and Jiv Jantu Kalyan Diwas	publish
+aw_legal	9573	9573	update	prod 2026-11-28 16:43:19	Ban harmful manjha for kites: AWBI circular, 11 Jan 2026	publish
+aw_legal	9574	9574	update	prod 2026-11-28 16:43:21	Jallikattu events in Tamil Nadu, 2026: AWBI circular	publish
+aw_legal	9575	9575	update	prod 2026-11-28 16:45:41	AWBI National Awards 2025: apply by 30 Jun 2026	publish
+aw_legal	9576	9576	update	prod 2026-11-28 16:45:44	Disclaimer for Payment of Application Fees to AWBI	publish
+aw_news	9679	9679	update	prod 2026-11-28 16:46:20	Maneka Gandhi advocates against depiction of animal cruelty in films, 	publish
+aw_news	9726	9726	update	prod 2026-11-28 16:46:32	Nearly 20 cats found dead, mutilated in Mumbai's Chembur; FIR register	publish
+aw_news	9786	9786	update	prod 2026-11-28 16:46:44	State wide crackdown: Gujarat outlaws manufacture, sale, and use of ra	publish
+aw_news	9854	9854	update	prod 2026-11-28 16:46:46	Gujarat High Court issues notice to Animal Welfare Board in state wide	publish
+aw_news	10940	10940	update	prod 2026-11-28 16:47:05	Dog theft cases across Assam reveal suspected organised illegal networ	publish
+aw_news	11420	11420	update	prod 2026-11-28 16:47:45	Artist faces backlash over pink elephant photoshoot	publish
+aw_news	11626	11626	update	prod 2026-11-28 16:47:01	Workshop on animal welfare awareness held in Phek	publish
+post	12463	12463	update	prod 2026-11-28 16:48:04	Phone reminders lift rabies vaccine completion in Puducherry	publish
+aw_news	13460	13460	update	prod 2026-11-28 16:47:33	Bhupender Yadav inaugurates International Big Cat Alliance Headquarter	publish
+aw_news	13475	13475	update	prod 2026-11-28 16:46:18	Gujarat seals four warehouses over suspected cattle feed adulteration;	publish
+aw_legal	13505	13505	update	prod 2026-11-28 16:42:35	Illegal transport and slaughter: AWBI circular, 5 Oct 2026	publish
+aw_news	13519	13519	update	prod 2026-11-28 16:47:18	Great Indian Bustard recovery faces major habitat challenges	publish
+aw_news	13676	13676	update	prod 2026-11-28 16:46:56	Researchers assess Hindi YouTube mastitis advice for Indian dairy farm	publish
+post	13798	13798	update	prod 2026-12-03 04:11:41	1962 helpline number: mobile veterinary units for animals	publish
+post	13843	13843	update	prod 2026-12-03 01:54:07	Injured bird helplines: Gujarat, Delhi, Mumbai, Bengaluru, Jaipur	publish
+aw_campaign	13848	13848	update	prod 2026-12-07 13:18:28	Draft Lab Animal Rules 2026 (GSR 864E): What Happens Now	publish
+aw_news	13971	13971	update	prod 2026-11-28 16:45:56	Building bridges for India’s wildlife	publish
+aw_news	14149	14149	update	prod 2026-11-28 16:47:22	From Kuno to Kutch: Chasing India’s cheetahs across their new wild lan	publish
+aw_news	15511	15511	update	prod 2026-11-28 16:45:53	El Niño could intensify stress on Keralam’s forests and wildlife	publish
+aw_news	19525	19525	update	prod 2026-11-28 16:47:56	Why India keeps losing tigers to buyers in China and Vietnam	publish
+aw_news	19595	19595	update	prod 2026-11-28 16:45:51	The whales never stopped coming to Gujarat’s beaches, the watchers did	publish
+aw_news	19759	19759	update	prod 2026-11-28 16:47:12	India's first snow leopard survey records 718 across Himalayas, 477 in	publish
+aw_news	19812	19812	update	prod 2026-11-28 16:46:29	Dasara bird poaching threatens migratory birds in Telangana	publish
+aw_news	19833	19833	update	prod 2026-11-28 16:46:10	Driver can't escape negligence by citing sudden appearance of stray an	publish
+aw_news	19839	19839	update	prod 2026-11-28 16:46:41	‘17 districts missing data’: Gujarat High Court slams government and N	publish
+aw_news	20273	20273	update	prod 2026-11-28 16:46:16	Minimise wildlife accidental fatalities on Manali highway: Himachal CM	publish
+post	20303	20303	update	prod 2026-12-03 04:18:12	Animal days in India: the full list, month by month	publish
+aw_news	20574	20574	update	prod 2026-11-28 16:47:50	You can now experiment on animals in a three wheeler	publish
+aw_news	21204	21204	update	prod 2026-11-28 16:46:26	Goa expands rabies control along Karnataka border after 40 cases	publish
+aw_legal	21383	21383	update	prod 2026-11-28 16:41:52	45 live reptiles seized at Trichy airport, 2 arrested	publish
+aw_news	21416	21416	update	prod 2026-11-28 16:47:10	Zigly Foundation's community feeding initiative crosses 5,000 kg mark,	publish
+aw_news	21799	21799	update	prod 2026-11-28 16:47:48	Lakhs of rupees to prove that a sleeping animal is not awake	publish
+aw_news	21967	21967	update	prod 2026-11-28 16:47:40	Legal loopholes and weak enforcement leave India’s exotic pet trade ha	publish
+aw_news	22036	22036	update	prod 2026-11-28 16:47:26	Urgent: India must stop labs from exploiting street dogs, cats, & othe	publish
+post	23215	23215	update	prod 2026-12-03 03:42:40	Who regulates animal welfare in India	publish
+attachment	23370	23370	update	prod 2026-12-06 12:58:59	World Rabies Day: cool box, cotton balls and papers on a table	inherit
+attachment	23397	23397	update	prod 2026-12-06 12:58:59	Woman giving water to a street dog on Diwali night	inherit
+aw_legal	24055	24055	update	prod 2026-11-28 16:41:34	NHAI Releases Document on ‘Wildlife Mitigation Measures & Structures’ 	draft
+aw_news	24247	24247	update	prod 2026-11-28 16:46:24	Human elephant conflict Kerala: new vet training	publish
+aw_legal	24407	24407	update	prod 2026-11-28 16:42:32	Advisory on Rescue and Rehabilitation of Animals Affected by Cyclone A	publish
+aw_legal	24409	24409	update	prod 2026-11-28 16:42:30	Advisory on Humane and Compassionate Treatment of All Animals	publish
+aw_legal	24441	24441	update	prod 2026-11-28 14:42:14	From Zoo to Public Health: One Health Surveillance Workshop for Worker	publish
+aw_news	24500	24500	update	prod 2026-11-28 16:47:31	Pilibhit Tiger Reserve steps up patrols ahead of Diwali over owl poach	publish
+aw_news	24526	24526	update	prod 2026-11-28 16:47:08	Onesight EssilorLuxottica Foundation and Narayana Nethralaya urge a sa	publish
+aw_legal	24616	24616	update	prod 2026-11-28 14:42:13	NHAI Releases Document on ‘Wildlife Mitigation Measures & Structures’ 	draft
+aw_news	24724	24724	update	prod 2026-11-28 16:47:39	India repatriates seized orangutan, raising hopes for five more	publish
+aw_legal	25020	25020	update	prod 2026-11-28 16:41:46	DRI foils wildlife trafficking bid in Assam; recovers two elephant tus	publish
+post	25436	25436	update	prod 2026-12-03 01:54:10	Who is responsible for street dogs in your city, and how to reach them	publish
+aw_news	28153	28153	update	prod 2026-11-28 14:40:39	Stray dog attacks 12 people, including tourists, at Ellora	publish
+aw_legal	28493	28493	update	prod 2026-11-28 16:43:23	Request to prevent illegal transportation and slaughtering of animals 	publish
+aw_legal	28495	28495	update	prod 2026-11-28 16:43:26	Adoption of Revised ABC Module as Standard Operating Procedure (SOP) d	publish
+aw_legal	28497	28497	update	prod 2026-11-28 16:43:28	Advisory for Establishment of 24x7 Helpline and Provision of Emergency	publish
+aw_legal	28499	28499	update	prod 2026-11-28 16:43:31	Mandatory Certificate of Project Recognition under Rule 3 of the Anima	publish
+aw_legal	28501	28501	update	prod 2026-11-28 16:43:33	Request for Strict Compliance with the Prevention of Cruelty to Animal	publish
+aw_legal	28503	28503	update	prod 2026-11-28 16:43:35	Advisory to Prevent and Prohibit the Illegal Conduct of Greyhound Race	publish
+aw_legal	28505	28505	update	prod 2026-11-28 16:43:37	Request for Issuance of Directions to All Medical Institutions for Sep	publish
+aw_legal	28507	28507	update	prod 2026-11-28 16:43:40	Implementation of ABC rules 2023 - Guideline for Local Bodies, RWAs an	publish
+aw_legal	28509	28509	update	prod 2026-11-28 16:43:41	Constitution of committees as per Rule 9(3) of ABC Rules 2023 dated 17	publish
+aw_legal	28511	28511	update	prod 2026-11-28 16:43:43	Joint Advisories from the Ministry of Housing & Urban Affairs, Departm	publish
+aw_legal	28513	28513	update	prod 2026-11-28 16:43:46	Advisory to prevent illegal Slaughtering and tranportation dated 03.06	publish
+aw_legal	28515	28515	update	prod 2026-11-28 16:43:48	Advisories to be Followed for Control of Dog Population and Reducing t	publish
+aw_legal	28517	28517	update	prod 2026-11-28 16:43:51	Urgent request to ensure Compliance of Transport of Animals Rules, 197	publish
+aw_legal	28519	28519	update	prod 2026-11-28 16:43:54	Message to celebrate a compassionate and eco friendly Deepavali dated 	publish
+aw_legal	28521	28521	update	prod 2026-11-28 16:43:55	Request for closure of slaughter house(s) on the auspicious occasion o	publish
+aw_legal	28543	28543	update	prod 2026-11-28 16:43:58	Implementation of Animal Birth Control Rules, 2023 dated 01.10.2024	publish
+aw_legal	28547	28547	update	prod 2026-11-28 16:43:59	Request for closure of slaughter house(s) on the auspicious occasion o	publish
+aw_legal	28549	28549	update	prod 2026-11-28 16:44:01	Request for Providing Temporary Shelter and Safeguarding Stray Animals	publish
+aw_legal	28551	28551	update	prod 2026-11-28 16:44:05	Stopping of illegal killing/sacrifices of cows/calves, camels and othe	publish
+aw_legal	28580	28580	update	prod 2026-11-28 16:44:07	Request to issue necessary amendment in the notification issued under 	publish
+aw_legal	28582	28582	update	prod 2026-11-28 16:44:09	Assistance of State/UT Fire services Department for Animal Rescue in P	publish
+aw_legal	28584	28584	update	prod 2026-11-28 16:44:11	Provide bedding and cots to stray animals during the winter dated 26.1	publish
+aw_legal	28586	28586	update	prod 2026-11-28 16:44:14	Rescue and Rehabilitation of Animals Affected in Cyclone dated 04.12.2	publish
+aw_legal	28588	28588	update	prod 2026-11-28 16:44:16	Advisory on International Meatless Day dated 24.11.2023	publish
+aw_legal	28590	28590	update	prod 2026-11-28 16:44:18	Advisory on the use of products made from Panchagavya on Diwali, dated	publish
+aw_legal	28592	28592	update	prod 2026-11-28 16:44:21	Stopping of illegal killing/sacrifices of cows/calves, camels and othe	publish
+aw_legal	28594	28594	update	prod 2026-11-28 16:44:34	Rescue and rehabilitation of animals affected by Cyclone Biparjoy in G	publish
+aw_legal	28596	28596	update	prod 2026-11-28 16:44:38	Request to avoid exposure of direct heat to draught and pack animal an	publish
+aw_legal	28598	28598	update	prod 2026-11-28 16:44:43	20.03.2023 को विश्व गौरैया दिवस मनाने का अनुरोध	publish
+aw_legal	28600	28600	update	prod 2026-11-28 16:44:44	Request for placing of water bowls for the birds and animals dated 27.	publish
+aw_legal	28602	28602	update	prod 2026-11-28 16:44:47	Mass killing of dogs and stray dogs menace dated 10.10.2022	publish
+aw_legal	28604	28604	update	prod 2026-11-28 16:44:49	Request for closure of slaughter house(s) on the auspicious occasion o	publish
+aw_legal	28606	28606	update	prod 2026-11-28 16:44:51	General Awareness in regard to the Lumpy (Skin) Disease in Cattle/Bovi	publish
+aw_legal	28608	28608	update	prod 2026-11-28 16:44:53	Request to make an adequate number of animal crematoriums and incinera	publish
+aw_news	28612	28612	update	prod 2026-11-28 14:40:46	Baby orangutans found in India highlight illegal wildlife trade, raise	publish
+aw_legal	28638	28638	update	prod 2026-11-28 16:44:55	Request to ensure proper implementation of AWBI Advisories/Circulars i	publish
+aw_legal	28640	28640	update	prod 2026-11-28 16:44:57	Advisory for the Care and Maintenance of Case Property Animals dated 2	publish
+aw_legal	28642	28642	update	prod 2026-11-28 16:44:59	Advisory for the implementation of the Animal Birth Control Programme 	publish
+aw_legal	28644	28644	update	prod 2026-11-28 16:45:03	Advisory to use artistic and technological means instead of live anima	publish
+aw_legal	28646	28646	update	prod 2026-11-28 16:45:04	Advisory to ensure ban on keeping the aerial birds in cages dated 22.0	publish
+aw_legal	28648	28648	update	prod 2026-11-28 16:45:12	Request to initiate actions for making effective utilization of veteri	publish
+aw_legal	28650	28650	update	prod 2026-11-28 16:45:10	Request to initiate action on animal welfare issues dated 28.06.2021	publish
+aw_legal	28652	28652	update	prod 2026-11-28 16:45:08	Request to activate the functioning of the State Animal Welfare Board 	publish
+aw_legal	28654	28654	update	prod 2026-11-28 16:45:14	Stopping of illegal killing/sacrifices of Cows/Calves, Camels and othe	publish
+aw_legal	28656	28656	update	prod 2026-11-28 16:45:25	Advisory for proper implementation of Care and Maintenance of case pro	publish
+aw_legal	28658	28658	update	prod 2026-11-28 16:45:30	Request to ensure proper implementation of AWBI Advisories/Circulars i	publish
+aw_legal	28660	28660	update	prod 2026-11-28 16:45:32	Allocation of funds for feeding community animals and recognition of v	publish
+aw_legal	28662	28662	update	prod 2026-11-28 16:45:34	Advisory to identify sufficient number of feeding spots for stray dogs	publish
+aw_legal	28664	28664	update	prod 2026-11-28 16:42:27	Request for disclosing the particulars of Gochar/grazing land availabl	publish
+post	28963	28963	update	prod 2026-12-02 08:19:52	Immunogenicity and safety of Institut Pasteur du Cambodge (IPC) and up	draft
+aw_legal	29003	29003	update	prod 2026-11-28 14:42:10	Expansion of Veterinary Infrastructure, Mobile Vet Units and Doorstep 	publish
+aw_news	29035	29035	update	prod 2026-11-28 16:46:50	Kotdwar News: झंडीचौड़ उत्तरी में पशु जन्म नियंत्रण केंद्र का शुभारंभ	publish
+aw_news	29037	29037	update	prod 2026-11-28 16:46:52	Mirzapur News: औसतन रोज 100 लोगों को कुत्ते काट रहे, एबीसी सेंटर की यो	publish
+aw_news	29244	29244	update	prod 2026-11-28 16:45:49	Construction activities on Kaziranga wildlife corridors flagged	publish
+post	29333	29333	update	prod 2026-12-03 01:04:57	After an animal bite: the rabies injection, its timing and cost in Ind	publish
+aw_legal	29588	29588	update	prod 2026-11-28 16:42:17	Implementation of the Prevention of Cruelty to Animals (Regulation of 	publish
+post	29932	29932	skip	trashed on prod; staging copy kept	Nunc lacinia libero eu pulvinar aliquet	trash
+post	29934	29934	skip	trashed on prod; staging copy kept	Magna ligula suspendisse	trash
+post	29936	29936	skip	trashed on prod; staging copy kept	Inceptos penatibus habitasse	trash
+post	29938	29938	skip	trashed on prod; staging copy kept	Finibus ornare nascetur	trash
+post	29940	29940	skip	trashed on prod; staging copy kept	Suspendisse morbi pretium	trash
+page	29944	29944	skip	trashed on prod; staging copy kept	Contact	trash
+aw_legal	29990	29990	update	prod 2026-11-28 16:41:44	IIT Mandi Researchers Develop AI Based Mathematical Model to Predict C	publish
+aw_news	30302	30302	update	prod 2026-11-28 16:46:36	Bengal CM Suvendu Adhikari announces Rs 3 crore for research centre, g	publish
+aw_press	30376	30376	update	prod 2026-12-02 08:20:01	NMC seeks views on stricter lab animal rules in medical colleges	draft
+aw_news	30448	30448	update	prod 2026-11-28 16:41:41	Union environment minister chairs 92nd meeting of the Standing Committ	publish
+post	30517	30517	update	prod 2026-11-29 13:05:45	Detection of Rabies Virus Antigen by Fluorescent Antibody Test and Rap	publish
+aw_news	30526	30526	update	prod 2026-12-02 08:19:57	Dog tied up with ropes, 4 month old puppy missing: animal cruelty alle	draft
+aw_news	31579	31579	update	prod 2026-11-28 16:41:56	Stakeholders meet at Zoological Survey of India, for reinforcing integ	publish
+aw_news	31753	31753	update	prod 2026-11-28 16:45:47	Hostile architecture: the design choices keeping wildlife out of urban	publish
+aw_news	31882	31882	update	prod 2026-11-28 16:41:39	Woah pvs mission begins evaluation of India's Aquatic Animal Health Se	publish
+aw_campaign	31896	31896	done	synced by hand 9 Dec	Rabies is 100% preventable: First aid, vaccine schedule & ABC	publish
+post	32022	32022	conflict	both changed (prod 2026-11-29 05:24:07, staging 2026-11-29 04:52:02)	Dr. Vishakha Shukla: caring for community dogs in Lucknow	publish
+aw_news	33770	33770	update	prod 2026-11-28 16:41:36	DRI seizes suspected two litres of King Cobra venom and 3 big cat skin	publish
+aw_press	37121		add		AMU faculty member delivers invited lecture at national conference on 	pending
+aw_news	37124		add		Maharashtra: DRI dismantles two wildlife trafficking networks around W	publish
+aw_news	37139		add		Hippo’s birthday sparks animal adoption drive at Vizag Zoo	publish
+aw_news	37141		add		Delhi: viral Okhla video shows mother cow chasing motorcycle carrying 	draft
+aw_news	37142		add		Artists demand ban on obscenity, animal cruelty in ‘Badi Nacha’ stage 	publish
+aw_news	37144		add		Migratory birds start arriving in Bhitarkanika	publish
+aw_news	37146		add		‘Prioritise drinking water, livestock needs in drought planning’	publish
+aw_news	37148		add		Faridabad: Woman assaulted by mob for feeding stray dogs; protesters h	publish
+aw_news	37290		add		Chennai Corporation discusses street dog population management with NG	publish
+aw_news	37292		add		Conservation of cows necessary for prosperity of farmers: U’khand CM D	publish
+aw_news	37294		add		Forest department seeks public help to curb wildlife poaching in Kodag	publish
+aw_news	37296		add		Centre seeks UP’s reply on wildlife filming deal for Dudhwa, Pilibhit 	publish
+aw_news	37298		add		Deaths of herons near Coimbatore waterbody: Tests confirm bird flu	publish
+aw_news	37306		add		Himachal Deputy Chief Minister lays stone for Rs 1.46 crore veterinary	publish
+aw_news	37319		add		Help me move this fight forward : For stronger penalties against anima	publish
+aw_news	37321		add		Woman, daughter injured in bear attack in Doda	publish
+aw_news	37344		add		Call to ban animal cruelty in stage shows	publish
+aw_news	37346		add		Two horses handed over to Kunnamangalam resident for care	publish
+aw_news	37348		add		GPS tracking, ear notching, ₹1,000 penalty: Panchkula civic body float	publish
+aw_news	37350		add		Goa draws up stray dog plan for court scrutiny	publish
+aw_news	37352		add		Ailing leopard rescued from MP’s Bandhavgarh Tiger Reserve, shifted to	pending
+wp_block	37358		add		test	publish
+aw_news	37374		add		Srinagar to recruit vets for stray dog sterilisation programme by Febr	publish
+aw_news	37376		add		An initiative launched in India, based on the principle of non violenc	publish
+aw_news	37388		add		From X rays to blood tests, Hyderabad’s strays to get free medical car	publish
+aw_news	37390		add		Bridging the gap: why bovine sanctuaries are society’s missing classro	publish
+aw_news	37392		add		Two arrested for alleged sambar deer poaching in Assam’s Tirap Reserve	publish
+aw_news	37394		add		Five villagers detained in tigress poaching case in MP’s Panna; forest	publish
+aw_news	37396		add		14 birds die, Guindy Children’s Park shut for 3 days	publish
+aw_news	37417		add		’60s are long gone’: PETA sends Jensen Huang a vegan leather jacket to	publish
+aw_news	37427		add		Wildlife trafficking foiled: man held with 20 protected turtle hatchli	publish
+aw_news	37429		add		The perilous crossing? A tiger has no map. India has drawn 32 for it	publish
+aw_news	37431		add		PTR South division readies 150 pug impression pads for wildlife monito	publish
+aw_news	37433		add		Maharashtra: Golden jackal killed in accident on Airoli Mulund Link Ro	publish
+aw_news	37453		add		Nuapada: 65 yr old woman allegedly dies in stray dog attack	publish
+aw_news	37455		add		Srinagar municipal corporation hosts successful pet adoption drive	publish
+aw_news	37457		add		Similipal to map village livelihoods, hunting trends to sharpen anti p	publish
+aw_news	37474		add		Three poachers arrested in Assam's National Park; ivory seized in sepa	publish
+aw_news	37476		add		HC orders protection of 150 Dogs’ burial sites	publish
+aw_news	37478		add		Early alerts to curb wildlife conflict	publish
+aw_news	37480		add		Madhya Pradesh on alert after DRI seizes suspected cheetah skin in Nav	publish
+aw_news	37482		add		J&K Wildlife Dept forms village volunteer force to mitigate human wild	publish
+aw_news	37484		add		Tigresses translocated to Sahyadri Tiger Reserve endure monsoon; first	publish
+aw_news	37486		add		Chandrapur forest dept seeks Centre’s nod to sterilise tigers	publish
+aw_news	37496		add		Legal loopholes and weak enforcement leave India’s exotic pet trade ha	publish
+aw_news	37498		add		Man killed in elephant attack amid dense fog in Sundaragada	publish
+aw_news	37502		add		Stray dog crisis : HC move on state accountability welcome	publish
+aw_news	37505		add		39 animals rescued in seven operations within 72 hours	publish
+aw_news	37507		add		Stray dog menace: Residents in Jalandhar seek urgent action	publish
+aw_news	37524		add		A train carries 2,100 exotic birds from Howrah to Mumbai, most packed 	publish
+aw_news	37526		add		Central team to visit Odisha from Dec 2 to assess management of state’	publish
+aw_news	37528		add		From street to sweet home: Doda administration offers de wormed, vacci	publish
+aw_news	37553		add		FIR registered in Howrah over killing of kitten following PETA India i	pending
+aw_news	37554		add		Nagpur Forest Division rescues caged parakeet from influencer and regi	pending
+aw_news	37555		add		Patna based animal rights activist named 'Volunteer of the Year' by PE	publish
+aw_news	37557		add		Haryana DSP shot at by neighbor while feeding stray dogs in Jind; accu	publish
+aw_news	37559		add		How Assam's forest teams are cracking down on poaching	publish
+aw_news	37561		add		Four suspected poachers arrested in Assam, firearm and two ivory tusks	publish
+aw_news	37563		add		Pushkar Singh Dhami inaugurates animal Ayurveda diploma course, new re	publish
+aw_news	37565		add		Hyderabad’s landmark Gaushala’s grand Religious Celebrations held	publish
+aw_news	37573		add		Nandankanan orangutans confirmed to be Sumatran species, says Odisha P	publish
+aw_news	37588		add		Horse brutally beaten: Animal tied with a rope & whipped in Surat's Mo	publish
+aw_news	37590		add		Keralam finalises protocol to remove ambiguities in Animal Birth Contr	publish
+post	37601		add		Free roaming dogs in Latur Maharashtra, a study of public perceptions	publish
+aw_news	37609		add		She collected donations for sick pets but spent $104,000 on holidays, 	publish
+aw_news	37611		add		Disturbing video shows man shooting at dog in Punjabs Patiala, FIR reg	publish
+aw_news	37613		add		Shimla MC to impose Rs 5,000 fine for feeding strays in no feeding zon	publish
+aw_news	37615		add		Is the skin recovered from poaching gang of an Indian cheetah? DNA tes	publish
+aw_news	37617		add		Salman Khan’s Matrubhumi faces boycott call from Bishnoi Mahasabha ove	publish
+aw_news	37619		add		Hyderabad conservationist bags international award for efforts to prot	publish
+aw_news	37621		add		Sumatran orangutans likely to be repatriated: Indonesian chief veterin	publish
+aw_news	37628		add		TG SAFE seizes govt supplied veterinary drugs stocked for sale	publish
+aw_news	37653		add		Living with wildlife: A growing challenge for Jammu’s villages	publish
+aw_news	37670		add		Stray dog bites 15 in Bathinda	publish
+aw_news	37672		add		Forest dept boosts marine wildlife rescue and crime response	publish
+aw_news	37674		add		Tadoba tiger population rises, increasing conflict with villagers	publish
+aw_news	37676		add		4 escaped bears maul zookeeper to death in Aizawl, later shot dead	publish
+aw_news	37678		add		Maharashtra forest department considers birth control plan to curb hum	publish
+aw_news	37680		add		Mobile vet clinics for working horses in India: The most common roadsi	publish
+aw_news	37689		add		Bengaluru based trust alleges irregularities in animal husbandry depar	publish
+aw_news	37691		add		FIR registered over shooting, killing of dogs at Patiala village	publish
+aw_news	37693		add		Kozhikode Corporation’s street dog shelter plan gets lukewarm response	publish
+aw_news	37695		add		Four suspected poachers arrested in two anti poaching operations	publish
+aw_news	37714		add		DC calls for joint action to stop monkey fever from advancing	publish
+aw_news	37716		add		Pm Modi reaffirms india’s commitment to wildlife conservation on world	publish
+aw_news	37718		add		Kerala’s work from forest initiative: 3 experts explain how remote wor	publish
+aw_news	37721		add		Students explore Raimona National Park, golden langur champions club l	publish
+aw_news	37735		add		Shimla's CTO Indira Gandhi Sports Complex stretch now a no feeding zon	publish
+aw_news	37749		add		Unexpected visitor: Elephant calf climbs to 1st floor of Army quarters	publish
+aw_news	37751		add		People for Animals rescues Asian openbill stork from Manipur’s Kamjong	publish
+aw_news	37753		add		Couple held in Keralam for using children as cover to evade checks whi	publish
+aw_news	37755		add		India council offers licensed catchers over $5 for every snake safely 	publish
+aw_news	37757		add		Navi Mumbai: 8 foot Indian rock python rescued from factory in Rabale 	publish
+aw_news	37759		add		From 5 animals to 1,200, Lucknow zoo marks 105 years of its wildlife j	publish
+aw_news	37804		add		Tiger deaths in Kanha Reserve: MP High Court asks state to form commit	publish
+aw_news	37805		add		These 3 elephants spent years being exploited, here’s how they look 5 	publish
+aw_news	37807		add		Stray dog attack on children heading to church to hang Christmas star;	publish
+aw_news	37810		add		Indian man arrested over million baht hornbill smuggling network	publish
+aw_news	37812		add		Advanced CT imaging reveals extensive bilateral pulmonary disease in I	publish
+aw_news	37842		add		Animal testing: why easing rules puts India’s biotech ambitions at ris	publish
+aw_news	37844		add		Eight poachers held, 4 country made guns seized in Mahanadi div in 2 m	publish
+aw_news	37846		add		Tiger Memories Review: K. Ullas Karanth’s science, institutional battl	publish
+aw_news	37848		add		Pilibhit has more than twice its tiger carrying capacity; experts prop	publish
+aw_news	37850		add		Assam’s Laokhowa, Burhachapori sanctuaries see wildlife revival after 	publish
+aw_news	37863		add		A woman left £1.9 million to six animal charities in her 1994 will; de	publish
+aw_news	37865		add		Farmers’ forum calls for handing over wild elephant calves to temples	publish
+aw_news	37867		add		Man gored in chest after getting caught between fighting bulls on Fari	publish
+aw_news	37869		add		Leopard dies after attacking an elderly farmer in Amreli as officials 	publish
+aw_news	37871		add		Israeli tourist injured, French woman trampled to death in wild elepha	publish
+aw_news	37873		add		Bird flu alert in Kerala: Tamil Nadu tightens border surveillance, ban	publish
+aw_news	37889		add		Fifty years ago | Wildlife fund gold medal for Arjan Singh	publish
+aw_news	37894		add		Stray dog sterilisation off track for 3 months in Pkl	publish
+aw_news	37896		add		South Bengaluru corporation to conduct fresh survey of stray dogs	publish
+aw_news	37904		add		Three TN corporations account for half of 1.2 lakh dog bite cases in 1	publish
+aw_news	37917		add		Melbourne animal shelter faces rising demand as families struggle to k	draft
+aw_news	37929		add		Calcutta High Court refuses to quash case against housing society memb	publish
+aw_news	37939		add		Madhya Pradesh HC cancels 2 poaching cases against wildlife conservati	publish
+aw_news	37963		add		From farm to glass: dairy farm hygiene raises questions over milk safe	publish
+aw_news	37965		add		Gurugram: CCTV shows dog walker beating Golden Retriever inside societ	publish
+aw_news	37967		add		Madhya Pradesh on alert as suspected big cat skins seized in Maharasht	publish
+aw_news	37969		add		India faces escalating human elephant conflict amidst habitat loss	publish
+aw_news	38018		add		Leopard strays into a Katni home and mauls a 70 year old woman in Madh	publish
+aw_news	38020		add		Rescue ops on as tiger siblings stray into Pilibhit cane fields	publish
+aw_news	38022		add		‘Tigers Outside Tiger Reserves’ project launched to curb stray big cat	publish
+aw_news	38024		add		Chennai corporation seizes 2,028 stray cattle this year, collects Rs 5	publish
+aw_news	38026		add		Four tigers, including two cubs, found dead in Maharashtra wildlife sa	publish
+aw_news	38028		add		Assam notifies 38.9 sq km eco sensitive zone around Deepor Beel to pro	publish
+aw_news	38041		add		Animal activists, dog lovers oppose Shimla MC’s decision to declare Th	publish
+aw_news	38043		add		Dog released under protocol bites two kids	publish
+aw_news	38045		add		Migratory birds reach Bhitarkanika	publish
+aw_news	38047		add		BSES vaccinates over 33,400 stray animals in New Delhi	publish
+aw_news	38049		add		Stray cattle turn Moga roads into death traps as fog sets in	publish
+aw_news	38051		add		Yogi government plans to turn cow protection workers into entrepreneur	publish
+aw_news	38053		add		Bhupender Yadav reviews GIB conservation, grassland restoration and Pr	publish
+post	38068		add		International Animal Rights Day in India	publish
+aw_campaign	38079	38079	done	synced by hand 9 Dec	Animal rights in India	publish
+wp_block	38093	35175	skip	came from staging block 35175	Help center with search and support cards	publish
+wp_block	38094	35176	skip	came from staging block 35176	Waitlist call to action on a plum gradient	publish
+wp_block	38095	35177	skip	came from staging block 35177	How we work section with colored principle cards	publish
+wp_block	38096	35178	skip	came from staging block 35178	FAQ section with help card	publish
+wp_block	38097	35179	skip	came from staging block 35179	Portfolio bento with photo tiles and colored tags	publish
+wp_block	38098	35180	skip	came from staging block 35180	Heading, Features and Image Pattern	publish
+wp_block	38099	35181	skip	came from staging block 35181	3 img	publish
+wp_block	38100	35182	skip	came from staging block 35182	another block	publish
+wp_block	38101	35185	skip	came from staging block 35185	banner op	publish
+wp_block	38102	35186	skip	came from staging block 35186	block design	publish
+wp_block	38103	35187	skip	came from staging block 35187	joinour team	publish
+wp_block	38104	35188	skip	came from staging block 35188	3 column	publish
+wp_block	38105	35189	skip	came from staging block 35189	author	publish
+wp_block	38106	35190	skip	came from staging block 35190	event date banner	publish
+wp_block	38107	35191	skip	came from staging block 35191	content grid	publish
+wp_block	38108	35203	skip	came from staging block 35203	banner	publish
+wp_block	38109	35204	skip	came from staging block 35204	banner op2	publish
+wp_block	38110	35205	skip	came from staging block 35205	bento grid	publish
+wp_block	38111	35206	skip	came from staging block 35206	bento 2	publish
+wp_block	38112	35207	skip	came from staging block 35207	section	publish
+wp_block	38113	35208	skip	came from staging block 35208	section again	publish
+wp_block	38114	35211	skip	came from staging block 35211	secxxjlkh	publish
+wp_block	38115	35212	skip	came from staging block 35212	event date strip	publish
+wp_block	38116	35213	skip	came from staging block 35213	banner	publish
+wp_block	38117	35214	skip	came from staging block 35214	copntct + sopcial	publish
+wp_block	38118	35215	skip	came from staging block 35215	cta	publish
+wp_block	38119	35216	skip	came from staging block 35216	dvcx	publish
+wp_block	38120	35217	skip	came from staging block 35217	cddcdcd	publish
+wp_block	38121	35218	skip	came from staging block 35218	ccdcdcdc	publish
+wp_block	38122	35219	skip	came from staging block 35219	ccdcdc	publish
+wp_block	38123	35220	skip	came from staging block 35220	social	publish
+wp_block	38124	35221	skip	came from staging block 35221	banner	publish
+wp_block	38125	35222	skip	came from staging block 35222	banner	publish
+aw_news	38139		add		Ending rabies by 2030: Assessing India’s National Action Plan for Dog 	publish
+aw_news	38141		add		Rabies antibody check on vaccinated stray dogs hits kit hurdle	publish
+aw_news	38143		add		Maharashtra tiger corridors face rising conflict pressure	publish
+aw_news	38145		add		India's tiger conservation success faces test, Maharashtra records 239	publish
+aw_news	38183		add		Gaushala maintaining abandoned cattle not industry under Industrial Di	publish
+aw_news	38185		add		Ahmedabad family finds snake in peanut sack, wildlife expert rushes to	publish
+aw_news	38187		add		Four tiger deaths in 48 hours at Maharashtra sanctuary, poisoning susp	publish
+aw_news	38189		add		Assam says Borail sanctuary land will not be diverted for high speed c	publish
+aw_news	38191		add		Two rescued eagles return to wild in Pune; GPS trackers to track movem	publish
+aw_news	38193		add		Bird flu outbreak: 1k chickens die in 4 days in Surguja; H5N1 confirme	publish
+aw_news	38195		add		Another accused arrested in attempted cow shelter land grabbing, sent 	publish
+aw_news	38207		add		Five baby orangutans found in Odisha confirmed as "critically endanger	publish
+aw_news	38217		add		Rabindranath Tagore’s Visva Bharati now tends to 32 rescued cattle hea	publish
+aw_news	38219		add		Wildlife conservation beyond protected areas in India	publish
+aw_news	38221		add		Tiger butchered, carcass burnt, claws chopped off: MP probes black mag	publish
+aw_news	38230		add		Stray dog attacks keep Bhubaneswar residents on edge amid concerns ove	publish
+aw_news	38232		add		Cheetah in India: from extinction in 1952 to 62 in 2026 – the story fr	publish
+aw_news	38258		add		Man booked for alleged cruelty to stray dog	publish
+aw_news	38260		add		Madhya Pradesh govt plans to make gaushalas self reliant through bioga	publish
+aw_news	38262		add		Tiger Deaths 2026 Reach 146 in India’s NTCA Register	publish
+aw_news	38264		add		India cheetah population reaches 62 after new births in Kuno	publish
+aw_news	38275		add		Rare sighting of saltwater crocodile off Marakkanam coast after decade	publish
+aw_news	38277		add		126 stray cattle caught on Trichy roads in last 45 days	publish
+aw_news	38279		add		International Cheetah Day: four years after reintroduction, MPs cheeta	publish
+aw_news	38281		add		Manipur CM Yumnam Khemchand Singh launches scheme for conservation and	publish
+aw_news	38305		add		Wedding trip in India turns into rescue mission for dog stranded on st	publish
+aw_news	38320		add		Vellore to fine cattle owners up to Rs 10,000 for repeat violations	publish
+aw_news	38322		add		Dog attacks elderly man while parking his bike, CCTV: Stray dog terror	publish
+aw_news	38324		add		Dc Budgam chairs dlc meeting on stray dog management; directs strength	publish
+aw_news	38326		add		NTCA team in Similipal to assess tiger conservation, solid waste manag	publish
+aw_news	38343		add		Project Cheetah: new cubs and future goals	publish
+aw_news	38345		add		Two cheetahs settle into new home in MP’s Veerangana Durgavati reserve	publish
+aw_news	38349		add		Why Rishika Roy is PETA India's volunteer of the year	publish
+aw_news	38369		add		Global Food Partners highlights growing cage free egg opportunities fo	publish
+aw_news	38371		add		The hidden cost of the dog meat trade	publish
+aw_news	38373		add		Wildlife crackdown in Arunachal, barking deer, civet cats among seized	publish
+aw_news	38375		add		Kuno National Park welcomes 4 cheetah cubs, taking India’s cheetah pop	publish
+aw_news	38377		add		Gau Samman Diwas 2026: cm Mohan Yadav announces five major cow protect	publish
+aw_legal	38397		add		Request to stop illegal transportation and slaughtering of animals, en	publish
+aw_news	38399		add		Charity brings vital veterinary care to world’s largest camel fair	publish
+aw_news	38401		add		Six puppies found beheaded at an open plot in Sonepat, case registered	publish
+aw_news	38403		add		Dog bite fractures kitten’s spine, surgery worth Rs 2 lakh at Bengalur	publish
+aw_news	38405		add		MP poaching suspects follow Veerappan's sandalwood route to Karnataka;	publish
+aw_news	38407		add		From lumpy skin to bird flu, India now makes vaccines for its animals 	publish
+aw_legal	38420		add		Withdrawing letter dated 06.08.2020 for closure of slaughter house on 	publish
+aw_legal	38422		add		Circular to allow pet owners to take their pets out for nature’s calls	publish
+aw_legal	38427		add		Advisory on feeding the birds and animals during COVID 19 dated 25.04.	publish
+aw_legal	38429		add		Circular dated 07.04.2020 requesting inter state movement and supply o	publish
+aw_legal	38431		add		Circular regarding evacuation of animals and birds from the Pet Shops 	publish
+aw_legal	38433		add		Circular dated 23.03.2020 allowing individuals/volunteers to provide f	publish
+aw_legal	38435		add		Restriction of unauthorized inspection of Organization/Individuals ins	publish
+aw_legal	38437		add		Circular dated 11.03.2020 regarding all animals lovers not to leave th	publish
+aw_legal	38439		add		Request to take action against the animal owners who are straying thei	publish
+aw_legal	38441		add		Advisory to sterilize and immunize stray cats-(16 to 10 18)	publish
+aw_legal	38444		add		Advisory to Establish and/or Activate District Society for Prevention 	publish
+aw_legal	38446		add		Prevention of Sacrifice / Slaughtering and transportation of the Anima	publish
+aw_legal	38448		add		Advisory to initiate necessary action for rescue and rehabilitation of	publish
+aw_legal	38450		add		Final Notification of ESZ around Ramgarh Vishdhari Tiger Reserve Rajas	publish
+aw_news	38453		add		Winter arrives, drawing vibrant migratory birds to Tamil Nadu	publish
+aw_news	38455		add		Jailed Kannada actor Darshan, wife get bail in case for keeping protec	publish
+aw_legal	38481		add		Advisory on Immense cruelty and illegality perpetrated during export o	publish
+aw_legal	38483		add		Advisory to all States/UTs regarding nomination of HDAWO/HSAWO/HSLAWO-	publish
+aw_legal	38485		add		Advisory for necessary action for the implementation of the provisions	publish
+aw_legal	38487		add		Advisory on Gochar land.-(05 to 03 18)	publish
+aw_legal	38489		add		Advisory on furnishing the details of the one or two Municipal Council	publish
+aw_news	38491		add		Forest officials arrest two in tiger claw poaching case	publish
+aw_news	38499		add		MP mulls death penalty for cow slaughter; renames animal husbandry dep	publish
+aw_news	38501		add		Residents seek action to address stray dog menace near Solar bus stand	publish
+aw_news	38503		add		Tiger allegedly poached, killed and body burned: only paws recovered	pending
+aw_news	38504		add		After rescuing 50 cattle in two days, JMC targets illegal dairy booths	publish
+aw_news	38506		add		Corporate tree plantation initiative launched for wildlife corridors	publish
+aw_news	38523		add		Petition · Live chicken cooked in a pressure cooker: Urgent investigat	publish
+aw_news	38525		add		World wildlife conservation day celebrated	publish
+aw_news	38538		add		Stray dog count bites despite 14 years of sterilization	publish
+aw_news	38541		add		VMC cuts down dog van fleet, keeps contracts rolling	publish
+aw_news	38543		add		Terminal cancer patient quits treatment to volunteer at dog shelter: '	publish
+aw_news	38551		add		Supreme Court refuses to reopen SIT clean chit to Vantara, refers wild	publish
+aw_news	38553		add		Assam, Northeast emerge as wildlife trafficking hotspots of concern: D	publish
+aw_news	38555		add		Short staffed Tiruchy corporation struggling to control stray cattle m	publish
+aw_news	38582		add		Injured leopard rescued on Udaipur highway	publish
+aw_news	38584		add		Jharkhand man held for hunting wild animals, birds for social media co	publish
+aw_news	38586		add		Rajasthan wildlife census 2026: State records 2.73 lakh wild animals; 	publish
+aw_news	38588		add		Project Cheetah moves towards stabilisation with 66 cheetahs; Bhupende	publish
+aw_news	38616		add		Mechanical elephant offers cruelty free alternative for temple rituals	publish
+aw_news	38619		add		સુરતમાં વસ્તી ગણતરીમાં 71,215 શ્વાન નોંધાયા: 54,534 શ્વાનોનું ખસીકરણ અ	publish
+aw_news	38621		add		सांगली में पिल्ले से क्रूरता का मामला, डंडे से पीटने के आरोप में महिला	publish
+aw_news	38623		add		Udhampur police rescue 16 bovines in two separate incidents; two accus	publish
+aw_news	38625		add		Pet urination sets off fights in residential apartments	publish
+aw_news	38638		add		Uttar Pradesh cm Yogi Adityanath performs 'Gau Seva' at Gorakhnath Tem	publish
+aw_news	38640		add		Rajasthan government to release 787 crore grant for gaushalas by month	publish
+aw_news	38642		add		Tiger on the loose in Chennai: 5 times animals escaped from zoos in In	publish
+aw_news	38644		add		Odisha treats elephant deaths from illegal electric fences as poaching	publish
+aw_news	38646		add		Man eating tiger escapes Chennai's Vandalur zoo; authorities, police o	publish
+aw_news	38648		add		Man loses two buffaloes and a calf after power line falls on grazing a	publish
+aw_news	38650		add		Sadec reviews African Swine Fever situation; strengthens containment m	publish
+aw_news	38652		add		Mysuru, Chamarajanagar intensify surveillance and ring vaccination aga	publish
+aw_news	38676		add		Karnataka halts elephant driving operations, plans selective capture o	publish
+aw_news	38678		add		No animal was smuggled, no money laundering: SC clears Vantara	publish
+aw_news	38680		add		Stray dogs bite five people in Podanur; Coimbatore corporation urged t	publish
+aw_news	38682		add		Cows come running at Yogi’s call as he feeds them jaggery, rotis	publish
+aw_news	38693		add		Migratory birds arrive at Kaziranga, Jonbeel wetlands as winter sets i	publish
+aw_news	38695		add		Three arrested for hunting Indian bison by electrocution in Kollam	publish
+aw_news	38698		add		India deploys snipers, drones, goats in ‘man eater’ tiger search	publish
+aw_news	38703		add		Unconscious leopard rescued in Chamba	publish
+aw_news	38710		add		NGO seeks inquiry into lapses in wildlife crime probes	publish
+aw_news	38712		add		Integrated Development of Wildlife Habitats (IDWH) (2008): India’s wil	publish
+aw_news	38714		add		8 years later, Ranchi slaughterhouse begins trial run, meat traders fl	publish
+aw_news	38736		add		Buxa Tiger Reserve trains foresters for tiger return	publish
+aw_news	38738		add		Buxa’s tiger recovery plan runs into livelihood concerns	publish
+aw_news	38756		add		Man eating tiger spotted inside Vandalur rescue centre campus; operati	publish
+aw_news	38758		add		Assam: 49 bags of suspected illegal wildlife products seized in Chapar	publish
+aw_news	38761		add		India's 'Eagle Man' feeds hundreds of birds daily in Kozhikode, contin	publish
+aw_news	38763		add		Project Cheetah records 69 per cent cub survival rate; India plans 202	publish
+aw_news	38773		add		Domalguda police book bull owner, Sadar Festival organizers over alleg	publish
+aw_news	38791		add		Stray dogs maul 73 year old woman in Indore, bite off her nose	publish
+aw_news	38794		add		Tackling dermatological issues in pets with Dr. Diu Somani	publish
+aw_news	38853		add		CCF confirms sighting near Wildlife Institute, says aim is to tranquil	publish
+aw_news	38855		add		Tamil Nadu notifies 2 new elephant corridors for wildlife	publish
+aw_news	38903		add		Paws & purpose: 17 dogs adopted at Cubbon Park Pet Jatre in Bengaluru;	publish
+aw_news	38905		add		PM Modi slams Congress for creating basis for ban on Jallikattu	publish
+aw_news	38907		add		Over 40 people bitten by stray dogs in MP’s Susner in 10 days, includi	publish
+aw_news	38909		add		Odisha’s elephant proof fences turn deadly as illegal high voltage con	publish
+aw_news	38911		add		Carcass of leopard found in Dhenkanal forest	publish
+aw_news	38945		add		Rethinking India’s heat action plans: Protect people, workers and live	publish
+aw_news	38947		add		Locals demand merger of S Kheri forest division with DTR after big cat	publish
+aw_news	38949		add		India celebrates wildlife recoveries while its forests face a shrinkin	publish
+aw_news	38965		add		Vandalur Zoo tiger escape: 4 times India rescued escaped animals	publish
+aw_news	38975		add		Open House: With another child bitten in Jandiala Guru, how can author	publish
+aw_news	38977		add		Kerala man bitten by dogs 6 times gets Rs 54,000	publish
+aw_news	38980		add		Dog thrown into burning tandoor by 3 boys in Rohtak, dies; CCTV captur	publish
+aw_legal	39012		add		Request to stop illegal transportation and slaughtering of animals, en	private
+aw_news	39014		add		Bicholim Dy Collector's death brings stray cattle menace back into foc	publish
+aw_news	39039		add		Ranchi moves to build Bargayin animal shelter for stray dogs	publish
+aw_news	39041		add		400 kg beef seized in Maharashtra’s Daund, case filed against eight	publish
+aw_news	39043		add		WOAH mission reviews India’s aquatic animal disease surveillance and a	publish
+aw_news	39045		add		Chhattisgarh: Veterinary officer booked for obstruction, negligence du	publish
+post	39057		add		A preliminary cross sectional study of animal bite victims in Chhattis	pending
+post	39058		add		Dog Meets Man: Alloparenting and Affective Care within Co Constructed 	pending
+aw_news	39062		add		Thane Municipal Corporation agrees to suspend new admissions at Wagle 	publish
+aw_news	39064		add		Trained dogs could help prevent human elephant conflict: Samyukta Horn	publish
+aw_news	39066		add		Nine day rabies re vaccination drive begins in eight Coimbatore region	publish
+aw_news	39068		add		Two month old elephant calf found dead in Odisha's Similipal Tiger Res	publish
+aw_news	39070		add		Leopard poaching cases against Wildlife SOS CEO quashed by MP High Cou	publish
+aw_news	39072		add		Kashmir wildlife officials seize four punt guns used to poach migrator	publish
+aw_news	39074		add		4 year old boy mauled by stray dogs while playing outside home in Maha	publish
+aw_news	39076		add		Villagers protest with a farmer's body after a tiger kills him in Bahr	publish
+aw_news	39078		add		Madhya Pradesh wildlife: Kunos 3 missing cheetah cubs feared dead, lon	publish
+aw_news	39082		add		Manipur launches CM MSMT scheme to conserve endangered Manipuri pony	publish
+wp_block	39095		add		Announcement strip: lab rules comments open again	publish
+aw_news	39101		add		Raj reports 54,915 dog sterilisations across 90 civic bodies since Apr	publish
+aw_news	39103		add		HC seeks update on tiger deaths, asks govt if wildlife crime control u	publish
+aw_news	39106		add		Uttarakhand HC seeks state’s response on plea over tiger deaths, conse	publish
+aw_news	39108		add		Death of four tigers in Maharashtra wildlife sanctuary: Five villagers	publish
+aw_news	39110		add		10,767 km across three states: how a captive bred vulture just shocked	publish
+aw_news	39118		add		Three year old boy mauled by stray dogs in Moga village	publish
+aw_news	39120		add		Rs 50 cr water conservation push as Amrabad Tiger Reserve battles drou	publish
+aw_news	39122		add		Wildlife monitoring network planned along Alipiri Tirumala footpath	publish
+aw_news	39128		add		Vandalur tiger search temporarily suspended, officials hope to capture	publish
+aw_news	39134		add		Delegation of global experts reviews India’s aquatic animal health ser	publish
+aw_news	39137		add		Tiger sighted on Chennai highway 4 days after escape, NSG commandos jo	publish
+aw_news	39139		add		More veterinary teams join Vandalur tiger operation, special capture c	publish
+aw_news	39146		add		Injured striped hyena pup dies, a day after rescue near Bandhwari land	publish
+aw_news	39176		add		Stray dog attacks : Supreme Court notes ex HC judge paralysed after do	publish
+aw_news	39179		add		20 bitten in Surat in 24 hours: Supreme Court questions civic bodies o	publish
+aw_news	39183		add		Tiger population in India: From 1,411 in 2006 to 3,682 in 2026 how Ind	publish
+aw_news	39185		add		CSMC to launch mobile clinic for stray dogs	publish
+aw_news	39187		add		Vandalur tiger steps onto highway, TN govt moves to form technical pan	publish
+aw_news	39212		add		'Catch it alive' : Madras High Court asks officials not to kill tiger 	publish
+aw_news	39216		add		Supreme Court seeks responses from civic bodies over stray dog attacks	publish
+aw_news	39219		add		Neymar Jr explores Vantaras Wildlife Conservation Centre during India 	publish
+aw_news	39221		add		Elephant carcass found near India Bhutan border in Assam’s Baksa, tusk	publish
+aw_news	39223		add		Mumbai’s coastal wildlife faces rising risk as invading mussels spread	publish
+aw_news	39242		add		Maneka Gandhi meets West Bengal FM Swapan Dasgupta, seeks details on c	publish
+aw_news	39244		add		Brazilian football icon Neymar Jr. visits Anant Ambani's Vantara, join	publish
+aw_news	39246		add		Notices issued to 8 Press Club members & staff in animal cruelty case	publish
+aw_news	39248		add		Puppy thrown into burning tandoor for Instagram Reel in Haryana	publish
+aw_news	39250		add		Gaddi dog registry takes initiative to preserve the legacy of India's 	publish
+aw_news	39257		add		JMC councillor proposes 12 point plan to tackle stray cattle problem	publish
+aw_news	39260		add		Supreme Court imposes ₹10 lakh cost on applicant over scandalous remar	publish
+aw_news	39262		add		Neymar tries idli, paratha on amazing India trip, donates animal ambul	publish
+aw_news	39265		add		AI analysis offers clues to wildlife conflicts’ causes; scientists spo	publish
+aw_news	39267		add		Sterilise, vaccinate aggressive dogs in Lucknow, Prayagraj: Allahabad 	publish
+aw_news	39278		add		Leopard found dead near Panna Tiger Reserve, weeks after a tigress die	publish
+aw_news	39284		add		Tamil Nadu’s plan to hunt elusive tiger turned down by High Court	publish
+aw_news	39286		add		Police cancel greyhound race in Chikodi following PeTA intervention	publish
+aw_news	39288		add		Abandoned newborn boy carried by stray dog dies at PGI	publish
+aw_news	39290		add		No wildlife nod yet, Punjab offers no interest refund to Sukhna eco zo	publish
+aw_news	39310		add		Ludhiana: Patients share wards with stray dog amid staff crisis at hos	publish
+aw_news	39312		add		Cow cess under lens as 250 head of cattle die at Golewala gaushala	publish
+aw_news	39314		add		Karnataka records 9,445 dog bite cases in a week	publish
+aw_news	39331		add		Six puppies found dead with heads missing in Haryana's Sonipat, case f	publish
+attachment	37122		add	2026/11/press-37121.jpg	AMU faculty member delivers invited lecture at national conference on 	inherit
+attachment	37123		add	2026/11/indiaeducationdiary-in-logo.png	indiaeducationdiary.in logo	inherit
+attachment	37126		add	2026/11/maharashtra-dri-dismantles-two-wildlife-trafficking-networks-around-western-ghat.webp	Maharashtra: DRI dismantles two wildlife trafficking networks around W	inherit
+attachment	37152		add	2026/11/faridabad-woman-assaulted-by-mob-for-feeding-stray-dogs-protesters-hit-police-st-source.webp	Faridabad: Woman assaulted by mob for feeding stray dogs; protesters h	inherit
+attachment	37153		add	2026/11/prioritise-drinking-water-livestock-needs-in-drought-planning-source.png	‘Prioritise drinking water, livestock needs in drought planning’	inherit
+attachment	37154		add	2026/11/migratory-birds-start-arriving-in-bhitarkanika-source.jpg	Migratory birds start arriving in Bhitarkanika	inherit
+attachment	37155		add	2026/11/artists-demand-ban-on-obscenity-animal-cruelty-in-badi-nacha-stage-shows-source.webp	Artists demand ban on obscenity, animal cruelty in ‘Badi Nacha’ stage 	inherit
+attachment	37156		add	2026/11/hippos-birthday-sparks-animal-adoption-drive-at-vizag-zoo-source.jpg	Hippo’s birthday sparks animal adoption drive at Vizag Zoo	inherit
+attachment	37300		add	2026/11/deaths-of-herons-near-coimbatore-waterbody-tests-confirm-bird-flu-source.jpg	Deaths of herons near Coimbatore waterbody: Tests confirm bird flu	inherit
+attachment	37301		add	2026/11/centre-seeks-ups-reply-on-wildlife-filming-deal-for-dudhwa-pilibhit-tiger-reserv-source.png	Centre seeks UP’s reply on wildlife filming deal for Dudhwa, Pilibhit 	inherit
+attachment	37302		add	2026/11/forest-department-seeks-public-help-to-curb-wildlife-poaching-in-kodagu-district-source.jpg	Forest department seeks public help to curb wildlife poaching in Kodag	inherit
+attachment	37303		add	2026/11/conservation-of-cows-necessary-for-prosperity-of-farmers-ukhand-cm-dhami-source.jpg	Conservation of cows necessary for prosperity of farmers: U’khand CM D	inherit
+attachment	37304		add	2026/11/chennai-corporation-discusses-street-dog-population-management-with-ngos-source.jpg	Chennai Corporation discusses street dog population management with NG	inherit
+attachment	37308		add	2026/11/himachal-deputy-chief-minister-lays-stone-for-rs-1-46-crore-veterinary-hospital-source.jpg	Himachal Deputy Chief Minister lays stone for Rs 1.46 crore veterinary	inherit
+attachment	37323		add	2026/11/woman-daughter-injured-in-bear-attack-in-doda-source.jpg	Woman, daughter injured in bear attack in Doda	inherit
+attachment	37324		add	2026/11/help-me-move-this-fight-forward-for-stronger-penalties-against-animal-cruelty-source.jpg	Help me move this fight forward : For stronger penalties against anima	inherit
+attachment	37353		add	2026/11/gps-tracking-ear-notching-e282b91000-penalty-panchkula-civic-body-floats-stra-source.jpg	GPS tracking, ear notching, ₹1,000 penalty: Panchkula civic body float	inherit
+attachment	37354		add	2026/11/two-horses-handed-over-to-kunnamangalam-resident-for-care-source.jpg	Two horses handed over to Kunnamangalam resident for care	inherit
+attachment	37355		add	2026/11/call-to-ban-animal-cruelty-in-stage-shows-source.jpg	Call to ban animal cruelty in stage shows	inherit
+attachment	37356		add	2026/11/goa-draws-up-stray-dog-plan-for-court-scrutiny-source.jpg	Goa draws up stray dog plan for court scrutiny	inherit
+attachment	37378		add	2026/11/srinagar-to-recruit-vets-for-stray-dog-sterilisation-programme-by-february-mande-source.jpg	Srinagar to recruit vets for stray dog sterilisation programme by Febr	inherit
+attachment	37379		add	2026/11/an-initiative-launched-in-india-based-on-the-principle-of-non-violence-calls-for-source.jpg	An initiative launched in India, based on the principle of non violenc	inherit
+attachment	37398		add	2026/11/two-arrested-for-alleged-sambar-deer-poaching-in-assams-tirap-reserve-forest-source.jpg	Two arrested for alleged sambar deer poaching in Assam’s Tirap Reserve	inherit
+attachment	37399		add	2026/11/from-x-rays-to-blood-tests-hyderabads-strays-to-get-free-medical-care-source.jpg	From X rays to blood tests, Hyderabad’s strays to get free medical car	inherit
+attachment	37400		add	2026/11/14-birds-die-guindy-childrens-park-shut-for-3-days-source.jpg	14 birds die, Guindy Children’s Park shut for 3 days	inherit
+attachment	37401		add	2026/11/five-villagers-detained-in-tigress-poaching-case-in-mps-panna-forest-officials-i-source.jpg	Five villagers detained in tigress poaching case in MP’s Panna; forest	inherit
+attachment	37402		add	2026/11/bridging-the-gap-why-bovine-sanctuaries-are-societys-missing-classrooms-of-compa-source.webp	Bridging the gap: why bovine sanctuaries are society’s missing classro	inherit
+attachment	37419		add	2026/11/60s-are-long-gone-peta-sends-jensen-huang-a-vegan-leather-jacket-to-replace-his-source.jpg	’60s are long gone’: PETA sends Jensen Huang a vegan leather jacket to	inherit
+attachment	37435		add	2026/11/ptr-south-division-readies-150-pug-impression-pads-for-wildlife-monitoring-source.jpg	PTR South division readies 150 pug impression pads for wildlife monito	inherit
+attachment	37436		add	2026/11/the-perilous-crossing-a-tiger-has-no-map-india-has-drawn-32-for-it-source.jpg	The perilous crossing? A tiger has no map. India has drawn 32 for it	inherit
+attachment	37437		add	2026/11/wildlife-trafficking-foiled-man-held-with-20-protected-turtle-hatchlings-source.jpg	Wildlife trafficking foiled: man held with 20 protected turtle hatchli	inherit
+attachment	37438		add	2026/11/maharashtra-golden-jackal-killed-in-accident-on-airoli-mulund-link-road-raising-source.jpg	Maharashtra: Golden jackal killed in accident on Airoli Mulund Link Ro	inherit
+attachment	37445		add	2026/11/detection-of-rabies-virus-antigen-by-fluorescent-antibody-test-and-rapid-immunoc.webp	Detection of Rabies Virus Antigen by Fluorescent Antibody Test and Rap	inherit
+attachment	37460		add	2026/11/similipal-to-map-village-livelihoods-hunting-trends-to-sharpen-anti-poaching-str-source.jpg	Similipal to map village livelihoods, hunting trends to sharpen anti p	inherit
+attachment	37461		add	2026/11/srinagar-municipal-corporation-hosts-successful-pet-adoption-drive-source.jpg	Srinagar municipal corporation hosts successful pet adoption drive	inherit
+attachment	37462		add	2026/11/nuapada-65-yr-old-woman-allegedly-dies-in-stray-dog-attack-source.png	Nuapada: 65 yr old woman allegedly dies in stray dog attack	inherit
+attachment	37489		add	2026/11/tigresses-translocated-to-sahyadri-tiger-reserve-endure-monsoon-first-one-comple-source.webp	Tigresses translocated to Sahyadri Tiger Reserve endure monsoon; first	inherit
+attachment	37490		add	2026/11/jk-wildlife-dept-forms-village-volunteer-force-to-mitigate-human-wildlife-confli-source.jpg	J&K Wildlife Dept forms village volunteer force to mitigate human wild	inherit
+attachment	37491		add	2026/11/madhya-pradesh-on-alert-after-dri-seizes-suspected-cheetah-skin-in-navi-mumbai-s-source.jpg	Madhya Pradesh on alert after DRI seizes suspected cheetah skin in Nav	inherit
+attachment	37492		add	2026/11/early-alerts-to-curb-wildlife-conflict-source.png	Early alerts to curb wildlife conflict	inherit
+attachment	37493		add	2026/11/hc-orders-protection-of-150-dogs-burial-sites-source.webp	HC orders protection of 150 Dogs’ burial sites	inherit
+attachment	37494		add	2026/11/three-poachers-arrested-in-assams-national-park-ivory-seized-in-separate-operati-source.webp	Three poachers arrested in Assam’s National Park; ivory seized in sepa	inherit
+attachment	37495		add	2026/11/chandrapur-forest-dept-seeks-centres-nod-to-sterilise-tigers-source.jpg	Chandrapur forest dept seeks Centre’s nod to sterilise tigers	inherit
+attachment	37500		add	2026/11/legal-loopholes-and-weak-enforcement-leave-indias-exotic-pet-trade-hard-to-polic-source.jpg	Legal loopholes and weak enforcement leave India’s exotic pet trade ha	inherit
+attachment	37501		add	2026/11/man-killed-in-elephant-attack-amid-dense-fog-in-sundaragada-source.png	Man killed in elephant attack amid dense fog in Sundaragada	inherit
+attachment	37504		add	2026/11/stray-dog-crisis-hc-move-on-state-accountability-welcome-source.jpg	Stray dog crisis : HC move on state accountability welcome	inherit
+attachment	37509		add	2026/11/stray-dog-menace-residents-in-jalandhar-seek-urgent-action-source.jpg	Stray dog menace: Residents in Jalandhar seek urgent action	inherit
+attachment	37510		add	2026/11/39-animals-rescued-in-seven-operations-within-72-hours.webp	39 animals rescued in seven operations within 72 hours	inherit
+attachment	37530		add	2026/11/from-street-to-sweet-home-doda-administration-offers-de-wormed-vaccinated-stray-source.jpg	From street to sweet home: Doda administration offers de wormed, vacci	inherit
+attachment	37531		add	2026/11/central-team-to-visit-odisha-from-dec-2-to-assess-management-of-states-two-tiger-source.jpg	Central team to visit Odisha from Dec 2 to assess management of state’	inherit
+attachment	37532		add	2026/11/a-train-carries-2100-exotic-birds-from-howrah-to-mumbai-most-packed-into-cages-w-source.jpg	A train carries 2,100 exotic birds from Howrah to Mumbai, most packed 	inherit
+attachment	37567		add	2026/11/hyderabads-landmark-gaushalas-grand-religious-celebrations-held-source.jpg	Hyderabad’s landmark Gaushala’s grand Religious Celebrations held	inherit
+attachment	37568		add	2026/11/pushkar-singh-dhami-inaugurates-animal-ayurveda-diploma-course-new-research-and-source.jpg	Pushkar Singh Dhami inaugurates animal Ayurveda diploma course, new re	inherit
+attachment	37569		add	2026/11/four-suspected-poachers-arrested-in-assam-firearm-and-two-ivory-tusks-seized-source.webp	Four suspected poachers arrested in Assam, firearm and two ivory tusks	inherit
+attachment	37570		add	2026/11/how-assams-forest-teams-are-cracking-down-on-poaching-source.jpg	How Assam’s forest teams are cracking down on poaching	inherit
+attachment	37571		add	2026/11/haryana-dsp-shot-at-by-neighbor-while-feeding-stray-dogs-in-jind-accused-arreste-source.jpg	Haryana DSP shot at by neighbor while feeding stray dogs in Jind; accu	inherit
+attachment	37572		add	2026/11/patna-based-animal-rights-activist-named-volunteer-of-the-year-by-peta-india-source.png	Patna based animal rights activist named ‘Volunteer of the Year’ by PE	inherit
+attachment	37575		add	2026/11/nandankanan-orangutans-confirmed-to-be-sumatran-species-says-odisha-pccf-source.jpg	Nandankanan orangutans confirmed to be Sumatran species, says Odisha P	inherit
+attachment	37592		add	2026/11/keralam-finalises-protocol-to-remove-ambiguities-in-animal-birth-control-rules-m-source.jpg	Keralam finalises protocol to remove ambiguities in Animal Birth Contr	inherit
+attachment	37593		add	2026/11/horse-brutally-beaten-animal-tied-with-a-rope-whipped-in-surats-mota-varachha-ut-source.jpg	Horse brutally beaten: Animal tied with a rope & whipped in Surat’s Mo	inherit
+attachment	37604		add	2026/11/free-roaming-dogs-in-latur-maharashtra-a-study-of-public-perceptions.webp	Free roaming dogs in Latur Maharashtra, a study of public perceptions	inherit
+attachment	37623		add	2026/11/sumatran-orangutans-likely-to-be-repatriated-indonesian-chief-veterinarian-source.jpg	Sumatran orangutans likely to be repatriated: Indonesian chief veterin	inherit
+attachment	37624		add	2026/11/hyderabad-conservationist-bags-international-award-for-efforts-to-protect-wildli-source.jpg	Hyderabad conservationist bags international award for efforts to prot	inherit
+attachment	37625		add	2026/11/salman-khans-matrubhumi-faces-boycott-call-from-bishnoi-mahasabha-over-1998-jodh-source.jpg	Salman Khan’s Matrubhumi faces boycott call from Bishnoi Mahasabha ove	inherit
+attachment	37626		add	2026/11/is-the-skin-recovered-from-poaching-gang-of-an-indian-cheetah-dna-test-to-determ-source.jpg	Is the skin recovered from poaching gang of an Indian cheetah? DNA tes	inherit
+attachment	37627		add	2026/11/disturbing-video-shows-man-shooting-at-dog-in-punjabs-patiala-fir-registered-source.jpg	Disturbing video shows man shooting at dog in Punjabs Patiala, FIR reg	inherit
+attachment	37629		add	2026/11/she-collected-donations-for-sick-pets-but-spent-104000-on-holidays-makeup-and-lo-source.png	She collected donations for sick pets but spent $104,000 on holidays, 	inherit
+attachment	37631		add	2026/11/shimla-mc-to-impose-rs-5000-fine-for-feeding-strays-in-no-feeding-zones.webp	Shimla MC to impose Rs 5,000 fine for feeding strays in no feeding zon	inherit
+attachment	37635		add	2026/11/tg-safe-seizes-govt-supplied-veterinary-drugs-stocked-for-sale-source.jpg	TG SAFE seizes govt supplied veterinary drugs stocked for sale	inherit
+attachment	37657		add	2026/11/living-with-wildlife-a-growing-challenge-for-jammus-villages-source.jpg	Living with wildlife: A growing challenge for Jammu’s villages	inherit
+attachment	37682		add	2026/11/tadoba-tiger-population-rises-increasing-conflict-with-villagers-source.jpg	Tadoba tiger population rises, increasing conflict with villagers	inherit
+attachment	37683		add	2026/11/forest-dept-boosts-marine-wildlife-rescue-and-crime-response-source.jpg	Forest dept boosts marine wildlife rescue and crime response	inherit
+attachment	37684		add	2026/11/mobile-vet-clinics-for-working-horses-in-india-the-most-common-roadside-treatmen-source.png	Mobile vet clinics for working horses in India: The most common roadsi	inherit
+attachment	37685		add	2026/11/maharashtra-forest-department-considers-birth-control-plan-to-curb-human-animal-source.jpg	Maharashtra forest department considers birth control plan to curb hum	inherit
+attachment	37686		add	2026/11/4-escaped-bears-maul-zookeeper-to-death-in-aizawl-later-shot-dead-source.jpg	4 escaped bears maul zookeeper to death in Aizawl, later shot dead	inherit
+attachment	37687		add	2026/11/stray-dog-bites-15-in-bathinda-source.jpg	Stray dog bites 15 in Bathinda	inherit
+attachment	37700		add	2026/12/kozhikode-corporations-street-dog-shelter-plan-gets-lukewarm-response-with-only-source.jpg	Kozhikode Corporation’s street dog shelter plan gets lukewarm response	inherit
+attachment	37701		add	2026/12/bengaluru-based-trust-alleges-irregularities-in-animal-husbandry-department-source.jpg	Bengaluru based trust alleges irregularities in animal husbandry depar	inherit
+attachment	37702		add	2026/11/four-suspected-poachers-arrested-in-two-anti-poaching-operations-source.png	Four suspected poachers arrested in two anti poaching operations	inherit
+attachment	37703		add	2026/12/fir-registered-over-shooting-killing-of-dogs-at-patiala-village.webp	FIR registered over shooting, killing of dogs at Patiala village	inherit
+attachment	37726		add	2026/12/students-explore-raimona-national-park-golden-langur-champions-club-launched-source.jpg	Students explore Raimona National Park, golden langur champions club l	inherit
+attachment	37727		add	2026/12/keralas-work-from-forest-initiative-3-experts-explain-how-remote-workers-and-wil-source.png	Kerala’s work from forest initiative: 3 experts explain how remote wor	inherit
+attachment	37728		add	2026/12/pm-modi-reaffirms-indias-commitment-to-wildlife-conservation-on-world-wildlife-d.webp	Pm Modi reaffirms india’s commitment to wildlife conservation on world	inherit
+attachment	37729		add	2026/11/dc-calls-for-joint-action-to-stop-monkey-fever-from-advancing.webp	DC calls for joint action to stop monkey fever from advancing	inherit
+attachment	37737		add	2026/12/shimlas-cto-indira-gandhi-sports-complex-stretch-now-a-no-feeding-zone-for-stray-source.jpg	Shimla’s CTO Indira Gandhi Sports Complex stretch now a no feeding zon	inherit
+attachment	37761		add	2026/12/navi-mumbai-8-foot-indian-rock-python-rescued-from-factory-in-rabale-industrial-source.webp	Navi Mumbai: 8 foot Indian rock python rescued from factory in Rabale 	inherit
+attachment	37762		add	2026/12/india-council-offers-licensed-catchers-over-5-for-every-snake-safely-returned-to-source.jpg	India council offers licensed catchers over $5 for every snake safely 	inherit
+attachment	37763		add	2026/12/couple-held-in-keralam-for-using-children-as-cover-to-evade-checks-while-hunting-source.jpg	Couple held in Keralam for using children as cover to evade checks whi	inherit
+attachment	37764		add	2026/12/people-for-animals-rescues-asian-openbill-stork-from-manipurs-kamjong-village-source.jpg	People for Animals rescues Asian openbill stork from Manipur’s Kamjong	inherit
+attachment	37765		add	2026/12/unexpected-visitor-elephant-calf-climbs-to-1st-floor-of-army-quarters-in-guwahat-source.jpg	Unexpected visitor: Elephant calf climbs to 1st floor of Army quarters	inherit
+attachment	37766		add	2026/11/from-5-animals-to-1200-lucknow-zoo-marks-105-years-of-its-wildlife-journey-source.jpg	From 5 animals to 1,200, Lucknow zoo marks 105 years of its wildlife j	inherit
+attachment	37821		add	2026/12/advanced-ct-imaging-reveals-extensive-bilateral-pulmonary-disease-in-indian-star-source.jpg	Advanced CT imaging reveals extensive bilateral pulmonary disease in I	inherit
+attachment	37822		add	2026/12/indian-man-arrested-over-million-baht-hornbill-smuggling-network-source.jpg	Indian man arrested over million baht hornbill smuggling network	inherit
+attachment	37823		add	2026/12/stray-dog-attack-on-children-heading-to-church-to-hang-christmas-star-two-seriou-source.webp	Stray dog attack on children heading to church to hang Christmas star;	inherit
+attachment	37824		add	2026/12/these-3-elephants-spent-years-being-exploited-heres-how-they-look-5-years-after-source.jpg	These 3 elephants spent years being exploited, here’s how they look 5 	inherit
+attachment	37854		add	2026/12/assams-laokhowa-burhachapori-sanctuaries-see-wildlife-revival-after-decades-of-d-source.jpg	Assam’s Laokhowa, Burhachapori sanctuaries see wildlife revival after 	inherit
+attachment	37855		add	2026/12/pilibhit-has-more-than-twice-its-tiger-carrying-capacity-experts-propose-translo-source.jpg	Pilibhit has more than twice its tiger carrying capacity; experts prop	inherit
+attachment	37856		add	2026/12/tiger-memories-review-k-ullas-karanths-science-institutional-battles-and-the-hum-source.webp	Tiger Memories Review: K. Ullas Karanth’s science, institutional battl	inherit
+attachment	37857		add	2026/12/animal-testing-why-easing-rules-puts-indias-biotech-ambitions-at-risk-source.jpg	Animal testing: why easing rules puts India’s biotech ambitions at ris	inherit
+attachment	37858		add	2026/12/eight-poachers-held-4-country-made-guns-seized-in-mahanadi-div-in-2-months.webp	Eight poachers held, 4 country made guns seized in Mahanadi div in 2 m	inherit
+attachment	37875		add	2026/12/bird-flu-alert-in-kerala-tamil-nadu-tightens-border-surveillance-bans-poultry-an-source.webp	Bird flu alert in Kerala: Tamil Nadu tightens border surveillance, ban	inherit
+attachment	37876		add	2026/12/israeli-tourist-injured-french-woman-trampled-to-death-in-wild-elephant-attack-i-source.jpg	Israeli tourist injured, French woman trampled to death in wild elepha	inherit
+attachment	37877		add	2026/12/leopard-dies-after-attacking-an-elderly-farmer-in-amreli-as-officials-and-local-source.jpg	Leopard dies after attacking an elderly farmer in Amreli as officials 	inherit
+attachment	37878		add	2026/12/man-gored-in-chest-after-getting-caught-between-fighting-bulls-on-faridabad-road-source.jpg	Man gored in chest after getting caught between fighting bulls on Fari	inherit
+attachment	37879		add	2026/12/farmers-forum-calls-for-handing-over-wild-elephant-calves-to-temples-source.jpg	Farmers’ forum calls for handing over wild elephant calves to temples	inherit
+attachment	37880		add	2026/12/a-woman-left-1-9-million-to-six-animal-charities-in-her-1994-will-decades-later-source.png	A woman left £1.9 million to six animal charities in her 1994 will; de	inherit
+attachment	37891		add	2026/12/fifty-years-ago-wildlife-fund-gold-medal-for-arjan-singh-source.jpg	Fifty years ago | Wildlife fund gold medal for Arjan Singh	inherit
+attachment	37899		add	2026/12/south-bengaluru-corporation-to-conduct-fresh-survey-of-stray-dogs-source.jpg	South Bengaluru corporation to conduct fresh survey of stray dogs	inherit
+attachment	37900		add	2026/12/stray-dog-sterilisation-off-track-for-3-months-in-pkl-source.png	Stray dog sterilisation off track for 3 months in Pkl	inherit
+attachment	37907		add	2026/12/three-tn-corporations-account-for-half-of-1-2-lakh-dog-bite-cases-in-10-months-source.jpg	Three TN corporations account for half of 1.2 lakh dog bite cases in 1	inherit
+attachment	37941		add	2026/12/madhya-pradesh-hc-cancels-2-poaching-cases-against-wildlife-conservationist-grou-source.jpg	Madhya Pradesh HC cancels 2 poaching cases against wildlife conservati	inherit
+attachment	37942		add	2026/12/calcutta-high-court-refuses-to-quash-case-against-housing-society-members-over-s-source.jpg	Calcutta High Court refuses to quash case against housing society memb	inherit
+attachment	37943		add	2026/12/tiger-deaths-in-kanha-reserve-mp-high-court-asks-state-to-form-committee-to-tack-source.jpg	Tiger deaths in Kanha Reserve: MP High Court asks state to form commit	inherit
+attachment	37971		add	2026/12/india-faces-escalating-human-elephant-conflict-amidst-habitat-loss-source.webp	India faces escalating human elephant conflict amidst habitat loss	inherit
+attachment	37972		add	2026/12/madhya-pradesh-on-alert-as-suspected-big-cat-skins-seized-in-maharashtra-turn-ou-source.jpg	Madhya Pradesh on alert as suspected big cat skins seized in Maharasht	inherit
+attachment	37973		add	2026/12/from-farm-to-glass-dairy-farm-hygiene-raises-questions-over-milk-safety-source.jpg	From farm to glass: dairy farm hygiene raises questions over milk safe	inherit
+attachment	37974		add	2026/12/gurugram-cctv-shows-dog-walker-beating-golden-retriever-inside-society-lift.webp	Gurugram: CCTV shows dog walker beating Golden Retriever inside societ	inherit
+attachment	38030		add	2026/12/assam-notifies-38-9-sq-km-eco-sensitive-zone-around-deepor-beel-to-protect-wildl-source.jpg	Assam notifies 38.9 sq km eco sensitive zone around Deepor Beel to pro	inherit
+attachment	38031		add	2026/12/four-tigers-including-two-cubs-found-dead-in-maharashtra-wildlife-sanctuary-source.jpg	Four tigers, including two cubs, found dead in Maharashtra wildlife sa	inherit
+attachment	38032		add	2026/12/chennai-corporation-seizes-2028-stray-cattle-this-year-collects-rs-58-52-lakh-in-source.jpg	Chennai corporation seizes 2,028 stray cattle this year, collects Rs 5	inherit
+attachment	38033		add	2026/12/tigers-outside-tiger-reserves-project-launched-to-curb-stray-big-cat-menace-source.png	‘Tigers Outside Tiger Reserves’ project launched to curb stray big cat	inherit
+attachment	38034		add	2026/12/rescue-ops-on-as-tiger-siblings-stray-into-pilibhit-cane-fields-source.jpg	Rescue ops on as tiger siblings stray into Pilibhit cane fields	inherit
+attachment	38035		add	2026/12/leopard-strays-into-a-katni-home-and-mauls-a-70-year-old-woman-in-madhya-pradesh-source.jpg	Leopard strays into a Katni home and mauls a 70 year old woman in Madh	inherit
+attachment	38055		add	2026/12/yogi-government-plans-to-turn-cow-protection-workers-into-entrepreneurs-launches-source.jpg	Yogi government plans to turn cow protection workers into entrepreneur	inherit
+attachment	38056		add	2026/12/stray-cattle-turn-moga-roads-into-death-traps-as-fog-sets-in-source.jpg	Stray cattle turn Moga roads into death traps as fog sets	inherit
+attachment	38057		add	2026/12/bses-vaccinates-over-33400-stray-animals-in-new-delhi-source.jpg	BSES vaccinates over 33,400 stray animals in New Delhi	inherit
+attachment	38058		add	2026/12/migratory-birds-reach-bhitarkanika-source.webp	Migratory birds reach Bhitarkanika	inherit
+attachment	38059		add	2026/12/animal-activists-dog-lovers-oppose-shimla-mcs-decision-to-declare-the-mall-as-no-source.jpg	Animal activists, dog lovers oppose Shimla MC’s decision to declare Th	inherit
+attachment	38060		add	2026/12/dog-released-under-protocol-bites-two-kids-source.jpg	Dog released under protocol bites two kids	inherit
+attachment	38061		add	2026/12/bhupender-yadav-reviews-gib-conservation-grassland-restoration-and-project-cheet.webp	Bhupender Yadav reviews GIB conservation, grassland restoration and Pr	inherit
+attachment	38072		add	2026/12/international-animal-rights-day-in-india.webp	International Animal Rights Day in India	inherit
+attachment	38148		add	2026/12/indias-tiger-conservation-success-faces-test-maharashtra-records-239-human-death-source.webp	India’s tiger conservation success faces test, Maharashtra records 239	inherit
+attachment	38149		add	2026/12/maharashtra-tiger-corridors-face-rising-conflict-pressure-source.webp	Maharashtra tiger corridors face rising conflict pressure	inherit
+attachment	38150		add	2026/12/rabies-antibody-check-on-vaccinated-stray-dogs-hits-kit-hurdle-source.png	Rabies antibody check on vaccinated stray dogs hits kit hurdle	inherit
+attachment	38151		add	2026/12/ending-rabies-by-2030-assessing-indias-national-action-plan-for-dog-mediated-rab-source.jpg	Ending rabies by 2030: Assessing India’s National Action Plan for Dog 	inherit
+attachment	38198		add	2026/12/another-accused-arrested-in-attempted-cow-shelter-land-grabbing-sent-to-jail-source.jpg	Another accused arrested in attempted cow shelter land grabbing, sent 	inherit
+attachment	38199		add	2026/12/bird-flu-outbreak-1k-chickens-die-in-4-days-in-surguja-h5n1-confirmed-source.jpg	Bird flu outbreak: 1k chickens die in 4 days in Surguja; H5N1 confirme	inherit
+attachment	38200		add	2026/12/assam-says-borail-sanctuary-land-will-not-be-diverted-for-high-speed-corridor-source.jpg	Assam says Borail sanctuary land will not be diverted for high speed c	inherit
+attachment	38201		add	2026/12/four-tiger-deaths-in-48-hours-at-maharashtra-sanctuary-poisoning-suspected-source.jpg	Four tiger deaths in 48 hours at Maharashtra sanctuary, poisoning susp	inherit
+attachment	38202		add	2026/12/ahmedabad-family-finds-snake-in-peanut-sack-wildlife-expert-rushes-to-rescue-source.jpg	Ahmedabad family finds snake in peanut sack, wildlife expert rushes to	inherit
+attachment	38203		add	2026/12/gaushala-maintaining-abandoned-cattle-not-industry-under-industrial-disputes-act-source.jpg	Gaushala maintaining abandoned cattle not industry under Industrial Di	inherit
+attachment	38204		add	2026/12/two-rescued-eagles-return-to-wild-in-pune-gps-trackers-to-track-movements.webp	Two rescued eagles return to wild in Pune; GPS trackers to track movem	inherit
+attachment	38211		add	2026/12/five-baby-orangutans-found-in-odisha-confirmed-as-critically-endangered-sumatran-source.jpg	Five baby orangutans found in Odisha confirmed as “critically endanger	inherit
+attachment	38224		add	2026/12/tiger-butchered-carcass-burnt-claws-chopped-off-mp-probes-black-magic-angle-1-ar-source.png	Tiger butchered, carcass burnt, claws chopped off: MP probes black mag	inherit
+attachment	38225		add	2026/12/rabindranath-tagores-visva-bharati-now-tends-to-32-rescued-cattle-heads-in-gaush-source.jpg	Rabindranath Tagore’s Visva Bharati now tends to 32 rescued cattle hea	inherit
+attachment	38226		add	2026/12/wildlife-conservation-beyond-protected-areas-in-india.webp	Wildlife conservation beyond protected areas in India	inherit
+attachment	38235		add	2026/12/cheetah-in-india-from-extinction-in-1952-to-62-in-2026-the-story-from-reintroduc-source.webp	Cheetah in India: from extinction in 1952 to 62 in 2026 – the story fr	inherit
+attachment	38236		add	2026/12/stray-dog-attacks-keep-bhubaneswar-residents-on-edge-amid-concerns-over-rabies-v-source.png	Stray dog attacks keep Bhubaneswar residents on edge amid concerns ove	inherit
+attachment	38266		add	2026/12/tiger-deaths-2026-reach-146-in-indias-ntca-register-source.webp	Tiger Deaths 2026 Reach 146 in India’s NTCA Register	inherit
+attachment	38267		add	2026/12/madhya-pradesh-govt-plans-to-make-gaushalas-self-reliant-through-biogas-cbg-and-source.jpg	Madhya Pradesh govt plans to make gaushalas self reliant through bioga	inherit
+attachment	38268		add	2026/12/man-booked-for-alleged-cruelty-to-stray-dog-source.jpg	Man booked for alleged cruelty to stray dog	inherit
+attachment	38269		add	2026/12/india-cheetah-population-reaches-62-after-new-births-in-kuno-source.avif	India cheetah population reaches 62 after new births in Kuno	inherit
+attachment	38285		add	2026/12/manipur-cm-yumnam-khemchand-singh-launches-scheme-for-conservation-and-protectio-source.jpg	Manipur CM Yumnam Khemchand Singh launches scheme for conservation and	inherit
+attachment	38286		add	2026/12/international-cheetah-day-four-years-after-reintroduction-mps-cheetah-conservati-source.jpg	International Cheetah Day: four years after reintroduction, MPs cheeta	inherit
+attachment	38287		add	2026/12/126-stray-cattle-caught-on-trichy-roads-in-last-45-days-source.jpg	126 stray cattle caught on Trichy roads in last 45 days	inherit
+attachment	38288		add	2026/12/rare-sighting-of-saltwater-crocodile-off-marakkanam-coast-after-decades.webp	Rare sighting of saltwater crocodile off Marakkanam coast after decade	inherit
+attachment	38308		add	2026/12/wedding-trip-in-india-turns-into-rescue-mission-for-dog-stranded-on-streetlight-source.jpg	Wedding trip in India turns into rescue mission for dog stranded on st	inherit
+attachment	38328		add	2026/12/ntca-team-in-similipal-to-assess-tiger-conservation-solid-waste-management-source.jpg	NTCA team in Similipal to assess tiger conservation, solid waste manag	inherit
+attachment	38329		add	2026/12/dog-attacks-elderly-man-while-parking-his-bike-cctv-stray-dog-terror-in-varachha-source.jpg	Dog attacks elderly man while parking his bike, CCTV: Stray dog terror	inherit
+attachment	38330		add	2026/12/vellore-to-fine-cattle-owners-up-to-rs-10000-for-repeat-violations-source.jpg	Vellore to fine cattle owners up to Rs 10,000 for repeat violations	inherit
+attachment	38331		add	2026/12/dc-budgam-chairs-dlc-meeting-on-stray-dog-management-directs-strengthening-of-ab-source.jpg	Dc Budgam chairs dlc meeting on stray dog management; directs strength	inherit
+attachment	38347		add	2026/12/two-cheetahs-settle-into-new-home-in-mps-veerangana-durgavati-reserve-show-encou-source.jpg	Two cheetahs settle into new home in MP’s Veerangana Durgavati reserve	inherit
+attachment	38348		add	2026/12/project-cheetah-new-cubs-and-future-goals-source.jpg	Project Cheetah: new cubs and future goals	inherit
+attachment	38351		add	2026/12/why-rishika-roy-is-peta-indias-volunteer-of-the-year-source.jpg	Why Rishika Roy is PETA India’s volunteer of the year	inherit
+attachment	38379		add	2026/12/gau-samman-diwas-2026-cm-mohan-yadav-announces-five-major-cow-protection-measure-source.jpg	Gau Samman Diwas 2026: cm Mohan Yadav announces five major cow protect	inherit
+attachment	38380		add	2026/12/kuno-national-park-welcomes-4-cheetah-cubs-taking-indias-cheetah-population-to-6-source.jpg	Kuno National Park welcomes 4 cheetah cubs, taking India’s cheetah pop	inherit
+attachment	38381		add	2026/12/the-hidden-cost-of-the-dog-meat-trade-source.jpg	The hidden cost of the dog meat trade	inherit
+attachment	38382		add	2026/12/global-food-partners-highlights-growing-cage-free-egg-opportunities-for-indian-p-source.jpg	Global Food Partners highlights growing cage free egg opportunities fo	inherit
+attachment	38383		add	2026/12/wildlife-crackdown-in-arunachal-barking-deer-civet-cats-among-seized.webp	Wildlife crackdown in Arunachal, barking deer, civet cats among seized	inherit
+attachment	38409		add	2026/12/from-lumpy-skin-to-bird-flu-india-now-makes-vaccines-for-its-animals-at-home-source.jpg	From lumpy skin to bird flu, India now makes vaccines for its animals 	inherit
+attachment	38410		add	2026/12/mp-poaching-suspects-follow-veerappans-sandalwood-route-to-karnataka-cbi-and-tig-source.png	MP poaching suspects follow Veerappan’s sandalwood route to Karnataka;	inherit
+attachment	38411		add	2026/12/dog-bite-fractures-kittens-spine-surgery-worth-rs-2-lakh-at-bengaluru-veterinary-source.jpg	Dog bite fractures kitten’s spine, surgery worth Rs 2 lakh at Bengalur	inherit
+attachment	38412		add	2026/12/six-puppies-found-beheaded-at-an-open-plot-in-sonepat-case-registered-source.jpg	Six puppies found beheaded at an open plot in Sonepat, case registered	inherit
+attachment	38413		add	2026/12/charity-brings-vital-veterinary-care-to-worlds-largest-camel-fair.webp	Charity brings vital veterinary care to world’s largest camel fair	inherit
+attachment	38414		add	2026/12/request-to-stop-illegal-transportation-and-slaughtering-of-animals-ensure-strict.webp	Request to stop illegal transportation and slaughtering of animals, en	inherit
+attachment	38425		add	2020/08/withdrawing-letter-dated-06-08-2020-for-closure-of-slaughter-house-on-the-occasi-page-1.jpg	Withdrawing letter dated 06.08.2020 for closure of slaughter house on 	inherit
+attachment	38426		add	2020/06/circular-to-allow-pet-owners-to-take-their-pets-out-for-natures-calls-and-walks-page-1.jpg	Circular to allow pet owners to take their pets out for nature’s calls	inherit
+attachment	38457		add	2026/12/jailed-kannada-actor-darshan-wife-get-bail-in-case-for-keeping-protected-geese-source.jpg	Jailed Kannada actor Darshan, wife get bail in case for keeping protec	inherit
+attachment	38458		add	2026/12/winter-arrives-drawing-vibrant-migratory-birds-to-tamil-nadu-source.png	Winter arrives, drawing vibrant migratory birds to Tamil Nadu	inherit
+attachment	38459		add	2026/12/advisory-to-initiate-necessary-action-for-rescue-and-rehabilitation-of-stray-ani-page-1.jpg	Advisory to initiate necessary action for rescue and rehabilitation of	inherit
+attachment	38460		add	2026/12/prevention-of-sacrifice-slaughtering-and-transportation-of-the-animals-in-violat-page-1.jpg	Prevention of Sacrifice / Slaughtering and transportation of the Anima	inherit
+attachment	38461		add	2026/12/advisory-to-establish-and-or-activate-district-society-for-prevention-of-cruelty-page-1.jpg	Advisory to Establish and/or Activate District Society for Prevention 	inherit
+attachment	38462		add	2026/12/advisory-to-sterilize-and-immunize-stray-cats-16-to-10-18-page-1.jpg	Advisory to sterilize and immunize stray cats-(16 to 10 18), page 1	inherit
+attachment	38463		add	2026/12/final-notification-of-esz-around-ramgarh-vishdhari-tiger-reserve-rajasthan.webp	Final Notification of ESZ around Ramgarh Vishdhari Tiger Reserve Rajas	inherit
+attachment	38464		add	2020/04/advisory-on-feeding-the-birds-and-animals-during-covid-19-dated-25-04-2020.webp	Advisory on feeding the birds and animals during COVID 19 dated 25.04.	inherit
+attachment	38465		add	2020/04/circular-dated-07-04-2020-requesting-inter-state-movement-and-supply-of-animal-f.webp	Circular dated 07.04.2020 requesting inter state movement and supply o	inherit
+attachment	38466		add	2020/03/circular-regarding-evacuation-of-animals-and-birds-from-the-pet-shops-by-distric.webp	Circular regarding evacuation of animals and birds from the Pet Shops 	inherit
+attachment	38467		add	2020/03/circular-dated-23-03-2020-allowing-individuals-volunteers-to-provide-food-and-wa.webp	Circular dated 23.03.2020 allowing individuals/volunteers to provide f	inherit
+attachment	38468		add	2020/03/restriction-of-unauthorized-inspection-of-organization-individuals-inspecting-aw.webp	Restriction of unauthorized inspection of Organization/Individuals ins	inherit
+attachment	38469		add	2020/03/circular-dated-11-03-2020-regarding-all-animals-lovers-not-to-leave-their-pet-an.webp	Circular dated 11.03.2020 regarding all animals lovers not to leave th	inherit
+attachment	38470		add	2020/02/request-to-take-action-against-the-animal-owners-who-are-straying-their-cattle-o.webp	Request to take action against the animal owners who are straying thei	inherit
+attachment	38471		add	2020/04/advisory-on-feeding-the-birds-and-animals-during-covid-19-dated-25-04-2020-page-1.jpg	Advisory on feeding the birds and animals during COVID 19 dated 25.04.	inherit
+attachment	38472		add	2020/04/circular-dated-07-04-2020-requesting-inter-state-movement-and-supply-of-animal-f-page-1.jpg	Circular dated 07.04.2020 requesting inter state movement and supply o	inherit
+attachment	38473		add	2020/03/circular-regarding-evacuation-of-animals-and-birds-from-the-pet-shops-by-distric-page-1.jpg	Circular regarding evacuation of animals and birds from the Pet Shops 	inherit
+attachment	38474		add	2020/03/circular-dated-23-03-2020-allowing-individuals-volunteers-to-provide-food-and-wa-page-1.jpg	Circular dated 23.03.2020 allowing individuals/volunteers to provide f	inherit
+attachment	38475		add	2020/03/restriction-of-unauthorized-inspection-of-organization-individuals-inspecting-aw-page-1.jpg	Restriction of unauthorized inspection of Organization/Individuals ins	inherit
+attachment	38477		add	2020/03/circular-dated-11-03-2020-regarding-all-animals-lovers-not-to-leave-their-pet-an-page-1.jpg	Circular dated 11.03.2020 regarding all animals lovers not to leave th	inherit
+attachment	38478		add	2020/02/request-to-take-action-against-the-animal-owners-who-are-straying-their-cattle-o-page-1.jpg	Request to take action against the animal owners who are straying thei	inherit
+attachment	38493		add	2026/12/forest-officials-arrest-two-in-tiger-claw-poaching-case-source.jpg	Forest officials arrest two in tiger claw poaching case	inherit
+attachment	38494		add	2026/12/advisory-on-furnishing-the-details-of-the-one-or-two-municipal-council-municipal-page-1.jpg	Advisory on furnishing the details of the one or two Municipal Council	inherit
+attachment	38495		add	2026/12/advisory-on-gochar-land-05-to-03-18-page-1.jpg	Advisory on Gochar land.-(05 to 03 18), page 1	inherit
+attachment	38496		add	2026/12/advisory-for-necessary-action-for-the-implementation-of-the-provisions-of-pca-ca-page-1.jpg	Advisory for necessary action for the implementation of the provisions	inherit
+attachment	38497		add	2026/12/advisory-to-all-states-uts-regarding-nomination-of-hdawo-hsawo-hslawo-08-to-06-1-page-1.jpg	Advisory to all States/UTs regarding nomination of HDAWO/HSAWO/HSLAWO-	inherit
+attachment	38498		add	2026/12/advisory-on-immense-cruelty-and-illegality-perpetrated-during-export-of-live-ani-page-1.jpg	Advisory on Immense cruelty and illegality perpetrated during export o	inherit
+attachment	38508		add	2026/12/corporate-tree-plantation-initiative-launched-for-wildlife-corridors-source.jpg	Corporate tree plantation initiative launched for wildlife corridors	inherit
+attachment	38509		add	2026/12/after-rescuing-50-cattle-in-two-days-jmc-targets-illegal-dairy-booths-source.jpg	After rescuing 50 cattle in two days, JMC targets illegal dairy booths	inherit
+attachment	38510		add	2026/12/residents-seek-action-to-address-stray-dog-menace-near-solar-bus-stand-source.png	Residents seek action to address stray dog menace near Solar bus stand	inherit
+attachment	38511		add	2026/12/mp-mulls-death-penalty-for-cow-slaughter-renames-animal-husbandry-dept-source.jpg	MP mulls death penalty for cow slaughter; renames animal husbandry dep	inherit
+attachment	38527		add	2026/12/world-wildlife-conservation-day-celebrated-source.jpg	World wildlife conservation day celebrated	inherit
+attachment	38528		add	2026/12/petition-c2b7-live-chicken-cooked-in-a-pressure-cooker-urgent-investigation-ne-source.jpg	Petition · Live chicken cooked in a pressure cooker: Urgent investigat	inherit
+attachment	38540		add	2026/12/stray-dog-count-bites-despite-14-years-of-sterilization-source.jpg	Stray dog count bites despite 14 years of sterilization	inherit
+attachment	38545		add	2026/12/vmc-cuts-down-dog-van-fleet-keeps-contracts-rolling-source.jpg	VMC cuts down dog van fleet, keeps contracts rolling	inherit
+attachment	38546		add	2026/12/terminal-cancer-patient-quits-treatment-to-volunteer-at-dog-shelter-my-dream-job.webp	Terminal cancer patient quits treatment to volunteer at dog shelter: ‘	inherit
+attachment	38557		add	2026/12/short-staffed-tiruchy-corporation-struggling-to-control-stray-cattle-menace-source.jpg	Short staffed Tiruchy corporation struggling to control stray cattle m	inherit
+attachment	38558		add	2026/12/assam-northeast-emerge-as-wildlife-trafficking-hotspots-of-concern-dri-source.jpg	Assam, Northeast emerge as wildlife trafficking hotspots of concern: D	inherit
+attachment	38559		add	2026/12/supreme-court-refuses-to-reopen-sit-clean-chit-to-vantara-refers-wildlife-import-source.webp	Supreme Court refuses to reopen SIT clean chit to Vantara, refers wild	inherit
+attachment	38590		add	2026/12/rajasthan-wildlife-census-2026-state-records-2-73-lakh-wild-animals-udaipur-dist-source.webp	Rajasthan wildlife census 2026: State records 2.73 lakh wild animals; 	inherit
+attachment	38591		add	2026/12/jharkhand-man-held-for-hunting-wild-animals-birds-for-social-media-content-source.jpg	Jharkhand man held for hunting wild animals, birds for social media co	inherit
+attachment	38592		add	2026/12/injured-leopard-rescued-on-udaipur-highway-source.webp	Injured leopard rescued on Udaipur highway	inherit
+attachment	38593		add	2026/12/project-cheetah-moves-towards-stabilisation-with-66-cheetahs-bhupender-yadav-cal-source.jpg	Project Cheetah moves towards stabilisation with 66 cheetahs; Bhupende	inherit
+attachment	38618		add	2026/12/mechanical-elephant-offers-cruelty-free-alternative-for-temple-rituals-in-chenna.webp	Mechanical elephant offers cruelty free alternative for temple rituals	inherit
+attachment	38627		add	2026/12/e0a4b8e0a4bee0a482e0a497e0a4b2e0a580-e0a4aee0a587e0a4-source.jpg	सांगली में पिल्ले से क्रूरता का मामला, डंडे से पीटने के आरोप में महिला	inherit
+attachment	38628		add	2026/12/e0aab8e0ab81e0aab0e0aaa4e0aaaee0aabee0aa82-e0aab5e0aa-source.jpg	સુરતમાં વસ્તી ગણતરીમાં 71,215 શ્વાન નોંધાયા: 54,534 શ્વાનોનું ખસીકરણ અ	inherit
+attachment	38629		add	2026/12/pet-urination-sets-off-fights-in-residential-apartments-source.jpg	Pet urination sets off fights in residential apartments	inherit
+attachment	38630		add	2026/12/udhampur-police-rescue-16-bovines-in-two-separate-incidents-two-accuseds-arreste.webp	Udhampur police rescue 16 bovines in two separate incidents; two accus	inherit
+attachment	38654		add	2026/12/man-eating-tiger-escapes-chennais-vandalur-zoo-authorities-police-on-high-alert-source.jpg	Man eating tiger escapes Chennai’s Vandalur zoo; authorities, police o	inherit
+attachment	38655		add	2026/12/odisha-treats-elephant-deaths-from-illegal-electric-fences-as-poaching-says-prin-source.jpg	Odisha treats elephant deaths from illegal electric fences as poaching	inherit
+attachment	38656		add	2026/12/tiger-on-the-loose-in-chennai-5-times-animals-escaped-from-zoos-in-india-source.jpg	Tiger on the loose in Chennai: 5 times animals escaped from zoos in In	inherit
+attachment	38657		add	2026/12/uttar-pradesh-cm-yogi-adityanath-performs-gau-seva-at-gorakhnath-temples-gaushal-source.jpg	Uttar Pradesh cm Yogi Adityanath performs ‘Gau Seva’ at Gorakhnath Tem	inherit
+attachment	38658		add	2026/12/man-loses-two-buffaloes-and-a-calf-after-power-line-falls-on-grazing-animals-har-source.png	Man loses two buffaloes and a calf after power line falls on grazing a	inherit
+attachment	38659		add	2026/12/rajasthan-government-to-release-787-crore-grant-for-gaushalas-by-month-end-source.jpg	Rajasthan government to release 787 crore grant for gaushalas by month	inherit
+attachment	38660		add	2026/12/mysuru-chamarajanagar-intensify-surveillance-and-ring-vaccination-against-lumpy-source.jpg	Mysuru, Chamarajanagar intensify surveillance and ring vaccination aga	inherit
+attachment	38661		add	2026/12/sadec-reviews-african-swine-fever-situation-strengthens-containment-measures-in-.webp	Sadec reviews African Swine Fever situation; strengthens containment m	inherit
+attachment	38684		add	2026/12/cows-come-running-at-yogis-call-as-he-feeds-them-jaggery-rotis-source.jpg	Cows come running at Yogi’s call as he feeds them jaggery, rotis	inherit
+attachment	38685		add	2026/12/stray-dogs-bite-five-people-in-podanur-coimbatore-corporation-urged-to-intensify-source.jpg	Stray dogs bite five people in Podanur; Coimbatore corporation urged t	inherit
+attachment	38686		add	2026/12/no-animal-was-smuggled-no-money-laundering-sc-clears-vantara-source.jpg	No animal was smuggled, no money laundering: SC clears Vantara	inherit
+attachment	38700		add	2026/12/india-deploys-snipers-drones-goats-in-man-eater-tiger-search-source.webp	India deploys snipers, drones, goats in ‘man eater’ tiger search	inherit
+attachment	38701		add	2026/12/migratory-birds-arrive-at-kaziranga-jonbeel-wetlands-as-winter-sets-in-source.jpg	Migratory birds arrive at Kaziranga, Jonbeel wetlands as winter sets	inherit
+attachment	38702		add	2026/12/three-arrested-for-hunting-indian-bison-by-electrocution-in-kollam-source.jpg	Three arrested for hunting Indian bison by electrocution in Kollam	inherit
+attachment	38705		add	2026/12/unconscious-leopard-rescued-in-chamba-source.jpg	Unconscious leopard rescued in Chamba	inherit
+attachment	38716		add	2026/12/8-years-later-ranchi-slaughterhouse-begins-trial-run-meat-traders-flag-supply-co-source.jpg	8 years later, Ranchi slaughterhouse begins trial run, meat traders fl	inherit
+attachment	38717		add	2026/12/integrated-development-of-wildlife-habitats-idwh-2008-indias-wildlife-conservati-source.jpg	Integrated Development of Wildlife Habitats (IDWH) (2008): India’s wil	inherit
+attachment	38718		add	2026/12/ngo-seeks-inquiry-into-lapses-in-wildlife-crime-probes-source.jpg	NGO seeks inquiry into lapses in wildlife crime probes	inherit
+attachment	38740		add	2026/12/buxa-tiger-reserve-trains-foresters-for-tiger-return-source.webp	Buxa Tiger Reserve trains foresters for tiger return	inherit
+attachment	38741		add	2026/12/buxas-tiger-recovery-plan-runs-into-livelihood-concerns.webp	Buxa’s tiger recovery plan runs into livelihood concerns	inherit
+attachment	38765		add	2026/12/project-cheetah-records-69-per-cent-cub-survival-rate-india-plans-2027-to-2031-c-source.webp	Project Cheetah records 69 per cent cub survival rate; India plans 202	inherit
+attachment	38766		add	2026/12/indias-eagle-man-feeds-hundreds-of-birds-daily-in-kozhikode-continuing-a-30-year-source.webp	India’s ‘Eagle Man’ feeds hundreds of birds daily in Kozhikode, contin	inherit
+attachment	38767		add	2026/12/assam-49-bags-of-suspected-illegal-wildlife-products-seized-in-chapar-one-arrest-source.jpg	Assam: 49 bags of suspected illegal wildlife products seized in Chapar	inherit
+attachment	38768		add	2026/12/man-eating-tiger-spotted-inside-vandalur-rescue-centre-campus-operation-to-captu-source.jpg	Man eating tiger spotted inside Vandalur rescue centre campus; operati	inherit
+attachment	38775		add	2026/12/domalguda-police-book-bull-owner-sadar-festival-organizers-over-alleged-animal-c-source.jpg	Domalguda police book bull owner, Sadar Festival organizers over alleg	inherit
+attachment	38793		add	2026/12/stray-dogs-maul-73-year-old-woman-in-indore-bite-off-her-nose-source.jpg	Stray dogs maul 73 year old woman in Indore, bite off her nose	inherit
+attachment	38796		add	2026/12/tackling-dermatological-issues-in-pets-with-dr-diu-somani-source.jpg	Tackling dermatological issues in pets with Dr. Diu Somani	inherit
+attachment	38798		add	2026/12/law-open-book-and-glasses.webp	Law: open book and glasses	inherit
+attachment	38799		add	2026/12/tier-1-call-phone-in-hand.webp	Tier 1: call, phone in hand	inherit
+attachment	38800		add	2026/12/tier-2-written-complaint.webp	Tier 2: written complaint	inherit
+attachment	38801		add	2026/12/tier-3-envelopes-and-file.webp	Tier 3: envelopes and file	inherit
+attachment	38802		add	2026/12/tier-4-stone-colonnade.webp	Tier 4: stone colonnade	inherit
+attachment	38803		add	2026/12/card-duty-dog-against-sunlit-wall.webp	Card: dog against a sunlit wall	inherit
+attachment	38857		add	2026/12/tamil-nadu-notifies-2-new-elephant-corridors-for-wildlife-source.jpg	Tamil Nadu notifies 2 new elephant corridors for wildlife	inherit
+attachment	38858		add	2026/12/ccf-confirms-sighting-near-wildlife-institute-says-aim-is-to-tranquillize-police-source.jpg	CCF confirms sighting near Wildlife Institute, says aim is to tranquil	inherit
+attachment	38859		add	2026/12/card-water-bowl-for-a-street-dog.webp	Water bowl for a street dog	inherit
+attachment	38860		add	2026/12/find-help-neighbourhood-street.webp	Neighbourhood street in India	inherit
+attachment	38861		add	2026/12/law-stack-of-bound-volumes.webp	Stack of bound law volumes	inherit
+attachment	38862		add	2026/12/share-animal-rights-india-1200x628-1.webp	Animal rights in India — share image	inherit
+attachment	38897		add	2026/12/hero-five-animals-street.webp	Hero: five animals resting in the shade on an Indian street	inherit
+attachment	38915		add	2026/12/carcass-of-leopard-found-in-dhenkanal-forest-source.jpg	Carcass of leopard found in Dhenkanal forest	inherit
+attachment	38916		add	2026/12/over-40-people-bitten-by-stray-dogs-in-mps-susner-in-10-days-including-former-ml-source.jpg	Over 40 people bitten by stray dogs in MP’s Susner in 10 days, includi	inherit
+attachment	38917		add	2026/12/pm-modi-slams-congress-for-creating-basis-for-ban-on-jallikattu-source.jpg	PM Modi slams Congress for creating basis for ban on Jallikattu	inherit
+attachment	38918		add	2026/12/paws-2200-vaccinations-administered-source.jpg	Paws & purpose: 17 dogs adopted at Cubbon Park Pet Jatre in Bengaluru;	inherit
+attachment	38919		add	2026/12/odishas-elephant-proof-fences-turn-deadly-as-illegal-high-voltage-connections-ki-source.jpg	Odisha’s elephant proof fences turn deadly as illegal high voltage con	inherit
+attachment	38923		add	2026/12/karnataka-halts-elephant-driving-operations-plans-selective-capture-of-8-to-10-t-source.jpg	Karnataka halts elephant driving operations, plans selective capture o	inherit
+attachment	38952		add	2026/12/rethinking-indias-heat-action-plans-protect-people-workers-and-livestock-source.jpg	Rethinking India’s heat action plans: Protect people, workers and live	inherit
+attachment	38953		add	2026/12/india-celebrates-wildlife-recoveries-while-its-forests-face-a-shrinking-future.webp	India celebrates wildlife recoveries while its forests face a shrinkin	inherit
+attachment	38954		add	2026/12/locals-demand-merger-of-s-kheri-forest-division-with-dtr-after-big-cat-kills-10y.webp	Locals demand merger of S Kheri forest division with DTR after big cat	inherit
+attachment	38956		add	2026/12/hero-rabies-wide.webp	Vet vaccinating a street dog (wide crop)	inherit
+attachment	38968		add	2026/12/vandalur-zoo-tiger-escape-4-times-india-rescued-escaped-animals-source.jpg	Vandalur Zoo tiger escape: 4 times India rescued escaped animals	inherit
+attachment	38982		add	2026/12/dog-thrown-into-burning-tandoor-by-3-boys-in-rohtak-dies-cctv-captures-horror-source.jpg	Dog thrown into burning tandoor by 3 boys in Rohtak, dies; CCTV captur	inherit
+attachment	38983		add	2026/12/kerala-man-bitten-by-dogs-6-times-gets-rs-54000-source.jpg	Kerala man bitten by dogs 6 times gets Rs 54,000	inherit
+attachment	38984		add	2026/12/open-house-with-another-child-bitten-in-jandiala-guru-how-can-authorities-curb-t-source.jpg	Open House: With another child bitten in Jandiala Guru, how can author	inherit
+attachment	39016		add	2026/12/bicholim-dy-collectors-death-brings-stray-cattle-menace-back-into-focus-source.jpg	Bicholim Dy Collector’s death brings stray cattle menace back into foc	inherit
+attachment	39047		add	2026/12/chhattisgarh-veterinary-officer-booked-for-obstruction-negligence-during-bird-fl-source.jpg	Chhattisgarh: Veterinary officer booked for obstruction, negligence du	inherit
+attachment	39048		add	2026/12/400-kg-beef-seized-in-maharashtras-daund-case-filed-against-eight-source.jpg	400 kg beef seized in Maharashtra’s Daund, case filed against eight	inherit
+attachment	39049		add	2026/12/ranchi-moves-to-build-bargayin-animal-shelter-for-stray-dogs-source.webp	Ranchi moves to build Bargayin animal shelter for stray dogs	inherit
+attachment	39051		add	2026/12/woah-mission-reviews-indias-aquatic-animal-disease-surveillance-and-antimicrobia.webp	WOAH mission reviews India’s aquatic animal disease surveillance and a	inherit
+attachment	39080		add	2026/12/madhya-pradesh-wildlife-kunos-3-missing-cheetah-cubs-feared-dead-lone-survivor-a-source.jpg	Madhya Pradesh wildlife: Kunos 3 missing cheetah cubs feared dead, lon	inherit
+attachment	39081		add	2026/12/villagers-protest-with-a-farmers-body-after-a-tiger-kills-him-in-bahraichs-katar-source.jpg	Villagers protest with a farmer’s body after a tiger kills him in Bahr	inherit
+attachment	39084		add	2026/12/4-year-old-boy-mauled-by-stray-dogs-while-playing-outside-home-in-maharashtras-b-source.jpg	4 year old boy mauled by stray dogs while playing outside home in Maha	inherit
+attachment	39085		add	2026/12/kashmir-wildlife-officials-seize-four-punt-guns-used-to-poach-migratory-birds-at-source.jpg	Kashmir wildlife officials seize four punt guns used to poach migrator	inherit
+attachment	39086		add	2026/12/leopard-poaching-cases-against-wildlife-sos-ceo-quashed-by-mp-high-court-source.jpg	Leopard poaching cases against Wildlife SOS CEO quashed by MP High Cou	inherit
+attachment	39087		add	2026/12/two-month-old-elephant-calf-found-dead-in-odishas-similipal-tiger-reserve-as-off-source.jpg	Two month old elephant calf found dead in Odisha’s Similipal Tiger Res	inherit
+attachment	39088		add	2026/12/nine-day-rabies-re-vaccination-drive-begins-in-eight-coimbatore-regions-source.jpg	Nine day rabies re vaccination drive begins in eight Coimbatore region	inherit
+attachment	39089		add	2026/12/thane-municipal-corporation-agrees-to-suspend-new-admissions-at-wagle-estate-abc-source.jpg	Thane Municipal Corporation agrees to suspend new admissions at Wagle 	inherit
+attachment	39090		add	2026/12/trained-dogs-could-help-prevent-human-elephant-conflict-samyukta-hornad-source.jpg	Trained dogs could help prevent human elephant conflict: Samyukta Horn	inherit
+attachment	39091		add	2026/12/manipur-launches-cm-msmt-scheme-to-conserve-endangered-manipuri-pony.webp	Manipur launches CM MSMT scheme to conserve endangered Manipuri pony	inherit
+attachment	39112		add	2026/12/10767-km-across-three-states-how-a-captive-bred-vulture-just-shocked-wildlife-ex-source.png	10,767 km across three states: how a captive bred vulture just shocked	inherit
+attachment	39113		add	2026/12/death-of-four-tigers-in-maharashtra-wildlife-sanctuary-five-villagers-held-poiso-source.jpg	Death of four tigers in Maharashtra wildlife sanctuary: Five villagers	inherit
+attachment	39114		add	2026/12/uttarakhand-hc-seeks-states-response-on-plea-over-tiger-deaths-conservation-meas-source.jpg	Uttarakhand HC seeks state’s response on plea over tiger deaths, conse	inherit
+attachment	39115		add	2026/12/hc-seeks-update-on-tiger-deaths-asks-govt-if-wildlife-crime-control-unit-formed-source.jpg	HC seeks update on tiger deaths, asks govt if wildlife crime control u	inherit
+attachment	39116		add	2026/12/raj-reports-54915-dog-sterilisations-across-90-civic-bodies-since-apr-2025-source.jpg	Raj reports 54,915 dog sterilisations across 90 civic bodies since Apr	inherit
+attachment	39124		add	2026/12/wildlife-monitoring-network-planned-along-alipiri-tirumala-footpath-source.webp	Wildlife monitoring network planned along Alipiri Tirumala footpath	inherit
+attachment	39125		add	2026/12/rs-50-cr-water-conservation-push-as-amrabad-tiger-reserve-battles-drought-source.jpg	Rs 50 cr water conservation push as Amrabad Tiger Reserve battles drou	inherit
+attachment	39126		add	2026/12/three-year-old-boy-mauled-by-stray-dogs-in-moga-village-source.jpg	Three year old boy mauled by stray dogs in Moga village	inherit
+attachment	39131		add	2026/12/vandalur-tiger-search-temporarily-suspended-officials-hope-to-capture-big-cat-by.webp	Vandalur tiger search temporarily suspended, officials hope to capture	inherit
+attachment	39142		add	2026/12/tiger-sighted-on-chennai-highway-4-days-after-escape-nsg-commandos-join-hunt-source.jpg	Tiger sighted on Chennai highway 4 days after escape, NSG commandos jo	inherit
+attachment	39143		add	2026/12/delegation-of-global-experts-reviews-indias-aquatic-animal-health-services-in-ko-source.jpg	Delegation of global experts reviews India’s aquatic animal health ser	inherit
+attachment	39144		add	2026/12/more-veterinary-teams-join-vandalur-tiger-operation-special-capture-cage-being-b-source.jpg	More veterinary teams join Vandalur tiger operation, special capture c	inherit
+attachment	39148		add	2026/12/injured-striped-hyena-pup-dies-a-day-after-rescue-near-bandhwari-landfill-source.jpg	Injured striped hyena pup dies, a day after rescue near Bandhwari land	inherit
+attachment	39181		add	2026/12/20-bitten-in-surat-in-24-hours-supreme-court-questions-civic-bodies-over-stray-d-source.jpg	20 bitten in Surat in 24 hours: Supreme Court questions civic bodies o	inherit
+attachment	39182		add	2026/12/stray-dog-attacks-supreme-court-notes-ex-hc-judge-paralysed-after-dogs-bite-issu-source.jpg	Stray dog attacks : Supreme Court notes ex HC judge paralysed after do	inherit
+attachment	39190		add	2026/12/vandalur-tiger-steps-onto-highway-tn-govt-moves-to-form-technical-panel-as-shoot-source.jpg	Vandalur tiger steps onto highway, TN govt moves to form technical pan	inherit
+attachment	39191		add	2026/12/tiger-population-in-india-from-1411-in-2006-to-3682-in-2026-how-india-became-a-g-source.webp	Tiger population in India: From 1,411 in 2006 to 3,682 in 2026 how Ind	inherit
+attachment	39192		add	2026/12/csmc-to-launch-mobile-clinic-for-stray-dogs-source.jpg	CSMC to launch mobile clinic for stray dogs	inherit
+attachment	39215		add	2026/12/catch-it-alive-madras-high-court-asks-officials-not-to-kill-tiger-which-jumped-c-source.jpg	‘Catch it alive’ : Madras High Court asks officials not to kill tiger 	inherit
+attachment	39225		add	2026/12/mumbais-coastal-wildlife-faces-rising-risk-as-invading-mussels-spread-fast-source.jpg	Mumbai’s coastal wildlife faces rising risk as invading mussels spread	inherit
+attachment	39226		add	2026/12/elephant-carcass-found-near-india-bhutan-border-in-assams-baksa-tusks-and-trunk-source.jpg	Elephant carcass found near India Bhutan border in Assam’s Baksa, tusk	inherit
+attachment	39227		add	2026/12/neymar-jr-explores-vantaras-wildlife-conservation-centre-during-india-trip-source.jpg	Neymar Jr explores Vantaras Wildlife Conservation Centre during India 	inherit
+attachment	39228		add	2026/12/supreme-court-seeks-responses-from-civic-bodies-over-stray-dog-attacks-across-in-source.jpg	Supreme Court seeks responses from civic bodies over stray dog attacks	inherit
+attachment	39252		add	2026/12/gaddi-dog-registry-takes-initiative-to-preserve-the-legacy-of-indias-naturally-e-source.jpg	Gaddi dog registry takes initiative to preserve the legacy of India’s 	inherit
+attachment	39253		add	2026/12/puppy-thrown-into-burning-tandoor-for-instagram-reel-in-haryana-source.jpg	Puppy thrown into burning tandoor for Instagram Reel in Haryana	inherit
+attachment	39254		add	2026/12/notices-issued-to-8-press-club-members-staff-in-animal-cruelty-case-source.jpg	Notices issued to 8 Press Club members & staff in animal cruelty case	inherit
+attachment	39255		add	2026/12/brazilian-football-icon-neymar-jr-visits-anant-ambanis-vantara-joins-hands-to-bo-source.jpg	Brazilian football icon Neymar Jr. visits Anant Ambani’s Vantara, join	inherit
+attachment	39256		add	2026/12/maneka-gandhi-meets-west-bengal-fm-swapan-dasgupta-seeks-details-on-camel-smuggl-source.jpg	Maneka Gandhi meets West Bengal FM Swapan Dasgupta, seeks details on c	inherit
+attachment	39269		add	2026/12/sterilise-vaccinate-aggressive-dogs-in-lucknow-prayagraj-allahabad-high-court-source.jpg	Sterilise, vaccinate aggressive dogs in Lucknow, Prayagraj: Allahabad 	inherit
+attachment	39270		add	2026/12/neymar-tries-idli-paratha-on-amazing-india-trip-donates-animal-ambulance-at-vant-source.jpg	Neymar tries idli, paratha on amazing India trip, donates animal ambul	inherit
+attachment	39271		add	2026/12/supreme-court-imposes-e282b910-lakh-cost-on-applicant-over-scandalous-remarks-source.jpg	Supreme Court imposes ₹10 lakh cost on applicant over scandalous remar	inherit
+attachment	39272		add	2026/12/ai-analysis-offers-clues-to-wildlife-conflicts-causes-scientists-spot-potential-source.jpg	AI analysis offers clues to wildlife conflicts’ causes; scientists spo	inherit
+attachment	39273		add	2026/12/jmc-councillor-proposes-12-point-plan-to-tackle-stray-cattle-problem.webp	JMC councillor proposes 12 point plan to tackle stray cattle problem	inherit
+attachment	39280		add	2026/12/leopard-found-dead-near-panna-tiger-reserve-weeks-after-a-tigress-died-in-a-wire-source.jpg	Leopard found dead near Panna Tiger Reserve, weeks after a tigress die	inherit
+attachment	39292		add	2026/12/no-wildlife-nod-yet-punjab-offers-no-interest-refund-to-sukhna-eco-zone-allottee-source.jpg	No wildlife nod yet, Punjab offers no interest refund to Sukhna eco zo	inherit
+attachment	39293		add	2026/12/abandoned-newborn-boy-carried-by-stray-dog-dies-at-pgi-source.jpg	Abandoned newborn boy carried by stray dog dies at PGI	inherit
+attachment	39294		add	2026/12/police-cancel-greyhound-race-in-chikodi-following-peta-intervention-source.jpg	Police cancel greyhound race in Chikodi following PeTA intervention	inherit
+attachment	39295		add	2026/12/tamil-nadus-plan-to-hunt-elusive-tiger-turned-down-by-high-court.webp	Tamil Nadu’s plan to hunt elusive tiger turned down by High Court	inherit
+attachment	39316		add	2026/12/karnataka-records-9445-dog-bite-cases-in-a-week-source.jpg	Karnataka records 9,445 dog bite cases in a week	inherit
+attachment	39317		add	2026/12/cow-cess-under-lens-as-250-head-of-cattle-die-at-golewala-gaushala-source.jpg	Cow cess under lens as 250 head of cattle die at Golewala gaushala	inherit
+attachment	39318		add	2026/12/ludhiana-patients-share-wards-with-stray-dog-amid-staff-crisis-at-hospital.webp	Ludhiana: Patients share wards with stray dog amid staff crisis at hos	inherit
+attachment	39336		add	2026/12/six-puppies-found-dead-with-heads-missing-in-haryanas-sonipat-case-filed-source.jpg	Six puppies found dead with heads missing in Haryana’s Sonipat, case f	inherit
