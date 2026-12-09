@@ -1,7 +1,7 @@
 #!/bin/sh
 # rename-titles-staging.sh: change the "Title:" and optionally the "Categories:" header
-# lines of theme block-pattern files. Slug, Inserter and Description are never touched,
-# so existing inserted content keeps working.
+# and optionally the "Inserter:" header lines of theme block-pattern files. Slug and
+# Description are never touched, so existing inserted content keeps working.
 # POSIX sh, no perl.
 #
 # Usage:
@@ -10,10 +10,10 @@
 #   sh rename-titles-staging.sh rollback <THEME_DIR> <STAMP>
 #
 # THEME_DIR  staging theme root (contains patterns/).
-# NAMES_TSV  tab-separated: file<TAB>old_title<TAB>new_title[<TAB>old_categories<TAB>new_categories]
-#            (header row skipped). file is relative to THEME_DIR, e.g. patterns/hero.php.
-#            Categories are optional: a row with no last two columns, or with
-#            new_categories equal to old_categories, leaves the Categories line alone.
+# NAMES_TSV  tab-separated: file<TAB>old_title<TAB>new_title[<TAB>old_categories<TAB>new_categories
+#            [<TAB>old_inserter<TAB>new_inserter]] (header row skipped). file is relative to THEME_DIR.
+#            Optional columns: a row without them, or with new = old, leaves that line alone.
+#            The Inserter line must already exist with old_inserter (no line is ever added).
 # Backups go to $HOME/aw-pattern-names-<STAMP>/ (outside the web root).
 # Apply refuses a row whose current Title differs from old_title, so a file that
 # changed since the audit is left alone and reported.
@@ -56,14 +56,15 @@ check|apply)
     mkdir -p "$BK" || die "cannot create $BK"
   fi
   ok=0; skip=0; n=0
-  tail -n +2 "$NAMES" | while IFS="$TAB" read -r file old new oldc newc; do
+  tail -n +2 "$NAMES" | while IFS="$TAB" read -r file old new oldc newc oldi newi; do
     target="$THEME/$file"
     if [ ! -f "$target" ]; then echo "SKIP missing $file"; continue; fi
     tmp1=$(mktemp "${TMPDIR:-/tmp}/rename.XXXXXX") || die "mktemp failed"
     tmp2=$(mktemp "${TMPDIR:-/tmp}/rename.XXXXXX") || die "mktemp failed"
+    tmp3=$(mktemp "${TMPDIR:-/tmp}/rename.XXXXXX") || die "mktemp failed"
     if ! rewrite_header "$target" Title "$old" "$new" > "$tmp1" 2>/dev/null; then
       echo "SKIP $file: Title is not '$old' (changed since the audit)"
-      rm -f "$tmp1" "$tmp2"; continue
+      rm -f "$tmp1" "$tmp2" "$tmp3"; continue
     fi
     cats_note=""
     if [ -n "${newc:-}" ] && [ "$newc" != "$oldc" ]; then
@@ -71,20 +72,31 @@ check|apply)
         cats_note=" + categories '$oldc' -> '$newc'"
       else
         echo "SKIP $file: Categories is not '$oldc'"
-        rm -f "$tmp1" "$tmp2"; continue
+        rm -f "$tmp1" "$tmp2" "$tmp3"; continue
       fi
     else
       cp "$tmp1" "$tmp2"
     fi
+    ins_note=""
+    if [ -n "${newi:-}" ] && [ "$newi" != "$oldi" ]; then
+      if rewrite_header "$tmp2" Inserter "$oldi" "$newi" > "$tmp3" 2>/dev/null; then
+        ins_note=" + inserter '$oldi' -> '$newi'"
+      else
+        echo "SKIP $file: Inserter is not '$oldi' (or the line is missing)"
+        rm -f "$tmp1" "$tmp2" "$tmp3"; continue
+      fi
+    else
+      cp "$tmp2" "$tmp3"
+    fi
     if [ "$MODE" = check ]; then
-      echo "OK   $file: '$old' -> '$new'$cats_note"
+      echo "OK   $file: '$old' -> '$new'$cats_note$ins_note"
     else
       flat=$(echo "$file" | sed 's#/#__#g')
       cp -p "$target" "$BK/$flat"
-      cp "$tmp2" "$target"
-      echo "DONE $file -> '$new'$cats_note (backup $BK/$flat)"
+      cp "$tmp3" "$target"
+      echo "DONE $file -> '$new'$cats_note$ins_note (backup $BK/$flat)"
     fi
-    rm -f "$tmp1" "$tmp2"
+    rm -f "$tmp1" "$tmp2" "$tmp3"
   done
   if [ "$MODE" = apply ]; then
     echo "applied. backups: $BK"
