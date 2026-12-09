@@ -116,10 +116,11 @@ if ( 'rollback' === $mode ) {
 	WP_CLI::success( 'rollback done' );
 }
 
-$report = array();
-$backup_rows = array();
-$failed = false;
+$report      = array();
+$plan        = array();
+$failed      = false;
 
+// Pass 1: plan and check everything. Nothing is written in this pass.
 foreach ( $items as $item ) {
 	$slug = $item['slug'];
 	if ( empty( $item['ship'] ) ) {
@@ -150,43 +151,60 @@ foreach ( $items as $item ) {
 			continue;
 		}
 		$report[] = array( $slug, 'update', 'id ' . $existing->ID . ', ' . strlen( $existing->post_content ) . ' -> ' . strlen( $new ) . ' bytes' );
-		if ( 'apply' === $mode ) {
-			$backup_rows[] = array( 'id' => $existing->ID, 'slug' => $slug, 'content' => $existing->post_content, 'created' => false );
-			wp_update_post( array( 'ID' => $existing->ID, 'post_content' => wp_slash( $new ) ) );
-		}
+		$plan[]   = array( 'action' => 'update', 'slug' => $slug, 'id' => $existing->ID, 'old' => $existing->post_content, 'new' => $new );
 		continue;
 	}
 	$report[] = array( $slug, 'create', strlen( $new ) . ' bytes, status publish' );
-	if ( 'apply' === $mode ) {
-		$id = wp_insert_post( array(
-			'post_type'    => 'wp_block',
-			'post_status'  => 'publish',
-			'post_name'    => $slug,
-			'post_title'   => $item['title'],
-			'post_content' => wp_slash( $new ),
-			'post_author'  => aw_import_admin_id(),
-		), true );
-		if ( is_wp_error( $id ) ) {
-			WP_CLI::error( "create failed for {$slug}: " . $id->get_error_message() );
-		}
-		$backup_rows[] = array( 'id' => (int) $id, 'slug' => $slug, 'content' => '', 'created' => true );
-	}
+	$plan[]   = array( 'action' => 'create', 'slug' => $slug, 'title' => $item['title'], 'new' => $new );
 }
 
 WP_CLI\Utils\format_items( 'table', $report, array( 'slug', 'action', 'detail' ) );
 
-if ( 'apply' === $mode ) {
-	if ( $failed ) {
-		WP_CLI::error( 'stopped: one or more blocks failed the checks; nothing was changed for them' );
-	}
-	if ( '' === $backup ) {
-		WP_CLI::error( 'apply needs --backup=<file outside the web root>' );
-	}
+if ( 'apply' !== $mode ) {
+	WP_CLI::success( $failed ? 'dry run found failures; fix before apply' : 'dry run ok. Nothing changed.' );
+}
+
+// Stop before any write if a single block failed the checks.
+if ( $failed ) {
+	WP_CLI::error( 'stopped: one or more blocks failed the checks; nothing was changed' );
+}
+if ( '' === $backup ) {
+	WP_CLI::error( 'apply needs IMPORT_BACKUP=<file outside the web root>' );
+}
+
+// Pass 2: write. The backup file is rewritten after every change, so a crash mid-run still leaves a rollback file.
+$backup_rows = array();
+$save_backup = static function () use ( &$backup_rows, $backup ) {
 	if ( false === file_put_contents( $backup, wp_json_encode( $backup_rows, JSON_PRETTY_PRINT ) ) ) {
 		WP_CLI::error( 'cannot write backup: ' . $backup );
 	}
-	wp_cache_flush();
-	WP_CLI::success( 'applied. Rollback file: ' . $backup );
-} else {
-	WP_CLI::success( $failed ? 'dry run found failures; fix before apply' : 'dry run ok. Nothing changed.' );
+};
+$save_backup();
+
+foreach ( $plan as $change ) {
+	if ( 'update' === $change['action'] ) {
+		$backup_rows[] = array( 'id' => $change['id'], 'slug' => $change['slug'], 'content' => $change['old'], 'created' => false );
+		$save_backup();
+		$ok = wp_update_post( array( 'ID' => $change['id'], 'post_content' => wp_slash( $change['new'] ) ), true );
+		if ( is_wp_error( $ok ) ) {
+			WP_CLI::error( "update failed for {$change['slug']}: " . $ok->get_error_message() . '. Roll back with IMPORT_MODE=rollback.' );
+		}
+		continue;
+	}
+	$id = wp_insert_post( array(
+		'post_type'    => 'wp_block',
+		'post_status'  => 'publish',
+		'post_name'    => $change['slug'],
+		'post_title'   => $change['title'],
+		'post_content' => wp_slash( $change['new'] ),
+		'post_author'  => aw_import_admin_id(),
+	), true );
+	if ( is_wp_error( $id ) ) {
+		WP_CLI::error( "create failed for {$change['slug']}: " . $id->get_error_message() . '. Roll back with IMPORT_MODE=rollback.' );
+	}
+	$backup_rows[] = array( 'id' => (int) $id, 'slug' => $change['slug'], 'content' => '', 'created' => true );
+	$save_backup();
 }
+
+wp_cache_flush();
+WP_CLI::success( 'applied. Rollback file: ' . $backup );
