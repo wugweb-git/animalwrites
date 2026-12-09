@@ -36,8 +36,8 @@ definitions, which the owner keeps. No label change is needed.
 | 1 | `aw_press` public at `/press/`, no archive | SCF API (`acf_get_internal_post_type`, `acf_update_internal_post_type`) on post 35502: `public`, `publicly_queryable` true, `has_archive` false, rewrite `custom_permalink` slug `press`; flush | DB (SCF); the theme's `acf-json` file is updated by Local JSON on save |
 | 2 | Press item template | `templates/single-aw_press.html` (from staging's `single.html`, without the Apply button) | theme `templates/` |
 | 3 | Press cards link to their items | `content/hubs.php`: `isLink` `false` → `true` (the expression is at line 393; anchored on the text) | theme `content/hubs.php` |
-| 4 | Sitemap includes press | `wp option patch update rank-math-options-sitemap pt_aw_press_sitemap on` | Rank Math option |
-| 5 | Tag 301s, no tag deleted | Rank Math redirections (`comparison` exact, `header_code` 301) | `rank_math_redirections` |
+| 4 | Sitemap includes press | `wp option patch insert rank-math-options-sitemap pt_aw_press_sitemap on` (the key does not exist on staging, so insert, not update) | Rank Math option |
+| 5 | Tag 301s, no tag deleted | Rank Math redirections: source `^tag/<slug>/?$` (no leading slash, regex), `header_code` 301 | `rank_math_redirections` |
 | 6 | Noindex for tag pagination and `?sort=` | `robots-tags.php` (a `wp_robots` filter) required from `site.php` | theme site layer |
 
 Tag 301 targets (checked on staging): `/tag/rule/` → `/category/laws-rules/`; `/tag/judgment/` → `/category/courts-judgments/`;
@@ -72,3 +72,8 @@ browser while signed in.
 - `acf_update_internal_post_type` was not called. The API names are the ones SCF 6.9.10 exposes on staging (checked with `function_exists`); the change is unproven until it runs.
 - Rank Math may set its own robots for tags; the noindex result is not tested.
 - The 69 press items go public at once. Review them first.
+
+## Review fixes (after the owner applied on staging)
+
+- Template: the stray `/div>` text is gone. The press item page binds outlet, date and format, a Read button to the external URL (`press_url`), and the campaign link (`kits_campaign_link`). The new post-field keys are in `content/bindings.php`. The old source block was removed because it reads `aw_source_*` meta that press items do not have. Applied with `tools/staging/press-template-fix.sh` (backup outside the web root, refuses if a site-editor copy exists).
+- Deploy script: paths now under `assets/site/`; Rank Math uses `option patch insert`; redirects use the regex format above.

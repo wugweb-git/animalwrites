@@ -12,15 +12,27 @@
 
 <!-- wp:post-featured-image {"aspectRatio":"16/9","className":"kit-lead-media"} /-->
 
-<!-- wp:group {"metadata":{"name":"Content: summary, text, Apply, FAQ (FAQ is an Accordion block inside the text; Ad 1 after about 150 words)"},"className":"aw-item-content","layout":{"type":"default"}} -->
-<div class="wp-block-group aw-item-content"><!-- wp:post-excerpt {"fontSize":"large"} /-->
+<!-- wp:group {"metadata":{"name":"Coverage: outlet, date and format, Read button, summary, notes, campaign"},"className":"aw-item-content","layout":{"type":"default"}} -->
+<div class="wp-block-group aw-item-content"><!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"kits/post-field","args":{"key":"press_outlet"}}}}} -->
+<p></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"kits/post-field","args":{"key":"press_meta"}}}}} -->
+<p></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"metadata":{"bindings":{"url":{"source":"kits/post-field","args":{"key":"press_url"}},"text":{"source":"kits/post-field","args":{"key":"press_read_label"}}}},"linkTarget":"_blank","rel":"noreferrer noopener"} -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" target="_blank" rel="noreferrer noopener"></a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+
+<!-- wp:post-excerpt {"fontSize":"large"} /-->
 
 <!-- wp:post-content {"layout":{"type":"default"}} /-->
 
-/div>
+<!-- wp:post-terms {"term":"kits_campaign_link","prefix":"Campaign: "} /--></div>
 <!-- /wp:group -->
-
-<!-- wp:kits/site-item-sources /-->
 
 <!-- wp:animal-writes/item-tags /-->
 

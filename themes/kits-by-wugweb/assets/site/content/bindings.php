@@ -166,6 +166,18 @@ function aw_binding_value( $key, $post_id ) {
 				return '<span class="kit-tag kit-tag--closed">' . esc_html__( 'Closed', 'kits-by-wugweb' ) . '</span> ' . __( 'Applications closed on', 'kits-by-wugweb' ) . ' ' . aw_date( $d . ' 12:00:00' );
 			}
 			return $d ? __( 'Apply by', 'kits-by-wugweb' ) . ' ' . kits_date( $d . ' 12:00:00', AW_DATE_FORMAT, 'aw-date' ) : '';
+		case 'press_url': // The coverage's own address (an article, post or video elsewhere): the Read button goes here.
+			return $m( 'aw_press_url' );
+		case 'press_outlet': // Who published it: the publisher, else the account handle.
+			return $m( 'aw_press_publisher' ) ? $m( 'aw_press_publisher' ) : $m( 'aw_press_account' );
+		case 'press_meta': // Date and format, e.g. "12 Oct 2026, Podcast".
+			$format = $m( 'aw_press_format' );
+			$label  = defined( 'AW_PRESS_FORMATS' ) && isset( AW_PRESS_FORMATS[ $format ] ) ? AW_PRESS_FORMATS[ $format ] : '';
+			$date   = function_exists( 'aw_format_date' ) ? aw_format_date( $m( 'aw_press_date' ) ) : $m( 'aw_press_date' );
+			return trim( implode( ', ', array_filter( array( $date, $label ) ) ) );
+		case 'press_read_label': // "Read the coverage at <outlet>".
+			$outlet = $m( 'aw_press_publisher' ) ? $m( 'aw_press_publisher' ) : $m( 'aw_press_account' );
+			return $outlet ? sprintf( /* translators: %s: outlet name. */ __( 'Read the coverage at %s', 'kits-by-wugweb' ), $outlet ) : __( 'Read the coverage', 'kits-by-wugweb' );
 		case 'file_url':
 			return $m( 'aw_file_url' );
 	}
@@ -201,6 +213,10 @@ add_filter(
 			'deadline_label'    => 'text',
 			'deadline'          => 'html',
 			'file_url'          => 'url',
+			'press_url'         => 'url',
+			'press_outlet'      => 'text',
+			'press_meta'        => 'text',
+			'press_read_label'  => 'text',
 		);
 		$cb = fn( $post_id, $k ) => aw_binding_value( $k, $post_id );
 		foreach ( $types as $key => $type ) {
