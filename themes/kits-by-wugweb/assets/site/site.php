@@ -238,6 +238,12 @@ function kits_site_pattern_category() {
 	register_block_pattern_category( 'aw-home', array( 'label' => __( 'Home', 'kits-by-wugweb' ) ) );
 	register_block_pattern_category( 'aw-cards', array( 'label' => __( 'Cards', 'kits-by-wugweb' ) ) );
 	register_block_pattern_category( 'aw-hubs', array( 'label' => __( 'Lists', 'kits-by-wugweb' ) ) );
+	register_block_pattern_category( 'aw-hero', array( 'label' => __( 'Hero', 'kits-by-wugweb' ) ) );
+	register_block_pattern_category( 'aw-help', array( 'label' => __( 'Help', 'kits-by-wugweb' ) ) );
+	register_block_pattern_category( 'aw-news', array( 'label' => __( 'News & library', 'kits-by-wugweb' ) ) );
+	register_block_pattern_category( 'aw-starter', array( 'label' => __( 'Starter pages', 'kits-by-wugweb' ) ) );
+	register_block_pattern_category( 'aw-header-footer', array( 'label' => __( 'Header & footer', 'kits-by-wugweb' ) ) );
+	register_block_pattern_category( 'aw-sections', array( 'label' => __( 'Sections', 'kits-by-wugweb' ) ) );
 	register_block_pattern_category( 'animal-writes', array( 'label' => __( 'Animal Writes', 'kits-by-wugweb' ) ) );
 	register_block_pattern_category( 'system', array( 'label' => __( 'System', 'kits-by-wugweb' ) ) );
 }

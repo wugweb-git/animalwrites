@@ -1,2 +1,98 @@
 file	old_title	new_title	old_categories	new_categories	old_inserter	new_inserter
+patterns/404.php	Page not found (404)	Page not found (404)	kits-components	aw-help		
+patterns/animal-law.php	Animal law: from the Library	Animal law: from the Library	aw-home	aw-news		
+patterns/author-box.php	Author box	Author box	kits-components	aw-news		
+patterns/aw-content.php	Card: community dogs letter drive	Card: community dogs letter drive	aw-cards	aw-cards		
+patterns/aw-default-card.php	Card: standard	Card: standard	aw-cards	aw-cards		
+patterns/aw-lab.php	Card: lab rules campaign	Card: lab rules campaign	aw-campaign	aw-campaign		
 patterns/aw-pair.php	Campaign cards: row of two	Campaign cards: row of two	aw-campaign	aw-campaign	yes	no
+patterns/aw-sc.php	Card: Supreme Court campaign	Card: Supreme Court campaign	aw-campaign	aw-campaign		
+patterns/aw1-story.php	Story: India writes for its community dogs	Story: India writes for its community dogs	aw-home	aw-home		
+patterns/banner.php	Banner	Banner	kits-components	aw-hero		
+patterns/bento-help.php	Help tiles (grid)	Help tiles (grid)	kits-components	aw-help		
+patterns/boxes-three.php	Three boxes	Three boxes	featured, kits-components	aw-sections		
+patterns/boxes-two.php	Two boxes	Two boxes	featured, kits-components	aw-sections		
+patterns/breadcrumbs.php	Breadcrumbs	Breadcrumbs	kits-components	aw-header-footer		
+patterns/campaign-lab-rules-2026.php	Lab rules campaign page (copy)	Lab rules campaign page (copy)	aw-campaign	aw-campaign		
+patterns/campaign-timeline.php	Campaign timeline	Campaign timeline	kits-components	aw-campaign		
+patterns/campaign.php	Campaign page: letters, countdown, count, upload	Campaign page: letters, countdown, count, upload	aw-campaign	aw-campaign		
+patterns/card-block-lg.php	Card list: large	Card list: large	kits-lists	aw-cards		
+patterns/card-block-md.php	Card list: medium	Card list: medium	kits-lists	aw-cards		
+patterns/card-block-sm.php	Card list: small	Card list: small	kits-lists	aw-cards		
+patterns/card-grid.php	Card grid: latest posts	Card grid: latest posts	kits-lists	aw-cards		
+patterns/card-slider-latest.php	Card slider: latest posts	Card slider: latest posts	kits-components	aw-cards		
+patterns/card-stacked-lg.php	Stacked cards: large	Stacked cards: large	kits-lists	aw-cards		
+patterns/card-stacked-md.php	Stacked cards: medium	Stacked cards: medium	kits-lists	aw-cards		
+patterns/card-stacked-sm.php	Stacked cards: small	Stacked cards: small	kits-lists	aw-cards		
+patterns/category-hub.php	Category list	Category list	kits-lists	aw-hubs		
+patterns/comments.php	Comments	Comments	kits-components	aw-sections		
+patterns/cta-inline.php	Call to action: inline	Call to action: inline	call-to-action, kits-components	call-to-action		
+patterns/cta.php	Call to action	Call to action	kits-components	call-to-action		
+patterns/data-table.php	Data table	Data table	kits-components	aw-sections		
+patterns/empty-state.php	Empty state: no results	Empty state: no results	kits-components	aw-sections		
+patterns/faq-accordion.php	FAQ: accordion	FAQ: accordion	kits-components	aw-help		
+patterns/faq-by-topic.php	FAQ: by topic	FAQ: by topic	kits-components	aw-help		
+patterns/faq-schema.php	FAQ: with search	FAQ: with search	kits-components	aw-help		
+patterns/faq-two-column.php	FAQ: heading beside questions	FAQ: heading beside questions	kits-components	aw-help		
+patterns/faq.php	FAQ	FAQ	kits-components	aw-help		
+patterns/festive.php	Card: Diwali campaign	Card: Diwali campaign	aw-campaign	aw-campaign		
+patterns/find-help.php	Find help	Find help	aw-home	aw-help		
+patterns/footer-blocks.php	Footer: Animal Writes	Footer: Animal Writes	footer	aw-header-footer		
+patterns/footer-columns.php	Footer: four columns	Footer: four columns	footer	aw-header-footer		
+patterns/footer-default.php	Footer: default	Footer: default	footer	aw-header-footer		
+patterns/footer-minimal.php	Footer: minimal	Footer: minimal	footer	aw-header-footer		
+patterns/footer-social.php	Footer: links and social	Footer: links and social	footer	aw-header-footer		
+patterns/footer-stacked.php	Footer: stacked	Footer: stacked	footer	aw-header-footer		
+patterns/form-contact.php	Form: contact	Form: contact	kits-components	aw-help		
+patterns/guide-cta.php	Call to action: campaign guide	Call to action: campaign guide	aw-campaign	aw-campaign		
+patterns/header-default.php	Header: default	Header: default	header	aw-header-footer		
+patterns/help-now.php	Need help now	Need help now	aw-home, system	aw-help, system		
+patterns/hero-centered.php	Hero: centred	Hero: centred	kits-components	aw-hero		
+patterns/hero-split.php	Hero: split	Hero: split	kits-components	aw-hero		
+patterns/hero.php	Hero	Hero	aw-campaign, aw-home	aw-hero, aw-home		
+patterns/home-share.php	Home share	Home share	aw-home	aw-home		
+patterns/hub-campaigns.php	List: campaigns	List: campaigns	aw-hubs	aw-hubs		
+patterns/hub-directory.php	List: directory	List: directory	aw-hubs	aw-hubs		
+patterns/hub-library.php	List: library	List: library	aw-hubs	aw-hubs		
+patterns/hub-news.php	List: news	List: news	aw-hubs	aw-hubs		
+patterns/hub-opportunities.php	List: opportunities	List: opportunities	aw-hubs	aw-hubs		
+patterns/hub-press.php	List: press	List: press	aw-hubs	aw-hubs		
+patterns/hub-resources.php	List: resources	List: resources	aw-hubs	aw-hubs		
+patterns/industry-card-slider.php	Card slider: industries (dark)	Card slider: industries (dark)	kits-components	aw-cards		
+patterns/lead-list.php	Lead text with list	Lead text with list	kits-lists	aw-sections		
+patterns/learn.php	Guides	Guides	aw-home	aw-news		
+patterns/news-panel-latest.php	News: latest stories	News: latest stories	kits-components	aw-news		
+patterns/news-panel.php	News: rows	News: rows	kits-components	aw-news		
+patterns/newsletter.php	Newsletter signup	Newsletter signup	kits-components	call-to-action		
+patterns/page-about.php	Starter page: about	Starter page: about	kits-pages	aw-starter		
+patterns/page-home.php	Starter page: home	Starter page: home	kits-pages	aw-starter		
+patterns/page-link.php	Starter page: links	Starter page: links	kits-pages	aw-starter		
+patterns/page-pricing.php	Starter page: pricing	Starter page: pricing	kits-pages	aw-starter		
+patterns/people-about.php	People (About)	People (About)	aw-home	aw-home		
+patterns/people-row.php	People: law row	People: law row	aw-home	aw-home		
+patterns/portfolio.php	Portfolio	Portfolio	portfolio, kits-components	aw-sections		
+patterns/posts-list.php	Posts: ruled rows	Posts: ruled rows	posts, kits-lists	aw-hubs		
+patterns/posts.php	Posts: single column	Posts: single column	posts, kits-lists	aw-hubs		
+patterns/pricing-four.php	Pricing: four plans	Pricing: four plans	kits-components	aw-sections		
+patterns/pricing-three.php	Pricing: three plans	Pricing: three plans	kits-components	aw-sections		
+patterns/pricing-two.php	Pricing: two plans	Pricing: two plans	kits-components	aw-sections		
+patterns/product-box.php	Product box	Product box	call-to-action, kits-components	call-to-action		
+patterns/progress-bars.php	Progress bars	Progress bars	featured, kits-components	aw-sections		
+patterns/rabies-card.php	Card: rabies	Card: rabies	aw-campaign	aw-campaign		
+patterns/section.php	Section	Section	kits-components	aw-sections		
+patterns/social-follow.php	Social: follow us	Social: follow us	kits-components	aw-header-footer		
+patterns/social-icons.php	Social icons	Social icons	kits-components	aw-header-footer		
+patterns/sources.php	Sources	Sources	kits-components	aw-news		
+patterns/sponsored-label.php	Sponsored label	Sponsored label	kits-components	aw-sections		
+patterns/story-card-latest.php	Story cards: latest posts	Story cards: latest posts	kits-components	aw-cards		
+patterns/story-card.php	Story card	Story card	kits-components	aw-cards		
+patterns/take-part-cards.php	Take part cards	Take part cards	aw-home	aw-home		
+patterns/take-part.php	Take part	Take part	aw-home	aw-home		
+patterns/team.php	Team: four people	Team: four people	team, kits-components	team		
+patterns/testimonials.php	Testimonials: three cards	Testimonials: three cards	testimonials, kits-components	testimonials		
+patterns/theme-toggle.php	Theme toggle	Theme toggle	kits-components	aw-header-footer		
+patterns/three-big-actions.php	Three big actions	Three big actions	kits-components	call-to-action		
+patterns/topic-card.php	Topic card	Topic card	kits-components	aw-cards		
+patterns/topic-cards-row.php	Topic cards: three in a row	Topic cards: three in a row	kits-components	aw-cards		
+patterns/volunteer-banner.php	Volunteer banner	Volunteer banner	aw-home, system	aw-home, system		
+patterns/whats-happening.php	What's happening	What's happening	aw-home	aw-home		

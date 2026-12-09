@@ -112,3 +112,31 @@ Template-only means: used by a template or part, and no content embeds it (from 
 | CTA family: Call to action, inline, Product box | Keep; different purposes. Deferred (Kits Core categories). |
 | Footer family: six variants | Keep; they are the owner's footer choices. |
 | Card lists: block (large, medium, small) and stacked (large, medium, small) | Keep; two layouts at three sizes. Deferred. |
+
+## 6. Concrete proposal (supersedes the deferral in section 3)
+
+The owner's grouping is now applied to every pattern. `docs/pattern-categories-2026-12-09.tsv` gives each of the 97 theme patterns one category, or two at most, using site-layer categories only. The Kits Core registrations (`kits-components`, `kits-lists`, `kits-pages`) are not changed or removed; the patterns just stop using them, so those registrations are no longer needed by this theme's patterns.
+
+Categories (slug, label, registered in `assets/site/site.php`):
+
+| Slug | Label | Status |
+|---|---|---|
+| `aw-home` | Home | existing |
+| `aw-campaign` | Campaign | existing |
+| `aw-hero` | Hero | new |
+| `aw-cards` | Cards | existing |
+| `aw-hubs` | Lists | existing |
+| `aw-help` | Help | new |
+| `aw-news` | News & library | new |
+| `aw-starter` | Starter pages | new |
+| `aw-header-footer` | Header & footer | new |
+| `aw-sections` | Sections | new |
+| `call-to-action` | Call to action | core |
+| `system` | System | existing |
+| `team`, `testimonials` | Team, Testimonials | core, unchanged |
+
+No "Directory" category is used: the directory list patterns are hidden and sit in Lists, so registering an empty category would only add a label to the inserter.
+
+Duplicates stay in the same category, so the inserter shows them together. Merges are still listed in section 5 for the owner to decide.
+
+Apply order on staging: (1) deploy `site.php`, so the new labels exist; (2) run the TSV with `rename-titles-staging.sh apply`. A Categories line that names an unregistered slug would show the raw slug, so the order matters.
