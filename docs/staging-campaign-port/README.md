@@ -1,55 +1,69 @@
 # Staging test kit: campaign port (PR #200)
 
-For the owner or the staging audit session. It installs the 55 theme files of PR #200 onto staging, with a dry run, apply, rollback and render check. This kit was written here but not run: the SSH on this session is read-only, and it has not been pointed at staging.
+Installs PR #200's theme changes onto staging, with a plan, apply, rollback and before/after render check. Written here; not run against staging. This session's SSH is read-only and not pointed at staging, so the first real run is the audit session's.
 
 ## Kit identity
 
-- Pinned commit: `ddc5069a6275f411f635593a35ed3c3b3b00d9fa` (PR #200 head at build time). The script refuses to run if that commit is not in the clone.
-- Kit hash: printed by every run as `kit hash (payload tar sha256)`. It is the sha256 of the tar built from the pinned commit and `files.txt`.
-- If PR #200 gets a new commit (for example the `@package` fix), the kit must be rebuilt with the new `KIT_COMMIT` and a new hash.
+- Kit commit: the commit on branch `claude/campaign-blocks-a64382` that last touched this folder.
+- Pinned PR head: `ddc5069a6275f411f635593a35ed3c3b3b00d9fa`. The script refuses to run if this commit or `origin/wordpress-dev` is not in the clone.
+- Kit hash: printed on every run, as the sha256 of the package tar. For the pinned head it is `290f98ce92a1a2afb7a189826c91d0f301026e62cfe806130aa167ad88aa169b`.
+- If PR #200 gets a new commit, rebuild with a new `KIT_COMMIT` (the `@package` lint fix would do this).
 
-## Path mapping
+## Path map
 
-Repo `themes/kits-by-wugweb/<rel>` maps to staging `wp-content/themes/kits-by-wugweb/<rel>`. The first two path parts are stripped. This assumes staging's theme folder is flat, as the owner described. I have not checked staging's layout; the dry run shows NEW, SAME or CHANGED for each file, which is the check.
+- Repo `themes/kits-by-wugweb/assets/site/<rel>` installs to staging `wp-content/themes/kits-by-wugweb/<rel>` (staging's theme is flat).
+- Other repo paths (`inc/`, `blocks/`, `functions.php`) keep their path under the theme folder.
+- Targets must be unique after mapping; the build stops on a collision.
+
+## What the plan does, file by file
+
+- **NEW**: the file is absent on staging. It is installed whole, after `php -l`.
+- **PATCH**: the file exists on staging and differs from the PR. Only the PR's own hunks (`origin/wordpress-dev` to the pinned head) are applied to a scratch copy of the staging file, with zero fuzz. Every hunk must anchor. Then `php -l`. Staging's other content stays as it is.
+- **SAME**: identical to the PR version. Nothing done.
+- **FAIL**: any hunk does not anchor, a file the PR creates already exists on staging with other content, or `php -l` fails. A single FAIL stops the run before anything is written.
+
+Apply backs up every PATCH target before replacing it, and writes a manifest. Rollback restores PATCH targets from the backup and removes NEW targets.
 
 ## Commands
 
 ```bash
-# Dry run: reads staging, lints, changes nothing
+# Plan only: uploads the package, renders BEFORE, plans every file. Writes nothing.
 bash docs/staging-campaign-port/apply-campaign-port.sh
 
-# Apply: backs up CHANGED files, installs, then runs the render check
+# Apply: plan, then write, then render AFTER and print byte deltas
 APPLY=1 bash docs/staging-campaign-port/apply-campaign-port.sh
 
-# Rollback: restores CHANGED files, removes NEW files, from the backup named by the apply run
+# Rollback to the backup that an apply run printed
 ROLLBACK=campaign-port-<stamp> bash docs/staging-campaign-port/apply-campaign-port.sh
-
-# Render check only
-CHECK=1 bash docs/staging-campaign-port/apply-campaign-port.sh
 ```
 
-For a login-gated staging, set `AW_COOKIE` to a staging session cookie before the render check. Without it, a login-gated staging reports `UNVERIFIED-login-gate`, not `PASS`.
+## Render check
 
-## Transfer
+Runs on staging, in-process through wp-cli, so the login gate does not apply. For each page it prints the output byte count and whether the output contains "fatal error". Pages:
 
-The payload and `files.txt` go to staging as one tar on stdin, into `~/aw-stage/<stamp>/`. Nothing large is passed in the ssh command string (that failed on the first dry run with a broken pipe).
+- `/` (Home; the aw-home category)
+- `/campaigns/` (aw-campaign)
+- one published campaign single (aw-campaign), found with WP-CLI
+- `/news/` (card list; aw-cards)
+- `/library/` (hub list; aw-hubs)
+- a non-existent path, for the 404
 
-## Checks
+The request was "one page per new pattern category". These six pages stand in for it: the port assigns patterns to categories that live already registers, so there is no new category to render on its own. Pattern-by-pattern rendering is not in this kit.
 
-1. Local `php -l` on every PHP file in the payload, before anything reaches staging.
-2. Staging: `php -l` on the extracted copies in a scratch folder, before anything is installed.
-3. Render check (fatal = count of "critical error", "Fatal error", "Parse error" or "Uncaught" in the page):
-   - `/` Home (category aw-home)
-   - `/campaigns/` (aw-campaign)
-   - one published campaign single (aw-campaign), found with WP-CLI
-   - `/news/` card list (aw-cards)
-   - `/library/` hub list (aw-hubs)
-   - a non-existent path, expected 404
+## Local rehearsal (done)
 
-The "one page per new pattern category" request is approximated by these four categories. The categories are not new names: the port assigns patterns to aw-home, aw-cards, aw-campaign and aw-hubs, which live already registers. Pattern-level checks are not in this kit.
+No network. A fake staging tree was built from `origin/wordpress-dev`, flattened the same way, and the same script ran against it with `AW_LOCAL_REHEARSAL=site`:
+
+- Plan: 25 NEW, 30 PATCH, 0 FAIL.
+- Apply: all 55 installed files match the PR version byte for byte; all PHP files lint.
+- Rollback: all 30 PATCH targets restored from backup; all 25 NEW removed.
+- Drift: one line changed inside a hunk on the fake staging `site.php`. The plan failed on `site.php`, nothing was written, and no new files appeared.
+
+The rehearsal's render output is the wp-cli stub's, not real pages. It proves the plan and apply logic, not the rendering.
 
 ## Not covered
 
-- Nothing here has been run against staging. The first real run is the owner's or the audit session's.
-- Staging behaviour without Kits Core is not tested here. The kit runs on staging, which is the no-Kits-Core path the port was built for, but whether the pages then look right is a visual check the kit does not do.
-- The campaign port's `campaign.css` rules are checked by the PR, not by the kit.
+- Nothing has run against staging.
+- The render check measures bytes and fatal errors. It does not check how a page looks.
+- Behaviour without Kits Core is what staging runs; whether those pages look right is a visual check the kit does not do.
+- `kit.css` and `kit.min.css` are not in the PR's list (held for the owner).
