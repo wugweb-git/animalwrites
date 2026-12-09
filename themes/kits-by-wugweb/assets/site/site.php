@@ -15,7 +15,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once __DIR__ . '/includes/law-tiles.php'; // static markup, no Kits Core calls: the Animal law pattern keeps its tiles without Kits Core
-require_once __DIR__ . '/campaign/templates.php'; // Campaign · Type 2 (aw_campaign block template); no Kits Core calls
+require_once __DIR__ . '/campaign/templates.php';
+require_once __DIR__ . '/robots-tags.php'; // Noindex for tag pagination and ?sort= (press-public change). // Campaign · Type 2 (aw_campaign block template); no Kits Core calls
 
 // This site's campaign pages, Home sections and item heads (moved from Animal Writes Core, 19 Nov 2026; function, block,
 // shortcode, post-type and option names unchanged). The campaign link engine and the letter statistics are Kits Core's; the campaign stylesheets and scripts are in campaign/.

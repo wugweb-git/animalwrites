@@ -1,9 +1,9 @@
 <?php
 /**
- * Noindex for tag archive pages beyond the first page, and for the sort parameter on tag archives.
- * The URLs stay reachable (follow); only the indexing is stopped.
+ * Noindex for tag archives beyond the first page, and for the sort parameter on tag archives.
+ * The URLs stay reachable (follow); only indexing stops. Site layer: the taxonomies and post types come from SCF.
  *
- * @package classweb
+ * @package kits-by-wugweb
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

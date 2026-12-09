@@ -115,9 +115,6 @@ function aw_press_sideload( $image, $id ) {
 add_action(
 	'init',
 	function () {
-		if ( post_type_exists( 'aw_press' ) ) { // classweb registers it (plugins/classweb).
-			return;
-		}
 		register_post_type(
 			'aw_press',
 			array(
