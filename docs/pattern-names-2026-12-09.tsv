@@ -1,0 +1,47 @@
+file	old_title	new_title
+patterns/animal-law.php	From the Library	Animal law: from the Library
+patterns/aw-content.php	Community dogs letter drive card	Card: community dogs letter drive
+patterns/aw-default-card.php	Animal Writes card	Card: standard
+patterns/aw-lab.php	Lab rules campaign card	Card: lab rules campaign
+patterns/aw-pair.php	Campaign cards row	Campaign cards: row of two
+patterns/aw-sc.php	Supreme Court campaign card	Card: Supreme Court campaign
+patterns/aw1-story.php	India Writes for Its Community Dogs	Story: India writes for its community dogs
+patterns/campaign.php	Campaign page (letters, countdown, live count, upload)	Campaign page: letters, countdown, count, upload
+patterns/campaign-lab-rules-2026.php	Lab rules campaign page (copy of campaign 13848)	Lab rules campaign page (copy)
+patterns/festive.php	Diwali campaign card	Card: Diwali campaign
+patterns/guide-cta.php	Guide call to action (campaign)	Call to action: campaign guide
+patterns/hub-campaigns.php	Campaigns list	List: campaigns
+patterns/hub-directory.php	Directory list	List: directory
+patterns/hub-library.php	Library list	List: library
+patterns/hub-news.php	News list	List: news
+patterns/hub-opportunities.php	Opportunities list	List: opportunities
+patterns/hub-press.php	Press list	List: press
+patterns/hub-resources.php	Resources list	List: resources
+patterns/people-row.php	People and the law row	People: law row
+patterns/rabies-card.php	Rabies card	Card: rabies
+patterns/404.php	404 content	Page not found (404)
+patterns/bento-help.php	Bento: help tiles	Help tiles (grid)
+patterns/boxes-three.php	Boxes: three	Three boxes
+patterns/boxes-two.php	Boxes: two	Two boxes
+patterns/card-block-lg.php	Card: block (large)	Card list: large
+patterns/card-block-md.php	Card: block (medium)	Card list: medium
+patterns/card-block-sm.php	Card: block (small)	Card list: small
+patterns/card-grid.php	Card grid — latest	Card grid: latest posts
+patterns/card-stacked-lg.php	Card: stacked (large)	Stacked cards: large
+patterns/card-stacked-md.php	Card: stacked (medium)	Stacked cards: medium
+patterns/card-stacked-sm.php	Card: stacked (small)	Stacked cards: small
+patterns/category-hub.php	Category hub — category list	Category list
+patterns/empty-state.php	Empty state	Empty state: no results
+patterns/faq-schema.php	FAQ: with search data	FAQ: with search
+patterns/footer-blocks.php	Footer: Animal Writes (blocks)	Footer: Animal Writes
+patterns/hero-split.php	Hero — split	Hero: split
+patterns/lead-list.php	Lead + list	Lead text with list
+patterns/news-panel.php	News panel: rows (Source, Date, headline, summary, picture)	News: rows
+patterns/news-panel-latest.php	News panel: latest stories (Query Loop)	News: latest stories
+patterns/page-about.php	Page: about starter	Starter page: about
+patterns/page-home.php	Page: home starter	Starter page: home
+patterns/page-link.php	Page: links starter	Starter page: links
+patterns/page-pricing.php	Page: pricing starter	Starter page: pricing
+patterns/social-icons.php	Social media: icons	Social icons
+patterns/story-card-latest.php	Story cards: latest posts (Query Loop)	Story cards: latest posts
+patterns/theme-toggle.php	Theme Toggle	Theme toggle
