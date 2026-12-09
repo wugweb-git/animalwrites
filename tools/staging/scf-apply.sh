@@ -5,7 +5,8 @@
 # Usage:
 #   sh scf-apply.sh dry      <wp-root>     plan + read-only samples. Default. Writes nothing.
 #   sh scf-apply.sh verify   <wp-root>     read-only check of the current state against the samples.
-#   OWNER_YES=1 CONFIRM_HOST=<site host> SCF_PROD_TAX=<acf-taxonomy-kits_media_type.json> SCF_TERMS=<prod terms.json> \
+#   OWNER_YES=1 CONFIRM_HOST=<site host> [SCF_PROD_TAX=<acf-taxonomy-kits_media_type.json> SCF_TERMS=<prod terms.json>] \
+#     (item 5 is optional: leave both unset to skip kits_media_type) \
 #     sh scf-apply.sh apply <wp-root>     backup first; on any failed check it rolls back by itself.
 #   SCF_OUT=<backup folder> sh scf-apply.sh rollback <wp-root>
 #
@@ -42,8 +43,11 @@ dry|verify)
 apply)
   [ "${OWNER_YES:-}" = 1 ] || die "apply needs OWNER_YES=1 (the owner's yes)"
   [ "${CONFIRM_HOST:-}" = "$HOST" ] || die "CONFIRM_HOST must be $HOST"
-  [ -f "${SCF_PROD_TAX:-/nonexistent}" ] || die "SCF_PROD_TAX must point to prod's acf-taxonomy-kits_media_type.json"
-  [ -f "${SCF_TERMS:-/nonexistent}" ] || die "SCF_TERMS must point to prod's kits_media_type terms JSON"
+  # Item 5 (kits_media_type) is optional: without SCF_PROD_TAX the apply skips it. If it is set, its files must exist.
+  if [ -n "${SCF_PROD_TAX:-}" ]; then
+    [ -f "$SCF_PROD_TAX" ] || die "SCF_PROD_TAX is set but is not a file: $SCF_PROD_TAX"
+    [ -f "${SCF_TERMS:-/nonexistent}" ] || die "SCF_PROD_TAX is set, so SCF_TERMS must point to prod's kits_media_type terms JSON"
+  fi
   [ ! -e "$OUT" ] || die "backup folder already exists: $OUT"
   mkdir -p "$OUT" && chmod 700 "$OUT"
   cp "$HERE/scf-apply.php" "$OUT/scf-apply.php"

@@ -130,7 +130,7 @@ function sample_values( $pt ) {
 }
 
 /** Field names each target group must hold after the apply (names from the groups as they are now). */
-function expected_names( $merges, $imports ) {
+function expected_names( $merges, $imports, $json ) {
 	$exp = array();
 	foreach ( $merges as $m ) {
 		$names = array();
@@ -145,7 +145,7 @@ function expected_names( $merges, $imports ) {
 		$exp[ $m['target'] ] = array_values( array_unique( $names ) );
 	}
 	foreach ( $imports as $k ) {
-		$path = $GLOBALS['json'] . '/' . $k . '.json';
+		$path = $json . '/' . $k . '.json';
 		$d    = is_file( $path ) ? json_decode( (string) file_get_contents( $path ), true ) : null;
 		$exp[ $k ] = $d ? array_values( array_filter( array_map( fn( $f ) => $f['name'] ?? '', (array) ( $d['fields'] ?? array() ) ) ) ) : array();
 	}
@@ -223,7 +223,15 @@ foreach ( $samples as $pt ) {
 	$before[ $pt ] = sample_values( $pt );
 	say( sprintf( 'SAMPLES %s: posts %s, fields captured %d each', $pt, implode( ',', $before[ $pt ]['ids'] ), count( reset( $before[ $pt ]['values'] ) ?: array() ) ) );
 }
-$expected = expected_names( $merges, $imports );
+$expected = expected_names( $merges, $imports, $json );
+// Refuse to go on unless each import reads its real field list (press 11, linked campaigns 1).
+foreach ( array( 'group_aw_press' => 11, 'group_kits_campaign' => 1 ) as $gk => $want ) {
+	$got = count( $expected[ $gk ] ?? array() );
+	if ( $got !== $want ) {
+		fail_now( "{$gk} reads {$got} fields from its JSON, expected {$want}. Refusing to continue." );
+	}
+	say( "IMPORT CHECK {$gk}: {$got} fields" );
+}
 
 if ( 'dry' === $mode || 'verify' === $mode ) {
 	foreach ( $merges as $m ) {
@@ -367,9 +375,14 @@ foreach ( $flags as $what => $why ) {
 // kits_media_type: prod's definition, then prod's terms.
 $tax_file = (string) getenv( 'SCF_PROD_TAX' );
 $tax      = is_file( $tax_file ) ? json_decode( (string) file_get_contents( $tax_file ), true ) : null;
-if ( ! $tax || empty( $tax['taxonomy'] ) ) {
-	fail_now( 'SCF_PROD_TAX missing or not a taxonomy definition' );
+if ( '' !== $tax_file && ( ! is_array( $tax ) || empty( $tax['taxonomy'] ) ) ) {
+	fail_now( 'SCF_PROD_TAX is set but is not a taxonomy definition: ' . $tax_file );
 }
+$item5 = is_array( $tax ) && ! empty( $tax['taxonomy'] );
+if ( ! $item5 ) {
+	say( 'ITEM 5 skipped: SCF_PROD_TAX not set (optional; kits_media_type is not created on staging)' );
+}
+if ( $item5 ) {
 $live = null;
 foreach ( (array) acf_get_internal_post_type_posts( 'acf-taxonomy' ) as $p ) {
 	if ( ( $p['taxonomy'] ?? '' ) === $tax['taxonomy'] ) {
@@ -398,6 +411,7 @@ foreach ( (array) $terms_in as $t ) {
 }
 file_put_contents( $out . '/terms-created.json', json_encode( $created ) );
 say( 'TERMS created ' . count( $created ) . ' of ' . count( (array) $terms_in ) );
+}
 
 // ---------- checks ----------
 $pass = true;
