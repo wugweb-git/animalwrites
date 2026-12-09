@@ -794,7 +794,7 @@
 		},
 		{
 			"name": "campaign-page",
-			"title": "Campaign page (full width; the page's own H1)",
+			"title": "Campaign · Type 1",
 			"postTypes": [
 				"aw_campaign"
 			]
