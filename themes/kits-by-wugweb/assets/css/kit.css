@@ -426,6 +426,8 @@ html { overflow-x: clip; }
 .kit-announce { display: flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: var(--kit-announce-height); padding: 0 var(--kit-space-4); } /* 25px bar (token), 16px sides */
 .kit-announce > p { margin-block: 0; line-height: var(--kit-leading-heading); }
 .kit-announce a { display: inline-flex; align-items: center; min-height: var(--kit-space-5); color: inherit; font-weight: var(--kit-weight-strong); } /* 24px tap height inside the 25px bar (WCAG 2.5.8) */
+.kit-announce .kit-announce-short { display: none; } /* the phone line (owner, 9 Dec 2026): the full line needs about 70 characters, a 375px phone fits about 46 */
+@media (max-width: 767px) { .kit-announce .kit-announce-long { display: none; } .kit-announce .kit-announce-short { display: inline; } }
 .kit-site-header { position: relative; z-index: var(--kit-z-header); }
 .kit-wordmark { display: inline-flex; align-items: center; min-height: var(--kit-size-target); line-height: 0; border-radius: var(--kit-radius-xs); } /* the logo link is a 44px target at every width, also when the phone logo is 112px wide */
 .kit-wordmark img { height: var(--kit-size-target); width: auto; }
