@@ -430,7 +430,7 @@ if ( ! function_exists( 'aw_card_item' ) ) {
 function aw_card_item( $type, $state = '', $level = 2 ) {
 	$state   = '' !== $state ? $state : ( AW_HUB_CARD_STATE[ $type ] ?? 'block-md' );
 	$ref     = 'stacked-sm' === $state; // the reference list: icon + title (+ type chip), no picture, no meta row
-	$media   = $ref ? '' : '<!-- wp:post-featured-image {"isLink":' . ( 'aw_press' === $type ? 'false' : 'true' ) . ',"className":"kit-card-media"} /-->
+	$media   = $ref ? '' : '<!-- wp:post-featured-image {"isLink":' . 'true' . ',"className":"kit-card-media"} /-->
 
 ';
 	$summary = in_array( $state, array( 'block-lg', 'block-md', 'stacked-lg' ), true ) ? '
