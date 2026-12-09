@@ -432,8 +432,8 @@ function merge_group( $m, $json, $out ) {
 		// By post ID, never by key: duplicate rows can share a key (see orphan_report()).
 		$fids = array_map( 'intval', (array) $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'acf-field' AND post_parent = %d ORDER BY menu_order, ID", (int) $src['ID'] ) ) );
 		foreach ( $fids as $fid ) {
-			$f = acf_get_field_post( $fid );
-			if ( ! $f ) {
+			$f = acf_get_field( $fid ); // by ID: the field array (acf_get_field_post() returns a WP_Post)
+			if ( ! is_array( $f ) ) {
 				return "field ID {$fid} under {$src_key} could not be read";
 			}
 			if ( 'tab' === ( $f['type'] ?? '' ) || '' === ( $f['name'] ?? '' ) ) {
