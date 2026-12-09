@@ -344,3 +344,49 @@ details.aw-camp-card-fold > summary { cursor: default; }
 details.aw-camp-card-fold > summary::after { content: none !important; }
 .wp-block-details.aw-more.aw-more > summary { display: none; }
 .kit-card-body > .aw-opp-actions { position: relative; z-index: 1; margin-top: auto !important; padding-top: var(--kit-space-2); }
+
+/* === AW mobile app shell and accessibility fixes (9 Dec 2026) ===================================================
+   docs/style-token-audit-2026-12-09.md, Part 2 D (rows 1-5, 11, 17). Existing variables only; no theme.json, no
+   Global Styles. Rows: safe areas, bottom bars vs the keyboard, 48px targets, no clipping at large text, Hindi. */
+
+/* 1. Safe areas. includes/mobile-shell.php prints viewport-fit=cover, which turns env(safe-area-inset-*) on (0 in an
+   ordinary browser, so nothing moves there). The page starts under the status bar; an ink strip sits behind the status
+   bar; the sticky header stops under it. The bottom bars already add env(safe-area-inset-bottom) to their padding. */
+html { padding-top: env(safe-area-inset-top, 0px); scroll-padding-top: calc(var(--kit-header-height) + var(--wp-admin--admin-bar--height, 0px) + env(safe-area-inset-top, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; z-index: var(--kit-z-overlay); height: env(safe-area-inset-top, 0px); background: var(--wp--preset--color--secondary); pointer-events: none; }
+header.wp-block-template-part:has(.kit-site-header) { top: calc(var(--wp-admin--admin-bar--height, 0px) - var(--kit-announce-h, 0px) + env(safe-area-inset-top, 0px)); }
+:is(.kit-sticky-help, .aw-sticky-cta, .aw-help-bar) { padding-inline-start: max(var(--kit-space-2), env(safe-area-inset-left, 0px)); padding-inline-end: max(var(--kit-space-2), env(safe-area-inset-right, 0px)); }
+
+/* 2. The bottom bars give way to the on-screen keyboard: while a text field has focus they leave the screen (fixed
+   bars) or stop sticking (the Help call bar), so they never cover the field being typed in (WCAG 2.4.11). */
+body:has(:is(input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="reset"], [type="hidden"], [type="range"], [type="color"], [type="file"], [type="image"]), textarea, select, [contenteditable="true"]):focus) :is(.kit-sticky-help, .aw-sticky-cta) { transform: translateY(110%); visibility: hidden; }
+body:has(:is(input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="reset"], [type="hidden"], [type="range"], [type="color"], [type="file"], [type="image"]), textarea, select, [contenteditable="true"]):focus) .aw-help-bar { position: static; }
+
+/* 3. Tap targets of 48px (--kit-size-control) without moving anything. Footer social icons fill their 48px item;
+   small text links grow their hit area with padding that a matching negative margin takes back out of the layout. */
+:root .wp-block-social-links .wp-block-social-link-anchor { box-sizing: border-box; width: 100%; height: 100%; min-width: var(--kit-size-control); min-height: var(--kit-size-control); align-items: center; justify-content: center; }
+:root :is(.kit-powered a, .kit-tile :is(h2, h3, h4) > a, .aw-sources-read, .aw-more-title > a) { display: inline-block; padding-block: max(0px, (var(--kit-size-control) - 1lh) / 2); margin-block: calc(-1 * max(0px, (var(--kit-size-control) - 1lh) / 2)); }
+@media (pointer: coarse) {
+	:root :is(.wp-block-button__link, .wp-element-button, .kit-btn, .wp-block-button.kit-btn, .kit-share-btn, .kit-follow-btn) { min-height: var(--kit-size-control); }
+	:root :is(.wp-block-button__link, .kit-btn, .kit-share-btn) { min-width: var(--kit-size-control); }
+}
+
+/* 4. Large text (Android font size, browser zoom, WCAG 1.4.4): card dates, meta rows and tags wrap instead of being
+   cut off with an ellipsis. One-line excerpts keep their clamp (the whole card links to the full text). */
+:root :is(.kit-card, .kit-minicard, .aw-more-card, .aw-side-camp) :is(.kit-card-metarow, .kit-card-meta, .kit-card-chips, .kit-meta-row, .kit-minicard-meta, .aw-more-meta),
+:root .kit-meta-row { flex-wrap: wrap !important; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
+:root .kit-card-metarow > .kit-card-meta:last-child { overflow: visible !important; text-overflow: clip !important; }
+:root :is(.kit-card-chips, .kit-card) .kit-tag-text { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
+:root .aw-camp-band :is(p, span, a, h1, h2, h3, time, li) { overflow-wrap: anywhere; }
+
+/* 5. Hindi (lang="hi" from includes/mobile-shell.php, or set in the content): no negative tracking on Devanagari, and
+   headings that carry it get room for the marks above and below the line. */
+:root [lang|="hi"] { letter-spacing: 0; }
+:root :is(h1, h2, h3, h4, h5, h6):has([lang|="hi"]), :root :is(h1, h2, h3, h4, h5, h6):lang(hi) { line-height: max(1.35, var(--kit-leading-heading)); letter-spacing: 0; }
+
+/* 6. Taps: no grey Android tap flash on the controls that already show their own pressed (:active) state. Plain text
+   links keep the browser's flash, their only tap feedback. */
+@media (pointer: coarse) {
+	:is(.wp-block-button__link, .kit-btn, .kit-share-btn, .kit-chip, .aw-help-bar a, .kit-sticky-help a, .aw-sticky-cta a) { -webkit-tap-highlight-color: transparent; }
+}
+/* === end AW mobile fixes === */
