@@ -74,3 +74,17 @@ Recommendation: **B.** It keeps the template and its dynamic blocks in code, and
 
 - The breadcrumb fix (applied on staging; its checks now pass).
 - RankWeb's icon and hub bugs (upstream).
+
+## 8. Review against the loaded skills (wordpress-router, wp-block-themes, wp-patterns, wp-block-development, frontend-design, web-quality-accessibility, ui-ux-pro-max)
+
+- **Heading structure survives the move.** Each section that becomes a synced pattern keeps its heading level; the front page must have one h1 and no skipped levels (web-quality-accessibility 2.4.6; ui-ux-pro-max `heading-hierarchy`). Add to `checks-home.sh`: heading levels of the rendered front page.
+- **Focus and skip link.** The moved sections must not change the skip link target (`#main`) or the focus order (`ui-ux-pro-max` `focus-states`, `keyboard-nav`). Check with the signed-in browser, not the server render.
+- **Block-only markup for the synced patterns (wp-patterns guardrail 1).** The existing sections use theme classes (`kit-*`, `aw-*`) and inline style attributes. Keep them as they are for this change (the look must not change), and record in the plan that moving to preset-only markup is a separate, later step.
+- **Dynamic blocks (wp-block-development).** The `render.php`/PHP blocks (`animal-writes/home-hero`, `directoryweb/find-help`, `animal-writes/share`) stay as blocks; their attributes are not copied into `wp_block` content.
+- **Source of truth.** wp-block-themes prefers theme-owned patterns in `patterns/`. Option B puts copies in the database. The plan's recommendation stands, but once a section is copied, the database copy is the source and the theme file must be removed or marked as a fallback, or the two drift.
+- **Visual design (frontend-design, ui-ux-pro-max `primary-action`).** Option B does not change the visual design, so no redesign is part of this plan.
+
+## 9. Breadcrumb review against the same skills
+
+- The Home word is added by CSS (`content: "Home"`) on the link whose `aria-label` is already "Home". The SVG is `aria-hidden`. Screen readers get the label from `aria-label`, so the words are not duplicated. Accepted as a stop-gap: the markup comes from RankWeb and cannot be changed from the theme. The root fix is upstream.
+- The trail is a `nav` with `aria-label="Breadcrumb"` and `aria-current="page"` on the last item, which matches web-quality-accessibility 4.1.2 and ui-ux-pro-max `breadcrumb-web` (three levels).

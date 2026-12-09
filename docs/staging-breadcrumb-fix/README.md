@@ -32,3 +32,9 @@ The render check confirms, server-side: the inline style is registered, the Home
 
 - The campaign hub label "Campaign Hub" is kept. The menu says "Campaigns"; rename only if the owner asks.
 - The root cause (RankWeb's missing `home` icon, and no archive for `aw_campaign`) is a RankWeb bug to report upstream.
+
+## Accessibility review (skills: web-quality-accessibility, ui-ux-pro-max)
+
+- The Home word is added by CSS on a link that already has `aria-label="Home"`; the icon is `aria-hidden`. The label is not duplicated for screen readers. Stop-gap until RankWeb is fixed upstream.
+- The trail keeps `nav` with `aria-label="Breadcrumb"` and `aria-current="page"` on the last crumb.
+- Still to check in a signed-in browser: the word "Home" at 375 px and 1280 px, and that the crumb links keep 24×24 px targets (`web-quality-accessibility` 2.5.8).
