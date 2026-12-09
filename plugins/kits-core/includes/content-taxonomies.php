@@ -70,7 +70,7 @@ add_action(
 						'search_items'  => 'Search content types',
 						'not_found'     => 'No content types',
 					),
-					'description'  => 'What kind of item it is: news, press, legal order, guide, job. Not a tag.',
+					'description'  => 'What kind of item it is: news, press, legal order, guide, job, page, form, survey. Not a tag.',
 					'hierarchical' => true,
 				)
 			)

@@ -1,6 +1,6 @@
 {
     "key": "group_aw_news",
-    "title": "Source",
+    "title": "News source",
     "fields": [
         {
             "key": "field_aw_news_source_url",
@@ -91,11 +91,11 @@
     "menu_order": 0,
     "position": "normal",
     "style": "default",
-    "label_placement": "left",
+    "label_placement": "top",
     "instruction_placement": "field",
     "hide_on_screen": "",
     "active": true,
     "description": "News source details, filled by sourcing.",
     "show_in_rest": 0,
-    "modified": 1792108800
+    "modified": 1796112906
 }

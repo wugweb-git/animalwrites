@@ -1,6 +1,6 @@
 {
     "key": "group_aw_legal_document",
-    "title": "Document",
+    "title": "Library document",
     "fields": [
         {
             "key": "field_aw_legal_file_id",
@@ -153,11 +153,11 @@
     "menu_order": 1,
     "position": "normal",
     "style": "default",
-    "label_placement": "left",
+    "label_placement": "top",
     "instruction_placement": "field",
     "hide_on_screen": "",
     "active": true,
     "description": "Library item document: file, official number, short name, parent Act, key sections and issuer.",
     "show_in_rest": 0,
-    "modified": 1795689430
+    "modified": 1796112906
 }

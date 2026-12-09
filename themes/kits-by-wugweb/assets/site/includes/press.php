@@ -133,6 +133,17 @@ add_action(
 	}
 );
 
+/** True when SCF shows the coverage fields (group_aw_press is active): the box then keeps only the preview refresh, and SCF saves the fields. */
+if ( ! function_exists( 'aw_press_scf' ) ) {
+function aw_press_scf() {
+	if ( ! function_exists( 'acf_get_field_group' ) ) {
+		return false;
+	}
+	$group = acf_get_field_group( 'group_aw_press' );
+	return is_array( $group ) && ! empty( $group['active'] );
+}
+}
+
 /** Meta fields: key => label. */
 if ( ! function_exists( 'aw_press_fields' ) ) {
 function aw_press_fields() {
@@ -161,7 +172,7 @@ add_action(
 			function ( $post ) {
 				wp_nonce_field( 'aw_press_save', 'aw_press_nonce' );
 				echo '<p>The headline is the title above. Empty fields are filled from the article\'s own preview data when you save. The thumbnail is the featured image; replace it if it is wrong.</p><table class="form-table">';
-				foreach ( aw_press_fields() as $k => $label ) {
+				foreach ( aw_press_scf() ? array() : aw_press_fields() as $k => $label ) { // with SCF the fields are in the Press coverage box
 					$v = (string) get_post_meta( $post->ID, $k, true );
 					echo '<tr><th><label for="' . esc_attr( $k ) . '">' . esc_html( $label ) . '</label></th><td>';
 					if ( 'aw_press_format' === $k ) {
@@ -200,6 +211,9 @@ add_action(
 		if ( wp_is_post_revision( $id ) || ! isset( $_POST['aw_press_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['aw_press_nonce'] ) ), 'aw_press_save' ) || ! current_user_can( 'edit_post', $id ) ) {
 			return;
 		}
+		if ( aw_press_scf() ) {
+			return; // SCF saves the fields; the preview fetch runs after it (acf/save_post below).
+		}
 		foreach ( array_keys( aw_press_fields() ) as $k ) {
 			$raw = wp_unslash( $_POST[ $k ] ?? '' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 			$v   = in_array( $k, array( 'aw_press_url', 'aw_press_thumb_src', 'aw_press_video' ), true ) ? esc_url_raw( trim( $raw ) ) : ( 'aw_press_notes' === $k ? sanitize_textarea_field( $raw ) : sanitize_text_field( $raw ) );
@@ -217,6 +231,24 @@ add_action(
 			aw_press_fetch( $id );
 		}
 	}
+);
+
+// With SCF the fields are saved on acf/save_post; fetch the preview after that, so a link typed now is used.
+add_action(
+	'acf/save_post',
+	function ( $id ) {
+		if ( ! is_numeric( $id ) || 'aw_press' !== get_post_type( (int) $id ) || ! aw_press_scf() ) {
+			return;
+		}
+		if ( ! isset( $_POST['aw_press_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['aw_press_nonce'] ) ), 'aw_press_save' ) || ! current_user_can( 'edit_post', (int) $id ) ) {
+			return;
+		}
+		if ( ! empty( $_POST['aw_press_refresh'] ) || ! get_post_meta( (int) $id, 'aw_press_fetch', true ) ) {
+			remove_all_actions( 'save_post_aw_press' ); // aw_press_fetch updates the post
+			aw_press_fetch( (int) $id );
+		}
+	},
+	20
 );
 
 /**

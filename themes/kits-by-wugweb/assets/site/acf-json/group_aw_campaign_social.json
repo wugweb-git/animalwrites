@@ -1,6 +1,6 @@
 {
     "key": "group_aw_campaign_social",
-    "title": "Social posts",
+    "title": "Social search terms",
     "fields": [
         {
             "key": "field_aw_campaign_social_terms",
@@ -41,5 +41,5 @@
     "active": true,
     "description": "Hashtags and search strings for the campaign's social posts.",
     "show_in_rest": 0,
-    "modified": 1793577600
+    "modified": 1796112906
 }

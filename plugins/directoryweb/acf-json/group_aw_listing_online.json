@@ -129,7 +129,7 @@
             "label": "Instagram followers",
             "name": "aw_ig_followers",
             "aria-label": "",
-            "type": "text",
+            "type": "number",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
@@ -139,17 +139,15 @@
                 "id": ""
             },
             "default_value": "",
-            "placeholder": "",
-            "maxlength": "",
-            "prepend": "",
-            "append": ""
+            "min": 0,
+            "step": 1
         },
         {
             "key": "field_aw_listing_ig_posts",
             "label": "Instagram posts",
             "name": "aw_ig_posts",
             "aria-label": "",
-            "type": "text",
+            "type": "number",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
@@ -159,10 +157,8 @@
                 "id": ""
             },
             "default_value": "",
-            "placeholder": "",
-            "maxlength": "",
-            "prepend": "",
-            "append": ""
+            "min": 0,
+            "step": 1
         },
         {
             "key": "field_aw_listing_last_post",
@@ -243,7 +239,7 @@
             "label": "Google rating",
             "name": "aw_g_rating",
             "aria-label": "",
-            "type": "text",
+            "type": "number",
             "instructions": "Out of 5, e.g. 4.6",
             "required": 0,
             "conditional_logic": 0,
@@ -253,17 +249,16 @@
                 "id": ""
             },
             "default_value": "",
-            "maxlength": "",
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
+            "min": 0,
+            "step": 0.1,
+            "max": 5
         },
         {
             "key": "field_aw_listing_g_reviews",
             "label": "Google reviews",
             "name": "aw_g_reviews",
             "aria-label": "",
-            "type": "text",
+            "type": "number",
             "instructions": "How many reviews.",
             "required": 0,
             "conditional_logic": 0,
@@ -273,10 +268,8 @@
                 "id": ""
             },
             "default_value": "",
-            "maxlength": "",
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
+            "min": 0,
+            "step": 1
         }
     ],
     "location": [
@@ -291,11 +284,11 @@
     "menu_order": 5,
     "position": "normal",
     "style": "default",
-    "label_placement": "left",
+    "label_placement": "top",
     "instruction_placement": "field",
     "hide_on_screen": "",
     "active": true,
     "description": "Directory listing details. Each field reads and writes the listing meta key of the same name (animal-writes-core meta.php).",
     "show_in_rest": 0,
-    "modified": 1793506771
+    "modified": 1796112982
 }
