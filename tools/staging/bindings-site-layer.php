@@ -1,75 +1,92 @@
 <?php
 /**
- * Anchored patch for staging's content/bindings.php (site layer). Usage: php bindings-site-layer.php <live.php> <out.php>
+ * Anchored patch for staging's site layer. Usage:
+ *   php bindings-site-layer.php <live bindings.php> <out bindings.php> <live site.php> <out site.php>
  *
- * Kits Core's binding registry is gone on staging (9 Dec 2026), so this patch:
- *   1. replaces the one "add_action( 'init' ...)" block that registered animal-writes/field with a site-layer registration
- *      of BOTH "kits/post-field" and "animal-writes/field" (same values; the greyed contact buttons are not reproduced);
- *   2. defines the Kits helpers the file calls (only if they are missing): kits_post_field_sources, kits_post_field_post_id,
- *      kits_post_field_output, kits_date;
- *   3. adds a render_block rule: a block bound to an empty value is left out;
- *   4. adds the four press_* cases and their four type-map lines.
- * Every anchor must occur exactly once, or nothing is written and the script exits 1.
+ * Why it looks like this. On staging Kits Core is gone, so site.php's else-branch loads inc/site-shims.php first. That file
+ * declares kits_post_field_output, kits_post_field_post_id and kits_post_field_sources as STUBS THAT RETURN NULL. Declared
+ * stubs cannot be replaced, so this patch does not try: it renames every call to those names in bindings.php to aw_pf_*
+ * (own helpers, defined here), and it adds 'bindings' to site.php's else-branch load list.
+ *
+ * Steps (every anchor must match exactly the stated number of times, or nothing is written and the script exits 1):
+ *   1. rename the three Kits calls in bindings.php to aw_pf_output / aw_pf_post_id / aw_pf_sources (each at least once);
+ *   2. replace the one init block that registers animal-writes/field with registration of BOTH sources, plus the aw_pf_*
+ *      helpers, the kits_date fallback (only if missing), and a render_block rule that leaves out an empty bound block;
+ *   3. add the four press_* cases and their type-map lines;
+ *   4. site.php: add 'bindings' to the else-branch list, after 'news-article' (exactly once).
  */
 
-if ( $argc < 3 ) {
-	fwrite( STDERR, "usage: php bindings-site-layer.php <live.php> <out.php>\n" );
+if ( $argc < 5 ) {
+	fwrite( STDERR, "usage: php bindings-site-layer.php <live bindings.php> <out bindings.php> <live site.php> <out site.php>\n" );
 	exit( 2 );
 }
-$src = file_get_contents( $argv[1] );
-if ( false === $src ) {
-	fwrite( STDERR, "cannot read {$argv[1]}\n" );
+
+$src  = file_get_contents( $argv[1] );
+$site = file_get_contents( $argv[3] );
+if ( false === $src || false === $site ) {
+	fwrite( STDERR, "cannot read input\n" );
+	exit( 1 );
+}
+
+function fail( $msg ) {
+	fwrite( STDERR, $msg . "\n" );
 	exit( 1 );
 }
 
 function anchor_once( $s, $needle, $label ) {
 	$n = substr_count( $s, $needle );
 	if ( 1 !== $n ) {
-		fwrite( STDERR, "anchor '{$label}' found {$n} times (want 1)\n" );
-		exit( 1 );
+		fail( "anchor '{$label}' found {$n} times (want 1)" );
 	}
 	return strpos( $s, $needle );
 }
 
-// 1. The init block that registers animal-writes/field.
+// 1. Rename the Kits calls (the stubs in site-shims.php must not be used).
+$renames = array(
+	'kits_post_field_output('  => 'aw_pf_output(',
+	'kits_post_field_post_id(' => 'aw_pf_post_id(',
+	'kits_post_field_sources(' => 'aw_pf_sources(',
+);
+foreach ( $renames as $from => $to ) {
+	if ( substr_count( $src, $from ) < 1 ) {
+		fail( "rename '{$from}': not found" );
+	}
+	$src = str_replace( $from, $to, $src );
+}
+
+// 2. The init block that registers animal-writes/field (matched after the rename: its text is unchanged).
 $init = "add_action(\n\t'init',\n\tfunction () {\n\t\tif ( ! function_exists( 'register_block_bindings_source' ) ) {";
 $a    = anchor_once( $src, $init, 'init block' );
 $b    = strpos( $src, "\n);\n", $a );
 if ( false === $b ) {
-	fwrite( STDERR, "init block end not found\n" );
-	exit( 1 );
+	fail( 'init block end not found' );
 }
 $block_end = $b + strlen( "\n);\n" );
 
 $new_block = <<<'NEW'
 /*
- * Site-layer sources (9 Dec 2026). Kits Core's binding registry is gone on staging, so the two names the templates use are
- * registered here: "kits/post-field" and "animal-writes/field" (the saved name). Same values and escaping as before.
+ * Site-layer sources (9 Dec 2026). Kits Core's registry is gone on staging, so both names the templates use are registered
+ * here: "kits/post-field" and "animal-writes/field" (the saved name). Helpers are aw_pf_* because inc/site-shims.php declares
+ * the Kits names as null-returning stubs.
  */
-if ( ! function_exists( 'kits_post_field_sources' ) ) {
-	function kits_post_field_sources() {
+if ( ! function_exists( 'aw_pf_sources' ) ) {
+	function aw_pf_sources() {
 		return array( 'kits/post-field', 'animal-writes/field' );
 	}
 }
-if ( ! function_exists( 'kits_post_field_post_id' ) ) {
-	function kits_post_field_post_id( $instance = null ) {
+if ( ! function_exists( 'aw_pf_post_id' ) ) {
+	function aw_pf_post_id( $instance = null ) {
 		$ctx = is_object( $instance ) && isset( $instance->context['postId'] ) ? (int) $instance->context['postId'] : 0;
 		return $ctx ? $ctx : (int) get_the_ID();
 	}
 }
-if ( ! function_exists( 'kits_date' ) ) {
-	function kits_date( $datetime, $format = '', $cls = '' ) {
-		$format = $format ? $format : get_option( 'date_format' );
-		return date_i18n( $format, strtotime( $datetime ) );
-	}
-}
-if ( ! function_exists( 'kits_post_field_output' ) ) {
-	function kits_post_field_output( $key, $post_id ) {
+if ( ! function_exists( 'aw_pf_output' ) ) {
+	function aw_pf_output( $key, $post_id ) {
 		$value = aw_binding_value( (string) $key, (int) $post_id );
 		if ( '' === (string) $value ) {
 			return '';
 		}
-		if ( in_array( $key, array( 'source_url', 'phone_url', 'whatsapp_url', 'email_url', 'website', 'apply_url', 'file_url', 'press_url' ), true ) ) {
+		if ( in_array( $key, array( 'source_url', 'phone_url', 'whatsapp_url', 'email_url', 'website', 'apply_url', 'file_url', 'press_url', 'donate_url', 'volunteer_url', 'maps_url' ), true ) ) {
 			return esc_url( $value );
 		}
 		if ( 'deadline' === $key ) {
@@ -78,31 +95,37 @@ if ( ! function_exists( 'kits_post_field_output' ) ) {
 		return esc_html( $value );
 	}
 }
-if ( ! function_exists( 'aw_register_post_field_sources' ) ) {
-	function aw_register_post_field_sources() {
+if ( ! function_exists( 'kits_date' ) ) {
+	function kits_date( $datetime, $format = '', $cls = '' ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter -- Kits Core's signature
+		$format = $format ? $format : get_option( 'date_format' );
+		return date_i18n( $format, strtotime( $datetime ) );
+	}
+}
+if ( ! function_exists( 'aw_pf_register' ) ) {
+	function aw_pf_register() {
 		if ( ! function_exists( 'register_block_bindings_source' ) || ! function_exists( 'get_all_registered_block_bindings_sources' ) ) {
 			return;
 		}
 		$have = array_keys( get_all_registered_block_bindings_sources() );
-		foreach ( kits_post_field_sources() as $name ) {
+		foreach ( aw_pf_sources() as $name ) {
 			if ( in_array( $name, $have, true ) ) {
 				continue;
 			}
 			register_block_bindings_source(
 				$name,
 				array(
-					'label'              => __( 'Animal Writes post field', 'kits-by-wugweb' ),
+					'label'              => __( 'Animal Writes field', 'kits-by-wugweb' ),
 					'uses_context'       => array( 'postId' ),
-					'get_value_callback' => fn( $args, $block ) => kits_post_field_output( (string) ( $args['key'] ?? '' ), kits_post_field_post_id( $block ) ),
+					'get_value_callback' => fn( $args, $block ) => aw_pf_output( (string) ( $args['key'] ?? '' ), aw_pf_post_id( $block ) ),
 				)
 			);
 		}
 	}
 }
 if ( did_action( 'init' ) ) {
-	aw_register_post_field_sources(); // loaded after init: register now
+	aw_pf_register(); // loaded after init: register now
 } else {
-	add_action( 'init', 'aw_register_post_field_sources' );
+	add_action( 'init', 'aw_pf_register' );
 }
 
 /* A block bound to an empty value is left out (the rule Kits Core used to apply). */
@@ -113,12 +136,12 @@ add_filter(
 		if ( ! is_array( $bindings ) || ! $bindings ) {
 			return $content;
 		}
-		$post_id = kits_post_field_post_id( $instance );
+		$post_id = aw_pf_post_id( $instance );
 		foreach ( $bindings as $binding ) {
-			if ( ! in_array( $binding['source'] ?? '', kits_post_field_sources(), true ) ) {
+			if ( ! in_array( $binding['source'] ?? '', aw_pf_sources(), true ) ) {
 				continue;
 			}
-			if ( '' === kits_post_field_output( (string) ( $binding['args']['key'] ?? '' ), $post_id ) ) {
+			if ( '' === aw_pf_output( (string) ( $binding['args']['key'] ?? '' ), $post_id ) ) {
 				return '';
 			}
 		}
@@ -132,7 +155,7 @@ $new_block .= "\n";
 
 $out = substr( $src, 0, $a ) . $new_block . substr( $src, $block_end );
 
-// 2. Press cases, before the file_url case.
+// 3. Press cases, before the file_url case.
 $case_anchor = "\t\tcase 'file_url':";
 $c           = anchor_once( $out, $case_anchor, "case 'file_url'" );
 $cases       = <<<'CASES'
@@ -152,14 +175,22 @@ $cases       = <<<'CASES'
 CASES;
 $out = substr( $out, 0, $c ) . $cases . substr( $out, $c );
 
-// 3. Type-map lines, after the file_url type line.
+// 4. Type-map lines, after the file_url type line.
 $type_line = "\t\t\t'file_url'          => 'url',\n";
 $d         = anchor_once( $out, $type_line, "'file_url' type line" );
 $types     = "\t\t\t'press_url'         => 'url',\n\t\t\t'press_outlet'      => 'text',\n\t\t\t'press_meta'        => 'text',\n\t\t\t'press_read_label'  => 'text',\n";
 $out       = substr( $out, 0, $d + strlen( $type_line ) ) . $types . substr( $out, $d + strlen( $type_line ) );
 
+// 5. site.php: 'bindings' into the else-branch list, after 'news-article' (the else list has no 'bindings' yet).
+$site_anchor = "'news-article', 'also-reported', 'display'";
+$s           = anchor_once( $site, $site_anchor, "site.php else-branch list" );
+$site_out    = substr( $site, 0, $s ) . "'news-article', 'bindings', 'also-reported', 'display'" . substr( $site, $s + strlen( $site_anchor ) );
+
 if ( false === file_put_contents( $argv[2], $out ) ) {
-	fwrite( STDERR, "cannot write {$argv[2]}\n" );
-	exit( 1 );
+	fail( "cannot write {$argv[2]}" );
 }
-echo "patched: " . strlen( $out ) . " bytes, press cases: " . substr_count( $out, "case 'press_url':" ) . ", type lines: " . substr_count( $out, "'press_url'         => 'url'," ) . " (want 1 and 1)\n";
+if ( false === file_put_contents( $argv[4], $site_out ) ) {
+	fail( "cannot write {$argv[4]}" );
+}
+echo 'patched bindings: ' . strlen( $out ) . ' bytes; press cases: ' . substr_count( $out, "case 'press_url':" ) . ', type lines: ' . substr_count( $out, "'press_url'         => 'url'," ) . " (want 1 and 1)\n";
+echo "patched site.php: 'bindings' added to the else-branch list\n";
