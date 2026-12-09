@@ -82,13 +82,20 @@ if ( 'rollback' === $mode ) {
 	foreach ( glob( $out . '/moved/*.json' ) ?: array() as $f ) {
 		copy( $f, $json . '/' . basename( $f ) );
 	}
-	$terms = json_decode( (string) file_get_contents( $out . '/terms-created.json' ), true );
+	$terms = is_file( $out . '/terms-created.json' ) ? json_decode( (string) file_get_contents( $out . '/terms-created.json' ), true ) : array();
 	foreach ( (array) $terms as $t ) {
 		wp_delete_term( (int) $t['term_id'], 'kits_media_type' );
 	}
 	say( 'terms removed: ' . count( (array) $terms ) );
 	say( 'RESULT:OK' );
 	exit( 0 );
+}
+
+/** The published DB group with this key, read from the DB. acf_get_field_group() by key can return the Local JSON copy (ID 0). */
+function group_db( $key ) {
+	global $wpdb;
+	$id = (int) $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'acf-field-group' AND post_name = %s AND post_status = 'publish' LIMIT 1", $key ) );
+	return $id ? acf_get_field_group( $id ) : false;
 }
 
 // Fixed plan. Keys are the live DB/JSON keys on staging (inventory 9 Dec 2026).
@@ -177,7 +184,7 @@ function expected_names( $merges, $imports, $json ) {
 	foreach ( $merges as $m ) {
 		$names = array();
 		foreach ( array_keys( $m['parts'] ) as $k ) {
-			$g = acf_get_field_group( $k );
+			$g = group_db( $k );
 			foreach ( (array) ( $g ? acf_get_fields( $g ) : array() ) as $f ) {
 				if ( 'tab' !== ( $f['type'] ?? '' ) && '' !== ( $f['name'] ?? '' ) ) {
 					$names[] = $f['name'];
@@ -201,7 +208,7 @@ function expected_names( $merges, $imports, $json ) {
 
 /** Add the Home card tab and its four optional text fields to the target group. Skips any field that already exists. */
 function add_home_card( $target, $home_card ) {
-	$g = acf_get_field_group( $target );
+	$g = group_db( $target );
 	if ( ! $g || empty( $g['ID'] ) ) {
 		fail_now( "{$target} has no DB row, so the Home card cannot be parented to it" );
 	}
@@ -274,7 +281,7 @@ function def_diff( $scf, $plugin ) {
 
 /** DB field names of a group against the field names in the plugin's JSON file. Empty = match. */
 function group_field_diff( $key, $json_path ) {
-	$g   = acf_get_field_group( $key );
+	$g   = group_db( $key );
 	$db  = array();
 	foreach ( (array) ( $g ? acf_get_fields( $g ) : array() ) as $f ) {
 		if ( 'tab' !== ( $f['type'] ?? '' ) && '' !== ( $f['name'] ?? '' ) ) {
@@ -303,7 +310,7 @@ function final_plan( $merges, $json, $home_card ) {
 	foreach ( $merges as $m ) {
 		$final = array();
 		foreach ( array_keys( $m['parts'] ) as $src ) {
-			$g  = acf_get_field_group( $src );
+			$g  = group_db( $src );
 			$db = array();
 			foreach ( (array) ( $g ? acf_get_fields( $g ) : array() ) as $f ) {
 				if ( 'tab' !== ( $f['type'] ?? '' ) && '' !== ( $f['name'] ?? '' ) ) {
@@ -372,7 +379,7 @@ function retire_candidates( $retire ) {
 
 /** Create the tab and move the parts' fields into the target group. */
 function merge_group( $m, $json, $out ) {
-	$target = acf_get_field_group( $m['target'] );
+	$target = group_db( $m['target'] );
 	if ( ! $target || empty( $target['ID'] ) ) {
 		return "target {$m['target']} has no DB row (ID 0): refusing to parent fields to a key";
 	}
@@ -383,7 +390,7 @@ function merge_group( $m, $json, $out ) {
 		if ( ! acf_get_field( $tab_key ) ) {
 			acf_update_field( array( 'key' => $tab_key, 'label' => $label, 'name' => '', 'type' => 'tab', 'parent' => $pid, 'placement' => 'top', 'endpoint' => 0, 'menu_order' => $order++ ) );
 		}
-		$src = $src_key === $m['target'] ? $target : acf_get_field_group( $src_key );
+		$src = $src_key === $m['target'] ? $target : group_db( $src_key );
 		if ( ! $src ) {
 			continue; // already merged on an earlier run
 		}
@@ -403,11 +410,11 @@ function merge_group( $m, $json, $out ) {
 			}
 		}
 	}
-	$target          = acf_get_field_group( $m['target'] );
+	$target          = group_db( $m['target'] );
 	$target['title'] = $m['title'];
 	acf_update_field_group( $target );
 	if ( function_exists( 'acf_write_json_field_group' ) ) {
-		acf_write_json_field_group( acf_get_field_group( $m['target'] ) ); // JSON is the source of truth (owner)
+		acf_write_json_field_group( group_db( $m['target'] ) ); // JSON is the source of truth (owner): written from the DB group
 	}
 	return null;
 }
@@ -493,7 +500,7 @@ foreach ( $imports as $k ) {
 		fail_now( 'no Local JSON for ' . $k );
 	}
 	unset( $d['local'], $d['local_file'], $d['ID'] );
-	if ( ! acf_get_field_group( $k ) ) {
+	if ( ! group_db( $k ) ) {
 		acf_import_field_group( $d );
 	}
 	rename( $path, $out . '/moved/' . $k . '.json' );
@@ -573,7 +580,7 @@ say( 'TERMS created ' . count( $created ) . ' of ' . count( (array) $terms_in ) 
 // ---------- checks ----------
 $pass = true;
 foreach ( $expected as $target => $names ) {
-	$g      = acf_get_field_group( $target );
+	$g      = group_db( $target );
 	$have   = $g ? array_map( fn( $f ) => $f['name'], array_filter( (array) acf_get_fields( $g ), fn( $f ) => 'tab' !== ( $f['type'] ?? '' ) && '' !== ( $f['name'] ?? '' ) ) ) : array();
 	$miss   = array_diff( $names, $have );
 	if ( $miss ) {
@@ -585,7 +592,7 @@ foreach ( $expected as $target => $names ) {
 }
 foreach ( $merges as $m ) {
 	foreach ( array_keys( $m['parts'] ) as $src ) {
-		if ( $src !== $m['target'] && acf_get_field_group( $src ) && get_post_status( acf_get_field_group( $src )['ID'] ) !== 'trash' ) {
+		if ( $src !== $m['target'] && group_db( $src ) ) {
 			$pass = false;
 			say( "CHECK {$src}: still live after merge" );
 		}
