@@ -1,0 +1,180 @@
+Tables: 178 planned, unclassified 0. Report: /home/u544169507/aw-sync-dryrun/state/tables-report.md
+table	class	group	prod_rows	staging_rows	schema	add	update	conflict	remap	skip	unchanged	staging_only	post_fk_remap	nodate_missing	note
+wp_accessibility_checker	b	misc plugins	0	0	same	0	0	0	0	0	0	0	0	0	empty or cache
+wp_actionscheduler_actions	d	Action Scheduler	10762	3246	same	0	0	0	0	0	0	0	0	0	scheduled jobs would run on staging
+wp_actionscheduler_claims	d	Action Scheduler	88	72	same	0	0	0	0	0	0	0	0	0	scheduled jobs would run on staging
+wp_actionscheduler_groups	d	Action Scheduler	8	8	same	0	0	0	0	0	0	0	0	0	scheduled jobs would run on staging
+wp_actionscheduler_logs	b	Action Scheduler	29934	10543	same	0	0	0	0	0	0	0	0	0	log
+wp_aica_costs	b	AI content (aica)	0	0	same	0	0	0	0	0	0	0	0	0	log or empty
+wp_aica_internal_links	b	AI content (aica)	229	229	same	0	0	0	0	0	0	0	0	0	derived internal link suggestions
+wp_aica_log	b	AI content (aica)	1	1	same	0	0	0	0	0	0	0	0	0	log or empty
+wp_aica_seen_articles	b	AI content (aica)	0	0	same	0	0	0	0	0	0	0	0	0	log or empty
+wp_automatorwp_actions	b	misc plugins	0	0	same	0	0	0	0	0	0	0	0	0	empty
+wp_automatorwp_actions_meta	d	AutomatorWP	0	0	same	0	0	0	0	0	0	0	0	0	automations can act on events; all empty today
+wp_automatorwp_automations	d	AutomatorWP	0	0	same	0	0	0	0	0	0	0	0	0	automations can act on events; all empty today
+wp_automatorwp_automations_meta	d	AutomatorWP	0	0	same	0	0	0	0	0	0	0	0	0	automations can act on events; all empty today
+wp_automatorwp_logs	d	AutomatorWP	0	0	same	0	0	0	0	0	0	0	0	0	automations can act on events; all empty today
+wp_automatorwp_logs_meta	d	AutomatorWP	0	0	same	0	0	0	0	0	0	0	0	0	automations can act on events; all empty today
+wp_automatorwp_triggers	d	AutomatorWP	0	0	same	0	0	0	0	0	0	0	0	0	automations can act on events; all empty today
+wp_automatorwp_triggers_meta	d	AutomatorWP	0	0	same	0	0	0	0	0	0	0	0	0	automations can act on events; all empty today
+wp_av_petitioner_submissions	b	misc plugins	0	0	same	0	0	0	0	0	0	0	0	0	empty or cache
+wp_aw_camp_letters	a	kits/aw_*	8588	8577	same	11	0	0	0	0	8577	0	0	0	personal
+wp_aw_enrich	a	sourceweb (enrich queue)	38345	37121	same	1224	1	0	0	519	36601	0	0	0	
+wp_aw_form_raw	a	kits/aw_*	8769	8686	same	83	0	14	0	0	8672	0	0	0	personal
+wp_aw_link_audit	b	kits/aw_* (link audit)	0	0	same	0	0	0	0	0	0	0	0	0	derived: re-checked by the site
+wp_aw_link_keywords	b	kits/aw_*	0	0	same	0	0	0	0	0	0	0	0	0	empty on both
+wp_aw_links	b	kits/aw_*	0	0	same	0	0	0	0	0	0	0	0	0	empty on both
+wp_aw_si_keywords	a	insightweb (keywords)	19896	15686	same	0	0	8018	0	0	7668	0	0	4210	
+wp_aw_si_kw_map	b	insightweb (derived)	194	178	same	0	0	0	0	0	0	0	0	0	derived from keywords and pages
+wp_aw_si_kw_pages	b	insightweb (derived)	3605	3268	same	0	0	0	0	0	0	0	0	0	derived from keyword pages
+wp_aw_si_links	a	insightweb (links)	88	88	same	0	0	0	0	0	88	0	0	0	
+wp_aw_si_obs	b	insightweb (fetched)	385202	294656	same	0	0	0	0	0	0	0	0	0	time series from API pulls
+wp_aw_si_rising	b	insightweb (derived)	272	220	same	0	0	0	0	0	0	0	0	0	derived trend
+wp_aw_si_scores	b	insightweb (derived)	19896	15686	same	0	0	0	0	0	0	0	0	0	derived score
+wp_aw_si_visits	b	insightweb (fetched)	192039	144023	same	0	0	0	0	0	0	0	0	0	time series from analytics pulls
+wp_aw_silo_items	b	kits/aw_*	0	0	same	0	0	0	0	0	0	0	0	0	empty on both
+wp_aw_silos	b	kits/aw_*	0	0	same	0	0	0	0	0	0	0	0	0	empty on both
+wp_aw_subscribers	a	kits/aw_*	408	408	same	0	0	0	0	0	408	0	0	0	personal
+wp_aw_volunteers	a	kits/aw_*	386	386	same	0	0	0	0	0	386	0	0	0	personal
+wp_cwvpb_critical_urls	b	CWV (cwvpb)	163	163	same	0	0	0	0	0	0	0	0	0	cache, regenerated
+wp_desktop_mode_file_placements	c	desktop mode (staging only)	3	3	same	0	0	0	0	0	0	0	0	0	staging-only plugin tables
+wp_desktop_mode_file_tombstones	c	desktop mode (staging only)	0	0	same	0	0	0	0	0	0	0	0	0	staging-only plugin tables
+wp_desktop_mode_folder_shares	c	desktop mode (staging only)	0	0	same	0	0	0	0	0	0	0	0	0	staging-only plugin tables
+wp_desktop_mode_folders	c	desktop mode (staging only)	0	0	same	0	0	0	0	0	0	0	0	0	staging-only plugin tables
+wp_desktop_mode_share_user_decisions	c	desktop mode (staging only)	0	0	same	0	0	0	0	0	0	0	0	0	staging-only plugin tables
+wp_desktop_mode_stored_files	c	desktop mode (staging only)	0	0	same	0	0	0	0	0	0	0	0	0	staging-only plugin tables
+wp_fc_campaign_emails	d	FluentCRM	159	159	same	0	0	0	0	0	0	0	0	0	outgoing email queue and history
+wp_fc_campaign_url_metrics	d	FluentCRM	5	5	same	0	0	0	0	0	0	0	0	0	click tracking from sent mail
+wp_fc_campaigns	d	FluentCRM	3	3	same	0	0	0	0	0	0	0	0	0	campaigns send email
+wp_fc_funnel_metrics	d	FluentCRM	0	0	same	0	0	0	0	0	0	0	0	0	automated email funnels
+wp_fc_funnel_sequences	d	FluentCRM	0	0	same	0	0	0	0	0	0	0	0	0	automated email funnels
+wp_fc_funnel_subscribers	d	FluentCRM	0	0	same	0	0	0	0	0	0	0	0	0	automated email funnels
+wp_fc_funnels	d	FluentCRM	0	0	same	0	0	0	0	0	0	0	0	0	automated email funnels
+wp_fc_lists	a	FluentCRM	1	1	same	0	0	0	0	0	1	0	0	0	
+wp_fc_meta	a	FluentCRM	22	22	same	0	0	2	0	0	20	0	0	0	
+wp_fc_subscribers	a	FluentCRM	8305	8257	same	48	1	0	0	0	8256	0	0	0	personal; FluentCRM sending must be off on staging first
+wp_fc_tags	a	FluentCRM	22	22	same	0	0	0	0	0	22	0	0	0	
+wp_fc_term_relations	a	FluentCRM	3	3	same	0	0	0	0	0	3	0	0	0	
+wp_fc_terms	b	FluentCRM	1	1	same	0	0	0	0	0	0	0	0	0	empty
+wp_fc_url_stores	a	FluentCRM	3	3	same	0	0	0	0	0	3	0	0	0	
+wp_ff_scheduled_actions	d	forms (FluentForms)	0	0	same	0	0	0	0	0	0	0	0	0	scheduled form actions (notifications, feeds)
+wp_fluentform_form_analytics	b	forms (FluentForms)	0	0	same	0	0	0	0	0	0	0	0	0	analytics, empty
+wp_fluentform_forms	a	forms (FluentForms)	8	8	same	0	0	0	0	2	6	0	0	0	
+wp_fluentform_logs	b	forms (FluentForms)	8606	8528	same	0	0	0	0	0	0	0	0	0	log
+wp_fluentform_submissions	a	forms (FluentForms)	8475	8407	same	68	0	0	0	8	8399	0	0	0	personal
+wp_fsmpt_email_logs	b	mail logs	1	1	same	0	0	0	0	0	0	0	0	0	mail log, empty or old
+wp_fwcsm_uploads	b	misc plugins	0	0	same	0	0	0	0	0	0	0	0	0	empty or cache
+wp_ilj_linkindex	b	misc plugins	0	0	same	0	0	0	0	0	0	0	0	0	empty or cache
+wp_jetpack_sync_queue	b	Jetpack	0		only on prod	0	0	0	0	0	0	0	0	0	sync queue, prod only
+wp_litespeed_crawler	b	LiteSpeed	11117	11117	same	0	0	0	0	0	0	0	0	0	cache and crawl state
+wp_litespeed_crawler_blacklist	b	LiteSpeed	121	11	same	0	0	0	0	0	0	0	0	0	cache and crawl state
+wp_litespeed_url	b	LiteSpeed	0	0	same	0	0	0	0	0	0	0	0	0	cache and crawl state
+wp_litespeed_url_file	b	LiteSpeed	0	0	same	0	0	0	0	0	0	0	0	0	cache and crawl state
+wp_mailweb_queue	d	mailweb	74	171	same	0	0	0	0	0	0	0	0	0	outgoing mail queue
+wp_openstation_presence	b	live presence	1	1	same	0	0	0	0	0	0	0	0	0	session presence
+wp_pc_commentmeta	c	staging: pc_* (copy of core tables)	0	0	same	0	0	0	0	0	0	0	0	0	a second set of WordPress core tables; unknown purpose
+wp_pc_comments	c	staging: pc_* (copy of core tables)	0	0	same	0	0	0	0	0	0	0	0	0	a second set of WordPress core tables; unknown purpose
+wp_pc_links	c	staging: pc_* (copy of core tables)	0	0	same	0	0	0	0	0	0	0	0	0	a second set of WordPress core tables; unknown purpose
+wp_pc_mailweb_queue	d	staging: pc_* copy	0	0	same	0	0	0	0	0	0	0	0	0	outgoing mail queue copy
+wp_pc_options	c	staging: pc_* (copy of core tables)	108	108	same	0	0	0	0	0	0	0	0	0	a second set of WordPress core tables; unknown purpose
+wp_pc_postmeta	c	staging: pc_* (copy of core tables)	0	0	same	0	0	0	0	0	0	0	0	0	a second set of WordPress core tables; unknown purpose
+wp_pc_posts	c	staging: pc_* (copy of core tables)	0	0	same	0	0	0	0	0	0	0	0	0	a second set of WordPress core tables; unknown purpose
+wp_pc_term_relationships	c	staging: pc_* (copy of core tables)	0	0	same	0	0	0	0	0	0	0	0	0	a second set of WordPress core tables; unknown purpose
+wp_pc_term_taxonomy	c	staging: pc_* (copy of core tables)	0	0	same	0	0	0	0	0	0	0	0	0	a second set of WordPress core tables; unknown purpose
+wp_pc_termmeta	c	staging: pc_* (copy of core tables)	0	0	same	0	0	0	0	0	0	0	0	0	a second set of WordPress core tables; unknown purpose
+wp_pc_terms	c	staging: pc_* (copy of core tables)	0	0	same	0	0	0	0	0	0	0	0	0	a second set of WordPress core tables; unknown purpose
+wp_pc_usermeta	c	staging: pc_* (copy of core tables)	16	16	same	0	0	0	0	0	0	0	0	0	a second set of WordPress core tables; unknown purpose
+wp_pc_users	c	staging: pc_* (copy of core tables)	1	1	same	0	0	0	0	0	0	0	0	0	a second set of WordPress core tables; unknown purpose
+wp_rank_math_404_logs	b	rankweb / Rank Math	2387	1405	same	0	0	0	0	0	0	0	0	0	log or fetched from Google / derived
+wp_rank_math_analytics_gsc	b	rankweb / Rank Math	26548	16778	same	0	0	0	0	0	0	0	0	0	log or fetched from Google / derived
+wp_rank_math_analytics_inspections	b	rankweb / Rank Math	823	793	same	0	0	0	0	0	0	0	0	0	log or fetched from Google / derived
+wp_rank_math_analytics_objects	b	rankweb / Rank Math	6584	6583	same	0	0	0	0	0	0	0	0	0	log or fetched from Google / derived
+wp_rank_math_internal_links	b	rankweb / Rank Math	1445	1379	same	0	0	0	0	0	0	0	0	0	log or fetched from Google / derived
+wp_rank_math_internal_meta	b	rankweb / Rank Math	9081	8438	same	0	0	0	0	0	0	0	0	0	log or fetched from Google / derived
+wp_rank_math_redirections	a	rankweb / Rank Math	5533	5453	same	80	0	0	0	293	5160	0	0	0	
+wp_rank_math_redirections_cache	b	rankweb / Rank Math	6209	5301	same	0	0	0	0	0	0	0	0	0	log or fetched from Google / derived
+wp_simple_history	b	Simple History	13032	35527	same	0	0	0	0	0	0	0	0	0	activity log
+wp_simple_history_contexts	b	Simple History	473090	1370387	same	0	0	0	0	0	0	0	0	0	activity log
+wp_wpbdp_form_fields	b	directoryweb (legacy wpbdp)	10	10	same	0	0	0	0	0	0	0	0	0	legacy directory plugin; config only
+wp_wpbdp_listings	b	directoryweb (legacy wpbdp)	0	0	same	0	0	0	0	0	0	0	0	0	legacy directory plugin; config only
+wp_wpbdp_logs	b	directoryweb (legacy wpbdp)	0	0	same	0	0	0	0	0	0	0	0	0	legacy directory plugin; config only
+wp_wpbdp_payments	b	directoryweb (legacy wpbdp)	0	0	same	0	0	0	0	0	0	0	0	0	legacy directory plugin; config only
+wp_wpbdp_plans	b	directoryweb (legacy wpbdp)	2	2	same	0	0	0	0	0	0	0	0	0	legacy directory plugin; config only
+wp_wpdm_social_shares	b	misc plugins	0	0	same	0	0	0	0	0	0	0	0	0	empty or cache
+wp_wpdm_visitors	b	misc plugins	0	0	same	0	0	0	0	0	0	0	0	0	empty or cache
+wp_wpil_ai_batch_log	b	Link Whisper (wpil)	0	0	same	0	0	0	0	0	0	0	0	0	AI and link cache, mostly empty
+wp_wpil_ai_completed_batch_log	b	Link Whisper (wpil)	0	0	same	0	0	0	0	0	0	0	0	0	AI and link cache, mostly empty
+wp_wpil_ai_embedding_calculation_data	b	Link Whisper (wpil)	0	0	same	0	0	0	0	0	0	0	0	0	AI and link cache, mostly empty
+wp_wpil_ai_embedding_calculation_data_v2	b	Link Whisper (wpil)	0	0	same	0	0	0	0	0	0	0	0	0	AI and link cache, mostly empty
+wp_wpil_ai_embedding_data	b	Link Whisper (wpil)	0	0	same	0	0	0	0	0	0	0	0	0	AI and link cache, mostly empty
+wp_wpil_ai_embedding_phrase_calculation_data	b	Link Whisper (wpil)	0	0	same	0	0	0	0	0	0	0	0	0	AI and link cache, mostly empty
+wp_wpil_ai_embedding_phrase_data	b	Link Whisper (wpil)	0	0	same	0	0	0	0	0	0	0	0	0	AI and link cache, mostly empty
+wp_wpil_ai_error_log	b	Link Whisper (wpil)	0	0	same	0	0	0	0	0	0	0	0	0	AI and link cache, mostly empty
+wp_wpil_ai_keyword_data	b	Link Whisper (wpil)	0	0	same	0	0	0	0	0	0	0	0	0	AI and link cache, mostly empty
+wp_wpil_ai_linking	b	Link Whisper (wpil)	0	0	same	0	0	0	0	0	0	0	0	0	AI and link cache, mostly empty
+wp_wpil_ai_post_data	b	Link Whisper (wpil)	0	0	same	0	0	0	0	0	0	0	0	0	AI and link cache, mostly empty
+wp_wpil_ai_processed_sentences	b	Link Whisper (wpil)	0	0	same	0	0	0	0	0	0	0	0	0	AI and link cache, mostly empty
+wp_wpil_ai_product_data	b	Link Whisper (wpil)	0	0	same	0	0	0	0	0	0	0	0	0	AI and link cache, mostly empty
+wp_wpil_ai_suggested_anchors	b	Link Whisper (wpil)	0	0	same	0	0	0	0	0	0	0	0	0	AI and link cache, mostly empty
+wp_wpil_ai_system_error_log	b	Link Whisper (wpil)	0	0	same	0	0	0	0	0	0	0	0	0	AI and link cache, mostly empty
+wp_wpil_ai_token_use_data	b	Link Whisper (wpil)	0	0	same	0	0	0	0	0	0	0	0	0	AI and link cache, mostly empty
+wp_wpil_broken_links	b	Link Whisper (wpil)	1	1	same	0	0	0	0	0	0	0	0	0	AI and link cache, mostly empty
+wp_wpil_click_data	b	Link Whisper (wpil)	2878	2878	same	0	0	0	0	0	0	0	0	0	click log and derived keyword and link reports
+wp_wpil_ignore_links	b	Link Whisper (wpil)	0	0	same	0	0	0	0	0	0	0	0	0	AI and link cache, mostly empty
+wp_wpil_link_mapping	b	Link Whisper (wpil)	0	0	same	0	0	0	0	0	0	0	0	0	AI and link cache, mostly empty
+wp_wpil_relation_mapping	b	Link Whisper (wpil)	0	0	same	0	0	0	0	0	0	0	0	0	AI and link cache, mostly empty
+wp_wpil_report_links	b	Link Whisper (wpil)	879	879	same	0	0	0	0	0	0	0	0	0	click log and derived keyword and link reports
+wp_wpil_sitemaps	b	Link Whisper (wpil)	0	0	same	0	0	0	0	0	0	0	0	0	AI and link cache, mostly empty
+wp_wpil_snoozed_links	b	Link Whisper (wpil)	0	0	same	0	0	0	0	0	0	0	0	0	AI and link cache, mostly empty
+wp_wpil_target_keyword_data	b	Link Whisper (wpil)	6665	6665	same	0	0	0	0	0	0	0	0	0	click log and derived keyword and link reports
+wp_wpil_telemetry_log	b	Link Whisper (wpil)	0	0	same	0	0	0	0	0	0	0	0	0	AI and link cache, mostly empty
+wp_wpil_tracked_link_ids	b	Link Whisper (wpil)	0	0	same	0	0	0	0	0	0	0	0	0	AI and link cache, mostly empty
+wp_wpmailsmtp_debug_events	b	mail logs	0	0	same	0	0	0	0	0	0	0	0	0	mail log, empty or old
+wp_wpmailsmtp_tasks_meta	b	mail logs	0	0	same	0	0	0	0	0	0	0	0	0	mail log, empty or old
+wp_bit_social_accounts	d	Bit Social (staging only)		0	only on staging	0	0	0	0	0	0	0	0	0	publishes to social networks; holds account tokens
+wp_bit_social_custom_apps	d	Bit Social (staging only)		0	only on staging	0	0	0	0	0	0	0	0	0	publishes to social networks; holds account tokens
+wp_bit_social_logs	b	Bit Social (staging only)		0	only on staging	0	0	0	0	0	0	0	0	0	log
+wp_bit_social_schedules	d	Bit Social (staging only)		0	only on staging	0	0	0	0	0	0	0	0	0	publishes to social networks; holds account tokens
+wp_hostinger_reach_carts	d	Hostinger Reach (staging only)		0	only on staging	0	0	0	0	0	0	0	0	0	email marketing contacts and forms
+wp_hostinger_reach_contact_lists	d	Hostinger Reach (staging only)		0	only on staging	0	0	0	0	0	0	0	0	0	email marketing contacts and forms
+wp_hostinger_reach_forms	d	Hostinger Reach (staging only)		0	only on staging	0	0	0	0	0	0	0	0	0	email marketing contacts and forms
+wp_insightweb_keywords	c	insightweb (staging only)		16836	only on staging	0	0	0	0	0	0	0	0	0	staging-only renamed copy of aw_si_*
+wp_insightweb_kw_map	c	insightweb (staging only)		178	only on staging	0	0	0	0	0	0	0	0	0	staging-only renamed copy of aw_si_*
+wp_insightweb_kw_pages	c	insightweb (staging only)		3351	only on staging	0	0	0	0	0	0	0	0	0	staging-only renamed copy of aw_si_*
+wp_insightweb_links	c	insightweb (staging only)		88	only on staging	0	0	0	0	0	0	0	0	0	staging-only renamed copy of aw_si_*
+wp_insightweb_obs	c	insightweb (staging only)		317048	only on staging	0	0	0	0	0	0	0	0	0	staging-only renamed copy of aw_si_*
+wp_insightweb_rec_attempts	c	insightweb (staging only)		1	only on staging	0	0	0	0	0	0	0	0	0	staging-only renamed copy of aw_si_*
+wp_insightweb_rec_history	c	insightweb (staging only)		0	only on staging	0	0	0	0	0	0	0	0	0	staging-only renamed copy of aw_si_*
+wp_insightweb_rec_issues	c	insightweb (staging only)		200	only on staging	0	0	0	0	0	0	0	0	0	staging-only renamed copy of aw_si_*
+wp_insightweb_rec_links	c	insightweb (staging only)		0	only on staging	0	0	0	0	0	0	0	0	0	staging-only renamed copy of aw_si_*
+wp_insightweb_rec_observations	c	insightweb (staging only)		200	only on staging	0	0	0	0	0	0	0	0	0	staging-only renamed copy of aw_si_*
+wp_insightweb_rising	c	insightweb (staging only)		244	only on staging	0	0	0	0	0	0	0	0	0	staging-only renamed copy of aw_si_*
+wp_insightweb_scores	c	insightweb (staging only)		16836	only on staging	0	0	0	0	0	0	0	0	0	staging-only renamed copy of aw_si_*
+wp_insightweb_visits	c	insightweb (staging only)		170554	only on staging	0	0	0	0	0	0	0	0	0	staging-only renamed copy of aw_si_*
+wp_pc_aw_camp_letters	c	staging only: pc_*		0	only on staging	0	0	0	0	0	0	0	0	0	staging-only copies of aw_* tables
+wp_pc_aw_form_raw	c	staging only: pc_*		0	only on staging	0	0	0	0	0	0	0	0	0	staging-only copies of aw_* tables
+wp_presence	b	live presence		2	only on staging	0	0	0	0	0	0	0	0	0	session presence
+wp_prodsync_keywords	c	prodsync (staging only)		16836	only on staging	0	0	0	0	0	0	0	0	0	staging-only renamed copy of aw_si_* (a third name)
+wp_prodsync_kw_map	c	prodsync (staging only)		178	only on staging	0	0	0	0	0	0	0	0	0	staging-only renamed copy of aw_si_* (a third name)
+wp_prodsync_kw_pages	c	prodsync (staging only)		3351	only on staging	0	0	0	0	0	0	0	0	0	staging-only renamed copy of aw_si_* (a third name)
+wp_prodsync_links	c	prodsync (staging only)		88	only on staging	0	0	0	0	0	0	0	0	0	staging-only renamed copy of aw_si_* (a third name)
+wp_prodsync_obs	c	prodsync (staging only)		317048	only on staging	0	0	0	0	0	0	0	0	0	staging-only renamed copy of aw_si_* (a third name)
+wp_prodsync_rising	c	prodsync (staging only)		244	only on staging	0	0	0	0	0	0	0	0	0	staging-only renamed copy of aw_si_* (a third name)
+wp_prodsync_scores	c	prodsync (staging only)		16836	only on staging	0	0	0	0	0	0	0	0	0	staging-only renamed copy of aw_si_* (a third name)
+wp_prodsync_visits	c	prodsync (staging only)		170518	only on staging	0	0	0	0	0	0	0	0	0	staging-only renamed copy of aw_si_* (a third name)
+wp_rankweb_404_log	c	rankweb (staging only)		0	only on staging	0	0	0	0	0	0	0	0	0	staging-only copy; prod keeps rank_math_redirections; rankweb_redirects has 0 rows
+wp_rankweb_link_audit	c	rankweb (staging only)		0	only on staging	0	0	0	0	0	0	0	0	0	staging-only copy; prod keeps rank_math_redirections; rankweb_redirects has 0 rows
+wp_rankweb_link_keywords	c	rankweb (staging only)		8	only on staging	0	0	0	0	0	0	0	0	0	staging-only copy; prod keeps rank_math_redirections; rankweb_redirects has 0 rows
+wp_rankweb_links	c	rankweb (staging only)		349	only on staging	0	0	0	0	0	0	0	0	0	staging-only copy; prod keeps rank_math_redirections; rankweb_redirects has 0 rows
+wp_rankweb_redirects	c	rankweb (staging only)		0	only on staging	0	0	0	0	0	0	0	0	0	staging-only copy; prod keeps rank_math_redirections; rankweb_redirects has 0 rows
+wp_rankweb_silo_items	c	rankweb (staging only)		0	only on staging	0	0	0	0	0	0	0	0	0	staging-only copy; prod keeps rank_math_redirections; rankweb_redirects has 0 rows
+wp_rankweb_silos	c	rankweb (staging only)		0	only on staging	0	0	0	0	0	0	0	0	0	staging-only copy; prod keeps rank_math_redirections; rankweb_redirects has 0 rows
+wp_sourceweb_enrich	c	sourceweb (staging only)		37121	only on staging	0	0	0	0	0	0	0	0	0	staging-only renamed copy of aw_enrich
+wp_sourceweb_keywords	c	sourceweb (staging only)		0	only on staging	0	0	0	0	0	0	0	0	0	staging-only renamed copy of aw_enrich
+wp_sourceweb_kw_map	c	sourceweb (staging only)		0	only on staging	0	0	0	0	0	0	0	0	0	staging-only renamed copy of aw_enrich
+wp_fc_subscriber_meta	a	FluentCRM	118581	118337	same	244	0	5	0	0	118332	0	0	0	personal
+wp_fc_subscriber_notes	a	FluentCRM	161	142	same	18	0	0	0	1	142	0	0	0	personal
+wp_fc_subscriber_pivot	a	FluentCRM	36578	36447	same	131	0	0	0	0	36447	0	0	0	personal
+wp_fluentform_entry_details	a	forms (FluentForms)	229891	228516	same	1375	0	0	0	0	228516	0	0	0	personal
+wp_fluentform_form_meta	a	forms (FluentForms)	60	60	same	0	0	0	0	0	60	0	0	0	
+wp_fluentform_submission_meta	a	forms (FluentForms)	16955	16821	same	134	0	2	0	0	16819	0	0	0	personal

@@ -38,6 +38,10 @@ case "$MODE" in
   plan|verify)
     run plan "out=$OUT"
     ;;
+  tables)
+    # Plugin and non-core tables: inventory, classes, dry-run counts. Plan only, nothing is written.
+    wp --path="$STAGING_ROOT" eval-file "$HERE/tables.php" "out=$OUT"
+    ;;
   backup)
     H="${2:?usage: sync.sh backup HASH}"
     [ -f "$OUT/touch-$H.ids" ] || { echo "No touch-$H.ids: run plan first."; exit 1; }
@@ -68,5 +72,5 @@ case "$MODE" in
     wp --path="$STAGING_ROOT" cache flush --quiet || true
     wp --path="$STAGING_ROOT" litespeed-purge all --quiet 2>/dev/null || true
     ;;
-  *) echo "usage: sync.sh plan|backup HASH|apply HASH|verify [fix-manual-refs]"; exit 1 ;;
+  *) echo "usage: sync.sh plan|tables|backup HASH|apply HASH|verify [fix-manual-refs]"; exit 1 ;;
 esac

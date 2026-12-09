@@ -29,6 +29,10 @@ Brings production content that staging lacks onto staging without overwriting st
   - All database writes run in one InnoDB transaction (any failure rolls back everything).
   - Files are copied only when missing and are never overwritten.
 
+## Plugin and other tables (plan only)
+
+`bash sync.sh tables` runs `tables.php`: inventory, classification (a to d) and dry-run counts for every non-core table, plus the wp_options diff with secret-looking names listed and redacted. It writes `tables-report-<date>.md` and `tables-plan-<date>.tsv` and changes nothing. No apply exists for these tables yet: the red flags in `dry-run-2026-12-09.md` must be decided first.
+
 ## Commands for the orchestrator
 
 Run the steps back to back. Prod is live, so a new news item changes the plan hash, and `apply` then refuses. If that happens, run `plan` and `backup` again.
