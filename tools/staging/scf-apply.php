@@ -6,7 +6,13 @@
  *   2. Library: 2 groups become one tabbed group (group_aw_legal). Each field keeps its key.
  *   3. Press coverage (group_aw_press) and Linked campaigns (group_kits_campaign): their Local JSON files in acf-json/ are
  *      imported into the database with the same keys, then the JSON files are moved out (the "PHP" registration).
- *   5. kits_media_type: prod's definition (SCF_PROD_TAX) created on staging; prod's terms (SCF_TERMS) copied.
+ *   4. Plugin-owned items (plugin gets the first vote): the planweb_entry post type and the planweb_type, planweb_channel,
+ *      planweb_owner taxonomies are set to acf-disabled when PlanWeb is on (planweb_on()). Every other plugin-owned row is
+ *      FLAGGED and left alone (see $flags). Nothing is deleted and no meta is touched.
+ *   5. kits_media_type: prod's definition (SCF_PROD_TAX) created on staging; prod's terms (SCF_TERMS) copied. No plugin in
+ *      this repo registers it, so it stays.
+ *   6. aw_item_codes stand-in in inc/site-shims.php returns two empty lists (stops the related.php warnings). Anchored and
+ *      backed up; rollback restores it.
  *
  * Trashed source groups are trashed, never deleted. Env:
  *   SCF_MODE   dry (default: plan and read-only samples) | apply | rollback | verify
@@ -25,6 +31,7 @@ if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
 $mode   = getenv( 'SCF_MODE' ) ? getenv( 'SCF_MODE' ) : 'dry';
 $out    = (string) getenv( 'SCF_OUT' );
 $json   = get_stylesheet_directory() . '/acf-json';
+$shim   = get_stylesheet_directory() . '/inc/site-shims.php';
 $writes = in_array( $mode, array( 'apply', 'rollback' ), true );
 
 function say( $m ) {
@@ -78,6 +85,30 @@ $merges = array(
 $imports = array( 'group_aw_press', 'group_kits_campaign' ); // Local JSON in acf-json/, moved into the DB
 $samples = array( 'aw_campaign', 'aw_legal', 'aw_press' );
 
+// Item 4: plugin-owned rows. Each one's proof is the plugin's own registration in this repo.
+$retire = array(
+	array( 'kind' => 'acf-post-type', 'post_name' => 'post_type_planweb_entry', 'type' => 'planweb_entry', 'plugin' => 'planweb', 'proof' => 'plugins/planweb/includes/store.php:30 register_post_type(PLANWEB_TYPE); gated by planweb_on() at store.php:27-29' ),
+	array( 'kind' => 'acf-taxonomy', 'post_name' => 'taxonomy_planweb_type', 'type' => 'planweb_type', 'plugin' => 'planweb', 'proof' => 'plugins/planweb/includes/store.php:55 register_taxonomy over PLANWEB_TAXONOMIES (store.php:19)' ),
+	array( 'kind' => 'acf-taxonomy', 'post_name' => 'taxonomy_planweb_channel', 'type' => 'planweb_channel', 'plugin' => 'planweb', 'proof' => 'plugins/planweb/includes/store.php:55 register_taxonomy over PLANWEB_TAXONOMIES (store.php:20)' ),
+	array( 'kind' => 'acf-taxonomy', 'post_name' => 'taxonomy_planweb_owner', 'type' => 'planweb_owner', 'plugin' => 'planweb', 'proof' => 'plugins/planweb/includes/store.php:55 register_taxonomy over PLANWEB_TAXONOMIES (store.php:21)' ),
+);
+// Plugin-owned rows that stay SCF rows, with the reason. Not retired by this script.
+$flags = array(
+	'post_type_directoryweb_listing (row 35508)' => 'no plugin registers this name in the repo: plugins/directoryweb/includes/bootstrap.php:20 registers aw_listing. Staging DirectoryWeb is 1.7.0, which is not in the repo.',
+	'group_directoryweb_listing* (8 published groups)' => 'the repo registers only the aw_ keys (plugins/directoryweb/directoryweb.php:120, DIRECTORYWEB_SCF_GROUPS). These keys are not in the repo.',
+	'group_aw_listing_registrations_in, group_aw_listing_removed_in' => 'not in DIRECTORYWEB_SCF_GROUPS (directoryweb.php:120); no plugin registration found.',
+	'taxonomy_kits_place (row 35498)' => 'registered by plugins/directoryweb/includes/content-places.php:25 in 1.2.0. Staging runs 1.7.0, so the registration is unverified here.',
+	'taxonomy_kits_media_group, _content_type, _source, _animal, _campaign_link' => 'registered by Kits Core (plugins/kits-core/includes/content-taxonomies.php:43,64,85; media-groups.php:29; campaign-links.php:28). Kits Core is not active on staging, so retiring would remove these taxonomies.',
+);
+// Item 6: the aw_item_codes stand-in in the theme's shim file (anchored; the whole anchor must match exactly once).
+$shim_old = "foreach ( array( 'aw_item_codes', 'aw_open_opportunities_meta_query'";
+$shim_new = <<<'TXT'
+if ( ! function_exists( 'aw_item_codes' ) ) {
+	eval( 'function aw_item_codes( ...$args ) { return array( array(), array() ); }' ); // phpcs:ignore Squiz.PHP.Eval.Discouraged -- stand-in: related.php destructures two empty lists
+}
+foreach ( array( 'aw_open_opportunities_meta_query'
+TXT;
+
 /** Values of every field on each of 3 sample posts of a type, raw (format false). */
 function sample_values( $pt ) {
 	$ids = get_posts( array( 'post_type' => $pt, 'post_status' => array( 'publish', 'draft', 'private', 'pending' ), 'numberposts' => 3, 'orderby' => 'ID', 'order' => 'DESC', 'fields' => 'ids', 'no_found_rows' => true ) );
@@ -119,6 +150,24 @@ function expected_names( $merges, $imports ) {
 		$exp[ $k ] = $d ? array_values( array_filter( array_map( fn( $f ) => $f['name'] ?? '', (array) ( $d['fields'] ?? array() ) ) ) ) : array();
 	}
 	return $exp;
+}
+
+/** The retire candidates with their live row, guard and object count. Counts come before any change. */
+function retire_candidates( $retire ) {
+	global $wpdb;
+	$res = array();
+	foreach ( $retire as $r ) {
+		$row = (int) $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = %s AND post_name = %s", $r['kind'], $r['post_name'] ) );
+		$on  = function_exists( $r['plugin'] . '_on' ) && call_user_func( $r['plugin'] . '_on' );
+		if ( 'acf-post-type' === $r['kind'] ) {
+			$count = array_sum( array_map( 'intval', (array) wp_count_posts( $r['type'] ) ) );
+		} else {
+			$c     = wp_count_terms( array( 'taxonomy' => $r['type'], 'hide_empty' => false ) );
+			$count = is_wp_error( $c ) ? 0 : (int) $c;
+		}
+		$res[] = array( 'row' => $row, 'on' => $on, 'count' => $count, 'post_name' => $r['post_name'], 'proof' => $r['proof'] );
+	}
+	return $res;
 }
 
 /** Create the tab and move the parts' fields into the target group. */
@@ -185,6 +234,14 @@ if ( 'dry' === $mode || 'verify' === $mode ) {
 	}
 	say( 'PLAN taxonomy kits_media_type from ' . ( getenv( 'SCF_PROD_TAX' ) ?: '(SCF_PROD_TAX not set)' ) . ', terms from ' . ( getenv( 'SCF_TERMS' ) ?: '(SCF_TERMS not set)' ) );
 	say( 'PLAN backup: acf-field-group, acf-field, acf-taxonomy rows and acf-json files to ' . $out );
+	foreach ( retire_candidates( $retire ) as $c ) {
+		say( sprintf( 'RETIRE PLAN %s: row %s, plugin %s, objects %d, proof %s', $c['post_name'], $c['row'] ? 'found' : 'MISSING', $c['on'] ? 'on' : 'OFF (would be FLAG)', $c['count'], $c['proof'] ) );
+	}
+	foreach ( $flags as $what => $why ) {
+		say( "FLAG (not retired) {$what}: {$why}" );
+	}
+	say( 'PLAN item 5 kits_media_type: no plugin in this repo registers it (no register_taxonomy hit in plugins/ or themes/, none in git history). Kept.' );
+	say( 'PLAN item 6 shim: anchor count ' . ( is_file( $shim ) ? substr_count( (string) file_get_contents( $shim ), $shim_old ) : 'NO FILE' ) . ' (expected 1)' );
 	say( 'DRY: nothing written.' );
 	say( 'RESULT:' . ( 'dry' === $mode ? 'DRY' : 'OK' ) );
 	exit( 0 );
@@ -197,7 +254,7 @@ if ( 'rollback' === $mode ) {
 		fail_now( 'no backup rows in ' . $out );
 	}
 	global $wpdb;
-	$types = "'acf-field-group','acf-field','acf-taxonomy'";
+	$types = "'acf-field-group','acf-field','acf-post-type','acf-taxonomy'";
 	$keep  = array_map( fn( $r ) => (int) $r['ID'], $rows );
 	$now   = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ($types)" );
 	foreach ( array_diff( array_map( 'intval', $now ), $keep ) as $id ) {
@@ -224,6 +281,10 @@ if ( 'rollback' === $mode ) {
 		wp_delete_term( (int) $t['term_id'], 'kits_media_type' );
 	}
 	say( 'terms removed: ' . count( (array) $terms ) );
+	if ( is_file( $out . '/site-shims.php.before' ) ) {
+		copy( $out . '/site-shims.php.before', $shim );
+		say( 'SHIM restored' );
+	}
 	say( 'RESULT:OK' );
 	exit( 0 );
 }
@@ -233,7 +294,7 @@ if ( ! is_dir( $out ) && ! mkdir( $out, 0700, true ) ) {
 	fail_now( 'cannot create ' . $out );
 }
 global $wpdb;
-$types = "'acf-field-group','acf-field','acf-taxonomy'";
+$types = "'acf-field-group','acf-field','acf-post-type','acf-taxonomy'";
 $rows  = $wpdb->get_results( "SELECT * FROM {$wpdb->posts} WHERE post_type IN ($types)", ARRAY_A );
 file_put_contents( $out . '/acf-rows.json', json_encode( $rows ) );
 file_put_contents( $out . '/samples-before.json', json_encode( $before ) );
@@ -247,6 +308,20 @@ foreach ( glob( $json . '/*.json' ) ?: array() as $f ) {
 file_put_contents( $out . '/acf-json-files.json', json_encode( array( 'before' => $files_before ) ) );
 say( 'BACKUP rows ' . count( $rows ) . ', acf-json files ' . count( $files_before ) . ' -> ' . $out );
 
+// Item 6: the aw_item_codes stand-in (anchored; the file is copied to the backup before it changes).
+if ( ! is_file( $shim ) ) {
+	fail_now( 'no inc/site-shims.php in the active theme' );
+}
+$shim_src = (string) file_get_contents( $shim );
+if ( false !== strpos( $shim_src, 'function aw_item_codes( ...$args )' ) ) {
+	say( 'SHIM already patched, not changed' );
+} elseif ( 1 !== substr_count( $shim_src, $shim_old ) ) {
+	fail_now( 'shim anchor count is ' . substr_count( $shim_src, $shim_old ) . ', expected 1' );
+} else {
+	copy( $shim, $out . '/site-shims.php.before' );
+	file_put_contents( $shim, str_replace( $shim_old, $shim_new, $shim_src ) );
+	say( 'SHIM patched inc/site-shims.php: aw_item_codes returns two empty lists' );
+}
 foreach ( $merges as $m ) {
 	$err = merge_group( $m, $json );
 	if ( $err ) {
@@ -266,6 +341,27 @@ foreach ( $imports as $k ) {
 	}
 	rename( $path, $out . '/moved/' . $k . '.json' );
 	say( 'IMPORTED ' . $k . ' and moved its JSON out' );
+}
+
+// Item 4: retire the SCF copy of plugin-owned rows (acf-disabled) where the plugin is on. Counts are taken first.
+$retired = array();
+foreach ( retire_candidates( $retire ) as $c ) {
+	if ( ! $c['row'] ) {
+		say( "RETIRE none: {$c['post_name']} is not in the DB" );
+		continue;
+	}
+	if ( ! $c['on'] ) {
+		say( "FLAG {$c['post_name']}: plugin is off here, not retired" );
+		continue;
+	}
+	$wpdb->update( $wpdb->posts, array( 'post_status' => 'acf-disabled' ), array( 'ID' => $c['row'] ) );
+	clean_post_cache( $c['row'] );
+	$retired[ (string) $c['row'] ] = $c['post_name'];
+	say( "RETIRED {$c['post_name']} -> acf-disabled (objects: {$c['count']}; plugin: {$c['proof']})" );
+}
+file_put_contents( $out . '/retired.json', json_encode( $retired ) );
+foreach ( $flags as $what => $why ) {
+	say( "FLAG (not retired) {$what}: {$why}" );
 }
 
 // kits_media_type: prod's definition, then prod's terms.
@@ -347,6 +443,20 @@ foreach ( $samples as $pt ) {
 			say( "CHECK {$pt} post {$id}: " . count( $vals ) . ' values intact' );
 		}
 	}
+}
+foreach ( $retired as $rid => $rname ) {
+	if ( 'acf-disabled' === get_post_status( (int) $rid ) ) {
+		say( "CHECK {$rname}: acf-disabled" );
+	} else {
+		$pass = false;
+		say( "CHECK {$rname}: not acf-disabled" );
+	}
+}
+if ( false === strpos( (string) file_get_contents( $shim ), 'function aw_item_codes( ...$args )' ) ) {
+	$pass = false;
+	say( 'CHECK shim: aw_item_codes not patched' );
+} else {
+	say( 'CHECK shim: aw_item_codes patched' );
 }
 file_put_contents( $out . '/samples-after.json', json_encode( $after_all ) );
 say( 'RESULT:' . ( $pass ? 'OK' : 'FAIL' ) );

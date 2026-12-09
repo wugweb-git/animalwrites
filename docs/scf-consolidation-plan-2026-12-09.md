@@ -57,8 +57,9 @@ Risk: the press group's `post_object` (`kits_press_about`) and `relationship` fi
 | Item | What | Status | Proposed decision |
 |---|---|---|---|
 | **#2** `kits_media_type` | Duplicates the attachment MIME type (Image 83, Icon 1 on prod), no reader in the repo, not on staging. | Prod only. | Owner decision: unregister on prod once kits-core registration is confirmed not needed. Terms stay in the database. |
-| **#7** empty content types | `kits_content_type`: 26 terms on staging (report, `docs/staging-live/aw-dup-report.txt`). **Count 0:** Fellowship (term 1330), Grant (1331), Guidance (1322). **Count 1–3:** Opportunity 3, Event 2, Order 1, Internship 1, Profile 1, FAQ 1. | Open. Counts are the report's; the audit's prod counts differ (Opportunity 0 there, 3 on staging). | Owner decision per term: keep for the planned set, or trim. Nothing is removed by this plan. |
-| **#8** staging test terms | The audit named Form, Page, Survey, Timeline in `kits_content_type`. The report checked them in **`kits_media_group`** and found **no term** for any of the four. Those four names were never checked in `kits_content_type`. `kits_media_group` has **17 terms**; the report does not list them. | Open. Not confirmed on either taxonomy. | Remove on staging only, after the owner confirms the names. Never on prod. Needs the two term lists below. |
+| **#7** empty content types | `kits_content_type`, 26 terms (staging read, peer, 9 Dec). **Zero count:** Fellowship (1330), Grant (1331), Guidance (1322): these are not staging-only, so they stay. Page (2709), Form (2715), Survey (2716), Timeline (2717): staging-only IDs, count 0. **In use:** Template (2710) 6, Profile (2705) 1, Opportunity 3, Event 2, Order 1, Internship 1, FAQ 1, and the rest. | Open. Recommendation: **hide** Page, Form, Survey, Timeline (staging-only, unused). **Keep** Fellowship, Grant, Guidance; check their prod counts before any hide. | Owner decides keep or hide per term. Hide = not offered in the picker. Nothing is deleted. The apply script does not hide terms. |
+| **#8** staging test terms | Answered by the staging read: Form (2715), Page (2709), Survey (2716) and Timeline (2717) are in **`kits_content_type`**, all count 0, all staging-only IDs. None is in `kits_media_group`. | Recommendation: **hide** all four on staging. Never on prod. | Owner confirms. No term is deleted. |
+| **#8b** media group zero-count terms | `kits_media_group`, 17 terms. Count 0 and staging-only (IDs 2718–2722): Page image, Resource image, Opportunity image, Profile photo, Share image. The other 12 are in use (e.g. Listing photo 3052, News image 2443). | Recommendation: **hide** all five on staging. | Owner confirms. No term is deleted. |
 
 ## 4. Open decisions for the owner
 
@@ -83,3 +84,26 @@ The second command also confirms whether Form, Page, Survey and Timeline exist i
 1. Done: #7 counts from the staging report (`docs/staging-live/aw-dup-report.txt`). #8 still needs the two term lists above.
 2. Dry run of the two PHP-only groups on staging (read-only): each field's stored values are read through the SCF definition before and after.
 3. Apply script with backup (outside the web root) and rollback, after the owner's answers above.
+
+
+## 6. Plugin-owned items: plugin gets the first vote (9 Dec 2026)
+
+Owner rule: plugins bring their own schema and taxonomy, so SCF must not define anything a plugin owns. For each SCF row that defines a plugin-owned field group, post type or taxonomy, the table gives the plugin's own registration in this repo (file:line). Retire means set the SCF row to `acf-disabled`: no delete, no meta changed. If there is no plugin registration, the row is flagged instead. Every row below is from the staging dump (`docs/staging-live/scf-dump/`).
+
+| Staging row | Kind | Plugin registration (repo) | Decision |
+|---|---|---|---|
+| `post_type_planweb_entry` (35509) | acf-post-type | `plugins/planweb/includes/store.php:30` registers `PLANWEB_TYPE` (`planweb_entry`, store.php:15), gated by `planweb_on()` (store.php:27–29) | **Retire** when PlanWeb is on at apply time (the script checks it). |
+| `taxonomy_planweb_type` (35499) | acf-taxonomy | `store.php:55` registers each key of `PLANWEB_TAXONOMIES` (store.php:19) | **Retire**, same guard. |
+| `taxonomy_planweb_channel` (35500) | acf-taxonomy | same, store.php:20 | **Retire**, same guard. |
+| `taxonomy_planweb_owner` (35501) | acf-taxonomy | same, store.php:21 | **Retire**, same guard. |
+| `post_type_directoryweb_listing` (35508) | acf-post-type | No registration for this name. `plugins/directoryweb/includes/bootstrap.php:20` registers `aw_listing`. | **Flag.** Staging DirectoryWeb is 1.7.0, which is not in the repo. |
+| `group_directoryweb_listing*`, 8 published (35238, 35254, 35323, 35349, 35380, 35400, 35425, 35474) | acf-field-group | `plugins/directoryweb/directoryweb.php:120` (`DIRECTORYWEB_SCF_GROUPS`) lists only the `group_aw_listing*` keys, loaded from `plugins/directoryweb/acf-json/`. No `directoryweb_*` key in the repo. | **Flag.** The 1.7.0 keys are unverified here. |
+| `group_aw_listing_registrations_in` (35241), `group_aw_listing_removed_in` (35335) | acf-field-group | Not in `DIRECTORYWEB_SCF_GROUPS` (directoryweb.php:120). | **Flag.** |
+| `taxonomy_kits_place` (35498) | acf-taxonomy | `plugins/directoryweb/includes/content-places.php:25` (1.2.0). | **Flag.** Staging runs 1.7.0, so the registration is unverified. |
+| `taxonomy_kits_media_group` (35493), `_campaign_link` (35494), `_content_type` (35495), `_source` (35496), `_animal` (35497) | acf-taxonomy | Kits Core: `plugins/kits-core/includes/content-taxonomies.php:43,64,85`, `media-groups.php:29`, `campaign-links.php:28`. | **Flag.** Kits Core is not active on staging, so retiring would remove these taxonomies. |
+| `kits_media_type` | acf-taxonomy (to be created, item 5) | **No plugin registers it.** No `register_taxonomy` hit in `plugins/` or the theme, and no git history for it. | **Site-owned. Item 5 stays.** |
+| `group_aw_campaign*`, `group_aw_legal*`, `group_aw_news`, `group_aw_opportunity`, `group_aw_social`, `group_aw_profile`, `group_aw_resource`, the `aw_*` post types | groups, post types | No plugin ships these keys or registers these types. RankWeb has no ACF code or `acf-json/`. | **Site-owned. Kept.** |
+
+**What was checked, and what was not.** Repo proof is file:line in this repo's plugin code. Staging runs DirectoryWeb 1.7.0, and the staging copy of PlanWeb and Kits Core is not in the repo, so the peer should confirm the active versions and the guards before the apply. Name matches between an SCF field and plugin code (for example, RankWeb mentions in `group_aw_campaign`) are not registrations, and they are not counted here. The field-level "plugin wins" check is still open.
+
+**Apply script (`tools/staging/scf-apply.php`, item 4).** Dry run by default. It retires only the four PlanWeb rows, only while `planweb_on()` is true, and it prints each row's object count before the change. Every other row above is printed as a FLAG. Backup covers `acf-post-type` rows as well. The rollback restores them.
