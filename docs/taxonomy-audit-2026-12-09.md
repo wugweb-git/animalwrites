@@ -175,3 +175,51 @@ candidates are meta fields, not taxonomies, and campaign pages keep their templa
 7. Approve the orphan cleanup (section 5) after the backup and redirect checks.
 
 No deletions proposed without a merge and a redirect. Nothing in `docs/pending.md` was changed.
+
+---
+
+## 7. Templates per post type, after simplification (proposal only, nothing built)
+
+Owner rule: more templates come only after the taxonomies above are re-audited and simplified. This section
+says what each post type has now, what it should have once the simplified taxonomies are in place, and the build
+order. No template is built here.
+
+**A constraint to design around.** WordPress block templates are chosen by post type (`single-{post_type}`) or by
+one post's slug (`single-{post_type}-{slug}`). They are never chosen by a taxonomy term. So a distinction that is
+held in a term (kits_content_type, the tags) can become a template only when it is also a post type. Otherwise it
+stays a meta field or a pattern inside the one template.
+
+Post counts on prod (publish unless stated): aw_listing 7,565 (+147 pending, 1,669 draft); aw_news 2,382 (+17 pending,
+46 private, 34 draft); post 222; aw_legal 187; planweb_entry 115 (internal); aw_press 69; page 25; aw_social 32;
+aw_opportunity 16; aw_campaign 6; aw_message 20 (private, internal).
+
+| Post type | Templates today | Should have (after simplification) | Where a template replaces a taxonomy distinction | Build order |
+|---|---|---|---|---|
+| `aw_listing` (prod) / `directoryweb_listing` (staging) | `single-aw_listing` (prod). Staging has `single-directoryweb_listing`. | One listing single template, on whichever name survives. Place codes and animals stay as meta. | Replaces the `kits_animal` taxonomy (meta is the source). | **Step 0**: reconcile the name first (prod and staging differ). |
+| `aw_news` | None. Falls back to `single.html`. Styled through `.single-aw_news` in `site.css`. | `single-aw_news`: date, source (`kits_source`), related items, share. | News is the post type itself, so no term needed. `kits_content_type` "News" (2,090 objects) is redundant with the type. | **1st** (largest volume, already styled). |
+| `aw_press` | None (`single.html`). | `single-aw_press`: press-release layout. | Press as a post type replaces the `kits_content_type` "Press" term (69 objects). | **3rd** |
+| `aw_legal` | None (`single.html`). | `single-aw_legal`: citation, date, issuing authority, document link. | Replaces the legal kinds in `kits_content_type` (Act, Rule, Judgment, Circular, Order, Notification, Official release). Kinds become a meta field shown in the layout. | **2nd** (187 publish, clearly structured). |
+| `aw_opportunity` | None (`single.html`). | `single-aw_opportunity`: deadline, apply link, eligibility. | Replaces the opportunity kinds in `kits_content_type` (Job, Internship, Fellowship, Grant, Volunteer, Opportunity). Deadline and apply link are meta. | **4th** (16 publish; build after the kinds are settled). |
+| `post` (blog) | `single.html`, plus the archive, category, tag and search templates. | `single` (unchanged). Guide and Research stay a term or a pattern, not a template, unless the owner makes them a post type. | Only if the owner makes "Guide" and "Research" post types; otherwise no template. | none new |
+| `page` | `page`, `page-wide`, `page-hub`, `page-volunteer`, `blank` and `no-title` (staging only). Drift: prod lacks `blank` and `no-title`. | Three: `page`, `page-wide`, `page-hub`. `page-volunteer` goes if the volunteer page can be a block pattern inside `page-wide`. `blank` and `no-title` are options, not templates. | None. | Cleanup, after the templates above. |
+| `aw_campaign` | `campaign-page` (Type 1, theme); `campaign-type-2` (plugin; staging only, not yet deployed). | Same two, no more. Each campaign's colour is set at creation, per the owner's rule. | `kits_campaign_link` (6 terms) is replaced by a post-ID meta field on items, not by a template. | Done (Type 1 and 2). Deploy Type 2 with the site layer. |
+| `aw_social` | None. | None; internal to the social posting flow. | none | none |
+| `aw_volunteer`, `aw_claim`, `aw_report`, `aw_message`, `user_request`, `planweb_entry` | None; internal. | None. Keep them out of public templates. | none | none |
+| `attachment` | None. | None. | `kits_media_type` (retire) and `kits_media_group` stay as meta or taxonomy. No template. | none |
+| `wp_block` (patterns), `wp_navigation`, `wp_template_part` | Core. | Unchanged. | none | none |
+
+**Build order (summary)**
+0. Reconcile the listing post type name (prod `aw_listing`, staging `directoryweb_listing`).
+1. Finish the taxonomy simplification that the templates depend on: `kits_place` to meta, `kits_campaign_link` to
+   meta, the tag merge. Templates should not be built on taxonomies that are about to change.
+2. `single-aw_news`.
+3. `single-aw_legal`.
+4. `single-aw_press`.
+5. `single-aw_opportunity`.
+6. Page cleanup (`page-volunteer`, `blank`, `no-title`).
+7. Deploy `campaign-type-2` with the site layer (already built; no new campaign templates).
+
+**Questions for the owner**
+- Should Guide and Research become post types? That is the only way they can get their own template. The default is no.
+- Is the listing name `aw_listing` (prod) or `directoryweb_listing` (staging)? Step 0 depends on it.
+- Build order: legal before press, or the reverse?
