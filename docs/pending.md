@@ -212,3 +212,6 @@ Eight open plans remain in [`docs/plans/`](plans/) (index: [`docs/plans/README.m
 - **4 Dec, CC: missing assets and crawler scope (owner: "do it").** No file on the site references the retired `animal-writes-core` or old-theme assets (checked code, templates, post content and meta, caches, options); the requests come from stale outside copies. Six exact 301s (Rank Math ids 5506 to 5511) point the old CSS, wordmark and Supreme Court images at their current theme files; `aw.css`, `aw.min.css`, `aw.js`, `dir-map.css` and hashed kits-cache files stay 404 (no equivalent). `robots.txt` now has an `OpenSEO-Audit` group disallowing `/directory/` and `/tag/` (Rank Math setting, backup in `~/aw-backups/`). Confirm the user-agent name when the audit logs show it.
 
 - Home option A (staging): kit built, dry run passed; apply and the Chrome check at 375 px and desktop are with the owner (docs/staging-home-optA/README.md).
+
+## Staging test kit for campaign port (PR #200)
+- docs/staging-campaign-port/: dry run, apply, rollback and render check for the 55 PR #200 theme files. Not run against staging. Kit hash 8e4ca268… for commit ddc5069a; rebuild if PR #200 gets a new commit (e.g. the @package fix).
