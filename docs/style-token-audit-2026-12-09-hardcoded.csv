@@ -1,0 +1,625 @@
+staging_file,repo_file,line,property,value,category,hex,nearest_token,verdict
+site.css,themes/kits-by-wugweb/assets/site/site.css,10,background,"linear-gradient(180deg, var(--kit-color-bg) 0%, var(--kit-color-canvas) 100%)",gradient,,(no gradient presets),propose gradient preset if repeated
+site.css,themes/kits-by-wugweb/assets/site/site.css,177,background,"url(""wordmark-light.svg"") left center / contain no-repeat",bg-image,,,local
+site.css,themes/kits-by-wugweb/assets/site/site.css,186,color,"var(--kit-color-on-ink, #fff)",colour-fallback,#fff,on-ink (#ffffff),fallback inside var() (check drift)
+site.css,themes/kits-by-wugweb/assets/site/site.css,290,z-index,-1,z-index,,(no token),propose z scale
+site.css,themes/kits-by-wugweb/assets/site/site.css,290,background,"linear-gradient(180deg, color-mix(in srgb, var(--kit-color-ink) 25%, transparent) 0%, color-mix(in srgb, var(--kit-color-ink) 80%, transpare",gradient,,(no gradient presets),propose gradient preset if repeated
+site.css,themes/kits-by-wugweb/assets/site/site.css,300,z-index,20,z-index,,(no token),propose z scale
+site.css,themes/kits-by-wugweb/assets/site/site.css,324,color,#2b2b2b !important,colour,#2b2b2b,kit --neutral-8 (#2e2e2e),propose token or local (campaign/brand)
+site.css,themes/kits-by-wugweb/assets/site/site.css,324,font-size,18px !important,font-size,,,check (keyword/clamp/calc)
+site.css,themes/kits-by-wugweb/assets/site/site.css,327,font-size,20px !important,font-size,,,check (keyword/clamp/calc)
+site.css,themes/kits-by-wugweb/assets/site/site.css,333,font-size,14px,font-size,,label (~14px),use existing preset
+site.css,themes/kits-by-wugweb/assets/site/site.css,346,z-index,1,z-index,,(no token),propose z scale
+blocks/profile-banner/style.css,(staging only),3,z-index,-1,z-index,,(no token),propose z scale
+blocks/profile-banner/style.css,(staging only),3,background,"radial-gradient(color-mix(in srgb, var(--kit-color-on-ink) 22%, transparent) var(--kit-border-width), transparent var(--kit-border-width)) 0",gradient,,(no gradient presets),propose gradient preset if repeated
+blocks/profile-banner/style.css,(staging only),3,-webkit-mask-image,"linear-gradient(to bottom left, #000, transparent 70%)",colour,#000,kit --neutral-10 (#000000),use existing token
+blocks/profile-banner/style.css,(staging only),3,mask-image,"linear-gradient(to bottom left, #000, transparent 70%)",colour,#000,kit --neutral-10 (#000000),use existing token
+blocks/profile-banner/style.css,(staging only),4,z-index,-1,z-index,,(no token),propose z scale
+blocks/profile-banner/style.css,(staging only),4,opacity,.1,opacity,,(no token),local / propose --kit-opacity-*
+blocks/news-row/style.css,(staging only),5,font-size,0.9375rem,font-size,,medium (~15px),propose/ check
+blocks/news-row/style.css,(staging only),5,color,"color-mix(in srgb, var(--kit-color-ink) 72%, var(--kit-color-raised, #fff))",colour-fallback,#fff,on-ink (#ffffff),fallback inside var() (check drift)
+blocks/news-row/style.css,(staging only),6,border-radius,4px,radius,,control,check
+blocks/news-row/style.css,(staging only),8,opacity,.5,opacity,,(no token),local / propose --kit-opacity-*
+blocks/news-row/style.css,(staging only),9,color,"color-mix(in srgb, var(--kit-color-ink) 48%, var(--kit-color-raised, #fff))",colour-fallback,#fff,on-ink (#ffffff),fallback inside var() (check drift)
+blocks/news-row/style.css,(staging only),10,font-size,1.3125rem,font-size,,2-x-large (~21px),propose/ check
+blocks/news-row/style.css,(staging only),11,font-size,0.9375rem,font-size,,medium (~15px),propose/ check
+blocks/news-row/style.css,(staging only),11,color,"color-mix(in srgb, var(--kit-color-ink) 52%, var(--kit-color-raised, #fff))",colour-fallback,#fff,on-ink (#ffffff),fallback inside var() (check drift)
+blocks/news-row/style.css,(staging only),12,background,"var(--kit-color-surface-soft, #f2f2f2)",colour-fallback,#f2f2f2,canvas (#f4f4f4),fallback inside var() (check drift)
+blocks/news-row/style.css,(staging only),13,background,"linear-gradient(135deg, #f6c453, #e8590c)",colour,#f6c453,primary (#ffbe1a),propose token or local (campaign/brand)
+blocks/news-row/style.css,(staging only),13,background,"linear-gradient(135deg, #f6c453, #e8590c)",colour,#e8590c,kit --color-peach (#e54f30),propose token or local (campaign/brand)
+blocks/news-row/style.css,(staging only),14,background,#2d3b2f,colour,#2d3b2f,kit --neutral-8 (#2e2e2e),propose token or local (campaign/brand)
+blocks/news-row/style.css,(staging only),14,opacity,.6,opacity,,(no token),local / propose --kit-opacity-*
+blocks/news-row/style.css,(staging only),16,background,"var(--kit-color-warning, #e8590c)",colour-fallback,#e8590c,kit --color-peach (#e54f30),fallback inside var() (check drift)
+blocks/news-row/style.css,(staging only),18,background,"color-mix(in srgb, var(--kit-color-ink) 3%, var(--kit-color-raised, #fff))",colour-fallback,#fff,on-ink (#ffffff),fallback inside var() (check drift)
+blocks/news-row/style.css,(staging only),18,box-shadow,0 1px 2px rgb(20 20 20 / .04),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+blocks/news-row/style.css,(staging only),21,outline,"var(--kit-focus-width, 2px) solid var(--kit-color-focus, #0062b8)",colour-fallback,#0062b8,focus (#0062b8),fallback inside var() (check drift)
+blocks/news-row/style.css,(staging only),23,font-size,1.125rem,font-size,,large (~18px),use existing preset
+blocks/footer/style.css,(staging only),36,border-radius,4px,radius,,control,check
+blocks/footer/style.css,(staging only),49,font-size,.9375rem,font-size,,medium (~15px),propose/ check
+blocks/footer/style.css,(staging only),50,font-size,.9375rem,font-size,,medium (~15px),propose/ check
+blocks/footer/style.css,(staging only),53,font-size,.9375rem,font-size,,medium (~15px),propose/ check
+blocks/footer/style.css,(staging only),60,font-size,1rem,font-size,,medium (~16px),use existing preset
+blocks/footer/style.css,(staging only),61,font-size,.9375rem,font-size,,medium (~15px),propose/ check
+blocks/footer/style.css,(staging only),62,font-size,.625rem,font-size,,caption (~10px),propose/ check
+blocks/hero-banner/style.css,(staging only),2,color,#fff,colour,#fff,on-ink (#ffffff),use existing token
+blocks/hero-banner/style.css,(staging only),4,font-size,.8rem,font-size,,small (~12.8px),propose/ check
+blocks/story-card/style.css,(staging only),2,background,"color-mix(in srgb, var(--kit-color-ink) 4%, var(--kit-color-raised, #fff))",colour-fallback,#fff,on-ink (#ffffff),fallback inside var() (check drift)
+blocks/story-card/style.css,(staging only),4,border-radius,999px,radius,,card,use existing radius
+blocks/story-card/style.css,(staging only),4,background,#d92d3a,colour,#d92d3a,error (#c8102e),propose token or local (campaign/brand)
+blocks/story-card/style.css,(staging only),4,color,#fff,colour,#fff,on-ink (#ffffff),use existing token
+blocks/story-card/style.css,(staging only),4,font-size,.9375rem,font-size,,medium (~15px),propose/ check
+blocks/story-card/style.css,(staging only),5,font-size,.9375rem,font-size,,medium (~15px),propose/ check
+blocks/story-card/style.css,(staging only),5,color,"color-mix(in srgb, var(--kit-color-ink) 55%, var(--kit-color-raised, #fff))",colour-fallback,#fff,on-ink (#ffffff),fallback inside var() (check drift)
+blocks/story-card/style.css,(staging only),7,font-size,1.5rem,font-size,,3-x-large (~24px),use existing preset
+blocks/story-card/style.css,(staging only),8,font-size,.9375rem,font-size,,medium (~15px),propose/ check
+blocks/story-card/style.css,(staging only),8,color,"color-mix(in srgb, var(--kit-color-ink) 52%, var(--kit-color-raised, #fff))",colour-fallback,#fff,on-ink (#ffffff),fallback inside var() (check drift)
+blocks/story-card/style.css,(staging only),9,background,"linear-gradient(135deg, #f6c453, #e8590c)",colour,#f6c453,primary (#ffbe1a),propose token or local (campaign/brand)
+blocks/story-card/style.css,(staging only),9,background,"linear-gradient(135deg, #f6c453, #e8590c)",colour,#e8590c,kit --color-peach (#e54f30),propose token or local (campaign/brand)
+blocks/story-card/style.css,(staging only),11,box-shadow,0 10px 24px -14px rgb(20 20 20 / .28),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+blocks/story-card/style.css,(staging only),12,outline,"var(--kit-focus-width, 2px) solid var(--kit-color-focus, #0062b8)",colour-fallback,#0062b8,focus (#0062b8),fallback inside var() (check drift)
+blocks/countdown/style.css,(staging only),1,font-size,1.1em,font-size,,large (~17.6px),propose/ check
+blocks/countdown/style.css,(staging only),1,font-size,2em,font-size,,4-x-large (~32px),use existing preset
+blocks/meta-row/style.css,(staging only),1,opacity,.85,opacity,,(no token),local / propose --kit-opacity-*
+blocks/meta-row/style.css,(staging only),2,opacity,.6,opacity,,(no token),local / propose --kit-opacity-*
+blocks/meta-row/style.css,(staging only),3,border-radius,999px,radius,,card,use existing radius
+blocks/field/style.css,(staging only),4,font-size,16px,font-size,,medium (~16px),use existing preset
+blocks/search/style.css,(staging only),4,font-size,16px,font-size,,medium (~16px),use existing preset
+blocks/helpline-card/style.css,(staging only),5,opacity,.8,opacity,,(no token),local / propose --kit-opacity-*
+blocks/card-slider/style.css,(staging only),2,border-radius,1.5rem,radius,,card,check
+blocks/card-slider/style.css,(staging only),3,background,#101012,colour,#101012,secondary (#141414),propose token or local (campaign/brand)
+blocks/card-slider/style.css,(staging only),3,color,#fff,colour,#fff,on-ink (#ffffff),use existing token
+blocks/card-slider/style.css,(staging only),5,font-size,"clamp(2.25rem, 5vw, 3.5rem)",font-size,,,check (keyword/clamp/calc)
+blocks/card-slider/style.css,(staging only),6,font-size,1rem,font-size,,medium (~16px),use existing preset
+blocks/card-slider/style.css,(staging only),6,opacity,.82,opacity,,(no token),local / propose --kit-opacity-*
+blocks/card-slider/style.css,(staging only),8,opacity,.85,opacity,,(no token),local / propose --kit-opacity-*
+blocks/card-slider/style.css,(staging only),12,opacity,1,opacity,,(no token),local / propose --kit-opacity-*
+blocks/card-slider/style.css,(staging only),13,outline,"var(--kit-focus-width, 2px) solid var(--kit-color-focus, #0062b8)",colour-fallback,#0062b8,focus (#0062b8),fallback inside var() (check drift)
+blocks/card-slider/style.css,(staging only),18,outline,"2px solid var(--kit-color-focus, #0062b8)",colour-fallback,#0062b8,focus (#0062b8),fallback inside var() (check drift)
+blocks/site-claim-cta/style.css,(staging only),1,border-radius,12px,radius,,card,use existing radius
+blocks/site-claim-cta/style.css,(staging only),2,font-size,1.25rem,font-size,,2-x-large (~20px),use existing preset
+blocks/news-panel/style.css,(staging only),2,background,"var(--kit-color-raised, #fff)",colour-fallback,#fff,on-ink (#ffffff),fallback inside var() (check drift)
+blocks/news-panel/style.css,(staging only),2,box-shadow,"0 1px 2px rgb(20 20 20 / .05), 0 8px 24px -12px rgb(20 20 20 / .12)",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+blocks/news-panel/style.css,(staging only),4,font-size,2rem,font-size,,4-x-large (~32px),use existing preset
+blocks/news-panel/style.css,(staging only),8,color,"color-mix(in srgb, var(--kit-color-ink) 62%, var(--kit-color-raised, #fff))",colour-fallback,#fff,on-ink (#ffffff),fallback inside var() (check drift)
+blocks/news-panel/style.css,(staging only),11,outline,"var(--kit-focus-width, 2px) solid var(--kit-color-focus, #0062b8)",colour-fallback,#0062b8,focus (#0062b8),fallback inside var() (check drift)
+blocks/industry-card/style.css,(staging only),2,border-radius,1.5rem,radius,,card,check
+blocks/industry-card/style.css,(staging only),2,background,#b01c24,colour,#b01c24,error (#c8102e),propose token or local (campaign/brand)
+blocks/industry-card/style.css,(staging only),2,color,#fff,colour,#fff,on-ink (#ffffff),use existing token
+blocks/industry-card/style.css,(staging only),4,z-index,-2,z-index,,(no token),propose z scale
+blocks/industry-card/style.css,(staging only),5,z-index,-1,z-index,,(no token),propose z scale
+blocks/industry-card/style.css,(staging only),5,background,"linear-gradient(to top, rgb(0 0 0 / .55), transparent 45%)",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+blocks/industry-card/style.css,(staging only),7,font-size,1.625rem,font-size,,3-x-large (~26px),propose/ check
+blocks/industry-card/style.css,(staging only),8,font-size,1rem,font-size,,medium (~16px),use existing preset
+blocks/industry-card/style.css,(staging only),8,opacity,.88,opacity,,(no token),local / propose --kit-opacity-*
+blocks/industry-card/style.css,(staging only),10,border-radius,999px,radius,,card,use existing radius
+blocks/industry-card/style.css,(staging only),10,background,#fff,colour,#fff,on-ink (#ffffff),use existing token
+blocks/industry-card/style.css,(staging only),10,color,#141414,colour,#141414,secondary (#141414),use existing token
+blocks/industry-card/style.css,(staging only),10,font-size,.9375rem,font-size,,medium (~15px),propose/ check
+blocks/industry-card/style.css,(staging only),11,background,#fff,colour,#fff,on-ink (#ffffff),use existing token
+blocks/industry-card/style.css,(staging only),11,color,#141414,colour,#141414,secondary (#141414),use existing token
+blocks/industry-card/style.css,(staging only),13,background,#c0202a,colour,#c0202a,error (#c8102e),propose token or local (campaign/brand)
+blocks/industry-card/style.css,(staging only),14,outline,"var(--kit-focus-width, 2px) solid #fff",colour,#fff,on-ink (#ffffff),use existing token
+blocks/select/style.css,(staging only),3,font-size,16px,font-size,,medium (~16px),use existing preset
+blocks/topic-card/style.css,(staging only),2,background,"var(--kit-color-raised, #fff)",colour-fallback,#fff,on-ink (#ffffff),fallback inside var() (check drift)
+blocks/topic-card/style.css,(staging only),2,box-shadow,"0 1px 2px rgb(20 20 20 / .05), 0 8px 24px -12px rgb(20 20 20 / .12)",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+blocks/topic-card/style.css,(staging only),4,border-radius,1.25rem,radius,,card,check
+blocks/topic-card/style.css,(staging only),4,background,#96212a,colour,#96212a,error (#c8102e),propose token or local (campaign/brand)
+blocks/topic-card/style.css,(staging only),6,border-radius,999px,radius,,card,use existing radius
+blocks/topic-card/style.css,(staging only),6,background,#c42d39,colour,#c42d39,error (#c8102e),propose token or local (campaign/brand)
+blocks/topic-card/style.css,(staging only),9,border-radius,999px,radius,,card,use existing radius
+blocks/topic-card/style.css,(staging only),9,background,#d63a46,colour,#d63a46,kit --color-peach (#e54f30),propose token or local (campaign/brand)
+blocks/topic-card/style.css,(staging only),10,border,2px solid #fff,colour,#fff,on-ink (#ffffff),use existing token
+blocks/topic-card/style.css,(staging only),11,font-size,1rem,font-size,,medium (~16px),use existing preset
+blocks/topic-card/style.css,(staging only),11,color,"color-mix(in srgb, var(--kit-color-ink) 52%, var(--kit-color-raised, #fff))",colour-fallback,#fff,on-ink (#ffffff),fallback inside var() (check drift)
+blocks/topic-card/style.css,(staging only),12,opacity,.6,opacity,,(no token),local / propose --kit-opacity-*
+blocks/topic-card/style.css,(staging only),13,font-size,1.5rem,font-size,,3-x-large (~24px),use existing preset
+blocks/topic-card/style.css,(staging only),14,font-size,.9375rem,font-size,,medium (~15px),propose/ check
+blocks/topic-card/style.css,(staging only),14,color,"color-mix(in srgb, var(--kit-color-ink) 52%, var(--kit-color-raised, #fff))",colour-fallback,#fff,on-ink (#ffffff),fallback inside var() (check drift)
+blocks/topic-card/style.css,(staging only),15,box-shadow,0 14px 30px -14px rgb(20 20 20 / .3),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+blocks/topic-card/style.css,(staging only),16,outline,"var(--kit-focus-width, 2px) solid var(--kit-color-focus, #0062b8)",colour-fallback,#0062b8,focus (#0062b8),fallback inside var() (check drift)
+blocks/breadcrumbs/style.css,(staging only),3,opacity,.6,opacity,,(no token),local / propose --kit-opacity-*
+css/kits-bento.css,(staging only),23,background,"linear-gradient(180deg, color-mix(in srgb, var(--kit-color-on-ink) 7%, transparent), color-mix(in srgb, var(--kit-color-on-ink) 4%, transpar",gradient,,(no gradient presets),propose gradient preset if repeated
+css/kits-bento.css,(staging only),23,box-shadow,"inset 0 1px 0 color-mix(in srgb, var(--kit-color-on-ink) 10%, transparent), 0 1px 2px rgb(0 0 0 / 30%)",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+css/kits-bento.css,(staging only),24,background,"linear-gradient(180deg, color-mix(in srgb, var(--kit-color-on-ink) 9%, transparent), color-mix(in srgb, var(--kit-color-on-ink) 5%, transpar",gradient,,(no gradient presets),propose gradient preset if repeated
+css/kits-bento.css,(staging only),24,box-shadow,"inset 0 1px 0 color-mix(in srgb, var(--kit-color-on-ink) 12%, transparent), 0 14px 30px -12px rgb(0 0 0 / 70%)",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+css/kits-bento.css,(staging only),41,background,"linear-gradient(180deg, color-mix(in srgb, var(--kit-color-accent) 82%, var(--kit-color-on-ink)), color-mix(in srgb, var(--kit-color-accent)",gradient,,(no gradient presets),propose gradient preset if repeated
+css/kits-bento.css,(staging only),42,background,"linear-gradient(180deg, color-mix(in srgb, var(--kit-color-accent) 74%, var(--kit-color-on-ink)), var(--kit-color-accent))",gradient,,(no gradient presets),propose gradient preset if repeated
+css/kits-bento.css,(staging only),51,box-shadow,0 6px 16px -4px rgb(20 20 20 / 45%),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+css/kits-bento.css,(staging only),62,background-image,"linear-gradient(color-mix(in srgb, var(--kit-color-ink) var(--kit-action-scrim-mix), transparent), color-mix(in srgb, var(--kit-color-ink) v",gradient,,(no gradient presets),propose gradient preset if repeated
+css/kits-bento.css,(staging only),62,background-image,"linear-gradient(color-mix(in srgb, var(--kit-color-ink) var(--kit-action-scrim-mix), transparent), color-mix(in srgb, var(--kit-color-ink) v",gradient,,(no gradient presets),propose gradient preset if repeated
+css/kits-bento.css,(staging only),63,background-image,"linear-gradient(color-mix(in srgb, var(--kit-color-ink) var(--kit-action-scrim-mix), transparent), color-mix(in srgb, var(--kit-color-ink) v",gradient,,(no gradient presets),propose gradient preset if repeated
+css/kits-bento.css,(staging only),63,background-image,"linear-gradient(color-mix(in srgb, var(--kit-color-ink) var(--kit-action-scrim-mix), transparent), color-mix(in srgb, var(--kit-color-ink) v",gradient,,(no gradient presets),propose gradient preset if repeated
+css/kits-bento.css,(staging only),100,z-index,1,z-index,,(no token),propose z scale
+css/kits-bento.css,(staging only),106,color,#fff,colour,#fff,on-ink (#ffffff),use existing token
+css/kits-bento.css,(staging only),107,z-index,-2,z-index,,(no token),propose z scale
+css/kits-bento.css,(staging only),109,z-index,-1,z-index,,(no token),propose z scale
+css/kits-bento.css,(staging only),109,background,"linear-gradient(to top, color-mix(in srgb, var(--kit-color-ink) 88%, transparent) 0%, color-mix(in srgb, var(--kit-color-ink) 40%, transpare",gradient,,(no gradient presets),propose gradient preset if repeated
+css/kits-bento.css,(staging only),111,color,#fff,colour,#fff,on-ink (#ffffff),use existing token
+css/kits-bento.css,(staging only),112,color,#fff !important,colour,#fff,on-ink (#ffffff),use existing token
+css/kits-bento.css,(staging only),113,z-index,1,z-index,,(no token),propose z scale
+css/kits-bento.css,(staging only),114,color,"color-mix(in srgb, #fff 88%, transparent)",colour,#fff,on-ink (#ffffff),use existing token
+css/kits-bento.css,(staging only),128,z-index,2,z-index,,(no token),propose z scale
+css/aw-camp-band-aw.css,themes/kits-by-wugweb/assets/site/css/aw-camp-band-aw.css,33,background,#a3122f,colour,#a3122f,error (#c8102e),propose token or local (campaign/brand)
+css/aw-camp-band-aw.css,themes/kits-by-wugweb/assets/site/css/aw-camp-band-aw.css,33,color,#fff,colour,#fff,on-ink (#ffffff),use existing token
+css/aw-camp-band-aw.css,themes/kits-by-wugweb/assets/site/css/aw-camp-band-aw.css,33,--kit-color-focus,#fff,colour-def,#fff,on-ink (#ffffff),use existing token
+css/aw-camp-band-aw.css,themes/kits-by-wugweb/assets/site/css/aw-camp-band-aw.css,33,--kit-btn-brand-bg,#fff,colour-def,#fff,on-ink (#ffffff),use existing token
+css/aw-camp-band-aw.css,themes/kits-by-wugweb/assets/site/css/aw-camp-band-aw.css,33,--kit-btn-brand-fg,#6b0f22,colour-def,#6b0f22,kit --neutral-8 (#2e2e2e),propose token or local (campaign/brand)
+css/aw-camp-band-aw.css,themes/kits-by-wugweb/assets/site/css/aw-camp-band-aw.css,34,background,"linear-gradient(180deg, rgb(163 18 47 / 0) 0%, rgb(163 18 47 / 0.85) 45%, #a3122f 70%)",colour,#a3122f,error (#c8102e),propose token (alpha/overlay) or local
+css/aw-camp-band-aw.css,themes/kits-by-wugweb/assets/site/css/aw-camp-band-aw.css,36,background,rgb(255 255 255 / 0.16),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+css/aw-camp-band-aw.css,themes/kits-by-wugweb/assets/site/css/aw-camp-band-aw.css,36,box-shadow,inset 0 0 0 1px rgb(255 255 255 / 0.4),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+css/aw-camp-band-aw.css,themes/kits-by-wugweb/assets/site/css/aw-camp-band-aw.css,39,border-color,rgb(255 255 255 / 0.7),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+css/aw-camp-band-aw.css,themes/kits-by-wugweb/assets/site/css/aw-camp-band-aw.css,39,color,#fff,colour,#fff,on-ink (#ffffff),use existing token
+css/aw-camp-band-aw.css,themes/kits-by-wugweb/assets/site/css/aw-camp-band-aw.css,45,background,"linear-gradient(180deg, var(--camp-dark) 0%, rgb(29 20 24 / 0.55) 22%, rgb(29 20 24 / 0) 55%)",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+css/aw-camp-band-aw.css,themes/kits-by-wugweb/assets/site/css/aw-camp-band-aw.css,48,opacity,0.35,opacity,,(no token),local / propose --kit-opacity-*
+css/aw-camp-band-aw.css,themes/kits-by-wugweb/assets/site/css/aw-camp-band-aw.css,49,color,rgb(255 255 255 / 0.8),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+css/aw-camp-band-aw.css,themes/kits-by-wugweb/assets/site/css/aw-camp-band-aw.css,51,border-top,var(--kit-border-width) solid rgb(255 255 255 / 0.2),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+css/aw-camp-band-aw.css,themes/kits-by-wugweb/assets/site/css/aw-camp-band-aw.css,51,color,rgb(255 255 255 / 0.8),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+css/aw-camp-band-aw.css,themes/kits-by-wugweb/assets/site/css/aw-camp-band-aw.css,57,background,"linear-gradient(90deg, var(--camp-dark) 0%, rgb(29 20 24 / 0.7) 18%, rgb(29 20 24 / 0) 50%), linear-gradient(180deg, var",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+css/aw-home.css,themes/kits-by-wugweb/assets/site/css/aw-home.css,71,z-index,-2,z-index,,(no token),propose z scale
+css/aw-home.css,themes/kits-by-wugweb/assets/site/css/aw-home.css,93,background,"linear-gradient(180deg, color-mix(in srgb, var(--kit-color-ink) var(--kit-action-scrim-mix), transparent) calc(100% - var(--kit-space-7)), t",gradient,,(no gradient presets),propose gradient preset if repeated
+css/aw-home.css,themes/kits-by-wugweb/assets/site/css/aw-home.css,148,background,"linear-gradient(180deg, color-mix(in srgb, var(--kit-color-on-ink) 7%, transparent), color-mix(in srgb, var(--kit-color-on-ink) 4%, transpar",gradient,,(no gradient presets),propose gradient preset if repeated
+css/aw-home.css,themes/kits-by-wugweb/assets/site/css/aw-home.css,148,box-shadow,"inset 0 1px 0 color-mix(in srgb, var(--kit-color-on-ink) 10%, transparent), 0 1px 2px rgb(0 0 0 / 30%)",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+css/aw-home.css,themes/kits-by-wugweb/assets/site/css/aw-home.css,149,background,"linear-gradient(180deg, color-mix(in srgb, var(--kit-color-on-ink) 9%, transparent), color-mix(in srgb, var(--kit-color-on-ink) 5%, transpar",gradient,,(no gradient presets),propose gradient preset if repeated
+css/aw-home.css,themes/kits-by-wugweb/assets/site/css/aw-home.css,149,box-shadow,"inset 0 1px 0 color-mix(in srgb, var(--kit-color-on-ink) 12%, transparent), 0 14px 30px -12px rgb(0 0 0 / 70%)",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+css/aw-home.css,themes/kits-by-wugweb/assets/site/css/aw-home.css,166,background,"linear-gradient(180deg, color-mix(in srgb, var(--kit-color-accent) 82%, var(--kit-color-on-ink)), color-mix(in srgb, var(--kit-color-accent)",gradient,,(no gradient presets),propose gradient preset if repeated
+css/aw-home.css,themes/kits-by-wugweb/assets/site/css/aw-home.css,167,background,"linear-gradient(180deg, color-mix(in srgb, var(--kit-color-accent) 74%, var(--kit-color-on-ink)), var(--kit-color-accent))",gradient,,(no gradient presets),propose gradient preset if repeated
+css/aw-home.css,themes/kits-by-wugweb/assets/site/css/aw-home.css,176,box-shadow,0 6px 16px -4px rgb(20 20 20 / 45%),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+css/aw-home.css,themes/kits-by-wugweb/assets/site/css/aw-home.css,187,background-image,"linear-gradient(color-mix(in srgb, var(--kit-color-ink) var(--kit-action-scrim-mix), transparent), color-mix(in srgb, var(--kit-color-ink) v",gradient,,(no gradient presets),propose gradient preset if repeated
+css/aw-home.css,themes/kits-by-wugweb/assets/site/css/aw-home.css,187,background-image,"linear-gradient(color-mix(in srgb, var(--kit-color-ink) var(--kit-action-scrim-mix), transparent), color-mix(in srgb, var(--kit-color-ink) v",gradient,,(no gradient presets),propose gradient preset if repeated
+css/aw-home.css,themes/kits-by-wugweb/assets/site/css/aw-home.css,188,background-image,"linear-gradient(color-mix(in srgb, var(--kit-color-ink) var(--kit-action-scrim-mix), transparent), color-mix(in srgb, var(--kit-color-ink) v",gradient,,(no gradient presets),propose gradient preset if repeated
+css/aw-home.css,themes/kits-by-wugweb/assets/site/css/aw-home.css,188,background-image,"linear-gradient(color-mix(in srgb, var(--kit-color-ink) var(--kit-action-scrim-mix), transparent), color-mix(in srgb, var(--kit-color-ink) v",gradient,,(no gradient presets),propose gradient preset if repeated
+css/aw-home.css,themes/kits-by-wugweb/assets/site/css/aw-home.css,286,opacity,.85,opacity,,(no token),local / propose --kit-opacity-*
+css/aw-forms.css,themes/kits-by-wugweb/assets/site/css/aw-forms.css,18,opacity,1,opacity,,(no token),local / propose --kit-opacity-*
+css/aw-forms.css,themes/kits-by-wugweb/assets/site/css/aw-forms.css,47,opacity,0,opacity,,(no token),local / propose --kit-opacity-*
+css/aw-forms.css,themes/kits-by-wugweb/assets/site/css/aw-forms.css,51,z-index,1,z-index,,(no token),propose z scale
+css/aw-forms.css,themes/kits-by-wugweb/assets/site/css/aw-forms.css,53,font-size,16px !important,font-size,,,check (keyword/clamp/calc)
+css/aw-campaign-page.css,themes/kits-by-wugweb/assets/site/css/aw-campaign-page.css,32,z-index,1,z-index,,(no token),propose z scale
+css/aw-listing.css,themes/kits-by-wugweb/assets/site/css/aw-listing.css,23,border-radius,2px,radius,,control,check
+css/aw-listing.css,themes/kits-by-wugweb/assets/site/css/aw-listing.css,82,opacity,1,opacity,,(no token),local / propose --kit-opacity-*
+css/aw-listing.css,themes/kits-by-wugweb/assets/site/css/aw-listing.css,159,font-size,1rem,font-size,,medium (~16px),use existing preset
+css/aw-listing.css,themes/kits-by-wugweb/assets/site/css/aw-listing.css,182,font-size,2.5rem,font-size,,4-x-large (~40px),propose/ check
+css/aw-listing.css,themes/kits-by-wugweb/assets/site/css/aw-listing.css,217,opacity,0.85,opacity,,(no token),local / propose --kit-opacity-*
+css/aw-listing.css,themes/kits-by-wugweb/assets/site/css/aw-listing.css,219,color,#fff,colour,#fff,on-ink (#ffffff),use existing token
+css/aw-listing.css,themes/kits-by-wugweb/assets/site/css/aw-listing.css,228,font-size,16px !important,font-size,,,check (keyword/clamp/calc)
+css/tokens.css,themes/kits-by-wugweb/assets/site/css/tokens.css,4,--kit-color-on-accent,#141414,colour-def,#141414,secondary (#141414),token definition
+css/aw-lists.css,themes/kits-by-wugweb/assets/site/css/aw-lists.css,45,box-shadow,none !important,shadow,,elevation-1/2/3,use existing shadow preset or local
+css/aw-lists.css,themes/kits-by-wugweb/assets/site/css/aw-lists.css,66,font-size,inherit,font-size,,,check (keyword/clamp/calc)
+css/aw-lists.css,themes/kits-by-wugweb/assets/site/css/aw-lists.css,92,z-index,1,z-index,,(no token),propose z scale
+css/aw-lists.css,themes/kits-by-wugweb/assets/site/css/aw-lists.css,95,z-index,1,z-index,,(no token),propose z scale
+css/aw-sc-card.css,themes/kits-by-wugweb/assets/site/css/aw-sc-card.css,3,--aw-sc-line,rgb(58 23 48 / .18),colour-def,,(rgba/hsl literal),propose token (alpha/overlay) or local
+css/aw-sc-card.css,themes/kits-by-wugweb/assets/site/css/aw-sc-card.css,3,background,#fbeee7,colour,#fbeee7,warning-soft (#fff6e0),propose token or local (campaign/brand)
+css/aw-sc-card.css,themes/kits-by-wugweb/assets/site/css/aw-sc-card.css,3,color,#3a1730,colour,#3a1730,kit --neutral-8 (#2e2e2e),propose token or local (campaign/brand)
+css/aw-sc-card.css,themes/kits-by-wugweb/assets/site/css/aw-sc-card.css,3,--kit-color-focus,#3a1730,colour-def,#3a1730,kit --neutral-8 (#2e2e2e),propose token or local (campaign/brand)
+css/aw-sc-card.css,themes/kits-by-wugweb/assets/site/css/aw-sc-card.css,3,--kit-btn-brand-bg,#3a1730,colour-def,#3a1730,kit --neutral-8 (#2e2e2e),propose token or local (campaign/brand)
+css/aw-sc-card.css,themes/kits-by-wugweb/assets/site/css/aw-sc-card.css,3,--kit-btn-brand-fg,#fff,colour-def,#fff,on-ink (#ffffff),use existing token
+css/aw-sc-card.css,themes/kits-by-wugweb/assets/site/css/aw-sc-card.css,4,background,"linear-gradient(180deg, #fbeee7 0%, rgb(251 238 231 / .94) 30%, rgb(251 238 231 / 0) 52%)",colour,#fbeee7,warning-soft (#fff6e0),propose token (alpha/overlay) or local
+css/aw-sc-card.css,themes/kits-by-wugweb/assets/site/css/aw-sc-card.css,7,background,#fde9b0,colour,#fde9b0,surface (#efe4cf),propose token or local (campaign/brand)
+css/aw-sc-card.css,themes/kits-by-wugweb/assets/site/css/aw-sc-card.css,7,color,#3a1730,colour,#3a1730,kit --neutral-8 (#2e2e2e),propose token or local (campaign/brand)
+css/aw-sc-card.css,themes/kits-by-wugweb/assets/site/css/aw-sc-card.css,8,background,#b06a10,colour,#b06a10,warning (#8a5a00),propose token or local (campaign/brand)
+css/aw-sc-card.css,themes/kits-by-wugweb/assets/site/css/aw-sc-card.css,9,background,"linear-gradient(100deg, rgb(255 190 26 / 0) .2em, rgb(255 190 26 / .9) .5em, rgb(255 190 26 / .75) calc(100% - .4em), rg",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+css/aw-sc-card.css,themes/kits-by-wugweb/assets/site/css/aw-sc-card.css,10,color,#3a1730,colour,#3a1730,kit --neutral-8 (#2e2e2e),propose token or local (campaign/brand)
+css/aw-sc-card.css,themes/kits-by-wugweb/assets/site/css/aw-sc-card.css,11,background,rgb(255 252 249 / .96),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+css/aw-sc-card.css,themes/kits-by-wugweb/assets/site/css/aw-sc-card.css,11,box-shadow,0 1.5rem 3rem -1.5rem rgb(58 23 48 / .45),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+css/aw-sc-card.css,themes/kits-by-wugweb/assets/site/css/aw-sc-card.css,11,color,#3a1730,colour,#3a1730,kit --neutral-8 (#2e2e2e),propose token or local (campaign/brand)
+css/aw-sc-card.css,themes/kits-by-wugweb/assets/site/css/aw-sc-card.css,13,color,#3a1730,colour,#3a1730,kit --neutral-8 (#2e2e2e),propose token or local (campaign/brand)
+css/aw-sc-card.css,themes/kits-by-wugweb/assets/site/css/aw-sc-card.css,14,color,#3a1730,colour,#3a1730,kit --neutral-8 (#2e2e2e),propose token or local (campaign/brand)
+css/aw-festive.css,themes/kits-by-wugweb/assets/site/css/aw-festive.css,6,--camp-primary,#a14a05,colour-def,#a14a05,warning (#8a5a00),propose token or local (campaign/brand)
+css/aw-festive.css,themes/kits-by-wugweb/assets/site/css/aw-festive.css,6,--camp-primary-ink,#ffffff,colour-def,#ffffff,on-ink (#ffffff),use existing token
+css/aw-festive.css,themes/kits-by-wugweb/assets/site/css/aw-festive.css,13,background,"linear-gradient(180deg, color-mix(in srgb, var(--kit-color-ink) var(--kit-action-scrim-mix), transparent) calc(100% - var(--kit-space-7)), t",gradient,,(no gradient presets),propose gradient preset if repeated
+css/aw-single.css,themes/kits-by-wugweb/assets/site/css/aw-single.css,85,--camp-mark,#9a5b00,colour-def,#9a5b00,warning (#8a5a00),propose token or local (campaign/brand)
+css/aw-single.css,themes/kits-by-wugweb/assets/site/css/aw-single.css,85,--camp-on-mark,#ffffff,colour-def,#ffffff,on-ink (#ffffff),use existing token
+css/aw-single.css,themes/kits-by-wugweb/assets/site/css/aw-single.css,85,--camp-dark,#16130e,colour-def,#16130e,secondary (#141414),propose token or local (campaign/brand)
+css/aw-single.css,themes/kits-by-wugweb/assets/site/css/aw-single.css,87,filter,grayscale(1),filter/blur,,(no token),propose --kit-blur-* if repeated
+css/aw-single.css,themes/kits-by-wugweb/assets/site/css/aw-single.css,88,z-index,-1,z-index,,(no token),propose z scale
+css/aw-single.css,themes/kits-by-wugweb/assets/site/css/aw-single.css,91,background,"linear-gradient(180deg, transparent 25%, color-mix(in srgb, var(--camp-dark) 85%, transparent) 55%, var(--camp-dark) 85%)",gradient,,(no gradient presets),propose gradient preset if repeated
+css/aw-single.css,themes/kits-by-wugweb/assets/site/css/aw-single.css,95,color,rgb(255 255 255 / 0.8),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+css/aw-single.css,themes/kits-by-wugweb/assets/site/css/aw-single.css,98,color,rgb(255 255 255 / 0.8),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+css/aw-single.css,themes/kits-by-wugweb/assets/site/css/aw-single.css,101,opacity,0.35,opacity,,(no token),local / propose --kit-opacity-*
+css/aw-single.css,themes/kits-by-wugweb/assets/site/css/aw-single.css,133,border-radius,0 !important,radius,,,check
+css/aw-single.css,themes/kits-by-wugweb/assets/site/css/aw-single.css,145,border-radius,0 !important,radius,,,check
+css/aw-single.css,themes/kits-by-wugweb/assets/site/css/aw-single.css,255,z-index,-1,z-index,,(no token),propose z scale
+css/aw-single.css,themes/kits-by-wugweb/assets/site/css/aw-single.css,268,background,#fff,colour,#fff,on-ink (#ffffff),use existing token
+css/aw-single.css,themes/kits-by-wugweb/assets/site/css/aw-single.css,268,color,#141414,colour,#141414,secondary (#141414),use existing token
+css/aw-single.css,themes/kits-by-wugweb/assets/site/css/aw-single.css,270,font-size,16px,font-size,,medium (~16px),use existing preset
+css/aw-single.css,themes/kits-by-wugweb/assets/site/css/aw-single.css,275,font-size,12px,font-size,,caption (~12px),use existing preset
+css/aw-single.css,themes/kits-by-wugweb/assets/site/css/aw-single.css,275,color,#595959,colour,#595959,text-muted (#5f5f5f),propose token or local (campaign/brand)
+css/aw-single.css,themes/kits-by-wugweb/assets/site/css/aw-single.css,289,z-index,-1,z-index,,(no token),propose z scale
+css/aw-single.css,themes/kits-by-wugweb/assets/site/css/aw-single.css,289,background,"radial-gradient(color-mix(in srgb, var(--kit-color-on-ink) 22%, transparent) var(--kit-border-width), transparent var(--kit-border-width)) 0",gradient,,(no gradient presets),propose gradient preset if repeated
+css/aw-single.css,themes/kits-by-wugweb/assets/site/css/aw-single.css,289,-webkit-mask-image,"linear-gradient(to bottom left, #000, transparent 70%)",colour,#000,kit --neutral-10 (#000000),use existing token
+css/aw-single.css,themes/kits-by-wugweb/assets/site/css/aw-single.css,289,mask-image,"linear-gradient(to bottom left, #000, transparent 70%)",colour,#000,kit --neutral-10 (#000000),use existing token
+css/aw-single.css,themes/kits-by-wugweb/assets/site/css/aw-single.css,290,z-index,-1,z-index,,(no token),propose z scale
+css/aw-single.css,themes/kits-by-wugweb/assets/site/css/aw-single.css,290,opacity,.1,opacity,,(no token),local / propose --kit-opacity-*
+css/aw-single.css,themes/kits-by-wugweb/assets/site/css/aw-single.css,332,background,"linear-gradient(to top, color-mix(in srgb, var(--kit-color-ink) 92%, transparent) 0%, color-mix(in srgb, var(--kit-color-ink) 70%, transpare",gradient,,(no gradient presets),propose gradient preset if repeated
+css/aw-directory.css,themes/kits-by-wugweb/assets/site/css/aw-directory.css,34,z-index,1,z-index,,(no token),propose z scale
+css/aw-directory.css,themes/kits-by-wugweb/assets/site/css/aw-directory.css,59,z-index,20,z-index,,(no token),propose z scale
+css/aw-directory.css,themes/kits-by-wugweb/assets/site/css/aw-directory.css,140,color,"var(--kit-color-danger, #e53935)",colour-fallback,#e53935,kit --color-peach (#e54f30),fallback inside var() (check drift)
+css/dw-listing.css,themes/kits-by-wugweb/assets/site/css/dw-listing.css,23,border-radius,2px,radius,,control,check
+css/dw-listing.css,themes/kits-by-wugweb/assets/site/css/dw-listing.css,82,opacity,1,opacity,,(no token),local / propose --kit-opacity-*
+css/dw-listing.css,themes/kits-by-wugweb/assets/site/css/dw-listing.css,159,font-size,1rem,font-size,,medium (~16px),use existing preset
+css/dw-listing.css,themes/kits-by-wugweb/assets/site/css/dw-listing.css,182,font-size,2.5rem,font-size,,4-x-large (~40px),propose/ check
+css/dw-listing.css,themes/kits-by-wugweb/assets/site/css/dw-listing.css,217,opacity,0.85,opacity,,(no token),local / propose --kit-opacity-*
+css/dw-listing.css,themes/kits-by-wugweb/assets/site/css/dw-listing.css,219,color,#fff,colour,#fff,on-ink (#ffffff),use existing token
+css/dw-listing.css,themes/kits-by-wugweb/assets/site/css/dw-listing.css,228,font-size,16px !important,font-size,,,check (keyword/clamp/calc)
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,10,--camp-primary,#ffa500,colour-def,#ffa500,primary (#ffbe1a),propose token or local (campaign/brand)
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,11,--camp-primary-ink,#16130e,colour-def,#16130e,secondary (#141414),propose token or local (campaign/brand)
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,12,--camp-surface,#fff5e6,colour-def,#fff5e6,warning-soft (#fff6e0),propose token or local (campaign/brand)
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,13,--camp-accent,#9a5b00,colour-def,#9a5b00,warning (#8a5a00),propose token or local (campaign/brand)
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,15,--camp-on-mark,#ffffff,colour-def,#ffffff,on-ink (#ffffff),use existing token
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,16,--camp-deep,#6b3f00,colour-def,#6b3f00,warning (#8a5a00),propose token or local (campaign/brand)
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,17,--camp-dark,#16130e,colour-def,#16130e,secondary (#141414),propose token or local (campaign/brand)
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,18,--camp-meta,#5c4a33,colour-def,#5c4a33,kit --neutral-7 (#4a4a4a),propose token or local (campaign/brand)
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,28,opacity,0.8,opacity,,(no token),local / propose --kit-opacity-*
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,87,font-size,inherit,font-size,,,check (keyword/clamp/calc)
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,98,opacity,1 !important,opacity,,(no token),local / propose --kit-opacity-*
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,106,opacity,0.8,opacity,,(no token),local / propose --kit-opacity-*
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,113,-webkit-mask,"radial-gradient(circle at center, #0000 0.34rem, #000 0.38rem) -0.5rem -0.5rem / 1rem 1rem round, linear-gradient(#000 0",colour,#0000,kit --neutral-10 (#000000),use existing token
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,113,-webkit-mask,"radial-gradient(circle at center, #0000 0.34rem, #000 0.38rem) -0.5rem -0.5rem / 1rem 1rem round, linear-gradient(#000 0",colour,#000,kit --neutral-10 (#000000),use existing token
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,113,-webkit-mask,"radial-gradient(circle at center, #0000 0.34rem, #000 0.38rem) -0.5rem -0.5rem / 1rem 1rem round, linear-gradient(#000 0",colour,#000,kit --neutral-10 (#000000),use existing token
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,114,mask,"radial-gradient(circle at center, #0000 0.34rem, #000 0.38rem) -0.5rem -0.5rem / 1rem 1rem round, linear-gradient(#000 0",colour,#0000,kit --neutral-10 (#000000),use existing token
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,114,mask,"radial-gradient(circle at center, #0000 0.34rem, #000 0.38rem) -0.5rem -0.5rem / 1rem 1rem round, linear-gradient(#000 0",colour,#000,kit --neutral-10 (#000000),use existing token
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,114,mask,"radial-gradient(circle at center, #0000 0.34rem, #000 0.38rem) -0.5rem -0.5rem / 1rem 1rem round, linear-gradient(#000 0",colour,#000,kit --neutral-10 (#000000),use existing token
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,118,opacity,0,opacity,,(no token),local / propose --kit-opacity-*
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,118,opacity,1,opacity,,(no token),local / propose --kit-opacity-*
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,122,z-index,1,z-index,,(no token),propose z scale
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,127,font-size,0.8125rem,font-size,,small (~13px),use existing preset
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,130,font-size,0.9375rem,font-size,,medium (~15px),propose/ check
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,132,background,"repeating-linear-gradient(to bottom, var(--camp-primary-ink) 0 2px, transparent 2px 8px)",gradient,,(no gradient presets),propose gradient preset if repeated
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,132,opacity,0.85,opacity,,(no token),local / propose --kit-opacity-*
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,139,font-size,0.6875rem,font-size,,caption (~11px),propose/ check
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,276,background,"linear-gradient(to top, color-mix(in srgb, var(--color-ash) 88%, transparent) 15%, var(--kit-overlay)), url(""/wp-content/uploads/2026/10/ani",gradient,,(no gradient presets),propose gradient preset if repeated
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,316,text-shadow,none !important,shadow,,elevation-1/2/3,use existing shadow preset or local
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,349,--dg-line,rgb(255 255 255 / 0.28),colour-def,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,368,-webkit-mask,"radial-gradient(circle at center, #0000 0.34rem, #000 0.38rem) -0.5rem -0.5rem / 1rem 1rem round, linear-gradient(#000 0",colour,#0000,kit --neutral-10 (#000000),use existing token
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,368,-webkit-mask,"radial-gradient(circle at center, #0000 0.34rem, #000 0.38rem) -0.5rem -0.5rem / 1rem 1rem round, linear-gradient(#000 0",colour,#000,kit --neutral-10 (#000000),use existing token
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,368,-webkit-mask,"radial-gradient(circle at center, #0000 0.34rem, #000 0.38rem) -0.5rem -0.5rem / 1rem 1rem round, linear-gradient(#000 0",colour,#000,kit --neutral-10 (#000000),use existing token
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,369,mask,"radial-gradient(circle at center, #0000 0.34rem, #000 0.38rem) -0.5rem -0.5rem / 1rem 1rem round, linear-gradient(#000 0",colour,#0000,kit --neutral-10 (#000000),use existing token
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,369,mask,"radial-gradient(circle at center, #0000 0.34rem, #000 0.38rem) -0.5rem -0.5rem / 1rem 1rem round, linear-gradient(#000 0",colour,#000,kit --neutral-10 (#000000),use existing token
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,369,mask,"radial-gradient(circle at center, #0000 0.34rem, #000 0.38rem) -0.5rem -0.5rem / 1rem 1rem round, linear-gradient(#000 0",colour,#000,kit --neutral-10 (#000000),use existing token
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,376,font-size,inherit,font-size,,,check (keyword/clamp/calc)
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,382,background,rgb(20 20 20 / 0.82) !important,colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,390,font-size,"clamp(1.625rem, 1.3rem + 0.9vw, 2rem) !important",font-size,,,check (keyword/clamp/calc)
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,391,color,rgb(255 255 255 / 0.8),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-record.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record.css,404,color,rgb(255 255 255 / 0.8),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,21,--camp-primary,#a3122f,colour-def,#a3122f,error (#c8102e),propose token or local (campaign/brand)
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,22,--camp-primary-ink,#ffffff,colour-def,#ffffff,on-ink (#ffffff),use existing token
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,24,--camp-accent,#6b0f22,colour-def,#6b0f22,kit --neutral-8 (#2e2e2e),propose token or local (campaign/brand)
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,26,--camp-on-mark,#ffffff,colour-def,#ffffff,on-ink (#ffffff),use existing token
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,28,--camp-dark,#1d1418,colour-def,#1d1418,kit --color-ash (#191919),propose token or local (campaign/brand)
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,29,--camp-meta,#5e4c51,colour-def,#5e4c51,kit --neutral-7 (#4a4a4a),propose token or local (campaign/brand)
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,30,--camp-art-bg,#a10825,colour-def,#a10825,error (#c8102e),propose token or local (campaign/brand)
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,38,background,"linear-gradient(to right, var(--camp-line) var(--aw-tier-fill), rgb(255 255 255 / 0.16) var(--aw-tier-fill))",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,41,--camp-primary,#a14a05,colour-def,#a14a05,warning (#8a5a00),propose token or local (campaign/brand)
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,42,--camp-primary-ink,#ffffff,colour-def,#ffffff,on-ink (#ffffff),use existing token
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,44,--camp-accent,#6e3203,colour-def,#6e3203,warning (#8a5a00),propose token or local (campaign/brand)
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,46,--camp-on-mark,#ffffff,colour-def,#ffffff,on-ink (#ffffff),use existing token
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,48,--camp-dark,#1b1636,colour-def,#1b1636,foreground (#1e1e1e),propose token or local (campaign/brand)
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,49,--camp-meta,#5a4a3e,colour-def,#5a4a3e,kit --neutral-7 (#4a4a4a),propose token or local (campaign/brand)
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,57,opacity,1,opacity,,(no token),local / propose --kit-opacity-*
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,68,--camp-primary,#3a1730,colour-def,#3a1730,kit --neutral-8 (#2e2e2e),propose token or local (campaign/brand)
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,69,--camp-primary-ink,#ffffff,colour-def,#ffffff,on-ink (#ffffff),use existing token
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,70,--camp-accent,#3a1730,colour-def,#3a1730,kit --neutral-8 (#2e2e2e),propose token or local (campaign/brand)
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,71,--camp-mark,#3a1730,colour-def,#3a1730,kit --neutral-8 (#2e2e2e),propose token or local (campaign/brand)
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,72,--camp-on-mark,#ffffff,colour-def,#ffffff,on-ink (#ffffff),use existing token
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,73,--camp-deep,#3a1730,colour-def,#3a1730,kit --neutral-8 (#2e2e2e),propose token or local (campaign/brand)
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,74,--camp-dark,#3a1730,colour-def,#3a1730,kit --neutral-8 (#2e2e2e),propose token or local (campaign/brand)
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,75,--camp-meta,#5c4654,colour-def,#5c4654,kit --neutral-7 (#4a4a4a),propose token or local (campaign/brand)
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,76,--camp-cream,#fbeee7,colour-def,#fbeee7,warning-soft (#fff6e0),propose token or local (campaign/brand)
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,80,--camp-line,rgb(58 23 48 / 0.18),colour-def,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,90,background,"var(--camp-cream) url(""/wp-content/themes/kits-by-wugweb/assets/site/img/campaigns/supreme-court-stray-dog-hero.webp"") n",bg-image,,,local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,98,background,"linear-gradient(100deg, rgb(255 190 26 / 0) 0.2em, rgb(255 190 26 / 0.9) 0.5em, rgb(255 190 26 / 0.75) calc(100% - 0.4em",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,100,background,#fde9b0,colour,#fde9b0,surface (#efe4cf),propose token or local (campaign/brand)
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,101,background,#b06a10,colour,#b06a10,warning (#8a5a00),propose token or local (campaign/brand)
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,103,background,rgb(251 238 231 / 0.85),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,106,background,rgb(255 252 249 / 0.96),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,106,box-shadow,0 1.5rem 3rem -1.5rem rgb(58 23 48 / 0.45),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,109,background,#b06a10,colour,#b06a10,warning (#8a5a00),propose token or local (campaign/brand)
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,112,border-radius,999px,radius,,card,use existing radius
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,119,background,#fde9b0 var(--aw-sc-ico) center / 55% no-repeat,colour,#fde9b0,surface (#efe4cf),propose token or local (campaign/brand)
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,135,background,#f4e8ee,colour,#f4e8ee,canvas (#f4f4f4),propose token or local (campaign/brand)
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,136,background,rgb(58 23 48 / 0.03),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,200,box-shadow,"0 0 0 1px var(--kit-color-line), 0 8px 24px rgb(29 20 24 / 0.08)",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,219,opacity,0.85,opacity,,(no token),local / propose --kit-opacity-*
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,234,font-size,"clamp(5rem, 3rem + 7vw, 8.5rem)",font-size,,,check (keyword/clamp/calc)
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,242,opacity,0.8,opacity,,(no token),local / propose --kit-opacity-*
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,243,--kit-chip-border,rgb(255 255 255 / 0.45),colour-def,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,249,filter,grayscale(1),filter/blur,,(no token),propose --kit-blur-* if repeated
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,249,opacity,0.8,opacity,,(no token),local / propose --kit-opacity-*
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,251,filter,grayscale(1),filter/blur,,(no token),propose --kit-blur-* if repeated
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,256,filter,grayscale(1),filter/blur,,(no token),propose --kit-blur-* if repeated
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,256,opacity,0.85,opacity,,(no token),local / propose --kit-opacity-*
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,259,font-size,"clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem)",font-size,,,check (keyword/clamp/calc)
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,278,background,rgb(255 255 255 / 0.15),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,303,background,"linear-gradient(to right, var(--camp-mark) var(--aw-tier-fill), rgb(255 255 255 / 0.16) var(--aw-tier-fill))",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,304,-webkit-mask,"repeating-linear-gradient(to right, #000 0 calc(25% - var(--kit-space-1)), transparent 0 25%) 0 0 / calc(100% + var(--ki",colour,#000,kit --neutral-10 (#000000),use existing token
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,305,mask,"repeating-linear-gradient(to right, #000 0 calc(25% - var(--kit-space-1)), transparent 0 25%) 0 0 / calc(100% + var(--ki",colour,#000,kit --neutral-10 (#000000),use existing token
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,310,filter,drop-shadow(0 0 var(--kit-space-2) rgb(255 255 255 / 0.55)),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,314,z-index,1,z-index,,(no token),propose z scale
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,314,box-shadow,0 0 0 var(--kit-space-1) rgb(255 255 255 / 0.16),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,315,box-shadow,"inset 0 0 0 2px var(--camp-line, var(--kit-color-on-ink)), 0 0 0 var(--kit-space-1) rgb(255 255 255 / 0.16)",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,316,background,"linear-gradient(to bottom, var(--camp-line, var(--kit-color-on-ink)) var(--aw-seg, 100%), rgb(255 255 255 / 0.16) var(--",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,317,box-shadow,inset 0 0 0 2px rgb(255 255 255 / 0.45),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,326,background,rgb(255 255 255 / 0.1),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,330,--kit-chip-border,rgb(255 255 255 / 0.45),colour-def,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,341,-webkit-mask,"linear-gradient(to bottom, transparent, #000 40%)",colour,#000,kit --neutral-10 (#000000),use existing token
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,341,mask,"linear-gradient(to bottom, transparent, #000 40%)",colour,#000,kit --neutral-10 (#000000),use existing token
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,372,box-shadow,0 18px 40px rgb(40 4 14 / 0.28),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,374,font-size,"clamp(4.5rem, 14vw, 8.5rem)",font-size,,,check (keyword/clamp/calc)
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,397,opacity,0.35,opacity,,(no token),local / propose --kit-opacity-*
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,404,background,"color-mix(in srgb, var(--camp-primary) 7%, #fff)",colour,#fff,on-ink (#ffffff),use existing token
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,405,font-size,"clamp(1.375rem, 2.6vw, 1.75rem)",font-size,,,check (keyword/clamp/calc)
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,409,box-shadow,inset 0 0 0 1px currentColor,shadow,,elevation-1/2/3,use existing shadow preset or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,412,box-shadow,inset 0 0 0 1px rgb(255 255 255 / 0.4),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,419,opacity,0,opacity,,(no token),local / propose --kit-opacity-*
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,419,opacity,1,opacity,,(no token),local / propose --kit-opacity-*
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,431,background,"var(--kit-overlay, rgba(0, 0, 0, 0.5))",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,447,font-size,1rem,font-size,,medium (~16px),use existing preset
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,456,font-size,"clamp(1.25rem, 1rem + 1vw, 1.75rem)",font-size,,,check (keyword/clamp/calc)
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,531,background,"color-mix(in srgb, var(--camp-primary) 7%, #fff)",colour,#fff,on-ink (#ffffff),use existing token
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,534,background,"color-mix(in srgb, var(--camp-primary) 7%, #fff)",colour,#fff,on-ink (#ffffff),use existing token
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,543,font-size,inherit,font-size,,,check (keyword/clamp/calc)
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,625,background,"linear-gradient(160deg, var(--camp-mark), color-mix(in srgb, var(--camp-mark) 75%, #000))",colour,#000,kit --neutral-10 (#000000),use existing token
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,640,opacity,0,opacity,,(no token),local / propose --kit-opacity-*
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,641,opacity,1,opacity,,(no token),local / propose --kit-opacity-*
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,643,opacity,1,opacity,,(no token),local / propose --kit-opacity-*
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,671,opacity,0.35,opacity,,(no token),local / propose --kit-opacity-*
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,736,background,"linear-gradient(160deg, var(--camp-mark), color-mix(in srgb, var(--camp-mark) 75%, #000))",colour,#000,kit --neutral-10 (#000000),use existing token
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,850,background,rgb(255 255 255 / 0.14),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,850,box-shadow,inset 0 0 0 1px rgb(255 255 255 / 0.35),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,852,box-shadow,0 0 0 0 rgb(255 255 255 / 0.7),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,852,box-shadow,0 0 0 0.5625rem rgb(255 255 255 / 0),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,853,opacity,0.92,opacity,,(no token),local / propose --kit-opacity-*
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,870,opacity,0.8,opacity,,(no token),local / propose --kit-opacity-*
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,880,--kit-chip-border,rgb(255 255 255 / 0.6),colour-def,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,880,--kit-chip-hover,rgb(255 255 255 / 0.14),colour-def,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,881,--kit-chip-bg,rgb(29 20 24 / 0.85),colour-def,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,881,background,rgb(29 20 24 / 0.85),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,882,background,rgb(29 20 24 / 0.85),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,888,background,"linear-gradient(180deg, rgb(29 20 24 / 0.2) 0%, rgb(107 15 34 / 0.55) 32%, rgb(29 20 24 / 0.9) 55%, var(--camp-dark) 72%",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,890,background,"linear-gradient(180deg, rgb(29 20 24 / 0.1) 0%, rgb(29 20 24 / 0.75) 45%, var(--camp-dark) 62%), url(""/wp-content/themes",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,892,background,"linear-gradient(90deg, var(--camp-dark) 0%, var(--camp-dark) 50%, rgb(107 15 34 / 0.55) 72%, rgb(29 20 24 / 0.2) 100%), ",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,893,background,"linear-gradient(90deg, var(--camp-dark) 0%, var(--camp-dark) 52%, rgb(29 20 24 / 0.55) 72%, rgb(29 20 24 / 0.2) 100%), u",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,896,background,"linear-gradient(90deg, var(--camp-dark) 0%, var(--camp-dark) 62%, rgb(107 15 34 / 0.5) 80%, rgb(29 20 24 / 0.15) 100%), ",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-lab.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-lab.css,897,background,"linear-gradient(90deg, var(--camp-dark) 0%, var(--camp-dark) 64%, rgb(29 20 24 / 0.5) 80%, rgb(29 20 24 / 0.15) 100%), u",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/aw-camp-tokens.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-camp-tokens.css,23,--camp-primary,#a3122f,colour-def,#a3122f,error (#c8102e),token definition
+campaign/css/aw-camp-tokens.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-camp-tokens.css,24,--camp-primary-ink,#ffffff,colour-def,#ffffff,on-ink (#ffffff),token definition
+campaign/css/aw-camp-tokens.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-camp-tokens.css,26,--camp-accent,#6b0f22,colour-def,#6b0f22,kit --neutral-8 (#2e2e2e),token definition
+campaign/css/aw-camp-tokens.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-camp-tokens.css,28,--camp-on-mark,#ffffff,colour-def,#ffffff,on-ink (#ffffff),token definition
+campaign/css/aw-camp-tokens.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-camp-tokens.css,30,--camp-dark,#1d1418,colour-def,#1d1418,kit --color-ash (#191919),token definition
+campaign/css/aw-camp-tokens.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-camp-tokens.css,31,--camp-meta,#5e4c51,colour-def,#5e4c51,kit --neutral-7 (#4a4a4a),token definition
+campaign/css/aw-camp-tokens.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-camp-tokens.css,32,--camp-art-bg,#a10825,colour-def,#a10825,error (#c8102e),token definition
+campaign/css/aw-camp-tokens.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-camp-tokens.css,37,--camp-primary,#a14a05,colour-def,#a14a05,warning (#8a5a00),token definition
+campaign/css/aw-camp-tokens.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-camp-tokens.css,38,--camp-primary-ink,#ffffff,colour-def,#ffffff,on-ink (#ffffff),token definition
+campaign/css/aw-camp-tokens.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-camp-tokens.css,40,--camp-accent,#6e3203,colour-def,#6e3203,warning (#8a5a00),token definition
+campaign/css/aw-camp-tokens.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-camp-tokens.css,42,--camp-on-mark,#ffffff,colour-def,#ffffff,on-ink (#ffffff),token definition
+campaign/css/aw-camp-tokens.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-camp-tokens.css,44,--camp-dark,#1b1636,colour-def,#1b1636,foreground (#1e1e1e),token definition
+campaign/css/aw-camp-tokens.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-camp-tokens.css,45,--camp-meta,#5a4a3e,colour-def,#5a4a3e,kit --neutral-7 (#4a4a4a),token definition
+campaign/css/aw-camp-tokens.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-camp-tokens.css,50,--camp-primary,#3a1730,colour-def,#3a1730,kit --neutral-8 (#2e2e2e),token definition
+campaign/css/aw-camp-tokens.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-camp-tokens.css,51,--camp-primary-ink,#ffffff,colour-def,#ffffff,on-ink (#ffffff),token definition
+campaign/css/aw-camp-tokens.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-camp-tokens.css,52,--camp-accent,#3a1730,colour-def,#3a1730,kit --neutral-8 (#2e2e2e),token definition
+campaign/css/aw-camp-tokens.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-camp-tokens.css,53,--camp-mark,#3a1730,colour-def,#3a1730,kit --neutral-8 (#2e2e2e),token definition
+campaign/css/aw-camp-tokens.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-camp-tokens.css,54,--camp-on-mark,#ffffff,colour-def,#ffffff,on-ink (#ffffff),token definition
+campaign/css/aw-camp-tokens.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-camp-tokens.css,55,--camp-deep,#3a1730,colour-def,#3a1730,kit --neutral-8 (#2e2e2e),token definition
+campaign/css/aw-camp-tokens.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-camp-tokens.css,56,--camp-dark,#3a1730,colour-def,#3a1730,kit --neutral-8 (#2e2e2e),token definition
+campaign/css/aw-camp-tokens.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-camp-tokens.css,57,--camp-meta,#5c4654,colour-def,#5c4654,kit --neutral-7 (#4a4a4a),token definition
+campaign/css/aw-camp-tokens.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-camp-tokens.css,58,--camp-cream,#fbeee7,colour-def,#fbeee7,warning-soft (#fff6e0),token definition
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,10,background,"linear-gradient(to right, var(--camp-line) var(--fill), rgb(255 255 255 / 0.12) var(--fill))",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,16,opacity,1,opacity,,(no token),local / propose --kit-opacity-*
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,139,--camp-line,rgb(58 23 48 / 0.18),colour-def,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,157,background,"var(--camp-cream) url(""/wp-content/themes/kits-by-wugweb/assets/site/img/campaigns/supreme-court-stray-dog-hero.webp"") n",bg-image,,,local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,162,background,"linear-gradient(100deg, rgb(255 190 26 / 0) 0.2em, rgb(255 190 26 / 0.9) 0.5em, rgb(255 190 26 / 0.75) calc(100% - 0.4em",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,164,background,#fde9b0,colour,#fde9b0,surface (#efe4cf),propose token or local (campaign/brand)
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,165,background,#b06a10,colour,#b06a10,warning (#8a5a00),propose token or local (campaign/brand)
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,167,background,rgb(251 238 231 / 0.85),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,170,background,rgb(255 252 249 / 0.96),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,170,box-shadow,0 1.5rem 3rem -1.5rem rgb(58 23 48 / 0.45),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,173,background,#b06a10,colour,#b06a10,warning (#8a5a00),propose token or local (campaign/brand)
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,176,border-radius,999px,radius,,card,use existing radius
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,199,background,#fde9b0 var(--aw-sc-ico) center / 55% no-repeat,colour,#fde9b0,surface (#efe4cf),propose token or local (campaign/brand)
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,214,background,#f4e8ee,colour,#f4e8ee,canvas (#f4f4f4),propose token or local (campaign/brand)
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,215,background,rgb(58 23 48 / 0.03),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,233,background,rgb(255 255 255 / 0.15),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,234,background,"radial-gradient(rgb(58 23 48 / 0.12) 1px, transparent 1.5px) 0 0 / var(--kit-space-4) var(--kit-space-4), var(--kit-colo",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,236,background,rgb(58 23 48 / 0.1),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,237,background,"repeating-linear-gradient(180deg, transparent 0 calc(var(--kit-space-6) - 1px), rgb(58 23 48 / 0.08) calc(var(--kit-spac",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,238,background,"linear-gradient(90deg, rgb(32 13 26 / 0.94) 0%, rgb(32 13 26 / 0.88) 55%, rgb(32 13 26 / 0.7) 100%), url(""/wp-content/th",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,243,background,"linear-gradient(180deg, rgb(58 23 48 / 0.76) 0%, rgb(58 23 48 / 0.9) 100%), url(""/wp-content/themes/kits-by-wugweb/asset",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,384,font-size,"clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem)",font-size,,,check (keyword/clamp/calc)
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,396,box-shadow,"0 0 0 1px var(--kit-color-line), 0 8px 24px rgb(29 20 24 / 0.08)",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,492,opacity,0.85,opacity,,(no token),local / propose --kit-opacity-*
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,507,font-size,"clamp(5rem, 3rem + 7vw, 8.5rem)",font-size,,,check (keyword/clamp/calc)
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,515,opacity,0.8,opacity,,(no token),local / propose --kit-opacity-*
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,516,--kit-chip-border,rgb(255 255 255 / 0.45),colour-def,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,522,filter,grayscale(1),filter/blur,,(no token),propose --kit-blur-* if repeated
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,522,opacity,0.8,opacity,,(no token),local / propose --kit-opacity-*
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,524,filter,grayscale(1),filter/blur,,(no token),propose --kit-blur-* if repeated
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,529,filter,grayscale(1),filter/blur,,(no token),propose --kit-blur-* if repeated
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,529,opacity,0.85,opacity,,(no token),local / propose --kit-opacity-*
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,532,font-size,"clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem)",font-size,,,check (keyword/clamp/calc)
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,563,background,rgb(255 255 255 / 0.15),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,578,background,"linear-gradient(to right, var(--camp-mark) var(--fill), rgb(255 255 255 / 0.12) var(--fill))",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,581,background,"linear-gradient(to top, var(--camp-mark) var(--fill), rgb(255 255 255 / 0.08) var(--fill))",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,583,background,rgb(255 255 255 / 0.1),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,587,--kit-chip-border,rgb(255 255 255 / 0.45),colour-def,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,613,box-shadow,0 18px 40px rgb(40 4 14 / 0.28),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,615,font-size,"clamp(4.5rem, 14vw, 8.5rem)",font-size,,,check (keyword/clamp/calc)
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,641,opacity,0.35,opacity,,(no token),local / propose --kit-opacity-*
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,648,background,"color-mix(in srgb, var(--camp-primary) 7%, #fff)",colour,#fff,on-ink (#ffffff),use existing token
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,650,font-size,"clamp(1.375rem, 2.6vw, 1.75rem)",font-size,,,check (keyword/clamp/calc)
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,654,box-shadow,inset 0 0 0 1px currentColor,shadow,,elevation-1/2/3,use existing shadow preset or local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,656,box-shadow,"0 0 0 1px var(--kit-color-line), 0 10px 28px rgb(29 20 24 / 0.10)",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,667,box-shadow,"0 0 0 1px var(--kit-color-line), 0 8px 20px rgb(29 20 24 / 0.12)",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,675,box-shadow,inset 0 0 0 1px rgb(255 255 255 / 0.4),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,682,opacity,0,opacity,,(no token),local / propose --kit-opacity-*
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,682,opacity,1,opacity,,(no token),local / propose --kit-opacity-*
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,699,background,"var(--kit-overlay, rgba(0, 0, 0, 0.5))",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,743,font-size,1rem,font-size,,medium (~16px),use existing preset
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,764,font-size,"clamp(1.25rem, 1rem + 1vw, 1.75rem)",font-size,,,check (keyword/clamp/calc)
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,773,background,"color-mix(in srgb, var(--kit-color-success) 10%, #fff)",colour,#fff,on-ink (#ffffff),use existing token
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,834,background,"color-mix(in srgb, var(--camp-primary) 7%, #fff)",colour,#fff,on-ink (#ffffff),use existing token
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,838,background,"color-mix(in srgb, var(--camp-primary) 7%, #fff)",colour,#fff,on-ink (#ffffff),use existing token
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,845,font-size,"max(1rem, 16px)",font-size,,,check (keyword/clamp/calc)
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,910,background,"url(""data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='16'%3E%3Ccircle cx='12' cy='8' r='6",bg-image,,,local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,931,background,rgb(255 255 255 / 0.15),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,932,z-index,-1,z-index,,(no token),propose z scale
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,932,background-image,"url(""data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cg fill='%23fff' fill-opaci",bg-image,,,local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,933,background,"radial-gradient(ellipse at 25% 100%, rgb(255 166 64 / 0.3), transparent 60%), linear-gradient(rgb(27 22 54 / 0.82), rgb(",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,937,z-index,-1,z-index,,(no token),propose z scale
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,937,background,"url(""data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23fff' fill-opacit",bg-image,,,local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,938,background,"linear-gradient(rgb(27 22 54 / 0.84), rgb(27 22 54 / 0.74)), url(""/wp-content/uploads/2026/11/woman-giving-water-to-stre",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,945,background,"radial-gradient(ellipse at 85% 100%, rgb(255 166 64 / 0.3), transparent 55%), linear-gradient(90deg, rgb(27 22 54 / 0.86",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,954,opacity,0,opacity,,(no token),local / propose --kit-opacity-*
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,955,z-index,1,z-index,,(no token),propose z scale
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,955,background,"linear-gradient(rgb(27 22 54 / 0.85), rgb(27 22 54 / 0.68))",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,956,background,"linear-gradient(90deg, rgb(27 22 54 / 0.92), rgb(27 22 54 / 0.82) 45%, rgb(27 22 54 / 0.15) 68%, rgb(27 22 54 / 0) 80%)",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,986,opacity,0.35,opacity,,(no token),local / propose --kit-opacity-*
+campaign/css/campaign.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign.css,1018,background,"linear-gradient(160deg, var(--camp-mark), color-mix(in srgb, var(--camp-mark) 75%, #000))",colour,#000,kit --neutral-10 (#000000),use existing token
+campaign/css/aw-share.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-share.css,22,--aw-share-btn-ink,#3a1730,colour-def,#3a1730,kit --neutral-8 (#2e2e2e),propose token or local (campaign/brand)
+campaign/css/aw-share.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-share.css,23,--aw-share-btn,#a3122f,colour-def,#a3122f,error (#c8102e),propose token or local (campaign/brand)
+campaign/css/aw-share.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-share.css,23,--aw-share-btn-ink,#ffffff,colour-def,#ffffff,on-ink (#ffffff),use existing token
+campaign/css/aw-share.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-share.css,23,--aw-share-btn-edge,#ffffff,colour-def,#ffffff,on-ink (#ffffff),use existing token
+campaign/css/aw-share.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-share.css,24,--aw-share-btn,#ffb547,colour-def,#ffb547,primary (#ffbe1a),propose token or local (campaign/brand)
+campaign/css/aw-share.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-share.css,24,--aw-share-btn-ink,#1b1636,colour-def,#1b1636,foreground (#1e1e1e),propose token or local (campaign/brand)
+campaign/css/aw-share.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-share.css,25,--aw-share-btn,#ffa500,colour-def,#ffa500,primary (#ffbe1a),propose token or local (campaign/brand)
+campaign/css/aw-share.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-share.css,25,--aw-share-btn-ink,#16130e,colour-def,#16130e,secondary (#141414),propose token or local (campaign/brand)
+campaign/css/aw-share.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-share.css,29,background,"linear-gradient(160deg, rgb(var(--camp-share-rgb, 0 0 0) / 0.88) 0%, rgb(var(--camp-share-rgb, 0 0 0) / 0.78) 50%, rgb(v",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/aw-share.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-share.css,31,background-image,"linear-gradient(90deg, rgb(var(--camp-share-rgb, 0 0 0) / 0.9) 0%, rgb(var(--camp-share-rgb, 0 0 0) / 0.8) 45%, rgb(var(",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/aw-share.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-share.css,36,background,"linear-gradient(160deg, rgb(22 19 14 / 0.88) 0%, rgb(22 19 14 / 0.78) 50%, rgb(22 19 14 / 0.74) 100%), linear-gradient(9",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/aw-share.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-share.css,37,background-image,"linear-gradient(90deg, rgb(22 19 14 / 0.9) 0%, rgb(22 19 14 / 0.8) 45%, rgb(22 19 14 / 0.74) 60%, rgb(22 19 14 / 0.3) 10",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/aw-share.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-share.css,59,opacity,.8,opacity,,(no token),local / propose --kit-opacity-*
+campaign/css/aw-share.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-share.css,68,background,rgb(255 255 255 / 0.16),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/aw-share.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-share.css,69,background,rgb(255 255 255 / 0.24),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/aw-share.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-share.css,71,background,rgb(255 255 255 / 0.16),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/aw-camp-band.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-camp-band.css,7,font-size,"clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem)",font-size,,,check (keyword/clamp/calc)
+campaign/css/aw-camp-band.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-camp-band.css,21,z-index,0,z-index,,(no token),propose z scale
+campaign/css/aw-camp-band.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-camp-band.css,23,z-index,1,z-index,,(no token),propose z scale
+campaign/css/aw-camp-band.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-camp-band.css,29,font-size,"clamp(3rem, 2rem + 3vw, 4.5rem)",font-size,,,check (keyword/clamp/calc)
+campaign/css/aw-camp-band.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-camp-band.css,32,border-radius,2px,radius,,control,check
+campaign/css/aw-camp-band.css,themes/kits-by-wugweb/assets/site/campaign/css/aw-camp-band.css,33,background,rgb(255 255 255 / 0.28),colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-record-home.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record-home.css,5,--camp-primary,#ffa500,colour-def,#ffa500,primary (#ffbe1a),propose token or local (campaign/brand)
+campaign/css/campaign-record-home.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record-home.css,5,--camp-primary-ink,#16130e,colour-def,#16130e,secondary (#141414),propose token or local (campaign/brand)
+campaign/css/campaign-record-home.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record-home.css,5,--camp-surface,#fff5e6,colour-def,#fff5e6,warning-soft (#fff6e0),propose token or local (campaign/brand)
+campaign/css/campaign-record-home.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record-home.css,5,--camp-accent,#9a5b00,colour-def,#9a5b00,warning (#8a5a00),propose token or local (campaign/brand)
+campaign/css/campaign-record-home.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record-home.css,5,--camp-on-mark,#ffffff,colour-def,#ffffff,on-ink (#ffffff),use existing token
+campaign/css/campaign-record-home.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record-home.css,5,--camp-deep,#6b3f00,colour-def,#6b3f00,warning (#8a5a00),propose token or local (campaign/brand)
+campaign/css/campaign-record-home.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record-home.css,5,--camp-dark,#16130e,colour-def,#16130e,secondary (#141414),propose token or local (campaign/brand)
+campaign/css/campaign-record-home.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record-home.css,5,--camp-meta,#5c4a33,colour-def,#5c4a33,kit --neutral-7 (#4a4a4a),propose token or local (campaign/brand)
+campaign/css/campaign-record-home.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record-home.css,7,--dg-line,rgb(255 255 255 / 0.28),colour-def,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-record-home.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record-home.css,26,-webkit-mask,"radial-gradient(circle at center, #0000 0.34rem, #000 0.38rem) -0.5rem -0.5rem / 1rem 1rem round, linear-gradient(#000 0",colour,#0000,kit --neutral-10 (#000000),use existing token
+campaign/css/campaign-record-home.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record-home.css,26,-webkit-mask,"radial-gradient(circle at center, #0000 0.34rem, #000 0.38rem) -0.5rem -0.5rem / 1rem 1rem round, linear-gradient(#000 0",colour,#000,kit --neutral-10 (#000000),use existing token
+campaign/css/campaign-record-home.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record-home.css,26,-webkit-mask,"radial-gradient(circle at center, #0000 0.34rem, #000 0.38rem) -0.5rem -0.5rem / 1rem 1rem round, linear-gradient(#000 0",colour,#000,kit --neutral-10 (#000000),use existing token
+campaign/css/campaign-record-home.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record-home.css,27,mask,"radial-gradient(circle at center, #0000 0.34rem, #000 0.38rem) -0.5rem -0.5rem / 1rem 1rem round, linear-gradient(#000 0",colour,#0000,kit --neutral-10 (#000000),use existing token
+campaign/css/campaign-record-home.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record-home.css,27,mask,"radial-gradient(circle at center, #0000 0.34rem, #000 0.38rem) -0.5rem -0.5rem / 1rem 1rem round, linear-gradient(#000 0",colour,#000,kit --neutral-10 (#000000),use existing token
+campaign/css/campaign-record-home.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record-home.css,27,mask,"radial-gradient(circle at center, #0000 0.34rem, #000 0.38rem) -0.5rem -0.5rem / 1rem 1rem round, linear-gradient(#000 0",colour,#000,kit --neutral-10 (#000000),use existing token
+campaign/css/campaign-record-home.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record-home.css,34,font-size,inherit,font-size,,,check (keyword/clamp/calc)
+campaign/css/campaign-record-home.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record-home.css,41,font-size,"clamp(1.625rem, 1.3rem + 0.9vw, 2rem) !important",font-size,,,check (keyword/clamp/calc)
+campaign/css/campaign-record-home.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record-home.css,42,color,"rgba(255, 255, 255, 0.8)",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-record-home.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record-home.css,46,color,"rgba(255, 255, 255, 0.8)",colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+campaign/css/campaign-record-home.css,themes/kits-by-wugweb/assets/site/campaign/css/campaign-record-home.css,53,background,rgb(20 20 20 / 0.82) !important,colour,,(rgba/hsl literal),propose token (alpha/overlay) or local
+assets/css/kits-v42.css,themes/kits-by-wugweb/assets/css/kits-v42.css,3,--neutral-0,#FFFFFF,colour-def,#FFFFFF,on-ink (#ffffff),token definition
+assets/css/kits-v42.css,themes/kits-by-wugweb/assets/css/kits-v42.css,4,--neutral-1,#F4F4F4,colour-def,#F4F4F4,canvas (#f4f4f4),token definition
+assets/css/kits-v42.css,themes/kits-by-wugweb/assets/css/kits-v42.css,5,--neutral-2,#DFDFDF,colour-def,#DFDFDF,kit --neutral-2 (#dfdfdf),token definition
+assets/css/kits-v42.css,themes/kits-by-wugweb/assets/css/kits-v42.css,6,--neutral-3,#BABABA,colour-def,#BABABA,kit --neutral-3 (#bababa),token definition
+assets/css/kits-v42.css,themes/kits-by-wugweb/assets/css/kits-v42.css,7,--neutral-4,#A3A3A3,colour-def,#A3A3A3,kit --neutral-4 (#a3a3a3),token definition
+assets/css/kits-v42.css,themes/kits-by-wugweb/assets/css/kits-v42.css,8,--neutral-5,#7D7D7D,colour-def,#7D7D7D,kit --neutral-5 (#7d7d7d),token definition
+assets/css/kits-v42.css,themes/kits-by-wugweb/assets/css/kits-v42.css,9,--neutral-6,#636363,colour-def,#636363,kit --neutral-6 (#636363),token definition
+assets/css/kits-v42.css,themes/kits-by-wugweb/assets/css/kits-v42.css,10,--neutral-7,#4A4A4A,colour-def,#4A4A4A,kit --neutral-7 (#4a4a4a),token definition
+assets/css/kits-v42.css,themes/kits-by-wugweb/assets/css/kits-v42.css,11,--neutral-8,#2E2E2E,colour-def,#2E2E2E,kit --neutral-8 (#2e2e2e),token definition
+assets/css/kits-v42.css,themes/kits-by-wugweb/assets/css/kits-v42.css,12,--neutral-9,#141414,colour-def,#141414,secondary (#141414),token definition
+assets/css/kits-v42.css,themes/kits-by-wugweb/assets/css/kits-v42.css,13,--neutral-10,#000000,colour-def,#000000,kit --neutral-10 (#000000),token definition
+assets/css/kits-v42.css,themes/kits-by-wugweb/assets/css/kits-v42.css,14,--color-peach,#E54F30,colour-def,#E54F30,kit --color-peach (#e54f30),token definition
+assets/css/kits-v42.css,themes/kits-by-wugweb/assets/css/kits-v42.css,15,--color-green,#3ED219,colour-def,#3ED219,kit --color-green (#3ed219),token definition
+assets/css/kits-v42.css,themes/kits-by-wugweb/assets/css/kits-v42.css,16,--color-blue,#2368D7,colour-def,#2368D7,kit --color-blue (#2368d7),token definition
+assets/css/kits-v42.css,themes/kits-by-wugweb/assets/css/kits-v42.css,17,--color-aqua,#09E2C0,colour-def,#09E2C0,kit --color-aqua (#09e2c0),token definition
+assets/css/kits-v42.css,themes/kits-by-wugweb/assets/css/kits-v42.css,18,--color-yellow,#FFBE1A,colour-def,#FFBE1A,primary (#ffbe1a),token definition
+assets/css/kits-v42.css,themes/kits-by-wugweb/assets/css/kits-v42.css,19,--color-grey,#C9C9C9,colour-def,#C9C9C9,kit --color-grey (#c9c9c9),token definition
+assets/css/kits-v42.css,themes/kits-by-wugweb/assets/css/kits-v42.css,20,--color-ash,#191919,colour-def,#191919,kit --color-ash (#191919),token definition
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,74,opacity,1,opacity,,(no token),local / propose --kit-opacity-*
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,90,box-shadow,none !important,shadow,,elevation-1/2/3,use existing shadow preset or local
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,101,z-index,1,z-index,,(no token),propose z scale
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,106,background,"var(--kit-color-canvas) url(""data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200",bg-image,,,local
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,154,background-image,"linear-gradient(transparent 0 calc(100% - 6px), var(--kit-color-accent) calc(100% - 6px))",gradient,,(no gradient presets),propose gradient preset if repeated
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,201,font-size,1.4em,font-size,,2-x-large (~22.4px),propose/ check
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,481,opacity,.8,opacity,,(no token),local / propose --kit-opacity-*
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,527,opacity,.88,opacity,,(no token),local / propose --kit-opacity-*
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,528,opacity,.8,opacity,,(no token),local / propose --kit-opacity-*
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,578,font-size,1.4em,font-size,,2-x-large (~22.4px),propose/ check
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,621,font-size,1.4em,font-size,,2-x-large (~22.4px),propose/ check
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,646,opacity,0,opacity,,(no token),local / propose --kit-opacity-*
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,646,opacity,1,opacity,,(no token),local / propose --kit-opacity-*
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,647,opacity,0,opacity,,(no token),local / propose --kit-opacity-*
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,647,opacity,1,opacity,,(no token),local / propose --kit-opacity-*
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,658,background,#fff,colour,#fff,on-ink (#ffffff),use existing token
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,658,color,#000,colour,#000,kit --neutral-10 (#000000),use existing token
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,659,font-size,16pt,font-size,,,check (keyword/clamp/calc)
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,660,font-size,12pt,font-size,,,check (keyword/clamp/calc)
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,717,opacity,.85,opacity,,(no token),local / propose --kit-opacity-*
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,726,box-shadow,none !important,shadow,,elevation-1/2/3,use existing shadow preset or local
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,803,border-radius,999px,radius,,card,use existing radius
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,1028,border-radius,999px,radius,,card,use existing radius
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,1036,opacity,0,opacity,,(no token),local / propose --kit-opacity-*
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,1036,opacity,1,opacity,,(no token),local / propose --kit-opacity-*
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,1047,opacity,.8,opacity,,(no token),local / propose --kit-opacity-*
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,1059,opacity,0,opacity,,(no token),local / propose --kit-opacity-*
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,1059,opacity,1,opacity,,(no token),local / propose --kit-opacity-*
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,1060,opacity,0,opacity,,(no token),local / propose --kit-opacity-*
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,1060,opacity,1,opacity,,(no token),local / propose --kit-opacity-*
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,1146,z-index,0,z-index,,(no token),propose z scale
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,1147,z-index,1,z-index,,(no token),propose z scale
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,1169,border-radius,0 !important,radius,,,check
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,1175,border-radius,0 !important,radius,,,check
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,1216,z-index,-1,z-index,,(no token),propose z scale
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,1221,background,"linear-gradient(90deg, var(--kit-color-canvas) 0%, var(--kit-color-canvas) var(--kit-error-col), transparent calc(var(--kit-error-col) + 20%",gradient,,(no gradient presets),propose gradient preset if repeated
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,1236,font-size,0 !important,font-size,,,check (keyword/clamp/calc)
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,1276,box-shadow,none !important,shadow,,elevation-1/2/3,use existing shadow preset or local
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,1292,z-index,1,z-index,,(no token),propose z scale
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,1334,border-radius,0 !important,radius,,,check
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,1335,border-radius,0 !important,radius,,,check
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,1337,border-radius,16px,radius,,card,check
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,1338,border-radius,0 !important,radius,,,check
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,1340,border-radius,0 !important,radius,,,check
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,1344,font-size,inherit !important,font-size,,,check (keyword/clamp/calc)
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,1387,z-index,3,z-index,,(no token),propose z scale
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,1391,font-size,"max(1rem, 16px) !important",font-size,,,check (keyword/clamp/calc)
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,1439,box-shadow,none !important,shadow,,elevation-1/2/3,use existing shadow preset or local
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,1485,background,"linear-gradient(0deg, color-mix(in srgb, var(--kit-color-ink) var(--kit-action-scrim-mix), transparent) calc(100% - var(--kit-space-7)), tra",gradient,,(no gradient presets),propose gradient preset if repeated
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,1504,z-index,-1,z-index,,(no token),propose z scale
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,1556,font-size,0,font-size,,,check (keyword/clamp/calc)
+assets/css/kit.css,themes/kits-by-wugweb/assets/css/kit.css,1558,opacity,.8,opacity,,(no token),local / propose --kit-opacity-*
+assets/css/kits.css,themes/kits-by-wugweb/assets/css/kits.css,19,opacity,0.9,opacity,,(no token),local / propose --kit-opacity-*
+assets/css/kits.css,themes/kits-by-wugweb/assets/css/kits.css,21,opacity,0.9,opacity,,(no token),local / propose --kit-opacity-*
+assets/css/kit-tokens.css,themes/kits-by-wugweb/assets/css/kit-tokens.css,24,--kit-color-bg,"var(--wp--preset--color--canvas, #F4F4F4)",colour-def,#F4F4F4,canvas (#f4f4f4),token definition
+assets/css/kit-tokens.css,themes/kits-by-wugweb/assets/css/kit-tokens.css,25,--kit-color-surface,"var(--wp--preset--color--surface, #F4F4F4)",colour-def,#F4F4F4,canvas (#f4f4f4),token definition
+assets/css/kit-tokens.css,themes/kits-by-wugweb/assets/css/kit-tokens.css,27,--kit-color-raised,"var(--wp--preset--color--background, #FFFFFF)",colour-def,#FFFFFF,on-ink (#ffffff),token definition
+assets/css/kit-tokens.css,themes/kits-by-wugweb/assets/css/kit-tokens.css,28,--kit-color-ink,"var(--wp--preset--color--secondary, #191919)",colour-def,#191919,kit --color-ash (#191919),token definition
+assets/css/kit-tokens.css,themes/kits-by-wugweb/assets/css/kit-tokens.css,29,--kit-color-text,"var(--wp--preset--color--foreground, #2E2E2E)",colour-def,#2E2E2E,kit --neutral-8 (#2e2e2e),token definition
+assets/css/kit-tokens.css,themes/kits-by-wugweb/assets/css/kit-tokens.css,30,--kit-color-muted,"var(--wp--preset--color--text-muted, #636363)",colour-def,#636363,kit --neutral-6 (#636363),token definition
+assets/css/kit-tokens.css,themes/kits-by-wugweb/assets/css/kit-tokens.css,31,--kit-color-line,"var(--wp--preset--color--border, #DFDFDF)",colour-def,#DFDFDF,kit --neutral-2 (#dfdfdf),token definition
+assets/css/kit-tokens.css,themes/kits-by-wugweb/assets/css/kit-tokens.css,32,--kit-color-accent,"var(--wp--preset--color--primary, #FFBE1A)",colour-def,#FFBE1A,primary (#ffbe1a),token definition
+assets/css/kit-tokens.css,themes/kits-by-wugweb/assets/css/kit-tokens.css,33,--kit-color-accent-ink,"var(--wp--preset--color--primary-dark, #0062b8)",colour-def,#0062b8,focus (#0062b8),token definition
+assets/css/kit-tokens.css,themes/kits-by-wugweb/assets/css/kit-tokens.css,35,--kit-color-on-ink,"var(--wp--preset--color--on-ink, #FFFFFF)",colour-def,#FFFFFF,on-ink (#ffffff),token definition
+assets/css/kit-tokens.css,themes/kits-by-wugweb/assets/css/kit-tokens.css,36,--kit-color-danger,"var(--wp--preset--color--error, #c8102e)",colour-def,#c8102e,error (#c8102e),token definition
+assets/css/kit-tokens.css,themes/kits-by-wugweb/assets/css/kit-tokens.css,37,--kit-color-danger-soft,"var(--wp--preset--color--error-soft, #fef2f2)",colour-def,#fef2f2,error-soft (#fff2f4),token definition
+assets/css/kit-tokens.css,themes/kits-by-wugweb/assets/css/kit-tokens.css,38,--kit-color-success,"var(--wp--preset--color--success, #15803d)",colour-def,#15803d,success (#137a3b),token definition
+assets/css/kit-tokens.css,themes/kits-by-wugweb/assets/css/kit-tokens.css,39,--kit-color-success-soft,"var(--wp--preset--color--success-soft, #f0fdf4)",colour-def,#f0fdf4,success-soft (#eef8f1),token definition
+assets/css/kit-tokens.css,themes/kits-by-wugweb/assets/css/kit-tokens.css,40,--kit-color-focus,"var(--wp--preset--color--focus, #0062b8)",colour-def,#0062b8,focus (#0062b8),token definition
+assets/css/kit-tokens.css,themes/kits-by-wugweb/assets/css/kit-tokens.css,41,--kit-color-whatsapp,"var(--wp--preset--color--whatsapp, #15803d)",colour-def,#15803d,success (#137a3b),token definition
+assets/css/kit-tokens.css,themes/kits-by-wugweb/assets/css/kit-tokens.css,95,--kit-elevation-1,"var(--wp--preset--shadow--elevation-1, 0 1px 2px rgba(20,20,20,.06), 0 2px 8px rgba(20,20,20,.06))",colour-def,,(rgba/hsl literal),token definition
+assets/css/kit-tokens.css,themes/kits-by-wugweb/assets/css/kit-tokens.css,96,--kit-elevation-2,"var(--wp--preset--shadow--elevation-2, 0 4px 10px rgba(20,20,20,.08), 0 14px 32px rgba(20,20,20,.10))",colour-def,,(rgba/hsl literal),token definition
+assets/css/kit-tokens.css,themes/kits-by-wugweb/assets/css/kit-tokens.css,97,--kit-elevation-3,"var(--wp--preset--shadow--elevation-3, 0 20px 48px rgba(20,20,20,.18))",colour-def,,(rgba/hsl literal),token definition
+assets/css/kit-tokens.css,themes/kits-by-wugweb/assets/css/kit-tokens.css,207,--kit-color-canvas,"var(--wp--preset--color--canvas, #F4F4F4)",colour-def,#F4F4F4,canvas (#f4f4f4),token definition
+assets/css/kit-tokens.css,themes/kits-by-wugweb/assets/css/kit-tokens.css,211,--kit-color-warning,"var(--wp--preset--color--warning, #8a5a00)",colour-def,#8a5a00,warning (#8a5a00),token definition
+assets/css/kit-tokens.css,themes/kits-by-wugweb/assets/css/kit-tokens.css,212,--kit-color-warning-soft,"var(--wp--preset--color--warning-soft, #fff6e0)",colour-def,#fff6e0,warning-soft (#fff6e0),token definition
+assets/css/kit-tokens.css,themes/kits-by-wugweb/assets/css/kit-tokens.css,213,--kit-color-info,#0062b8,colour-def,#0062b8,focus (#0062b8),token definition
+assets/css/kit-tokens.css,themes/kits-by-wugweb/assets/css/kit-tokens.css,214,--kit-color-info-soft,"var(--wp--preset--color--info-soft, #eaf1fc)",colour-def,#eaf1fc,info-soft (#eaf1fc),token definition
+assets/css/kit-tokens.css,themes/kits-by-wugweb/assets/css/kit-tokens.css,215,--kit-color-link,"var(--wp--preset--color--primary-dark, #0062b8)",colour-def,#0062b8,focus (#0062b8),token definition
+assets/css/kit-primitives.css,themes/kits-by-wugweb/assets/css/kit-primitives.css,48,--kit-status,"color-mix(in srgb, var(--kit-color-danger) 85%, #000) !important",colour-def,#000,kit --neutral-10 (#000000),use existing token
+assets/css/kit-primitives.css,themes/kits-by-wugweb/assets/css/kit-primitives.css,323,font-size,0,font-size,,,check (keyword/clamp/calc)
+assets/css/kit-primitives.css,themes/kits-by-wugweb/assets/css/kit-primitives.css,404,background-image,"url(""data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141414' str",bg-image,,,local
+assets/css/kit-primitives.css,themes/kits-by-wugweb/assets/css/kit-primitives.css,454,opacity,1,opacity,,(no token),local / propose --kit-opacity-*
+assets/css/kit-primitives.css,themes/kits-by-wugweb/assets/css/kit-primitives.css,459,background-image,"url(""data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c2410c' str",bg-image,,,local
+assets/css/kit-primitives.css,themes/kits-by-wugweb/assets/css/kit-primitives.css,499,background-image,"url(""data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141414' str",bg-image,,,local
+assets/css/kit-primitives.css,themes/kits-by-wugweb/assets/css/kit-primitives.css,576,z-index,1,z-index,,(no token),propose z scale
+assets/css/kit-primitives.css,themes/kits-by-wugweb/assets/css/kit-primitives.css,582,z-index,2,z-index,,(no token),propose z scale
+assets/css/kit-primitives.css,themes/kits-by-wugweb/assets/css/kit-primitives.css,583,z-index,3,z-index,,(no token),propose z scale
+assets/css/kit-primitives.css,themes/kits-by-wugweb/assets/css/kit-primitives.css,584,--dc-dot,"radial-gradient(circle closest-side, #000 0 42%, transparent 46%)",colour-def,#000,kit --neutral-10 (#000000),use existing token
+assets/css/kit-primitives.css,themes/kits-by-wugweb/assets/css/kit-primitives.css,601,background,"repeating-linear-gradient(135deg, transparent 0 var(--kit-space-1), color-mix(in srgb, var(--dc-mark) 18%, transparent) var(--kit-space-1) v",gradient,,(no gradient presets),propose gradient preset if repeated
