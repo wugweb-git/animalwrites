@@ -1,5 +1,7 @@
 # Content model v2: taxonomy inventory, registration and proposal (9 Dec 2026)
 
+> **Correction (9 Dec, after the owner's check):** the shared taxonomies and `aw_press` are registered by **SCF definitions in the database** (acf-taxonomy posts 35493–35501; acf-post-type posts 35502 and others), before the theme. The theme's loops are fallbacks that skip them. Sections 2 (drift item 1), 3, 10 and the classweb plan assumed theme registration and are superseded: the `classweb` plugin is withdrawn. See docs/press-public-build-2026-12-09.md.
+
 Owner rule (9 Dec): **confirm taxonomies on staging first; taxonomies must not be theme based** (they vanish on a theme switch).
 Staging is the reference. Read-only: no site, database or URL changes were made.
 Kits Core and system-layer taxonomies stay as they are until Kits Core is decided (deferred, owner 9 Dec). The
