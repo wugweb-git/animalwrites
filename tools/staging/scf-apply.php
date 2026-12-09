@@ -79,8 +79,12 @@ if ( 'rollback' === $mode ) {
 	foreach ( (array) $files['before'] as $name ) {
 		copy( $out . '/acf-json/' . $name, $json . '/' . $name );
 	}
-	foreach ( glob( $out . '/moved/*.json' ) ?: array() as $f ) {
-		copy( $f, $json . '/' . basename( $f ) );
+	// The import originals, copied before any import. Not the moved/ copies: ACF re-saved them during the import.
+	foreach ( $imports as $k ) {
+		if ( is_file( $out . '/import-originals/' . $k . '.json' ) ) {
+			copy( $out . '/import-originals/' . $k . '.json', $json . '/' . $k . '.json' );
+			say( 'restored import original ' . $k . '.json' );
+		}
 	}
 	$terms = is_file( $out . '/terms-created.json' ) ? json_decode( (string) file_get_contents( $out . '/terms-created.json' ), true ) : array();
 	foreach ( (array) $terms as $t ) {
@@ -379,6 +383,7 @@ function retire_candidates( $retire ) {
 
 /** Create the tab and move the parts' fields into the target group. */
 function merge_group( $m, $json, $out ) {
+	global $wpdb;
 	$target = group_db( $m['target'] );
 	if ( ! $target || empty( $target['ID'] ) ) {
 		return "target {$m['target']} has no DB row (ID 0): refusing to parent fields to a key";
@@ -398,9 +403,15 @@ function merge_group( $m, $json, $out ) {
 			if ( 'tab' === ( $f['type'] ?? '' ) || '' === ( $f['name'] ?? '' ) ) {
 				continue;
 			}
+			$old             = (int) $f['parent'];
 			$f['parent']     = $pid;
 			$f['menu_order'] = $order++;
 			acf_update_field( $f );
+			$rb = (int) $wpdb->get_var( $wpdb->prepare( "SELECT post_parent FROM {$wpdb->posts} WHERE post_type = 'acf-field' AND post_name = %s", $f['key'] ) );
+			say( "FIELD {$src_key} > {$f['name']} ({$f['key']}): old parent {$old}, passed {$pid}, read back {$rb}" );
+			if ( $rb !== $pid ) {
+				return "field {$f['key']} has parent {$rb} in the DB after the update, expected {$pid}";
+			}
 		}
 		if ( $src_key !== $m['target'] ) {
 			wp_trash_post( (int) $src['ID'] );           // trashed, never deleted
@@ -415,6 +426,11 @@ function merge_group( $m, $json, $out ) {
 	acf_update_field_group( $target );
 	if ( function_exists( 'acf_write_json_field_group' ) ) {
 		acf_write_json_field_group( group_db( $m['target'] ) ); // JSON is the source of truth (owner): written from the DB group
+		$dir = rtrim( (string) acf_get_setting( 'save_json' ), '/' );
+		foreach ( glob( $dir . '/*' . $m['target'] . '*.json' ) ?: array() as $wf ) {
+			$wd = json_decode( (string) file_get_contents( $wf ), true );
+			say( "JSON WRITE {$m['target']}: {$wf}, top-level fields " . count( (array) ( $wd['fields'] ?? array() ) ) );
+		}
 	}
 	return null;
 }
@@ -430,6 +446,16 @@ foreach ( $samples as $pt ) {
 	$before[ $pt ] = sample_values( $pt );
 	say( sprintf( 'SAMPLES %s: posts %s, fields captured %d each', $pt, implode( ',', $before[ $pt ]['ids'] ), count( reset( $before[ $pt ]['values'] ) ?: array() ) ) );
 }
+if ( 'verify' === $mode ) {
+	// Reference from the apply run (the apply's backup). The imports' JSON is moved out by then, so it cannot be re-read.
+	$before   = json_decode( (string) @file_get_contents( $out . '/samples-before.json' ), true );
+	$expected = json_decode( (string) @file_get_contents( $out . '/expected.json' ), true );
+	if ( ! is_array( $before ) || ! is_array( $expected ) ) {
+		fail_now( 'verify needs samples-before.json and expected.json in ' . $out );
+	}
+	$retired = json_decode( (string) @file_get_contents( $out . '/retired.json' ), true ) ?: array();
+	say( 'VERIFY against the backup in ' . $out );
+} else {
 $expected = expected_names( $merges, $imports, $json );
 $expected['group_aw_campaign'] = array_merge( $expected['group_aw_campaign'], array_keys( $home_card ) );
 // Refuse to go on unless each import reads its real field list (press 11, linked campaigns 1).
@@ -440,8 +466,9 @@ foreach ( array( 'group_aw_press' => 11, 'group_kits_campaign' => 1 ) as $gk => 
 	}
 	say( "IMPORT CHECK {$gk}: {$got} fields" );
 }
+}
 
-if ( 'dry' === $mode || 'verify' === $mode ) {
+if ( 'dry' === $mode ) {
 	foreach ( $merges as $m ) {
 		say( sprintf( 'PLAN merge %s -> %s "%s" (%d parts)', implode( ' + ', array_keys( $m['parts'] ) ), $m['target'], $m['title'], count( $m['parts'] ) ) );
 	}
@@ -466,6 +493,7 @@ if ( 'dry' === $mode || 'verify' === $mode ) {
 }
 
 // ---------- apply ----------
+if ( 'verify' !== $mode ) {
 if ( ! is_dir( $out ) && ! mkdir( $out, 0700, true ) ) {
 	fail_now( 'cannot create ' . $out );
 }
@@ -483,6 +511,14 @@ foreach ( glob( $json . '/*.json' ) ?: array() as $f ) {
 }
 file_put_contents( $out . '/acf-json-files.json', json_encode( array( 'before' => $files_before ) ) );
 say( 'BACKUP rows ' . count( $rows ) . ', acf-json files ' . count( $files_before ) . ' -> ' . $out );
+mkdir( $out . '/import-originals', 0700, true );
+foreach ( $imports as $k ) {
+	if ( ! is_file( $json . '/' . $k . '.json' ) ) {
+		fail_now( 'no Local JSON to back up for ' . $k );
+	}
+	copy( $json . '/' . $k . '.json', $out . '/import-originals/' . $k . '.json' );
+	say( 'BACKUP import original ' . $k . '.json sha1 ' . sha1_file( $out . '/import-originals/' . $k . '.json' ) );
+}
 
 foreach ( $merges as $m ) {
 	$err = merge_group( $m, $json, $out );
@@ -577,7 +613,14 @@ file_put_contents( $out . '/terms-created.json', json_encode( $created ) );
 say( 'TERMS created ' . count( $created ) . ' of ' . count( (array) $terms_in ) );
 }
 
-// ---------- checks ----------
+if ( 'apply' === $mode ) {
+	say( 'APPLY: writes done. Verification runs in its own process (SCF_MODE=verify).' );
+	say( 'RESULT:OK' );
+	exit( 0 );
+}
+}
+
+// ---------- checks (verify runs them in its own process) ----------
 $pass = true;
 foreach ( $expected as $target => $names ) {
 	$g      = group_db( $target );

@@ -4,10 +4,12 @@
 #
 # Usage:
 #   sh scf-apply.sh dry      <wp-root>     plan + read-only samples. Default. Writes nothing.
-#   sh scf-apply.sh verify   <wp-root>     read-only check of the current state against the samples.
+#   SCF_OUT=<backup folder of the apply> sh scf-apply.sh verify <wp-root>
+#                                          read-only check of the current state against that backup (its own wp process).
 #   OWNER_YES=1 CONFIRM_HOST=<site host> [SCF_PROD_TAX=<acf-taxonomy-kits_media_type.json> SCF_TERMS=<prod terms.json>] \
 #     (item 5 is optional: leave both unset to skip kits_media_type) \
-#     sh scf-apply.sh apply <wp-root>     backup first; on any failed check it rolls back by itself.
+#     sh scf-apply.sh apply <wp-root>     backup first; apply writes, then verify runs in a separate wp process.
+#                                          If either fails it rolls back by itself.
 #   SCF_OUT=<backup folder> sh scf-apply.sh rollback <wp-root>
 #
 # Backup: $HOME/aw-scf-apply-<stamp>/ (outside public_html): acf-rows.json (the acf-field-group, acf-field and acf-taxonomy
@@ -36,8 +38,15 @@ run() { # $1 = SCF_MODE
 }
 
 case "$MODE" in
-dry|verify)
-  run "$MODE"
+dry)
+  run dry
+  ;;
+
+verify)
+  [ -n "${SCF_OUT:-}" ] || die "verify needs SCF_OUT=<the backup folder of the apply>"
+  [ -f "$SCF_OUT/samples-before.json" ] && [ -f "$SCF_OUT/expected.json" ] || die "no apply backup in $SCF_OUT"
+  OUT=$SCF_OUT
+  run verify
   ;;
 
 apply)
@@ -51,14 +60,16 @@ apply)
   [ ! -e "$OUT" ] || die "backup folder already exists: $OUT"
   mkdir -p "$OUT" && chmod 700 "$OUT"
   cp "$HERE/scf-apply.php" "$OUT/scf-apply.php"
-  if run apply >"$OUT/apply.log" 2>&1; then
+  if run apply >"$OUT/apply.log" 2>&1 && run verify >"$OUT/verify.log" 2>&1; then
     cat "$OUT/apply.log"
-    echo "APPLIED. Backup (outside the web root): $OUT"
+    cat "$OUT/verify.log"
+    echo "APPLIED and VERIFIED (verify ran in its own wp process). Backup (outside the web root): $OUT"
   else
     cat "$OUT/apply.log"
-    echo "A check failed. Rolling back from $OUT"
+    [ -f "$OUT/verify.log" ] && cat "$OUT/verify.log"
+    echo "Apply or verify failed. Rolling back from $OUT"
     if (cd "$WP" && SCF_MODE=rollback SCF_OUT="$OUT" php "$WPBIN" --user=1 eval-file "$HERE/scf-apply.php"); then
-      die "rolled back; see $OUT/apply.log"
+      die "rolled back; see $OUT/apply.log and $OUT/verify.log"
     fi
     die "rollback also failed; restore by hand from $OUT"
   fi
