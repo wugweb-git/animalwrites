@@ -111,8 +111,12 @@ TYPES
   if [ "$opens" != "$closes" ]; then restore_from "$BK"; die "group blocks unbalanced ($opens/$closes); restored both files"; fi
 
   # Check the live bindings load: the press keys must be in the registry, or roll back.
-  keys=$($WPC eval 'echo implode( ",", array_keys( apply_filters( "kits_post_fields", array() ) ) );' 2>/dev/null | tail -1)
-  case "$keys" in *press_url*) ;; *) restore_from "$BK"; $WPC cache flush >/dev/null 2>&1 || true; die "press keys not in the binding registry after the change; restored both files" ;; esac
+  # Registry check: the whole output is kept (not only the last line, and stderr is not hidden), so a failure can be read.
+  $WPC eval 'echo "PRESS_REGISTRY:" . implode( ",", array_keys( apply_filters( "kits_post_fields", array() ) ) ) . "\n";' > "$BK/registry-check.txt" 2>&1 || true
+  if ! grep -q 'PRESS_REGISTRY:.*press_url' "$BK/registry-check.txt"; then
+    restore_from "$BK"; $WPC cache flush >/dev/null 2>&1 || true
+    die "press keys not in the binding registry after the change; restored both files. Raw output: $BK/registry-check.txt"
+  fi
 
   $WPC cache flush >/dev/null 2>&1 || true
   printf '%s\n' "$BK" > "$STATE"
