@@ -1,6 +1,6 @@
 <?php
 /**
- * Title: India Writes for Its Community Dogs
+ * Title: Story: India writes for its community dogs
  * Slug: animal-writes/aw1-story
  * Categories: animal-writes, animal-writes-banners
  * Description: The past handwritten-letter campaign as a full-bleed photograph band (core Cover): the story, the campaign's figures (each with its Kits icon), its timeline as a rail, a Kits Brand button, and beside them four of the campaign's own photographs.

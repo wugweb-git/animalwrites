@@ -1,8 +1,8 @@
 <?php
 /**
- * Title: Category hub — category list
+ * Title: Category list
  * Slug: kits-by-wugweb/category-hub
- * Categories: kits-lists
+ * Categories: aw-hubs
  * Keywords: category, hub, posts, list
  * Viewport Width: 1280
  */

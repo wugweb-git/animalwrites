@@ -1,6 +1,6 @@
 <?php
 /**
- * Title: Campaign page (letters, countdown, live count, upload)
+ * Title: Campaign page: letters, countdown, count, upload
  * Slug: animal-writes/campaign
  * Categories: featured
  * Post Types: aw_campaign, page

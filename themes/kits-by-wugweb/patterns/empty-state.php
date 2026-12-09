@@ -1,8 +1,8 @@
 <?php
 /**
- * Title: Empty state
+ * Title: Empty state: no results
  * Slug: kits-by-wugweb/empty-state
- * Categories: kits-components
+ * Categories: aw-sections
  * Block Types: core/query-no-results, core/group
  * Keywords: empty, no results, nothing found
  * Viewport Width: 800

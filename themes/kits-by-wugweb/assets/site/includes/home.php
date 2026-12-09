@@ -342,6 +342,18 @@ add_filter(
 const AW_CONTENT_PHOTO = 19;
 
 /**
+ * The markup of a synced pattern (wp_block) with a stable slug, rendered. '' when the block is missing or not published:
+ * the caller then prints its own markup. Dynamic parts are tokens in the block (for example {{IMG}}), filled by the caller.
+ *
+ * @param string $slug Stable block slug.
+ * @return string
+ */
+function aw_block_template( $slug ) {
+	$post = get_page_by_path( $slug, OBJECT, 'wp_block' );
+	return ( $post && 'publish' === $post->post_status ) ? trim( do_blocks( $post->post_content ) ) : '';
+}
+
+/**
  * Home: AW Content block (pattern animal-writes/aw-content). A dark card over a photograph that fades to ink behind the
  * text: H2, the four parts of the site (the one line, split at its dots), two buttons (no destination yet, #) and the
  * trust line, whose count is the live organisation count to the nearest hundred.
@@ -354,6 +366,12 @@ function aw_block_home_content() {
 	$n    = function_exists( 'aw_listing_public_count' ) ? aw_listing_public_count() : 0;
 	$n    = $n >= 100 ? number_format_i18n( round( $n / 100 ) * 100 ) . '+' : ( $n ? number_format_i18n( $n ) : '' ); // 6,796 shows 6,800+
 	$img  = wp_attachment_is_image( AW_CONTENT_PHOTO ) ? wp_get_attachment_image( AW_CONTENT_PHOTO, 'full', false, array( 'class' => 'aw-content-bg', 'alt' => '', 'sizes' => '1280px', 'loading' => 'lazy', 'decoding' => 'async' ) ) : ''; // a wide strip covering a tall card: always the full file
+	$tpl = aw_block_template( 'aw-home-content' ); // native blocks (batch 4 item 2); the markup below is the fallback
+	if ( '' !== $tpl ) {
+		// The one dynamic slot: the listing count goes in front of the trust line.
+		$prefix = $n ? esc_html( $n ) . ' organisations · ' : '';
+		return preg_replace_callback( '/(<p class="aw-content-trust[^"]*">)/', static function ( $m ) use ( $prefix ) { return $m[1] . $prefix; }, $tpl, 1 );
+	}
 	$item = fn( $ico, $label ) => '<li><span class="aw-content-ico" aria-hidden="true"><span class="kit-ico kit-ico--' . $ico . '"></span></span>' . $label . '</li>';
 
 	$out  = '<section class="aw-content kit-dark" aria-labelledby="aw-content-t">' . $img . '<div class="aw-content-body">';
@@ -405,11 +423,20 @@ function aw_block_home_sc() {
 	$past = function_exists( 'aw_camp_close_ts' ) && aw_camp_close_ts( $id ) && time() >= aw_camp_close_ts( $id ); // past its last day: no countdown, no date in the heading
 	$cd   = $day && ! $pre && ! $past ? do_shortcode( '[aw_countdown date="' . $day . '" label="Compliance reports due"]' ) : ''; // $day is Y-m-d (checked above)
 	$cd   = preg_replace( '#\s*<span class="aw-cd-when">[^<]*</span>#', '', $cd ); // the day count only: the heading gives the date
-	// Card text as approved by the owner (2 Nov 2026).
+	// Card text: campaign meta (fields on the campaign edit screen), with the owner's text as the fallback. No dates in the text;
+	// the date and the countdown come from aw_campaign_close only (see $cd above).
+	$sc_meta = static function ( $key, $default ) use ( $id ) {
+		$v = trim( (string) get_post_meta( $id, $key, true ) );
+		return '' !== $v ? $v : $default;
+	};
+	$sc_case   = $sc_meta( 'aw_campaign_sc_case', 'SMWP (C) 5/2025' );
+	$sc_h_open = $sc_meta( 'aw_campaign_sc_heading_open', 'First reports are due' );
+	$sc_h_past = $sc_meta( 'aw_campaign_sc_heading_past', 'Supreme Court stray dogs case: where it stands' );
+	$sc_line   = $sc_meta( 'aw_campaign_sc_line', 'Every High Court must tell the Supreme Court what its state has done about stray dogs.' );
 	$out  = '<section class="aw-content aw-sc" aria-labelledby="aw-sc-t">' . $img . '<div class="aw-content-body">';
-	$out .= '<p class="aw-sc-status">SMWP (C) 5/2025</p>';
-	$out .= '<h2 id="aw-sc-t">' . ( $past ? 'Supreme Court stray dogs case: where it stands' : 'Supreme Court stray dogs case: first reports due 17 Nov 2026' ) . '</h2>';
-	$out .= '<p class="aw-sc-line">Every High Court must tell the Supreme Court what its state has done about stray dogs.</p>';
+	$out .= '<p class="aw-sc-status">' . esc_html( $sc_case ) . '</p>';
+	$out .= '<h2 id="aw-sc-t">' . esc_html( $past ? $sc_h_past : $sc_h_open ) . '</h2>';
+	$out .= '<p class="aw-sc-line">' . esc_html( $sc_line ) . '</p>';
 	$out .= $cd ? '<div class="aw-sc-poster">' . $cd . '</div>' : '';
 	$out .= $pre ? '' : '<p class="aw-content-actions"><a class="kit-btn kit-btn--brand" href="' . esc_url( $url . '#tracker' ) . '">Check your state</a></p>'; // one button (owner, 2 Nov 2026)
 	return $out . '</div></section>';

@@ -2,7 +2,7 @@
 /**
  * Title: Newsletter signup
  * Slug: kits-by-wugweb/newsletter
- * Categories: kits-components
+ * Categories: call-to-action
  * Block Types: core/group
  * Keywords: newsletter, email, sign up, subscribe
  * Viewport Width: 1280

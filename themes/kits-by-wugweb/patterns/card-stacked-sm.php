@@ -2,7 +2,7 @@
 /**
  * Title: Card: stacked-sm
  * Slug: kits-by-wugweb/card-stacked-sm
- * Categories: kits-lists
+ * Categories: aw-cards
  * Block Types: core/query
  * Description: A Query Loop of cards in the stacked-sm state (kit-card--stacked-sm, kit.css "Card states"): core date, category terms and title.
  */
