@@ -392,31 +392,71 @@ function retire_candidates( $retire ) {
 
 /** Create the tab and move the parts' fields into the target group. */
 /**
- * The fields of a parent (group or field) from the DB rows only, recursive. acf_get_fields() by group key would return
- * the Local JSON copy (which does not have the rows just moved). Throws if a row does not read back as expected.
+ * One ACF field array from a raw acf-field row, the way acf_get_raw_field() builds it (no ACF cache).
+ * post_content holds the serialized settings; key = post_name, label = post_title, name = post_excerpt.
+ * Throws if the settings do not unserialize to an array.
  */
-function db_fields( $parent_id ) {
-	global $wpdb;
+function field_from_row( array $row ) {
+	$c = (string) ( $row['post_content'] ?? '' );
+	$d = 'b:0;' === $c ? false : @unserialize( $c );
+	if ( false === $d && 'b:0;' !== $c ) {
+		throw new RuntimeException( "field ID {$row['ID']} ({$row['post_name']}): settings do not unserialize" );
+	}
+	$f                = is_array( $d ) ? $d : array();
+	$f['ID']          = (int) $row['ID'];
+	$f['key']         = (string) $row['post_name'];
+	$f['label']       = (string) $row['post_title'];
+	$f['name']        = (string) $row['post_excerpt'];
+	$f['parent']      = (int) $row['post_parent'];
+	$f['menu_order']  = (int) $row['menu_order'];
+	return $f;
+}
+
+/**
+ * The fields under $parent_id, recursively, from raw rows. $rows_under( $parent_id ) returns the acf-field rows (ARRAY_A)
+ * whose post_parent is that ID, in order. Throws if a row's parent or name is not what it should be.
+ */
+function field_tree( $parent_id, $rows_under ) {
 	$out = array();
-	$ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'acf-field' AND post_parent = %d AND post_status = 'publish' ORDER BY menu_order, ID", $parent_id ) );
-	foreach ( $ids as $id ) {
-		$f = acf_get_field( (int) $id );
-		if ( ! is_array( $f ) || empty( $f['key'] ) ) {
-			throw new RuntimeException( "field ID {$id} under parent {$parent_id} did not read back" );
+	foreach ( (array) call_user_func( $rows_under, (int) $parent_id ) as $row ) {
+		$f = field_from_row( $row );
+		if ( (int) $f['parent'] !== (int) $parent_id ) {
+			throw new RuntimeException( "field ID {$f['ID']} ({$f['key']}) has parent {$f['parent']}, expected {$parent_id}" );
 		}
-		if ( (int) ( $f['parent'] ?? 0 ) !== $parent_id ) {
-			throw new RuntimeException( "field ID {$id} ({$f['key']}) reads parent " . (int) ( $f['parent'] ?? 0 ) . ", expected {$parent_id}" );
+		if ( 'tab' !== ( $f['type'] ?? '' ) && '' === $f['name'] ) {
+			throw new RuntimeException( "field ID {$f['ID']} ({$f['key']}) has no name" );
 		}
-		if ( 'tab' !== ( $f['type'] ?? '' ) && '' === ( $f['name'] ?? '' ) ) {
-			throw new RuntimeException( "field ID {$id} ({$f['key']}) has no name" );
-		}
-		$kids = db_fields( (int) $id );
+		$kids = field_tree( $f['ID'], $rows_under );
 		if ( $kids ) {
 			$f['sub_fields'] = $kids;
 		}
 		$out[] = $f;
 	}
 	return $out;
+}
+
+/** The acf-field rows (publish) under one parent, from the DB. */
+function field_rows_under( $parent_id ) {
+	global $wpdb;
+	return (array) $wpdb->get_results( $wpdb->prepare( "SELECT ID, post_name, post_title, post_excerpt, post_parent, menu_order, post_content FROM {$wpdb->posts} WHERE post_type = 'acf-field' AND post_parent = %d AND post_status = 'publish' ORDER BY menu_order, ID", (int) $parent_id ), ARRAY_A );
+}
+
+/** One raw acf-field row by ID, or null. */
+function field_row_by_id( $id ) {
+	global $wpdb;
+	return $wpdb->get_row( $wpdb->prepare( "SELECT ID, post_name, post_title, post_excerpt, post_parent, menu_order, post_content FROM {$wpdb->posts} WHERE post_type = 'acf-field' AND ID = %d", (int) $id ), ARRAY_A );
+}
+
+/** Forget any cached copy of a field after its row changed (WP post cache and the ACF field store). */
+function forget_field_cache( $id, $key ) {
+	clean_post_cache( (int) $id );
+	if ( function_exists( 'acf_get_store' ) ) {
+		$st = acf_get_store( 'fields' );
+		if ( $st && method_exists( $st, 'remove' ) ) {
+			$st->remove( (string) $key );
+			$st->remove( (int) $id );
+		}
+	}
 }
 
 /** Every *.json in $dir, grouped by its 'key' field (not its file name). */
@@ -454,7 +494,13 @@ function merge_group( $m, $json, $out ) {
 	$order = 0;
 	foreach ( $m['parts'] as $src_key => $label ) {
 		$tab_key = 'field_tab_' . $src_key;
-		if ( ! acf_get_field( $tab_key ) ) {
+		$tabs    = (array) $wpdb->get_results( $wpdb->prepare( "SELECT ID, post_parent FROM {$wpdb->posts} WHERE post_type = 'acf-field' AND post_name = %s", $tab_key ), ARRAY_A );
+		foreach ( $tabs as $t ) {
+			if ( (int) $t['post_parent'] !== $pid ) {
+				return "tab key {$tab_key} already has row ID {$t['ID']} under parent {$t['post_parent']}; not touched";
+			}
+		}
+		if ( ! $tabs ) {
 			acf_update_field( array( 'key' => $tab_key, 'label' => $label, 'name' => '', 'type' => 'tab', 'parent' => $pid, 'placement' => 'top', 'endpoint' => 0, 'menu_order' => $order++ ) );
 		}
 		$src = $src_key === $m['target'] ? $target : group_db( $src_key );
@@ -464,16 +510,21 @@ function merge_group( $m, $json, $out ) {
 		// By post ID, never by key: duplicate rows can share a key (see orphan_report()).
 		$fids = array_map( 'intval', (array) $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'acf-field' AND post_parent = %d ORDER BY menu_order, ID", (int) $src['ID'] ) ) );
 		foreach ( $fids as $fid ) {
-			$f = acf_get_field( $fid ); // by ID: the field array (acf_get_field_post() returns a WP_Post)
-			if ( ! is_array( $f ) ) {
+			$raw = field_row_by_id( $fid ); // raw row, not ACF's cache
+			if ( ! $raw ) {
 				return "field ID {$fid} under {$src_key} could not be read";
+			}
+			try {
+				$f = field_from_row( $raw );
+			} catch ( RuntimeException $e ) {
+				return $e->getMessage();
 			}
 			if ( 'tab' === ( $f['type'] ?? '' ) || '' === ( $f['name'] ?? '' ) ) {
 				continue;
 			}
 			$old = (int) $wpdb->get_var( $wpdb->prepare( "SELECT post_parent FROM {$wpdb->posts} WHERE ID = %d", $fid ) );
 			$wpdb->update( $wpdb->posts, array( 'post_parent' => $pid, 'menu_order' => $order++ ), array( 'ID' => $fid ) );
-			clean_post_cache( $fid );
+			forget_field_cache( $fid, $f['key'] );
 			$rb = (int) $wpdb->get_var( $wpdb->prepare( "SELECT post_parent FROM {$wpdb->posts} WHERE ID = %d", $fid ) );
 			say( "FIELD {$src_key} > {$f['name']} (ID {$fid}, {$f['key']}): old parent {$old}, passed {$pid}, read back {$rb}" );
 			if ( $rb !== $pid ) {
@@ -493,7 +544,7 @@ function merge_group( $m, $json, $out ) {
 			return "no DB row for {$m['target']} before the JSON write";
 		}
 		try {
-			$g['fields'] = db_fields( (int) $g['ID'] ); // DB rows only, by ID, after the moves
+			$g['fields'] = field_tree( (int) $g['ID'], 'field_rows_under' ); // raw rows only, after the moves
 		} catch ( RuntimeException $e ) {
 			return 'JSON build for ' . $m['target'] . ': ' . $e->getMessage();
 		}
