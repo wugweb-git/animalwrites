@@ -211,7 +211,7 @@ function add_home_card( $target, $home_card ) {
 	}
 	$pid     = (int) $g['ID'];
 	$tab_key = 'field_tab_aw_campaign_home_card';
-	$order   = count( (array) acf_get_fields( $g ) );
+	$order   = 1000; // the Home card tab comes last
 	// Existence is checked by row, not by key: a row with the same key under another parent (an orphan) must stop the run.
 	$rows_for = function ( $key ) {
 		global $wpdb;
@@ -391,6 +391,34 @@ function retire_candidates( $retire ) {
 }
 
 /** Create the tab and move the parts' fields into the target group. */
+/**
+ * The fields of a parent (group or field) from the DB rows only, recursive. acf_get_fields() by group key would return
+ * the Local JSON copy (which does not have the rows just moved). Throws if a row does not read back as expected.
+ */
+function db_fields( $parent_id ) {
+	global $wpdb;
+	$out = array();
+	$ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'acf-field' AND post_parent = %d AND post_status = 'publish' ORDER BY menu_order, ID", $parent_id ) );
+	foreach ( $ids as $id ) {
+		$f = acf_get_field( (int) $id );
+		if ( ! is_array( $f ) || empty( $f['key'] ) ) {
+			throw new RuntimeException( "field ID {$id} under parent {$parent_id} did not read back" );
+		}
+		if ( (int) ( $f['parent'] ?? 0 ) !== $parent_id ) {
+			throw new RuntimeException( "field ID {$id} ({$f['key']}) reads parent " . (int) ( $f['parent'] ?? 0 ) . ", expected {$parent_id}" );
+		}
+		if ( 'tab' !== ( $f['type'] ?? '' ) && '' === ( $f['name'] ?? '' ) ) {
+			throw new RuntimeException( "field ID {$id} ({$f['key']}) has no name" );
+		}
+		$kids = db_fields( (int) $id );
+		if ( $kids ) {
+			$f['sub_fields'] = $kids;
+		}
+		$out[] = $f;
+	}
+	return $out;
+}
+
 /** Every *.json in $dir, grouped by its 'key' field (not its file name). */
 function json_files_by_key( $dir ) {
 	$map = array();
@@ -460,8 +488,15 @@ function merge_group( $m, $json, $out ) {
 	$target['title'] = $m['title'];
 	acf_update_field_group( $target );
 	if ( function_exists( 'acf_write_json_field_group' ) ) {
-		$g           = group_db( $m['target'] );
-		$g['fields'] = acf_get_fields( (int) $g['ID'] ); // the fields are part of the file; by DB ID, after the moves
+		$g = group_db( $m['target'] );
+		if ( empty( $g['ID'] ) ) {
+			return "no DB row for {$m['target']} before the JSON write";
+		}
+		try {
+			$g['fields'] = db_fields( (int) $g['ID'] ); // DB rows only, by ID, after the moves
+		} catch ( RuntimeException $e ) {
+			return 'JSON build for ' . $m['target'] . ': ' . $e->getMessage();
+		}
 		acf_write_json_field_group( $g ); // JSON is the source of truth (owner)
 		if ( rtrim( (string) acf_get_setting( 'save_json' ), '/' ) !== rtrim( $json, '/' ) ) {
 			return "save_json is not {$json}: refusing to write the target JSON elsewhere";
@@ -575,6 +610,8 @@ foreach ( $imports as $k ) {
 	say( 'BACKUP import original ' . $k . '.json sha1 ' . sha1_file( $out . '/import-originals/' . $k . '.json' ) );
 }
 
+add_home_card( 'group_aw_campaign', $home_card ); // before the merges, so the target JSON written by each merge holds it
+say( 'HOME CARD tab and ' . count( $home_card ) . ' fields added to group_aw_campaign' );
 foreach ( $merges as $m ) {
 	$err = merge_group( $m, $json, $out );
 	if ( $err ) {
@@ -582,8 +619,24 @@ foreach ( $merges as $m ) {
 	}
 	say( 'MERGED ' . $m['target'] );
 }
-add_home_card( 'group_aw_campaign', $home_card );
-say( 'HOME CARD tab and ' . count( $home_card ) . ' fields added to group_aw_campaign' );
+foreach ( $merges as $m ) {
+	$tf    = json_files_by_key( $json )[ $m['target'] ] ?? array();
+	$named = 0;
+	foreach ( $tf as $wf ) {
+		$wd = json_decode( (string) file_get_contents( $wf ), true );
+		$named = 0;
+		foreach ( (array) ( $wd['fields'] ?? array() ) as $f ) {
+			if ( 'tab' !== ( $f['type'] ?? '' ) && '' !== ( $f['name'] ?? '' ) ) {
+				$named++;
+			}
+		}
+	}
+	$want = count( $expected[ $m['target'] ] );
+	if ( 1 !== count( $tf ) || $named !== $want ) {
+		fail_now( "{$m['target']} JSON holds {$named} named fields in " . count( $tf ) . " file(s), expected {$want}" );
+	}
+	say( "JSON COUNT {$m['target']}: {$named} named fields, expected {$want}" );
+}
 foreach ( $imports as $k ) {
 	$path = $json . '/' . $k . '.json';
 	$d    = is_file( $path ) ? json_decode( (string) file_get_contents( $path ), true ) : null;
