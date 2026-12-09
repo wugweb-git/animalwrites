@@ -1,6 +1,6 @@
 <?php
 /**
- * Title: Directory list
+ * Title: List: directory
  * Slug: animal-writes/hub-directory
  * Categories: animal-writes
  * Description: The list on the directory hub page (a Query Loop of the section's items in cards). Replaces the synced pattern "Directory list" that was kept only in the database (26 Nov 2026); the page now points at this file.

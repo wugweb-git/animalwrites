@@ -1,6 +1,6 @@
 <?php
 /**
- * Title: Guide call to action (campaign)
+ * Title: Call to action: campaign guide
  * Slug: animal-writes/guide-cta
  * Categories: animal-writes
  * Description: The end of a guide that belongs to a campaign: one line on what can be done and by when, and a button to the campaign's send form. Built on the Kits Card group style and a Primary (ink) button.

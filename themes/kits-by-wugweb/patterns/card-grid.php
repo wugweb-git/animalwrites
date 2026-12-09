@@ -1,8 +1,8 @@
 <?php
 /**
- * Title: Card grid — latest
+ * Title: Card grid: latest posts
  * Slug: kits-by-wugweb/card-grid
- * Categories: kits-lists
+ * Categories: aw-cards
  * Block Types: core/query
  * Keywords: cards, grid, posts, list
  * Viewport Width: 1280

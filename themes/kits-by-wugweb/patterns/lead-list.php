@@ -1,8 +1,8 @@
 <?php
 /**
- * Title: Lead + list
+ * Title: Lead text with list
  * Slug: kits-by-wugweb/lead-list
- * Categories: kits-lists
+ * Categories: aw-sections
  * Description: Section head (kit-sec-head: H2 and a ghost "See all" button, the same head as every Home section) with a link, one lead post (large image and headline) and the next four as a ruled list.
  * Keywords: news, posts, lead story, list
  * Viewport Width: 1280

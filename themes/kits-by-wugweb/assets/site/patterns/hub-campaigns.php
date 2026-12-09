@@ -1,6 +1,6 @@
 <?php
 /**
- * Title: Campaigns list
+ * Title: List: campaigns
  * Slug: animal-writes/hub-campaigns
  * Categories: animal-writes
  * Description: The list on the campaigns hub page (a Query Loop of the section's items in cards). Replaces the synced pattern "Campaigns list" that was kept only in the database (26 Nov 2026); the page now points at this file.

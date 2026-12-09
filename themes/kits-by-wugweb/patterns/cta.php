@@ -2,7 +2,7 @@
 /**
  * Title: Call to action
  * Slug: kits-by-wugweb/cta
- * Categories: kits-components
+ * Categories: call-to-action
  * Block Types: core/group
  * Keywords: call to action, button, band
  * Viewport Width: 1280

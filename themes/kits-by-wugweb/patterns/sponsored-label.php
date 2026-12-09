@@ -2,7 +2,7 @@
 /**
  * Title: Sponsored label
  * Slug: kits-by-wugweb/sponsored-label
- * Categories: kits-components
+ * Categories: aw-sections
  * Keywords: sponsored, ad, label
  * Viewport Width: 400
  */

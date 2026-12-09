@@ -1,6 +1,6 @@
 <?php
 /**
- * Title: Opportunities list
+ * Title: List: opportunities
  * Slug: animal-writes/hub-opportunities
  * Categories: animal-writes
  * Description: The list on the opportunities hub page (a Query Loop of the section's items in cards). Replaces the synced pattern "Opportunities list" that was kept only in the database (26 Nov 2026); the page now points at this file.

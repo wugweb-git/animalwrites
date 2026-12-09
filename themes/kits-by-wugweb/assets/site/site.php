@@ -15,6 +15,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once __DIR__ . '/includes/law-tiles.php'; // static markup, no Kits Core calls: the Animal law pattern keeps its tiles without Kits Core
+require_once __DIR__ . '/includes/footer-inline.php'; // footer block CSS and copyright year (staging batch 2)
+require_once __DIR__ . '/includes/native-blocks.php'; // Home and sidebar native blocks: button, list icon, image and group label filters (batch 4 item 2)
 
 // This site's campaign pages, Home sections and item heads (moved from Animal Writes Core, 19 Nov 2026; function, block,
 // shortcode, post-type and option names unchanged). The campaign link engine and the letter statistics are Kits Core's; the campaign stylesheets and scripts are in campaign/.
@@ -230,6 +232,16 @@ add_action( 'wp_enqueue_scripts', 'kits_site_enqueue', 20 );
 /** Reusable sections (patterns) appear under their own category in the block inserter. */
 if ( ! function_exists( 'kits_site_pattern_category' ) ) {
 function kits_site_pattern_category() {
+	register_block_pattern_category( 'aw-campaign', array( 'label' => __( 'Campaign', 'kits-by-wugweb' ) ) );
+	register_block_pattern_category( 'aw-home', array( 'label' => __( 'Home', 'kits-by-wugweb' ) ) );
+	register_block_pattern_category( 'aw-cards', array( 'label' => __( 'Cards', 'kits-by-wugweb' ) ) );
+	register_block_pattern_category( 'aw-hubs', array( 'label' => __( 'Lists', 'kits-by-wugweb' ) ) );
+	register_block_pattern_category( 'aw-hero', array( 'label' => __( 'Hero', 'kits-by-wugweb' ) ) );
+	register_block_pattern_category( 'aw-help', array( 'label' => __( 'Help', 'kits-by-wugweb' ) ) );
+	register_block_pattern_category( 'aw-news', array( 'label' => __( 'News & library', 'kits-by-wugweb' ) ) );
+	register_block_pattern_category( 'aw-starter', array( 'label' => __( 'Starter pages', 'kits-by-wugweb' ) ) );
+	register_block_pattern_category( 'aw-header-footer', array( 'label' => __( 'Header & footer', 'kits-by-wugweb' ) ) );
+	register_block_pattern_category( 'aw-sections', array( 'label' => __( 'Sections', 'kits-by-wugweb' ) ) );
 	register_block_pattern_category( 'animal-writes', array( 'label' => __( 'Animal Writes', 'kits-by-wugweb' ) ) );
 	register_block_pattern_category( 'animal-writes-banners', array( 'label' => __( 'Animal Writes: Banners', 'kits-by-wugweb' ) ) );
 }

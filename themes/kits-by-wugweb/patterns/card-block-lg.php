@@ -2,7 +2,7 @@
 /**
  * Title: Card: block-lg
  * Slug: kits-by-wugweb/card-block-lg
- * Categories: kits-lists
+ * Categories: aw-cards
  * Block Types: core/query
  * Description: A Query Loop of cards in the block-lg state (kit-card--block-lg, kit.css "Card states"): core date, category terms and title.
  */

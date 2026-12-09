@@ -2,7 +2,7 @@
 /**
  * Title: Card: stacked-md
  * Slug: kits-by-wugweb/card-stacked-md
- * Categories: kits-lists
+ * Categories: aw-cards
  * Block Types: core/query
  * Description: A Query Loop of cards in the stacked-md state (kit-card--stacked-md, kit.css "Card states"): core date, category terms and title.
  */

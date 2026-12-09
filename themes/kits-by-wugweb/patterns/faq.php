@@ -2,7 +2,7 @@
 /**
  * Title: FAQ
  * Slug: kits-by-wugweb/faq
- * Categories: kits-components
+ * Categories: aw-help
  * Block Types: core/group
  * Keywords: faq, questions, answers
  * Viewport Width: 1280

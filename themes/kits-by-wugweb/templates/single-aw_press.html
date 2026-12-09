@@ -1,0 +1,50 @@
+<!-- wp:template-part {"slug":"header","tagName":"header","area":"header"} /-->
+
+<!-- wp:group {"tagName":"main","metadata":{"name":"Press item page (Media & PR)"},"className":"kit-item-page","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<main class="wp-block-group kit-item-page" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)">
+<!-- wp:group {"align":"wide","className":"kit-with-sidebar","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide kit-with-sidebar"><!-- wp:group {"className":"kit-main kit-item","layout":{"type":"default"}} -->
+<div class="wp-block-group kit-main kit-item"><!-- wp:rankweb/breadcrumbs /-->
+
+<!-- wp:post-title {"level":1} /-->
+
+<!-- wp:animal-writes/item-meta /-->
+
+<!-- wp:post-featured-image {"aspectRatio":"16/9","className":"kit-lead-media"} /-->
+
+<!-- wp:group {"metadata":{"name":"Coverage: outlet, date and format, Read button, summary, notes, campaign"},"className":"aw-item-content","layout":{"type":"default"}} -->
+<div class="wp-block-group aw-item-content"><!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"kits/post-field","args":{"key":"press_outlet"}}}}} -->
+<p></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"kits/post-field","args":{"key":"press_meta"}}}}} -->
+<p></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"metadata":{"bindings":{"url":{"source":"kits/post-field","args":{"key":"press_url"}},"text":{"source":"kits/post-field","args":{"key":"press_read_label"}}}},"linkTarget":"_blank","rel":"noreferrer noopener"} -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" target="_blank" rel="noreferrer noopener"></a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+
+<!-- wp:post-excerpt {"fontSize":"large"} /-->
+
+<!-- wp:post-content {"layout":{"type":"default"}} /-->
+
+<!-- wp:post-terms {"term":"kits_campaign_link","prefix":"Campaign: "} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:animal-writes/item-tags /-->
+
+<!-- wp:animal-writes/item-share /--></div>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"sidebar","tagName":"aside","area":"sidebar","className":"kit-sidebar"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:animal-writes/item-more /--></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"newsletter","tagName":"div"} /-->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer","area":"footer"} /-->
