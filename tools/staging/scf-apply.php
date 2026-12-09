@@ -58,6 +58,48 @@ if ( $writes || 'verify' === $mode ) {
 	}
 }
 
+// ---------- rollback ----------
+if ( 'rollback' === $mode ) {
+	$rows = json_decode( (string) file_get_contents( $out . '/acf-rows.json' ), true );
+	if ( ! is_array( $rows ) ) {
+		fail_now( 'no backup rows in ' . $out );
+	}
+	global $wpdb;
+	$types = "'acf-field-group','acf-field','acf-post-type','acf-taxonomy'";
+	$keep  = array_map( fn( $r ) => (int) $r['ID'], $rows );
+	$now   = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ($types)" );
+	foreach ( array_diff( array_map( 'intval', $now ), $keep ) as $id ) {
+		$wpdb->delete( $wpdb->posts, array( 'ID' => $id ) );
+	}
+	foreach ( $rows as $r ) {
+		$wpdb->replace( $wpdb->posts, $r );
+	}
+	say( 'rows restored: ' . count( $rows ) . ', created rows removed: ' . count( array_diff( array_map( 'intval', $now ), $keep ) ) );
+	$files = json_decode( (string) file_get_contents( $out . '/acf-json-files.json' ), true );
+	foreach ( glob( $json . '/*.json' ) ?: array() as $f ) {
+		if ( ! in_array( basename( $f ), (array) $files['before'], true ) ) {
+			unlink( $f );
+		}
+	}
+	foreach ( (array) $files['before'] as $name ) {
+		copy( $out . '/acf-json/' . $name, $json . '/' . $name );
+	}
+	foreach ( glob( $out . '/moved/*.json' ) ?: array() as $f ) {
+		copy( $f, $json . '/' . basename( $f ) );
+	}
+	$terms = json_decode( (string) file_get_contents( $out . '/terms-created.json' ), true );
+	foreach ( (array) $terms as $t ) {
+		wp_delete_term( (int) $t['term_id'], 'kits_media_type' );
+	}
+	say( 'terms removed: ' . count( (array) $terms ) );
+	if ( is_file( $out . '/site-shims.php.before' ) ) {
+		copy( $out . '/site-shims.php.before', $shim );
+		say( 'SHIM restored' );
+	}
+	say( 'RESULT:OK' );
+	exit( 0 );
+}
+
 // Fixed plan. Keys are the live DB/JSON keys on staging (inventory 9 Dec 2026).
 $merges = array(
 	'campaign' => array(
@@ -151,7 +193,7 @@ function expected_names( $merges, $imports, $json ) {
 		foreach ( array_keys( $m['parts'] ) as $k ) {
 			$g = acf_get_field_group( $k );
 			foreach ( (array) ( $g ? acf_get_fields( $g ) : array() ) as $f ) {
-				if ( 'tab' !== ( $f['type'] ?? '' ) ) {
+				if ( 'tab' !== ( $f['type'] ?? '' ) && '' !== ( $f['name'] ?? '' ) ) {
 					$names[] = $f['name'];
 				}
 			}
@@ -161,24 +203,34 @@ function expected_names( $merges, $imports, $json ) {
 	foreach ( $imports as $k ) {
 		$path = $json . '/' . $k . '.json';
 		$d    = is_file( $path ) ? json_decode( (string) file_get_contents( $path ), true ) : null;
-		$exp[ $k ] = $d ? array_values( array_filter( array_map( fn( $f ) => $f['name'] ?? '', (array) ( $d['fields'] ?? array() ) ) ) ) : array();
+		$exp[ $k ] = array();
+		foreach ( (array) ( $d['fields'] ?? array() ) as $f ) {
+			if ( 'tab' !== ( $f['type'] ?? '' ) && '' !== ( $f['name'] ?? '' ) ) {
+				$exp[ $k ][] = $f['name'];
+			}
+		}
 	}
 	return $exp;
 }
 
 /** Add the Home card tab and its four optional text fields to the target group. Skips any field that already exists. */
 function add_home_card( $target, $home_card ) {
+	$g = acf_get_field_group( $target );
+	if ( ! $g || empty( $g['ID'] ) ) {
+		fail_now( "{$target} has no DB row, so the Home card cannot be parented to it" );
+	}
+	$pid     = (int) $g['ID'];
 	$tab_key = 'field_tab_aw_campaign_home_card';
-	$order   = count( (array) acf_get_fields( $target ) );
+	$order   = count( (array) acf_get_fields( $g ) );
 	if ( ! acf_get_field( $tab_key ) ) {
-		acf_update_field( array( 'key' => $tab_key, 'label' => 'Home card', 'name' => '', 'type' => 'tab', 'parent' => $target, 'placement' => 'top', 'endpoint' => 0, 'menu_order' => $order++ ) );
+		acf_update_field( array( 'key' => $tab_key, 'label' => 'Home card', 'name' => '', 'type' => 'tab', 'parent' => $pid, 'placement' => 'top', 'endpoint' => 0, 'menu_order' => $order++ ) );
 	}
 	foreach ( $home_card as $name => $label ) {
 		$key = 'field_' . $name;
 		if ( acf_get_field( $key ) ) {
 			continue;
 		}
-		acf_update_field( array( 'key' => $key, 'label' => $label, 'name' => $name, 'type' => 'text', 'instructions' => 'Optional. Leave empty and the theme shows its current text.', 'required' => 0, 'default_value' => '', 'parent' => $target, 'menu_order' => $order++ ) );
+		acf_update_field( array( 'key' => $key, 'label' => $label, 'name' => $name, 'type' => 'text', 'instructions' => 'Optional. Leave empty and the theme shows its current text.', 'required' => 0, 'default_value' => '', 'parent' => $pid, 'menu_order' => $order++ ) );
 	}
 }
 
@@ -190,6 +242,39 @@ function json_group_loaded( $key ) {
 		}
 	}
 	return false;
+}
+
+/** Read-only: the final field list each target group will have, from the DB and from its JSON. */
+function final_plan( $merges, $json, $home_card ) {
+	foreach ( $merges as $m ) {
+		$final = array();
+		foreach ( array_keys( $m['parts'] ) as $src ) {
+			$g  = acf_get_field_group( $src );
+			$db = array();
+			foreach ( (array) ( $g ? acf_get_fields( $g ) : array() ) as $f ) {
+				if ( 'tab' !== ( $f['type'] ?? '' ) && '' !== ( $f['name'] ?? '' ) ) {
+					$db[] = $f['name'];
+				}
+			}
+			$jf = $json . '/' . $src . '.json';
+			$js = array();
+			if ( is_file( $jf ) ) {
+				$d = json_decode( (string) file_get_contents( $jf ), true );
+				foreach ( (array) ( $d['fields'] ?? array() ) as $f ) {
+					if ( 'tab' !== ( $f['type'] ?? '' ) && '' !== ( $f['name'] ?? '' ) ) {
+						$js[] = $f['name'];
+					}
+				}
+			}
+			say( "SOURCE {$src}: DB " . count( $db ) . ' [' . implode( ',', $db ) . '] JSON ' . count( $js ) . ' [' . implode( ',', $js ) . ']' );
+			$final = array_merge( $final, $db );
+		}
+		if ( 'group_aw_campaign' === $m['target'] ) {
+			$final = array_merge( $final, array_keys( $home_card ) );
+		}
+		$final = array_values( array_unique( $final ) );
+		say( "FINAL {$m['target']} (" . count( $final ) . '): ' . implode( ', ', $final ) );
+	}
 }
 
 /** The retire candidates with their live row, guard and object count. Counts come before any change. */
@@ -225,49 +310,44 @@ function retire_candidates( $retire ) {
 }
 
 /** Create the tab and move the parts' fields into the target group. */
-function merge_group( $m, $json ) {
+function merge_group( $m, $json, $out ) {
 	$target = acf_get_field_group( $m['target'] );
-	if ( ! $target ) {
-		return "missing target {$m['target']}";
+	if ( ! $target || empty( $target['ID'] ) ) {
+		return "target {$m['target']} has no DB row (ID 0): refusing to parent fields to a key";
 	}
+	$pid   = (int) $target['ID'];
 	$order = 0;
 	foreach ( $m['parts'] as $src_key => $label ) {
 		$tab_key = 'field_tab_' . $src_key;
-		acf_update_field(
-			array(
-				'key'        => $tab_key,
-				'label'      => $label,
-				'name'       => '',
-				'type'       => 'tab',
-				'parent'     => $m['target'],
-				'placement'  => 'top',
-				'endpoint'   => 0,
-				'menu_order' => $order++,
-			)
-		);
-		if ( $src_key === $m['target'] ) {
-			$fields = acf_get_fields( $target );
-		} else {
-			$src = acf_get_field_group( $src_key );
-			if ( ! $src ) {
-				continue; // already merged on an earlier run
-			}
-			$fields = acf_get_fields( $src );
+		if ( ! acf_get_field( $tab_key ) ) {
+			acf_update_field( array( 'key' => $tab_key, 'label' => $label, 'name' => '', 'type' => 'tab', 'parent' => $pid, 'placement' => 'top', 'endpoint' => 0, 'menu_order' => $order++ ) );
 		}
-		foreach ( (array) $fields as $f ) {
-			if ( 'tab' === ( $f['type'] ?? '' ) ) {
+		$src = $src_key === $m['target'] ? $target : acf_get_field_group( $src_key );
+		if ( ! $src ) {
+			continue; // already merged on an earlier run
+		}
+		foreach ( (array) acf_get_fields( $src ) as $f ) {
+			if ( 'tab' === ( $f['type'] ?? '' ) || '' === ( $f['name'] ?? '' ) ) {
 				continue;
 			}
-			$f['parent']     = $m['target'];
+			$f['parent']     = $pid;
 			$f['menu_order'] = $order++;
 			acf_update_field( $f );
 		}
-		if ( $src_key !== $m['target'] && ( $src = acf_get_field_group( $src_key ) ) ) {
-			wp_trash_post( (int) $src['ID'] ); // trashed, never deleted
+		if ( $src_key !== $m['target'] ) {
+			wp_trash_post( (int) $src['ID'] );           // trashed, never deleted
+			$jf = $json . '/' . $src_key . '.json';
+			if ( is_file( $jf ) ) {
+				rename( $jf, $out . '/moved/' . $src_key . '.json'); // so ACF does not load the old group
+			}
 		}
 	}
+	$target          = acf_get_field_group( $m['target'] );
 	$target['title'] = $m['title'];
 	acf_update_field_group( $target );
+	if ( function_exists( 'acf_write_json_field_group' ) ) {
+		acf_write_json_field_group( acf_get_field_group( $m['target'] ) ); // JSON is the source of truth (owner)
+	}
 	return null;
 }
 
@@ -297,6 +377,7 @@ if ( 'dry' === $mode || 'verify' === $mode ) {
 	}
 	say( 'PLAN taxonomy kits_media_type from ' . ( getenv( 'SCF_PROD_TAX' ) ?: '(SCF_PROD_TAX not set)' ) . ', terms from ' . ( getenv( 'SCF_TERMS' ) ?: '(SCF_TERMS not set)' ) );
 	say( 'PLAN backup: acf-field-group, acf-field, acf-taxonomy rows and acf-json files to ' . $out );
+	final_plan( $merges, $json, $home_card );
 	foreach ( retire_candidates( $retire ) as $c ) {
 		say( sprintf( 'RETIRE PLAN %s: row %s, plugin %s, objects %d, proof %s', $c['post_name'], $c['row'] ? 'found' : 'MISSING', $c['on'] ? 'on' : 'OFF (would be FLAG)', $c['count'], $c['proof'] ) );
 	}
@@ -308,48 +389,6 @@ if ( 'dry' === $mode || 'verify' === $mode ) {
 	say( 'PLAN home card: tab + ' . count( $home_card ) . ' optional text fields in group_aw_campaign (' . implode( ', ', array_keys( $home_card ) ) . '). New keys, no data.' );
 	say( 'DRY: nothing written.' );
 	say( 'RESULT:' . ( 'dry' === $mode ? 'DRY' : 'OK' ) );
-	exit( 0 );
-}
-
-// ---------- rollback ----------
-if ( 'rollback' === $mode ) {
-	$rows = json_decode( (string) file_get_contents( $out . '/acf-rows.json' ), true );
-	if ( ! is_array( $rows ) ) {
-		fail_now( 'no backup rows in ' . $out );
-	}
-	global $wpdb;
-	$types = "'acf-field-group','acf-field','acf-post-type','acf-taxonomy'";
-	$keep  = array_map( fn( $r ) => (int) $r['ID'], $rows );
-	$now   = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ($types)" );
-	foreach ( array_diff( array_map( 'intval', $now ), $keep ) as $id ) {
-		$wpdb->delete( $wpdb->posts, array( 'ID' => $id ) );
-	}
-	foreach ( $rows as $r ) {
-		$wpdb->replace( $wpdb->posts, $r );
-	}
-	say( 'rows restored: ' . count( $rows ) . ', created rows removed: ' . count( array_diff( array_map( 'intval', $now ), $keep ) ) );
-	$files = json_decode( (string) file_get_contents( $out . '/acf-json-files.json' ), true );
-	foreach ( glob( $json . '/*.json' ) ?: array() as $f ) {
-		if ( ! in_array( basename( $f ), (array) $files['before'], true ) ) {
-			unlink( $f );
-		}
-	}
-	foreach ( (array) $files['before'] as $name ) {
-		copy( $out . '/acf-json/' . $name, $json . '/' . $name );
-	}
-	foreach ( glob( $out . '/moved/*.json' ) ?: array() as $f ) {
-		copy( $f, $json . '/' . basename( $f ) );
-	}
-	$terms = json_decode( (string) file_get_contents( $out . '/terms-created.json' ), true );
-	foreach ( (array) $terms as $t ) {
-		wp_delete_term( (int) $t['term_id'], 'kits_media_type' );
-	}
-	say( 'terms removed: ' . count( (array) $terms ) );
-	if ( is_file( $out . '/site-shims.php.before' ) ) {
-		copy( $out . '/site-shims.php.before', $shim );
-		say( 'SHIM restored' );
-	}
-	say( 'RESULT:OK' );
 	exit( 0 );
 }
 
@@ -387,7 +426,7 @@ if ( false !== strpos( $shim_src, 'function aw_item_codes( ...$args )' ) ) {
 	say( 'SHIM patched inc/site-shims.php: aw_item_codes returns two empty lists' );
 }
 foreach ( $merges as $m ) {
-	$err = merge_group( $m, $json );
+	$err = merge_group( $m, $json, $out );
 	if ( $err ) {
 		fail_now( $err );
 	}
@@ -475,7 +514,7 @@ say( 'TERMS created ' . count( $created ) . ' of ' . count( (array) $terms_in ) 
 $pass = true;
 foreach ( $expected as $target => $names ) {
 	$g      = acf_get_field_group( $target );
-	$have   = $g ? array_map( fn( $f ) => $f['name'], array_filter( (array) acf_get_fields( $g ), fn( $f ) => 'tab' !== ( $f['type'] ?? '' ) ) ) : array();
+	$have   = $g ? array_map( fn( $f ) => $f['name'], array_filter( (array) acf_get_fields( $g ), fn( $f ) => 'tab' !== ( $f['type'] ?? '' ) && '' !== ( $f['name'] ?? '' ) ) ) : array();
 	$miss   = array_diff( $names, $have );
 	if ( $miss ) {
 		$pass = false;
@@ -538,6 +577,23 @@ if ( false === strpos( (string) file_get_contents( $shim ), 'function aw_item_co
 	say( 'CHECK shim: aw_item_codes not patched' );
 } else {
 	say( 'CHECK shim: aw_item_codes patched' );
+}
+foreach ( $merges as $m ) {
+	$jf = $json . '/' . $m['target'] . '.json';
+	$d  = is_file( $jf ) ? json_decode( (string) file_get_contents( $jf ), true ) : null;
+	$jn = array();
+	foreach ( (array) ( $d['fields'] ?? array() ) as $f ) {
+		if ( 'tab' !== ( $f['type'] ?? '' ) && '' !== ( $f['name'] ?? '' ) ) {
+			$jn[] = $f['name'];
+		}
+	}
+	$jmiss = array_diff( $expected[ $m['target'] ], $jn );
+	if ( $jmiss ) {
+		$pass = false;
+		say( "CHECK {$m['target']} JSON: missing " . implode( ',', $jmiss ) );
+	} else {
+		say( "CHECK {$m['target']} JSON: " . count( $jn ) . ' fields in the file' );
+	}
 }
 file_put_contents( $out . '/samples-after.json', json_encode( $after_all ) );
 say( 'RESULT:' . ( $pass ? 'OK' : 'FAIL' ) );
