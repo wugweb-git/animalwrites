@@ -41,6 +41,7 @@ Orchestrator plus four sessions, no more. Each works only in its lane; anything 
 - Boy 4, WordPress front end and audits: UI/UX, theme, blocks, patterns, templates (builds by PR into wordpress-dev), plus naming, bug and consistency audits.
 
 ### Database-only content (owner, 11 Dec 2026)
+- Where each kind of thing lives (templates, parts, patterns, styles, blocks, menus, content), and the 11 Dec state: `docs/where-things-live.md` (owner rule, 11 Dec).
 - Kept: AW side default card (39397), the "lab rules comments open again" strip (39095), the 33 imported blocks of 3 Dec (38093-38125) and "test" (37358). Keeping is not a yes to recolouring them; that waits for its own decision.
 - Yes: refresh `tools/blocks-import/manifest.json` from production (git only; Boy 3, by PR).
 - Yes: Boy 1 fixes the three #200 review findings (site.php installed check, try/catch comment, site-shims docblocks).
