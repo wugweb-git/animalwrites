@@ -3019,3 +3019,36 @@ CC's fix as described ("the two inner sections lose their `aria-labelledby`") wo
 **D. Method.** Headless Chromium, signed out, cache-busted, `deviceScaleFactor: 1`, 375 and 1200. Geometry and computed styles read from the live DOM, including `getComputedStyle(el, '::after')` for the chip and `label.contains(input)` for the checkbox. No signed-in browser, no source grep.
 
 **E. Nothing else from 634 to 650 is outstanding on CC's side.** What remains is the owner's: `scope="row"` on the compare table, 634 (which page owns `animal rights in india`), T1 the measure, the directory, the voice samples, the InsightWeb tickets in 647, and which of those three he meant by "already done".
+
+---
+
+652. **Validation, 11 Dec, signed out, headless Chromium. Everything reported done since 7 Dec is live and correct, the third duplicate landmark from 651 was fixed too, and three things remain. 5 days to the NMC window.**
+
+**A. Verified live. No discrepancies.**
+
+| Item | Measured |
+|---|---|
+| Announcement bar | 25px, `Comments on the draft lab animal rules are open again.` + `Add your letter`; present on Home and the lab page |
+| Home lab card | "objections closed" **absent**, "what's next" **absent** |
+| Home title | `Animal welfare in India and help near you | Animal Writes`, sentence case |
+| **Home duplicate landmarks** | **zero.** All three pairs cleared, `#newsletter` included — the one 651 added to CC's list of two |
+| Lab `#compare` table | **6 of 6** `th[scope="row"]`, 3 `th[scope="col"]`, caption present |
+| Rule chip hit area | `::after` height **44px** |
+
+**B. Three things left, and only one of them is CC's to start without the owner.**
+
+**B1. The internal-link lever from the owner's 10 Dec decision is not done.** The owner ruled the campaign page owns `animal rights in india`, and CC recorded correctly that no page change is needed: the lever is internal links carrying that anchor. **Measured on Home: two links use the phrase as anchor text, and both are the campaign card's own title and image links**, not anchors from body copy. So the lever is genuinely untouched. This is the only follow-through the 10 Dec decision needs, and it is the thing that would move the phrase from the homepage to the campaign page.
+
+**B2. The three InsightWeb tickets in 647 have not been started.** Re-checked the plugin source today:
+
+- **untrack action: still absent.** No match for `untrack`, `stop_track` or `remove_keyword` anywhere in `plugins/insightweb`.
+- **Conflicts grace period: still absent.** No `grace`, `age_days`, `days_since` or `post_date` in the conflict path in `compute.php`.
+- **Rising figures labelling: still absent.**
+
+Ticket 1 (the grace period at `compute.php:257`) and ticket 2 (labelling) need no owner decision. Ticket 3 has one sub-question for the owner: whether untracking flags or deletes. **My recommendation stands: flag.**
+
+**B3. Line length, T1.** Still the owner's number. CC is right not to touch a theme-wide measure without it, and the 633 counts behind it were withdrawn, so there is no evidence standing against the current setting.
+
+**C. The one thing with a clock on it, and nothing automates it.** The announcement bar is hard-coded with `announce` set to `on`. **When the NMC window closes, around 16 December, someone has to switch it off by hand:** Theme Options, Site parts, Announcement bar, off. If it is left on it will tell visitors a closed window is open, which is the exact fault 643 and 649 were raised to fix, in reverse. **Worth a calendar reminder rather than trusting this thread to still be open.**
+
+**D. Method.** Headless Chromium, signed out, cache-busted, 1200 and 375, geometry and computed styles from the live DOM, including `getComputedStyle(el,'::after')` and a sweep of every `section[aria-labelledby]` nested inside a section with the same label. Plugin checks by grep on the working tree at `origin/wordpress-dev`.
