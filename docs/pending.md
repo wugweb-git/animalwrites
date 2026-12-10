@@ -32,7 +32,9 @@ Pending tasks are strictly partitioned by domain:
 ### Production to staging sync (11 Dec 2026)
 - Synced to staging from live: `campaign-lab.css` row-header rules and the Home landmark fix (`includes/home.php`, from `94dd9724`/`cd6a9826`); the lab campaign (13848) comparison table row headers; 40 news items and 50 images (7-10 Dec) that staging did not have, with links moved to the staging host. Backup `~/aw-backups/staging-prod-sync-20261210-184715/` (full staging DB dump, the two theme files, 13848 before, id lists).
 - 38 live news items were already on staging under other IDs (earlier sync); a first pass inserted them twice and the copies were removed again (only rows this sync inserted; no files removed). Not synced: live's private duplicate of the cage-free eggs story (39367).
-- Open (owner): 8 news items where live and staging have a different summary for the same article (same modified time on both).
+- 8 news items had different summaries on live and staging; staging's are better in all 8 (two of live's have errors: "nautical forces" for the NSG, "replies from India's News.Net"). Owner: use the best for both. Copying them to live is waiting for the owner's explicit go (the live write was blocked).
+- Breadcrumb (owner, 11 Dec): the current page is no longer shown in the visible trail on staging (`inc/breadcrumb-fix.php`, staging only, not in git; backup `~/aw-backups/staging-breadcrumb-20261210-190359/`). The search-engine breadcrumb data still lists it. Goes to git and live only when the owner says.
+- Kits Core, live plugin v1.1.0 against staging's theme copy (`inc/core`): 148 functions in both, 130 identical, 18 differ (staging's copy is a trimmed fork, behind live in places, e.g. "Media usage" label); 7 only on staging; 768 only on live. All Kits Core PRs (#200, #201) belong to Boy 1 only (owner, 11 Dec).
 
 ### Kits Core dependencies (10-11 Dec 2026)
 - Kits Core stays off on staging (owner). Theme dependencies on Kits Core and the other plugins: `docs/kits-core-dependencies-2026-12-10.md`.
