@@ -109,3 +109,22 @@ The bridge list named seven keys with no file in the repo. Evidence (`plugins/an
 - **Merged into `group_aw_legal.json` as a tab:** `field_tab_group_aw_legal_document`, then `field_aw_legal_file_id`, `_file_url`, `_legal_number`, `_legal_force`.
 
 So none of the seven is absent. They stay in `aw_site_scf_keys()` so a save of any of them still lands in the plugin folder. The old exports in `docs/staging-live/acf-export-*/` (`group_group_aw_campaign_dates.json`, `group_group_aw_legal_document.json`) are the separate groups from before the merge; they are not in git and are not loaded. **Not verified:** whether any site still has those old groups in its database.
+
+### 11f. Commit 3: sponsored blocks (`dc87121e`); hub blocks not moved
+
+**Moved:** `includes/sponsored-blocks.php` to `plugins/animal-writes-site/blocks/sponsored-blocks.php`, loaded by `includes/blocks.php` on `plugins_loaded` under the same gate. It registers `animal-writes/sponsored-item` and `animal-writes/sponsored-banner`.
+
+| Call (sponsored-blocks.php) | Defined in | Guard | Prod | Staging |
+|---|---|---|---|---|
+| `kits_badge` (label, in `aw_sponsored_label`, called from the banner only) | Kits Core `includes/primitives.php` | render returns `''` when missing (both blocks) | unchanged | block not registered |
+| `aw_is_sponsored` | theme `content/pages.php` | item render returns `''` when missing | unchanged | not reached |
+| `aw_use_component_style` (×3) | Kits Core `includes/ops/compat.php` | `function_exists` on each call | unchanged | not reached |
+| `aw_text` | theme `content/systems.php` | already `function_exists` (fallback `get_the_excerpt`) | unchanged | not reached |
+
+`content/block-states.php` (the theme's block preview) already checks `function_exists('aw_block_sponsored_item')` and `_banner` before calling them. Those functions exist only while the gate is on.
+
+**Not moved, with reasons.**
+- **`hub-blocks.php`** (906 lines, about 95 call sites in a grep scan of 11 Dec) calls into Kits Core, SourceWeb, DirectoryWeb and the theme. Many have no guard: `kits_icon`, `kits_date`, `aw_use_component_style`, `aw_hub_total`, `aw_hub_url`, `aw_source_*`, `aw_listing_*` and others. It needs its own pass with a guard decision per call. Until then it stays in the theme's content layer, and the theme keeps loading it. The plugin does not depend on it.
+- **`kits/hero`** (`inc/blocks.php`, `blocks/hero/block.json`) is the distributed Kits theme's own block, not the site's. Moving it would remove it from every Kits theme. Left in the theme. Section 1 still lists it under the blocks; this note overrides that row.
+
+**Not verified:** the hub blocks' editor script (`kits_site_uri('js/hub-blocks.js')`) still resolves to the theme. Moving that asset is a separate decision.
