@@ -201,7 +201,7 @@
 @media (min-width: 768px) { .aw-camp--lab-rules .aw-letter { padding: var(--kit-space-6); } }
 .aw-camp--lab-rules .aw-letter .aw-letter-preview { background: var(--kit-color-raised); }
 .aw-camp--lab-rules .aw-camp-compare table { background: var(--kit-color-raised); box-shadow: inset 0 0 0 1px var(--kit-color-line); }
-.aw-camp--lab-rules .aw-camp-compare tbody td:nth-child(n) { background: var(--kit-color-raised); border-color: var(--kit-color-line); } /* also the draft column: no tint */
+.aw-camp--lab-rules .aw-camp-compare tbody :is(th, td):nth-child(n) { background: var(--kit-color-raised); border-color: var(--kit-color-line); } /* also the draft column: no tint */
 
 /* Campaign artwork beside a section's opening (c2split): a 4:3 crop of the artwork's busy side */
 .aw-camp-split { margin-bottom: var(--kit-space-5); }
@@ -350,7 +350,8 @@
 .aw-camp-compare :is(th, td) { padding: var(--kit-space-3); vertical-align: top; }
 .aw-camp .aw-camp-compare .wp-block-table thead :is(tr, th) { background: var(--camp-dark); color: var(--kit-color-on-ink); border-color: var(--camp-dark); }
 .aw-camp .aw-camp-compare .wp-block-table thead th:last-child { background: var(--camp-mark); color: var(--camp-on-mark); }
-.aw-camp-compare tbody td:first-child { font-weight: var(--kit-weight-strong); }
+.aw-camp-compare tbody :is(td, th):first-child { font-weight: var(--kit-weight-strong); }
+.aw-camp-compare tbody th { text-align: start; }
 .aw-camp-compare tbody td:last-child { background: color-mix(in srgb, var(--camp-mark) 7%, transparent); }
 
 /* Other ways to send: icon list */
@@ -807,11 +808,11 @@
 	.aw-camp--lab-rules .aw-camp-compare .wp-block-table { overflow: visible; }
 	.aw-camp--lab-rules .aw-camp-compare .wp-block-table table { display: block; min-width: 0; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
 	.aw-camp--lab-rules .aw-camp-compare .wp-block-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-	.aw-camp--lab-rules .aw-camp-compare .wp-block-table :is(tbody, tr, td) { display: block; }
+	.aw-camp--lab-rules .aw-camp-compare .wp-block-table :is(tbody, tr, td, th) { display: block; }
 	.aw-camp--lab-rules .aw-camp-compare .wp-block-table tr { margin: 0 0 var(--kit-space-3); padding: var(--kit-space-5); border-radius: var(--kit-radius-card); background: var(--kit-color-raised); box-shadow: inset 0 0 0 1px var(--kit-color-line); }
-	.aw-camp--lab-rules .aw-camp-compare .wp-block-table tbody td:nth-child(n) { padding: 0 0 var(--kit-space-3); border: 0; background: none; }
+	.aw-camp--lab-rules .aw-camp-compare .wp-block-table tbody :is(th, td):nth-child(n) { padding: 0 0 var(--kit-space-3); border: 0; background: none; }
 	.aw-camp--lab-rules .aw-camp-compare .wp-block-table tbody td:last-child { padding-bottom: 0; }
-	.aw-camp--lab-rules .aw-camp-compare .wp-block-table tbody td:first-child { font-size: var(--kit-type-h4); font-weight: var(--kit-weight-bold); line-height: var(--kit-leading-heading); }
+	.aw-camp--lab-rules .aw-camp-compare .wp-block-table tbody :is(td, th):first-child { font-size: var(--kit-type-h4); font-weight: var(--kit-weight-bold); line-height: var(--kit-leading-heading); }
 	.aw-camp--lab-rules .aw-camp-compare .wp-block-table td:not(:first-child)::before { display: block; margin-bottom: var(--kit-space-1); color: var(--camp-meta); font-size: var(--kit-type-sm); font-weight: var(--kit-weight-bold); }
 	.aw-camp--lab-rules .aw-camp-compare .wp-block-table td:nth-child(2)::before { content: "Today"; }
 	.aw-camp--lab-rules .aw-camp-compare .wp-block-table td:nth-child(3)::before { content: "Draft 2026"; color: var(--camp-mark); }
