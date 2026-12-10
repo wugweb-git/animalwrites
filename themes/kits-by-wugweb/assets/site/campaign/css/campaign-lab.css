@@ -923,4 +923,4 @@
 
 
 /* Lab "are the draft rules final" lede ran about 95 characters a line (T1, 11 Dec 2026). This page loads campaign-lab.css, not campaign.css, so the cap lives here too. The lede face is larger, so 50ch is about 75 characters. */
-.aw-camp-lede.aw-camp-wait-status { max-width: 50ch; }
+.aw-camp-lede.aw-camp-wait-status { max-width: 50ch; margin-inline: 0 auto !important; }
