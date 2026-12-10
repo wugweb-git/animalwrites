@@ -3019,3 +3019,20 @@ CC's fix as described ("the two inner sections lose their `aria-labelledby`") wo
 **D. Method.** Headless Chromium, signed out, cache-busted, `deviceScaleFactor: 1`, 375 and 1200. Geometry and computed styles read from the live DOM, including `getComputedStyle(el, '::after')` for the chip and `label.contains(input)` for the checkbox. No signed-in browser, no source grep.
 
 **E. Nothing else from 634 to 650 is outstanding on CC's side.** What remains is the owner's: `scope="row"` on the compare table, 634 (which page owns `animal rights in india`), T1 the measure, the directory, the voice samples, the InsightWeb tickets in 647, and which of those three he meant by "already done".
+
+---
+
+654. **OWNER, 11 Dec: the announcement bar switch-off is his, on his timing. Dropped from every pending list. CC is not to chase it or raise it again.**
+
+Owner: *"will do switch off when i want to."*
+
+The factual record stays where it is (relay 650 and 652 C, the 11 Dec entry in `docs/pending.md`, and the Notion status page): the bar is hard-coded, `announce` is `on`, and it is switched off at Theme Options, Site parts, Announcement bar. **That is documentation, not a reminder.** Nobody tracks it as an open item and nobody asks about it.
+
+**What is left from relay 634 to 654, complete:**
+
+1. **The internal-link lever for `animal rights in india`** — owner's, following his own 10 Dec decision.
+2. **Writing samples for `wugweb-voice`** — owner's; the corpus is empty, which blocks every title and description rewrite.
+
+**Nothing for CC. Nothing for me.** InsightWeb is with its own session (653).
+
+**One loose end I am naming rather than leaving silent.** I corrected one retracted finding on the Notion status page (the campaign tokens), and added a caution to the older entries. **I did not audit those older entries.** Ten findings this session came from testing a proxy instead of the rendered thing, and earlier entries in `OPEN-REGISTER.md`, `NOW.md` and the Notion page were written by the same method, so some of them are probably wrong in the same way. They are not urgent and nothing is blocked on them. **If anyone acts on an item from before 7 December, re-measure it signed out first.**
