@@ -73,3 +73,39 @@ Differences seen in the baselines:
 
 - Commit 2: code move from the theme into the plugin, with a guard on each Kits Core, SourceWeb and DirectoryWeb call. The table of guarded calls (prod behaviour, staging behaviour) goes here.
 - Commit 3: site blocks into the plugin.
+
+### 11d. Commit 2: content types, tags and meta (`8dab26c7`)
+
+Moved to `plugins/animal-writes-site/content/`: `content-types.php`, `tags.php`, `meta.php`. Loaded on `plugins_loaded` (`includes/content-model.php`) behind `aw_site_content_model_enabled()`, which returns `defined( 'KITS_CORE_LOADED' )`, the gate the theme used.
+
+**Gate and fallbacks (staging owner decision pending).**
+- `aw_site_content_model_enabled()` is the one gate. Staging keeps it off, so staging is unchanged. Turning staging on later is a one-line change in that function.
+- **Temporary fallbacks**, to remove once the plugin is active on both sites: `content/scf.php` loads the plugin's `acf-json/` while `AW_SITE_DIR` is undefined (load only, never save); `site.php` loads the three moved content files from the plugin folder while it is undefined. Both run under the theme's own gate, so staging stays unchanged.
+
+**Guarded calls leaving the moved code.** "Prod" means Kits Core loaded and the theme active (today). "Staging" means the gate is off.
+
+| Call (file:line) | Defined in | Guard | Prod | Staging |
+|---|---|---|---|---|
+| `kits_content_type_is_off` (content-types.php:120) | Kits Core `includes/content-types.php` | `function_exists` in the same `if` | unchanged | not reached |
+| `directoryweb_meta_schema` (meta.php:108, 129, 172) | DirectoryWeb `includes/listing-meta.php` | `function_exists` ternary / `if` | unchanged | not reached |
+| `directoryweb_sanitize_meta` (meta.php:130) | DirectoryWeb | **added** `function_exists` on this call (was covered only by the schema check) | unchanged | not reached |
+| `directoryweb_phone_never_publish`, `_listing_phones`, `_listing_hours`, `_listing_put_phone`, `_listing_first_phone`, `_hours_rows_spec` (meta.php:216-266) | DirectoryWeb | `function_exists` on the call or enclosing `if` | unchanged | not reached |
+| `directoryweb_set_listing_list` (meta.php:238) | DirectoryWeb | `function_exists` on the call | unchanged | not reached |
+| `aw_camp_short_clean` (meta.php:143) | theme `includes/campaign-short.php` | `function_exists`; fallback `sanitize_title()` | unchanged | not reached |
+| `aw_active_sort` (tags.php:78) | theme `content/systems.php` | `function_exists` → early return (no sort) | unchanged | not reached |
+| `aw_sources_config` (tags.php:92) | SourceWeb `includes/sources-config.php` | `function_exists` → empty array | unchanged | not reached |
+| `aw_type_icon` (tags.php:211, 213) | theme `content/hub-blocks.php` | `function_exists` at tags.php:207 → `''` | unchanged | not reached |
+| `kits_term_url` (tags.php:241) | Kits Core `includes/primitives.php` | **added** `function_exists` → no note (was unguarded) | unchanged | not reached |
+
+**Load-time calls.** The moved files make no Kits Core or theme call at load. Their top-level code is hook registration and constants only, checked by reading the files. The stub-WordPress harness showed `aw_post_types`, `aw_meta_schema` and `aw_sanitize_meta` are defined when the gate is on and absent when it is off.
+
+**Not verified:** the theme files that call these helpers (`hubs.php`, `pages.php`, `hub-blocks.php`) still load only on prod. On a theme swap they must be guarded or moved in a later commit. The `category-moves.php` file hooks only `parse_request`, so it does not depend on the order of the moved files.
+
+### 11e. The seven "missing" group keys: merged, not missing
+
+The bridge list named seven keys with no file in the repo. Evidence (`plugins/animal-writes-site/acf-json/`):
+
+- **Merged into `group_aw_campaign.json` as tabs:** `field_tab_group_aw_campaign_dates`, `_document`, `_orgs`, `_outcome`, `_share`, `_social`. Six tabs, with their fields in the same file (`field_aw_campaign_event_date`, `_campaign_doc`, `_sc_*`, `_social_terms`, and others).
+- **Merged into `group_aw_legal.json` as a tab:** `field_tab_group_aw_legal_document`, then `field_aw_legal_file_id`, `_file_url`, `_legal_number`, `_legal_force`.
+
+So none of the seven is absent. They stay in `aw_site_scf_keys()` so a save of any of them still lands in the plugin folder. The old exports in `docs/staging-live/acf-export-*/` (`group_group_aw_campaign_dates.json`, `group_group_aw_legal_document.json`) are the separate groups from before the merge; they are not in git and are not loaded. **Not verified:** whether any site still has those old groups in its database.
