@@ -16,36 +16,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// Kits Core declares kits_icon and kits_badge unconditionally, and the theme can load before Kits Core does (plugin
-// activation loads the theme first), so these stand-ins are declared only when Kits Core is not installed. See
-// inc/site-shims.php for the same rule.
-$kits_card_core_installed = defined( 'KITS_CORE_LOADED' ) || ( defined( 'WP_PLUGIN_DIR' ) && is_readable( WP_PLUGIN_DIR . '/kits-core/kits-core.php' ) );
-
-if ( ! $kits_card_core_installed && ! function_exists( 'kits_icon' ) ) {
-	/**
-	 * The icon span for a name (kit-ico--NAME), with an optional extra class.
-	 *
-	 * @param string $name     Icon name.
-	 * @param string $modifier Extra class, optional.
-	 * @return string
-	 */
-	function kits_icon( $name, $modifier = '' ) {
-		return '<span class="kit-ico kit-ico--' . esc_attr( $name ) . ( '' !== $modifier ? ' ' . esc_attr( $modifier ) : '' ) . '" aria-hidden="true"></span>';
-	}
-}
-
-if ( ! $kits_card_core_installed && ! function_exists( 'kits_badge' ) ) {
-	/**
-	 * A badge span (kit-badge--VARIANT) around escaped text.
-	 *
-	 * @param string $text    Badge text.
-	 * @param string $variant Badge variant.
-	 * @return string
-	 */
-	function kits_badge( $text, $variant ) {
-		return '<span class="kit-badge kit-badge--' . esc_attr( $variant ) . '">' . esc_html( $text ) . '</span>';
-	}
-}
+// kits_icon and kits_badge: inc/core/primitives.php (PR #201) declares them when Kits Core is not installed.
+$kits_card_core_installed = aw_kits_core_installed(); // inc/kits-core-present.php
 
 if ( ! $kits_card_core_installed && ! function_exists( 'aw_favicon_url' ) ) {
 	/**

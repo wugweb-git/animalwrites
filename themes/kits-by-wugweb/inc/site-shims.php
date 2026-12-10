@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Core declares is declared, whether Kits Core is active, inactive or not yet loaded. Without Kits Core installed (the
  * staging site) the stand-ins are declared. No eval: each stand-in is a plain function.
  */
-$kits_shim_core_installed = defined( 'KITS_CORE_LOADED' ) || ( defined( 'WP_PLUGIN_DIR' ) && is_readable( WP_PLUGIN_DIR . '/kits-core/kits-core.php' ) );
+$kits_shim_core_installed = aw_kits_core_installed(); // inc/kits-core-present.php: on disk, so it holds while the theme loads before the plugin.
 
 if ( ! $kits_shim_core_installed ) {
 	if ( ! defined( 'KITS_CAMPAIGN_LINK' ) ) {

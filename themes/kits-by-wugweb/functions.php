@@ -9,6 +9,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// Whether Kits Core is installed (on disk): the one check the stand-ins and inc/core.php share.
+require_once get_template_directory() . '/inc/kits-core-present.php';
+
 // A site's own templates, parts, patterns and files (assets/site/, never in the distributed theme): loaded first, where
 // a child theme's functions.php would load, so the site's hooks come before the theme's own.
 require_once get_template_directory() . '/inc/site-layer.php';
