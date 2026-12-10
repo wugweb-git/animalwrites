@@ -144,3 +144,15 @@ The sponsored blocks need Kits Core for the badge (`kits_badge`): without it the
 - The snapshot runs with the plugin active, then with it inactive (the theme's fallback path, which production runs until the plugin is active), and the two outputs must be identical. The check also requires the four content types, `category` and `post_tag`, both sponsored blocks, and at least one SCF field group.
 
 **Not covered by the proof:** the comparison is active against inactive, not against the pre-move commit. Hub blocks, patterns and every other theme file are outside it. Front-end output is checked only by the existing page-load checks.
+
+### 11h. Phase 2 (stacked on claude/scf-site-plugin; owner: "do it")
+
+| Item | Commit | What moved | Left in the theme, and why |
+|---|---|---|---|
+| 1 content types | 5c98614c | `register_post_type` blocks for aw_press, aw_social (still gated by `aw_social_on()`, so off as before) and aw_message → `content/module-types.php` | Each module's other code (screens, fields, helpers) stays in the theme. |
+| 3 has_archive filter | 38bf3937 | `register_post_type_args` filter → `content/type-args.php`; reads the theme's `AW_HUBS` at hook time, guarded with `defined()` (no copy of the list) | `AW_HUBS` itself stays in the theme (site config). |
+| 2 shortcodes | 3c8cc0bf | 22 `add_shortcode` statements (campaigns, campaign-record, campaign-tools, helpers-public, sections, related, pages) → `content/shortcodes.php`, in one `init` callback | Callbacks and their helpers stay in the theme. Guard: registration runs only if `aw_helpers_html` exists (hook time). Count is 22, not the 23 in the brief. |
+| snapshot | 3ef3d945 | `aw-site-snapshot.php` also prints shortcode tags and registered block names | — |
+| 4 hub-blocks.php | not started | — | 906 lines; 178 distinct callees and about 95 external call sites. Needs a per-call-site guard-or-move table, which can't be runtime-tested without a working local harness. Next step, with the Deploy check's result. |
+
+Fallback: `site.php` loads `module-types`, `type-args` and `shortcodes` from the plugin while `AW_SITE_DIR` is undefined. The gate is unchanged (`aw_site_content_model_enabled()`).
