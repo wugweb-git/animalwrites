@@ -1,7 +1,7 @@
 <?php
 /**
  * Prints what animal-writes-site registers: post types, taxonomies, rewrite rules, the sponsored blocks, the meta keys of
- * the content types and the SCF field groups. tools/ci/smoke.sh runs it with the plugin active and inactive (inactive is
+ * the content types, the SCF field groups, the shortcode tags and the registered block names. tools/ci/smoke.sh runs it with the plugin active and inactive (inactive is
  * the theme's fallback path) and fails when the two outputs differ.
  *
  *     wp eval-file tools/ci/aw-site-snapshot.php
@@ -41,6 +41,19 @@ foreach ( array( 'animal-writes/sponsored-item', 'animal-writes/sponsored-banner
 
 foreach ( array( 'aw_news', 'aw_campaign', 'aw_legal', 'aw_opportunity' ) as $type ) {
 	echo 'meta ', $type, ' ', count( get_registered_meta_keys( 'post', $type ) ), "\n";
+}
+
+global $shortcode_tags;
+$aw_ci_tags = array_keys( (array) $shortcode_tags );
+sort( $aw_ci_tags );
+foreach ( $aw_ci_tags as $aw_ci_tag ) {
+	echo 'shortcode ', $aw_ci_tag, "\n";
+}
+
+$aw_ci_blocks = array_keys( WP_Block_Type_Registry::get_instance()->get_all_registered() );
+sort( $aw_ci_blocks );
+foreach ( $aw_ci_blocks as $aw_ci_block ) {
+	echo 'registered block ', $aw_ci_block, "\n";
 }
 
 if ( function_exists( 'acf_get_field_groups' ) ) {
