@@ -88,17 +88,7 @@ function aw_hub_of_query( $query_id ) {
 
 /* ---------- No archives; Pages take the URLs ---------- */
 
-add_filter(
-	'register_post_type_args',
-	function ( $args, $type ) {
-		if ( isset( AW_HUBS[ $type ] ) && 'aw_press' !== $type ) {
-			$args['has_archive'] = false; // the hub is a Page; singles keep their rewrite slug
-		}
-		return $args;
-	},
-	20,
-	2
-);
+// The has_archive filter (register_post_type_args) moved to animal-writes-site (content/type-args.php).
 
 add_action(
 	'init',
