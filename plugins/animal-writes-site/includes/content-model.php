@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return string[]
  */
 function aw_site_content_files() {
-	return array( 'content-types', 'tags', 'meta', 'module-types', 'type-args', 'shortcodes' );
+	return array( 'shortcodes/campaign-record', 'shortcodes/campaign-tools', 'shortcodes/helpers-public', 'shortcodes/hub-blocks', 'shortcodes/hubs', 'shortcodes/model', 'shortcodes/pages', 'shortcodes/sections', 'shortcodes/systems', 'content-types', 'tags', 'meta', 'module-types', 'type-args', 'shortcodes' );
 }
 
 add_action(

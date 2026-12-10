@@ -1,10 +1,11 @@
 <?php
 /**
  * The shortcodes the Kits theme's site layer registered: [aw_countdown], the campaign shortcodes, [aw_search], the contact
- * form and the rest. The registrations and their callbacks are moved unchanged. The callbacks call helpers that stay in the
- * theme; registration waits for init and does nothing unless the theme's site layer is loaded (aw_helpers_html exists), so
- * no shortcode is registered against missing helpers. Loaded by includes/content-model.php, under the same gate as the other
- * content files.
+ * form and the rest. The callbacks are in this file; the helpers they call are in content/shortcodes/*.php, cut from the
+ * theme (one definition each). Registration waits for init and does nothing unless the helpers are loaded (aw_helpers_html
+ * exists). Three tags (aw_rule_chip, aw_related, aw_section_head) depend on theme-only functions that are not moved (the
+ * stop-list in docs/scf-content-model-plan-2026-12-11.md, 11h): each registers only when its theme function exists.
+ * Loaded by includes/content-model.php, under the same gate as the other content files.
  *
  * @package animal-writes-site
  */
@@ -108,37 +109,39 @@ add_action(
 		}
 	);
 	// from includes/campaign-tools.php
-	add_shortcode(
-		'aw_rule_chip',
-		function ( $atts ) {
-			static $n = 0;
-			$a      = shortcode_atts( array( 'rule' => '', 'label' => '', 'allows' => '', 'doc' => '' ), $atts );
-			$camp   = aw_camp_id();
-			$doc    = $a['doc'] ? (int) $a['doc'] : ( $camp ? (int) get_post_meta( $camp, 'aw_campaign_doc', true ) : 0 );
-			$anchor = preg_match( '/^[a-z0-9-]+$/', $a['rule'] ) ? ( 0 === strpos( $a['rule'], 'annexure' ) ? $a['rule'] : 'rule-' . $a['rule'] ) : '';
-			$label  = $a['label'] ? $a['label'] : 'Rule ' . $a['rule'];
-			$clause = $doc && $anchor ? aw_camp_clause( $doc, $anchor ) : '';
-			if ( '' === $clause ) {
-				return '<span class="kit-tag aw-rule-chip aw-rule-chip--plain">' . esc_html( $label ) . '</span>';
+	if ( function_exists( 'aw_camp_dialogs' ) ) { // stop-list: theme-only, registered only with the theme's campaign tools ) {
+		add_shortcode(
+			'aw_rule_chip',
+			function ( $atts ) {
+				static $n = 0;
+				$a      = shortcode_atts( array( 'rule' => '', 'label' => '', 'allows' => '', 'doc' => '' ), $atts );
+				$camp   = aw_camp_id();
+				$doc    = $a['doc'] ? (int) $a['doc'] : ( $camp ? (int) get_post_meta( $camp, 'aw_campaign_doc', true ) : 0 );
+				$anchor = preg_match( '/^[a-z0-9-]+$/', $a['rule'] ) ? ( 0 === strpos( $a['rule'], 'annexure' ) ? $a['rule'] : 'rule-' . $a['rule'] ) : '';
+				$label  = $a['label'] ? $a['label'] : 'Rule ' . $a['rule'];
+				$clause = $doc && $anchor ? aw_camp_clause( $doc, $anchor ) : '';
+				if ( '' === $clause ) {
+					return '<span class="kit-tag aw-rule-chip aw-rule-chip--plain">' . esc_html( $label ) . '</span>';
+				}
+				++$n;
+				$dlg  = 'aw-rule-' . $n;
+				$link = 'publish' === get_post_status( $doc ) ? get_permalink( $doc ) . '#' . $anchor : (string) get_post_meta( $doc, 'aw_source_url', true );
+				$btn  = '<button type="button" class="kit-chip aw-rule-chip" aria-haspopup="dialog" aria-controls="' . esc_attr( $dlg ) . '" data-rule="' . esc_attr( $a['rule'] ) . '">' . esc_html( $label ) . '</button>';
+				$out  = '<dialog class="aw-rule-chip-dialog" id="' . esc_attr( $dlg ) . '" aria-labelledby="' . esc_attr( $dlg ) . '-t">';
+				$out .= '<p class="aw-rule-chip-head" id="' . esc_attr( $dlg ) . '-t"><strong>' . esc_html( $label ) . ': what it says</strong></p>';
+				$out .= '<div class="aw-rule-chip-text">' . $clause . '</div>';
+				if ( '' !== $a['allows'] ) {
+					$out .= '<p class="aw-rule-chip-head"><strong>What it allows</strong></p><p>' . esc_html( $a['allows'] ) . '</p>';
+				}
+				$out .= '<p class="aw-rule-chip-src">' . esc_html( get_the_title( $doc ) ) . ( $link ? ' <a href="' . esc_url( $link ) . '" aria-label="' . esc_attr( 'Read the full text of ' . $label ) . '">Read the full text</a>' : '' ) . '</p>';
+				$out .= '<button type="button" class="aw-rule-chip-close" data-close>Close</button></dialog>';
+				// Printed at the end of the page (a dialog holds paragraphs, so it cannot sit inside one), inside a template: the
+				// page's own tree stays small, and campaign.js puts the dialog in the page on the chip's first tap.
+				aw_camp_dialogs( '<template id="' . esc_attr( $dlg ) . '-tpl">' . $out . '</template>' );
+				return $btn;
 			}
-			++$n;
-			$dlg  = 'aw-rule-' . $n;
-			$link = 'publish' === get_post_status( $doc ) ? get_permalink( $doc ) . '#' . $anchor : (string) get_post_meta( $doc, 'aw_source_url', true );
-			$btn  = '<button type="button" class="kit-chip aw-rule-chip" aria-haspopup="dialog" aria-controls="' . esc_attr( $dlg ) . '" data-rule="' . esc_attr( $a['rule'] ) . '">' . esc_html( $label ) . '</button>';
-			$out  = '<dialog class="aw-rule-chip-dialog" id="' . esc_attr( $dlg ) . '" aria-labelledby="' . esc_attr( $dlg ) . '-t">';
-			$out .= '<p class="aw-rule-chip-head" id="' . esc_attr( $dlg ) . '-t"><strong>' . esc_html( $label ) . ': what it says</strong></p>';
-			$out .= '<div class="aw-rule-chip-text">' . $clause . '</div>';
-			if ( '' !== $a['allows'] ) {
-				$out .= '<p class="aw-rule-chip-head"><strong>What it allows</strong></p><p>' . esc_html( $a['allows'] ) . '</p>';
-			}
-			$out .= '<p class="aw-rule-chip-src">' . esc_html( get_the_title( $doc ) ) . ( $link ? ' <a href="' . esc_url( $link ) . '" aria-label="' . esc_attr( 'Read the full text of ' . $label ) . '">Read the full text</a>' : '' ) . '</p>';
-			$out .= '<button type="button" class="aw-rule-chip-close" data-close>Close</button></dialog>';
-			// Printed at the end of the page (a dialog holds paragraphs, so it cannot sit inside one), inside a template: the
-			// page's own tree stays small, and campaign.js puts the dialog in the page on the chip's first tap.
-			aw_camp_dialogs( '<template id="' . esc_attr( $dlg ) . '-tpl">' . $out . '</template>' );
-			return $btn;
-		}
-	);
+		);
+	}
 	// from includes/campaign-tools.php
 	add_shortcode(
 		'aw_letter_tool',
@@ -454,7 +457,9 @@ add_action(
 		}
 	);
 	// from content/sections.php
-	add_shortcode( 'aw_section_head', 'aw_section_head_archive' );
+	if ( function_exists( 'aw_section_head_archive' ) ) { // stop-list: theme-only, registered only with the theme's section head ) {
+		add_shortcode( 'aw_section_head', 'aw_section_head_archive' );
+	}
 	// from content/sections.php
 	add_shortcode(
 		'aw_find_help',
@@ -524,20 +529,22 @@ add_action(
 		}
 	);
 	// from content/related.php
-	add_shortcode(
-		'aw_related',
-		function () {
-			$id = get_queried_object_id();
-			if ( ! $id || ! is_singular( array_keys( AW_RELATED_COUNT ) ) || 'publish' !== get_post_status( $id ) ) {
-				return '';
+	if ( function_exists( 'aw_related_groups' ) ) { // stop-list: theme-only, registered only with the theme's related lists ) {
+		add_shortcode(
+			'aw_related',
+			function () {
+				$id = get_queried_object_id();
+				if ( ! $id || ! is_singular( array_keys( AW_RELATED_COUNT ) ) || 'publish' !== get_post_status( $id ) ) {
+					return '';
+				}
+				$html = '';
+				foreach ( aw_related_groups( $id ) as $g ) {
+					$html .= aw_related_group_html( $g[0], $g[1], $g[2] );
+				}
+				return $html;
 			}
-			$html = '';
-			foreach ( aw_related_groups( $id ) as $g ) {
-				$html .= aw_related_group_html( $g[0], $g[1], $g[2] );
-			}
-			return $html;
-		}
-	);
+		);
+	}
 	// from content/pages.php
 	add_shortcode(
 		'aw_copy_needed',

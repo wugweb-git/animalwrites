@@ -89,12 +89,6 @@ function aw_first_term( $id, $tax ) {
  * @param int $words Word limit.
  * @return string
  */
-if ( ! function_exists( 'aw_text' ) ) {
-function aw_text( $id, $words = 28 ) {
-	return wp_trim_words( wp_strip_all_tags( get_the_excerpt( $id ) ), $words );
-}
-}
-
 
 /**
  * List filters: post type => list of [query parameter, source, label]. The source is a taxonomy, "place" (the state,
@@ -140,14 +134,6 @@ function aw_active_filters( $type ) {
 
 
 /** The sort order on this request (a key of AW_LIST_SORTS), the list's default when none or unknown. */
-if ( ! function_exists( 'aw_active_sort' ) ) {
-function aw_active_sort( $type ) {
-	$sorts = AW_LIST_SORTS[ $type ] ?? array();
-	$s     = sanitize_key( wp_unslash( $_GET['sort'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification
-	return isset( $sorts[ $s ] ) ? $s : (string) array_key_first( $sorts );
-}
-}
-
 
 /** URL parameters for a set of filters (lists joined with commas). */
 if ( ! function_exists( 'aw_filter_args' ) ) {

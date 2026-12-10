@@ -247,18 +247,6 @@ function aw_block_list_filters( $a ) {
  * @param int $id Post ID.
  * @return string
  */
-if ( ! function_exists( 'aw_news_meta_row' ) ) {
-function aw_news_meta_row( $id ) {
-	$src  = function_exists( 'aw_source_row_html' ) ? aw_source_row_html( $id ) : '';
-	$time = function_exists( 'aw_rel_time_html' ) ? '<span class="wp-block-post-date kit-meta-item kit-meta-item--time aw-card-time">' . aw_rel_time_html( $id ) . '</span>' : '';
-	if ( '' === $src . $time ) {
-		return '';
-	}
-	aw_use_component_style( 'aw-meta' ); // aw-card-meta
-	return '<div class="aw-card-meta kit-meta-row">' . $src . $time . '</div>';
-}
-}
-
 
 /** One-line date of a Library item: its own date ("1st November, 2025"), or the year of an Act or Rule; never the import date. */
 if ( ! function_exists( 'aw_block_law_date' ) ) {
@@ -280,17 +268,6 @@ function aw_block_law_date( $a, $id ) {
  * @param int $id Library item.
  * @return string '' when the item has no type.
  */
-if ( ! function_exists( 'aw_legal_kind_tag' ) ) {
-function aw_legal_kind_tag( $id ) {
-	$t = aw_legal_kinds( $id );
-	if ( ! $t ) {
-		return '';
-	}
-	$t = $t[0];
-	return '<span class="kit-tag' . ( 'template' === $t->slug ? ' kit-tag--accent' : '' ) . '">' . aw_type_icon( 'lib-' . $t->slug ) . esc_html( $t->name ) . '</span>';
-}
-}
-
 
 if ( ! function_exists( 'aw_block_read_meta' ) ) {
 function aw_block_read_meta( $a, $id ) {
@@ -394,13 +371,6 @@ function aw_block_badges( $a, $id ) {
  * @param string $slug Listing type slug.
  * @return string
  */
-if ( ! function_exists( 'aw_type_icon' ) ) {
-function aw_type_icon( $slug ) {
-	aw_use_component_style( 'aw-type-icons' );
-	return kits_icon( 'type-' . $slug, 'kit-ico--type' ); // kit-ico--type keeps its 1em size, spacing and the text colour
-}
-}
-
 
 // Tag labels carry their icon wherever WordPress prints them (tags.php, term_links-post_tag).
 

@@ -32,12 +32,6 @@ const AW_HUBS = array(
 );
 
 /** URL of a hub. */
-if ( ! function_exists( 'aw_hub_url' ) ) {
-function aw_hub_url( $type ) {
-	return isset( AW_HUBS[ $type ] ) ? home_url( '/' . AW_HUBS[ $type ][0] . '/' ) : home_url( '/' );
-}
-}
-
 
 /** The hub the current page is (post type), or ''. */
 if ( ! function_exists( 'aw_hub_type' ) ) {

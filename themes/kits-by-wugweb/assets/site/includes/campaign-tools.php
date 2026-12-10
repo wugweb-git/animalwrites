@@ -48,108 +48,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** Whether a campaign is the Lab rules one (lab-animals-rules-2026), whose page is kept as it was on the morning of 2 Nov 2026 (owner). */
-if ( ! function_exists( 'aw_camp_is_lab_page' ) ) {
-function aw_camp_is_lab_page( $id ) {
-	return $id && 'lab-animals-rules-2026' === get_post_field( 'post_name', $id );
-}
-}
-
 
 /** The campaign whose page is being shown (or the one given), or 0. */
-if ( ! function_exists( 'aw_camp_id' ) ) {
-function aw_camp_id( $id = 0 ) {
-	$id = $id ? (int) $id : (int) get_the_ID();
-	return $id && 'aw_campaign' === get_post_type( $id ) ? $id : 0;
-}
-}
-
 
 /** Unix time when the campaign closes (00:00 IST the day after its last day), or 0 when it has no date. */
-if ( ! function_exists( 'aw_camp_close_ts' ) ) {
-function aw_camp_close_ts( $id ) {
-	$day = (string) get_post_meta( $id, 'aw_campaign_close', true );
-	return preg_match( '/^\d{4}-\d{2}-\d{2}$/', $day ) ? strtotime( $day . ' 00:00:00 Asia/Kolkata' ) + DAY_IN_SECONDS : 0;
-}
-}
-
 
 /** Unix time when the campaign opens (00:00 IST on its first day), or 0 when it has no open date. */
-if ( ! function_exists( 'aw_camp_open_ts' ) ) {
-function aw_camp_open_ts( $id ) {
-	$day = (string) get_post_meta( $id, 'aw_campaign_open', true );
-	return preg_match( '/^\d{4}-\d{2}-\d{2}$/', $day ) ? strtotime( $day . ' 00:00:00 Asia/Kolkata' ) : 0;
-}
-}
-
 
 /** Lifecycle state: pre before the open date, then active until the owner sets the override to post. Not filtered. */
-if ( ! function_exists( 'aw_camp_state' ) ) {
-function aw_camp_state( $id ) {
-	$over = (string) get_post_meta( $id, 'aw_campaign_state_override', true );
-	if ( in_array( $over, array( 'pre', 'active', 'post' ), true ) && '' !== trim( (string) get_post_meta( $id, 'aw_campaign_override_note', true ) ) ) {
-		return $over;
-	}
-	$open = aw_camp_open_ts( $id );
-	return $open && time() < $open ? 'pre' : 'active'; // the close date never closes it (owner, 2 Nov 2026)
-}
-}
-
 
 /** Whether the campaign is open (Active; no dates counts as open). Filterable for checking the closed state. */
-if ( ! function_exists( 'aw_camp_is_open' ) ) {
-function aw_camp_is_open( $id ) {
-	return (bool) apply_filters( 'aw_camp_is_open', 'active' === aw_camp_state( $id ), $id );
-}
-}
-
 
 /** The state the page shows: active, pre or post (the preview filter included). */
-if ( ! function_exists( 'aw_camp_shown_state' ) ) {
-function aw_camp_shown_state( $id ) {
-	if ( aw_camp_is_open( $id ) ) {
-		return 'active';
-	}
-	return 'pre' === aw_camp_state( $id ) ? 'pre' : 'post';
-}
-}
-
 
 /** Action window: upcoming, open, last-day (the close date itself, IST) or closed. */
-if ( ! function_exists( 'aw_camp_window' ) ) {
-function aw_camp_window( $id ) {
-	$state = aw_camp_shown_state( $id );
-	if ( 'active' !== $state ) {
-		return 'pre' === $state ? 'upcoming' : 'closed';
-	}
-	$day = (string) get_post_meta( $id, 'aw_campaign_close', true );
-	return $day && wp_date( 'Y-m-d', null, new DateTimeZone( 'Asia/Kolkata' ) ) === $day ? 'last-day' : 'open';
-}
-}
-
 
 /** Outcome (Post): [key, label, as-of Y-m-d]. Pending until the owner classifies it; as of the closing day by default. */
-if ( ! function_exists( 'aw_camp_outcome' ) ) {
-function aw_camp_outcome( $id ) {
-	$labels = array( 'pending' => 'Pending', 'achieved' => 'Achieved', 'partial' => 'Partially achieved', 'not' => 'Not achieved', 'inconclusive' => 'Inconclusive' );
-	$key    = (string) get_post_meta( $id, 'aw_campaign_outcome', true );
-	$key    = isset( $labels[ $key ] ) ? $key : 'pending';
-	$asof   = (string) get_post_meta( $id, 'aw_campaign_outcome_asof', true );
-	if ( ! $asof && aw_camp_close_ts( $id ) ) {
-		$asof = wp_date( 'Y-m-d', aw_camp_close_ts( $id ), new DateTimeZone( 'Asia/Kolkata' ) );
-	}
-	return array( $key, $labels[ $key ], $asof );
-}
-}
-
 
 /** Days to go, counted as [aw_countdown] counts them (to the start of the last day), so both say the same number. */
-if ( ! function_exists( 'aw_camp_days_left' ) ) {
-function aw_camp_days_left( $id ) {
-	$ts = aw_camp_close_ts( $id );
-	return $ts ? max( 0, (int) ceil( ( $ts - DAY_IN_SECONDS - time() ) / DAY_IN_SECONDS ) ) : 0;
-}
-}
-
 
 /**
  * Home's campaigns (owner, 6 Dec 2026). Only Active campaigns are on Home (aw_camp_state: pre never, post fall to /campaigns/), and not one marked
@@ -224,16 +140,6 @@ add_filter(
  * only until its close date (LiteSpeed TTL). The
  * TTL is also capped at the next midnight in India, so the countdown's day count never stays a day behind in the cache.
  */
-if ( ! function_exists( 'aw_camp_cache_until' ) ) {
-function aw_camp_cache_until( $id ) {
-	$ts = aw_camp_open_ts( $id ) > time() ? aw_camp_open_ts( $id ) : aw_camp_close_ts( $id );
-	if ( $ts && time() < $ts ) {
-		$midnight = ( new DateTimeImmutable( 'tomorrow', new DateTimeZone( 'Asia/Kolkata' ) ) )->getTimestamp();
-		do_action( 'litespeed_control_set_ttl', max( 60, min( $ts, $midnight ) - time() ) );
-	}
-}
-}
-
 // No closing job: a campaign closes only when the owner sets it to Post (owner, 2 Nov 2026). Jobs scheduled before
 // that are removed once, so none fires at a close date.
 add_action(

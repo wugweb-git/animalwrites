@@ -46,12 +46,6 @@ const AW_CONTACT_PLACEHOLDER = array(
 
 
 /** [aw_contact_form]: the Fluent Forms form. */
-if ( ! function_exists( 'aw_contact_form' ) ) {
-function aw_contact_form() {
-	return aw_ff_form( 'contact' );
-}
-}
-
 
 
 // Contact messages list (owner, 9 Oct 2026): Name · Email · Organisation · Tag · Sent to · Sent from · Received.
@@ -117,16 +111,6 @@ add_action(
 );
 
 /** Escape text, then mark the searched words in it. */
-if ( ! function_exists( 'aw_search_mark' ) ) {
-function aw_search_mark( $text, $words ) {
-	$html = esc_html( $text );
-	if ( $words ) {
-		$html = preg_replace( '/(' . implode( '|', array_map( fn( $w ) => preg_quote( esc_html( $w ), '/' ), $words ) ) . ')/iu', '<mark>$1</mark>', $html );
-	}
-	return $html;
-}
-}
-
 
 
 
@@ -226,27 +210,8 @@ add_action(
  * The icon for a social platform, from a link or a bare host ("instagram.com"): instagram, facebook, x-brand, linkedin
  * or youtube; '' for any other site. Used by the "Elsewhere" links and the form boxes for social links.
  */
-if ( ! function_exists( 'aw_social_icon' ) ) {
-function aw_social_icon( $host_or_url ) {
-	$v    = (string) $host_or_url;
-	$host = (string) wp_parse_url( false === strpos( $v, '//' ) ? 'https://' . $v : $v, PHP_URL_HOST );
-	foreach ( array( 'instagram' => 'instagram\.com', 'facebook' => 'facebook\.com', 'x-brand' => '(?:x|twitter)\.com', 'linkedin' => 'linkedin\.com', 'youtube' => '(?:youtube\.com|youtu\.be)' ) as $icon => $re ) {
-		if ( preg_match( '/(^|\.)' . $re . '$/i', $host ) ) {
-			return $icon;
-		}
-	}
-	return '';
-}
-}
-
 
 /** Links the owner adds in Kits → Theme Options → Socials → Contact links: list of [label, url]. Hidden while empty. */
-if ( ! function_exists( 'aw_elsewhere_links' ) ) {
-function aw_elsewhere_links() {
-	return array_values( array_filter( (array) get_option( 'aw_elsewhere', array() ), fn( $r ) => ! empty( $r['label'] ) && ! empty( $r['url'] ) ) );
-}
-}
-
 
 // Its own screen without Kits; with Kits it is under Kits → Theme Options → Socials (admin-home.php).
 add_action(

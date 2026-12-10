@@ -140,12 +140,6 @@ add_action(
 
 /* ---------- Admin: relations ---------- */
 
-if ( ! function_exists( 'aw_rel_ids' ) ) {
-function aw_rel_ids( $post_id, $key ) {
-	return array_values( array_filter( array_map( 'intval', (array) get_post_meta( $post_id, $key, false ) ) ) );
-}
-}
-
 
 /** A relation's label for a from type: 2 = this side, 3 = the other side. */
 if ( ! function_exists( 'aw_rel_label' ) ) {
@@ -168,13 +162,6 @@ function aw_campaign_organiser( $id ) {
 
 
 /** A campaign's partners (listing IDs, in order, no repeats): the Partners list (aw_campaign_partners), then any older aw_participant rows. */
-if ( ! function_exists( 'aw_campaign_partner_ids' ) ) {
-function aw_campaign_partner_ids( $id ) {
-	$csv = array_map( 'intval', explode( ',', (string) get_post_meta( $id, 'aw_campaign_partners', true ) ) );
-	return array_values( array_unique( array_filter( array_merge( $csv, aw_rel_ids( $id, 'aw_participant' ) ) ) ) );
-}
-}
-
 
 /** IDs of items that link to $post_id through $key. */
 if ( ! function_exists( 'aw_rel_back' ) ) {
@@ -344,12 +331,6 @@ foreach ( array( 'created_category', 'edited_category' ) as $aw_hook ) {
 }
 
 /** Listing types a category's "Find help" should show. */
-if ( ! function_exists( 'aw_category_help_types' ) ) {
-function aw_category_help_types( $term_id ) {
-	return array_map( 'intval', (array) get_term_meta( $term_id, 'aw_help_types', true ) );
-}
-}
-
 
 // Listing-type screen: guides that link to this type (the other side of Guide → listing types).
 add_action(
