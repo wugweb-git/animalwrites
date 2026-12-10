@@ -73,7 +73,7 @@ if ( defined( 'KITS_CORE_LOADED' ) ) { // these files call Kits Core's functions
 	// TEMPORARY (remove once animal-writes-site is active on both sites): content-types, tags and meta moved to that plugin's
 	// content/. Until it is active, load them from its folder here, in the same order (the plugin loads them on plugins_loaded).
 	if ( ! defined( 'AW_SITE_DIR' ) ) {
-		foreach ( array( 'content-types', 'tags', 'meta', 'module-types', 'type-args' ) as $kits_site_moved ) {
+		foreach ( array( 'content-types', 'tags', 'meta', 'module-types', 'type-args', 'shortcodes' ) as $kits_site_moved ) {
 			$kits_site_path = WP_PLUGIN_DIR . '/animal-writes-site/content/' . $kits_site_moved . '.php';
 			if ( is_file( $kits_site_path ) ) {
 				require_once $kits_site_path;

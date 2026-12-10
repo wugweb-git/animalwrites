@@ -21,38 +21,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /* ---------- Placeholders for copy ---------- */
 
-add_shortcode(
-	'aw_copy_needed',
-	function ( $atts ) {
-		if ( ! current_user_can( 'edit_pages' ) ) {
-			return '';
-		}
-		$what = sanitize_text_field( $atts['what'] ?? 'text' );
-		return '<p class="aw-copy-needed" style="border:2px dashed currentColor;padding:.75em 1em;opacity:.7">Copy needed: ' . esc_html( $what ) . ' (only editors see this)</p>';
-	}
-);
+
 
 /* ---------- Categories index ---------- */
 
-add_shortcode(
-	'aw_categories_index',
-	function () {
-		$terms = get_terms( array( 'taxonomy' => 'category', 'hide_empty' => false, 'orderby' => 'name' ) );
-		if ( ! $terms || is_wp_error( $terms ) ) {
-			return '';
-		}
-		aw_use_component_style( 'aw-hubs' ); // aw-categories-index
-		$html = '<ul class="aw-categories-index">';
-		foreach ( $terms as $t ) {
-			$img  = function_exists( 'kits_category_image_id' ) ? kits_category_image_id( $t ) : 0;
-			$html .= '<li><a href="' . esc_url( kits_term_url( $t ) ) . '">'
-				. ( $img ? wp_get_attachment_image( $img, 'medium', false, array( 'alt' => '', 'loading' => 'lazy' ) ) : '' )
-				. '<span class="aw-categories-name">' . esc_html( $t->name ) . '</span>'
-				. '<span class="aw-categories-n">' . (int) $t->count . '</span></a></li>';
-		}
-		return $html . '</ul>';
-	}
-);
+
 
 /* ---------- Contact form ---------- */
 
@@ -79,7 +52,7 @@ function aw_contact_form() {
 }
 }
 
-add_shortcode( 'aw_contact_form', 'aw_contact_form' );
+
 
 // Contact messages list (owner, 9 Oct 2026): Name · Email · Organisation · Tag · Sent to · Sent from · Received.
 add_filter( 'manage_aw_message_posts_columns', fn( $c ) => array( 'cb' => $c['cb'], 'title' => 'Name', 'aw_m_email' => 'Email', 'aw_m_org' => 'Organisation', 'aw_m_tag' => 'Tag', 'aw_m_to' => 'Sent to', 'aw_m_source' => 'Sent from', 'date' => 'Received' ), 30 );
@@ -122,19 +95,7 @@ add_filter(
 
 /* ---------- Footer categories list ---------- */
 
-add_shortcode(
-	'aw_categories_list',
-	function ( $a ) {
-		$terms = get_terms( array( 'taxonomy' => 'category', 'hide_empty' => true, 'orderby' => 'name' ) );
-		if ( ! $terms || is_wp_error( $terms ) ) {
-			return '';
-		}
-		if ( 'links' === ( $a['style'] ?? '' ) ) { // plain text links (footer)
-			return '<ul class="kit-footer-inline">' . implode( '', array_map( fn( $t ) => '<li><a href="' . esc_url( kits_term_url( $t ) ) . '">' . esc_html( $t->name ) . '</a></li>', $terms ) ) . '</ul>';
-		}
-		return '<ul class="aw-footer-list">' . implode( '', array_map( fn( $t ) => '<li>' . kits_chip( $t->name, kits_term_url( $t ), 'on-ink' ) . '</li>', $terms ) ) . '</ul>';
-	}
-);
+
 
 // Template parts keep their links in HTML blocks; let those carry our shortcodes too.
 add_filter(
@@ -167,94 +128,11 @@ function aw_search_mark( $text, $words ) {
 }
 
 
-add_shortcode(
-	'aw_search',
-	function () {
-		$q    = sanitize_text_field( wp_unslash( $_GET['q'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification
-		aw_use_component_style( 'aw-search' ); // the search form and results
-		// The Kits search field (as on the 404 page): one rounded field and the search button.
-		$html = '<form class="kit-error-search aw-search-form" role="search" method="get" action="' . esc_url( home_url( '/search/' ) ) . '">'
-			. '<label class="screen-reader-text" for="aw-search-q">Search</label><input type="search" id="aw-search-q" name="q" value="' . esc_attr( $q ) . '" placeholder="Search" autocomplete="off">'
-			. '<button type="submit" class="kit-btn"><span class="kit-ico kit-ico--search" aria-hidden="true"></span>Search</button></form>';
-		if ( '' === $q ) {
-			return $html;
-		}
-		$words  = array_values( array_filter( preg_split( '/\s+/u', $q ), fn( $w ) => mb_strlen( $w ) >= 3 ) );
-		$groups = array( 'aw_news' => 'News', 'post' => 'Resources', 'aw_legal' => 'Library', 'aw_opportunity' => 'Opportunities', 'aw_campaign' => 'Campaigns', 'aw_listing' => 'Directory', 'page' => 'Pages' );
-		$total  = 0;
-		$out    = '';
-		$shown  = 0;
-		foreach ( $groups as $type => $label ) {
-			$per = 'aw_listing' === $type ? 8 : 20;
-			$res = new WP_Query( array( 's' => $q, 'post_type' => $type, 'post_status' => 'publish', 'posts_per_page' => $per, 'no_found_rows' => false ) );
-			if ( ! $res->found_posts ) {
-				continue;
-			}
-			$total += $res->found_posts;
-			$out   .= '<section class="aw-search-group"><h2 class="kit-eyebrow aw-search-head">' . esc_html( $label ) . ' ' . kits_count( $res->found_posts ) . '</h2><ol class="aw-search-results">';
-			foreach ( $res->posts as $p ) {
-				$out .= '<li>' . ( 'aw_legal' === $p->post_type && function_exists( 'aw_legal_kind_tag' ) && ( $k = aw_legal_kind_tag( $p->ID ) ) ? '<p class="kit-tags">' . $k . '</p>' : '' ) . '<h3 class="aw-search-title"><a href="' . esc_url( get_permalink( $p ) ) . '">' . aw_search_mark( get_the_title( $p ), $words ) . '</a></h3>'
-					. ( 'aw_listing' !== $p->post_type && function_exists( 'aw_text' ) ? '<p>' . aw_search_mark( aw_text( $p->ID, 26 ), $words ) . '</p>' : '' ) . '</li>';
-			}
-			$out .= '</ol>';
-			if ( $res->found_posts > $per ) {
-				$more = 'aw_listing' === $type ? add_query_arg( 'q', rawurlencode( $q ), home_url( '/directory/' ) ) : '';
-				$out .= $more ? '<p class="aw-search-more"><a href="' . esc_url( $more ) . '">All ' . esc_html( number_format_i18n( $res->found_posts ) ) . ' in the Directory</a></p>' : '<p class="aw-search-more">Showing the first ' . (int) $per . '. Add a word to narrow the search.</p>';
-			}
-			$out .= '</section>';
-		}
-		$html .= '<p class="aw-search-count" role="status">' . esc_html( sprintf( /* translators: %s: number of results. */ _n( '%s result', '%s results', $total, 'kits-by-wugweb' ), number_format_i18n( $total ) ) ) . '</p>' . $out;
-		if ( ! $total ) { // empty result: what to do next
-			$html .= '<div class="kit-empty"><p>Nothing matched “' . esc_html( $q ) . '”. Try fewer or different words, or go to a section.</p><nav class="kit-error-links" aria-label="Sections"><ul><li><a href="/directory/">Directory</a></li><li><a href="/news/">News</a></li><li><a href="/resources/">Resources</a></li><li><a href="/library/">Library</a></li><li><a href="/opportunities/">Opportunities</a></li></ul></nav></div>';
-		}
-		return $html;
-	}
-);
+
 
 /* ---------- Category page (/category/{slug}/) ---------- */
 
-add_shortcode(
-	'aw_category_hub',
-	function () {
-		$term = get_queried_object();
-		if ( ! $term || empty( $term->taxonomy ) || 'category' !== $term->taxonomy ) {
-			return '';
-		}
-		$groups = array( 'post' => 'Resources', 'aw_news' => 'News', 'aw_legal' => 'Library', 'aw_campaign' => 'Campaigns' );
-		$html   = '';
-		$sort   = function_exists( 'aw_active_sort' ) ? aw_active_sort( 'term' ) : 'new'; // the toolbar's Sort: each group's first six in that order
-		$by     = array( 'old' => array( 'date' => 'ASC' ), 'az' => array( 'title' => 'ASC' ), 'za' => array( 'title' => 'DESC' ) );
-		foreach ( $groups as $type => $label ) {
-			$pin   = 'post' === $type ? array_values( array_filter( array_map( 'intval', (array) get_term_meta( $term->term_id, 'aw_pinned', false ) ), fn( $p ) => 'publish' === get_post_status( $p ) && 'post' === get_post_type( $p ) ) ) : array(); // Resources pinned to the category (term meta aw_pinned), first and always shown (owner, 22 Oct 2026)
-			$posts = get_posts( array( 'post_type' => $type, 'post_status' => 'publish', 'numberposts' => 6 - count( $pin ), 'post__not_in' => $pin, 'orderby' => $by[ $sort ] ?? array( 'date' => 'DESC' ), 'tax_query' => array( array( 'taxonomy' => 'category', 'terms' => $term->term_id ) ) ) ); // phpcs:ignore
-			$posts = array_merge( array_map( 'get_post', array_slice( $pin, 0, 6 ) ), count( $pin ) < 6 ? $posts : array() );
-			if ( ! $posts ) {
-				continue;
-			}
-			$all   = add_query_arg( array( 'category_name' => $term->slug ) + ( isset( $by[ $sort ] ) ? array( 'sort' => $sort ) : array() ), aw_hub_url( $type ) );
-			$html .= '<section class="aw-hub-group"><h2>' . esc_html( $label ) . '</h2><ul' . ( 'aw_news' === $type ? ' class="aw-hub-news"' : '' ) . '>';
-			foreach ( $posts as $p ) {
-				$html .= '<li>' . ( 'aw_news' === $type ? aw_news_meta_row( $p->ID ) : '' ) . ( 'aw_legal' === $type && ( $k = aw_legal_kind_tag( $p->ID ) ) ? '<p class="kit-tags">' . $k . '</p>' : '' ) . '<a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( get_the_title( $p ) ) . '</a></li>'; // news: the same source + date row as the News cards
-			}
-			$html .= '</ul><p><a href="' . esc_url( $all ) . '">All ' . esc_html( strtolower( $label ) ) . ' in this category</a></p></section>';
-		}
-		$types = function_exists( 'aw_category_help_types' ) ? aw_category_help_types( $term->term_id ) : array();
-		$links = '';
-		foreach ( $types as $tid ) {
-			$t = get_term( $tid, 'post_tag' );
-			if ( $t && ! is_wp_error( $t ) && $t->count ) {
-				$links .= '<li><a href="' . esc_url( add_query_arg( 'tag', $t->slug, home_url( '/directory/' ) ) ) . '">' . esc_html( $t->name ) . '</a></li>';
-			}
-		}
-		if ( $links ) {
-			$html .= '<section class="aw-hub-group aw-hub-help"><h2>Find help</h2><ul>' . $links . '</ul></section>';
-		}
-		if ( '' !== $html ) {
-			aw_use_component_style( 'aw-lists' ); // aw-hub-group, aw-hub-news, aw-card-meta
-		}
-		return '<div class="aw-hub">' . $html . '</div>';
-	}
-);
+
 
 /* ---------- Resources: no byline (owner, 20 Oct 2026) ---------- */
 
@@ -369,22 +247,7 @@ function aw_elsewhere_links() {
 }
 }
 
-add_shortcode(
-	'aw_elsewhere',
-	function () {
-		$links = aw_elsewhere_links();
-		if ( ! $links ) {
-			return '';
-		}
-		aw_use_component_style( 'aw-contact' ); // aw-elsewhere
-		$html = '<section class="aw-elsewhere"><h2>Elsewhere</h2><ul>';
-		foreach ( $links as $l ) {
-			$icon  = aw_social_icon( $l['url'] );
-			$html .= '<li><a class="kit-link-ext" href="' . esc_url( $l['url'] ) . '" target="_blank" rel="noopener noreferrer">' . ( $icon ? kits_icon( $icon ) : '' ) . esc_html( $l['label'] ) . '<span class="screen-reader-text"> (opens in a new tab)</span></a></li>';
-		}
-		return $html . '</ul></section>';
-	}
-);
+
 // Its own screen without Kits; with Kits it is under Kits → Theme Options → Socials (admin-home.php).
 add_action(
 	'admin_menu',

@@ -88,62 +88,11 @@ function aw_camp_metrics( $id ) {
 }
 
 
-add_shortcode(
-	'aw_campaign_metric',
-	function ( $a ) {
-		$a  = shortcode_atts( array( 'key' => '' ), $a );
-		$id = aw_camp_id();
-		$m  = $id ? ( aw_camp_metrics( $id )[ $a['key'] ] ?? null ) : null;
-		if ( ! $m || empty( $m['verified'] ) || ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) $m['verified'] ) ) {
-			return ''; // unverified: not shown
-		}
-		if ( ! empty( $m['threshold'] ) && (float) ( $m['count'] ?? 0 ) < (float) $m['threshold'] ) {
-			return ''; // below its display threshold
-		}
-		$stale = ! empty( $m['stale_days'] ) && time() - strtotime( $m['verified'] . ' 00:00:00 Asia/Kolkata' ) > (int) $m['stale_days'] * DAY_IN_SECONDS;
-		$src   = esc_html( (string) ( $m['source_label'] ?? '' ) );
-		if ( '' !== $src && ! empty( $m['source_url'] ) ) {
-			$src = '<a href="' . esc_url( $m['source_url'] ) . '">' . $src . '</a>';
-		}
-		$note = implode( ' · ', array_filter( array( esc_html( (string) ( $m['attribution'] ?? '' ) ), $src ) ) );
-		return '<div class="aw-camp-metric' . ( $stale ? ' is-stale' : '' ) . '">'
-			. '<span class="aw-camp-metric-value">' . esc_html( (string) $m['value'] ) . '</span>'
-			. '<span class="aw-camp-metric-label">' . esc_html( (string) ( $m['label'] ?? '' ) ) . '</span>'
-			. '<span class="aw-camp-metric-note">' . $note . ( '' !== $note ? ' · ' : '' ) . 'As of ' . aw_camp_record_date( (string) $m['verified'] ) . '</span>'
-			. '</div>';
-	}
-);
 
-add_shortcode(
-	'aw_campaign_impact',
-	function () {
-		$id = aw_camp_id();
-		if ( ! $id ) {
-			return '';
-		}
-		$state = (string) get_post_meta( $id, 'aw_campaign_impact_state', true );
-		if ( ! isset( AW_CAMP_IMPACT[ $state ] ) || 'na' === $state ) {
-			return ''; // Not applicable: hidden
-		}
-		$ev   = (int) get_post_meta( $id, 'aw_campaign_impact_evidence', true );
-		$link = $ev && 'publish' === get_post_status( $ev ) ? ' Evidence: <a href="' . esc_url( get_permalink( $ev ) ) . '">' . esc_html( get_the_title( $ev ) ) . '</a>' : '';
-		// Plain text, like the hero's outcome line: no status pills on campaigns (owner, 2 Nov 2026)
-		return '<p class="aw-camp-status aw-camp-impact is-' . esc_attr( $state ) . '"><strong>' . esc_html( AW_CAMP_IMPACT[ $state ] ) . '.</strong>' . $link . '</p>';
-	}
-);
 
-add_shortcode(
-	'aw_campaign_outcome',
-	function () {
-		$id = aw_camp_id();
-		if ( ! $id || ! function_exists( 'aw_camp_outcome' ) || 'closed' !== aw_camp_window( $id ) ) {
-			return '';
-		}
-		list( $key, $label, $asof ) = aw_camp_outcome( $id );
-		// The same plain line as [aw_camp_status] in the hero: no status pills on campaigns (owner, 2 Nov 2026)
-		return '<p class="aw-camp-status is-' . esc_attr( $key ) . '">Outcome: ' . esc_html( $label ) . ( $asof ? '. As of ' . aw_camp_record_date( $asof ) : '' ) . '</p>';
-	}
-);
+
+
+
 
 /* ---------- The record lists of a closed campaign ---------- */
 

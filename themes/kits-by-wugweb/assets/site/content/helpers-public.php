@@ -123,12 +123,7 @@ function aw_helpers_html() {
 }
 
 
-add_shortcode(
-	'aw_helpers',
-	function () {
-		return aw_helpers_html();
-	}
-);
+
 
 /**
  * Once per version: the helper fields in FluentCRM's custom fields and the two tags (a site with no WP-CLI write

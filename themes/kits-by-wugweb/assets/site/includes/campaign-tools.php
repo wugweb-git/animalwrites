@@ -356,203 +356,10 @@ function aw_camp_clause( $doc, $anchor ) {
 }
 
 
-add_shortcode(
-	'aw_rule_chip',
-	function ( $atts ) {
-		static $n = 0;
-		$a      = shortcode_atts( array( 'rule' => '', 'label' => '', 'allows' => '', 'doc' => '' ), $atts );
-		$camp   = aw_camp_id();
-		$doc    = $a['doc'] ? (int) $a['doc'] : ( $camp ? (int) get_post_meta( $camp, 'aw_campaign_doc', true ) : 0 );
-		$anchor = preg_match( '/^[a-z0-9-]+$/', $a['rule'] ) ? ( 0 === strpos( $a['rule'], 'annexure' ) ? $a['rule'] : 'rule-' . $a['rule'] ) : '';
-		$label  = $a['label'] ? $a['label'] : 'Rule ' . $a['rule'];
-		$clause = $doc && $anchor ? aw_camp_clause( $doc, $anchor ) : '';
-		if ( '' === $clause ) {
-			return '<span class="kit-tag aw-rule-chip aw-rule-chip--plain">' . esc_html( $label ) . '</span>';
-		}
-		++$n;
-		$dlg  = 'aw-rule-' . $n;
-		$link = 'publish' === get_post_status( $doc ) ? get_permalink( $doc ) . '#' . $anchor : (string) get_post_meta( $doc, 'aw_source_url', true );
-		$btn  = '<button type="button" class="kit-chip aw-rule-chip" aria-haspopup="dialog" aria-controls="' . esc_attr( $dlg ) . '" data-rule="' . esc_attr( $a['rule'] ) . '">' . esc_html( $label ) . '</button>';
-		$out  = '<dialog class="aw-rule-chip-dialog" id="' . esc_attr( $dlg ) . '" aria-labelledby="' . esc_attr( $dlg ) . '-t">';
-		$out .= '<p class="aw-rule-chip-head" id="' . esc_attr( $dlg ) . '-t"><strong>' . esc_html( $label ) . ': what it says</strong></p>';
-		$out .= '<div class="aw-rule-chip-text">' . $clause . '</div>';
-		if ( '' !== $a['allows'] ) {
-			$out .= '<p class="aw-rule-chip-head"><strong>What it allows</strong></p><p>' . esc_html( $a['allows'] ) . '</p>';
-		}
-		$out .= '<p class="aw-rule-chip-src">' . esc_html( get_the_title( $doc ) ) . ( $link ? ' <a href="' . esc_url( $link ) . '" aria-label="' . esc_attr( 'Read the full text of ' . $label ) . '">Read the full text</a>' : '' ) . '</p>';
-		$out .= '<button type="button" class="aw-rule-chip-close" data-close>Close</button></dialog>';
-		// Printed at the end of the page (a dialog holds paragraphs, so it cannot sit inside one), inside a template: the
-		// page's own tree stays small, and campaign.js puts the dialog in the page on the chip's first tap.
-		aw_camp_dialogs( '<template id="' . esc_attr( $dlg ) . '-tpl">' . $out . '</template>' );
-		return $btn;
-	}
-);
+
 
 /* ---------- Letter tool ---------- */
-add_shortcode(
-	'aw_letter_tool',
-	function ( $atts ) {
-		$a  = shortcode_atts(
-			array(
-				'to'       => '',
-				'subject'  => '',
-				'ticked'   => '',
-				'salute'   => 'Sir/Madam,',
-				'intro'    => '',
-				'closing'  => '',
-				'sign'     => 'Yours faithfully,',
-				'address'  => '',
-				'source'   => '', // newsletter_optin's source (analytics); default campaign:<slug>
-			),
-			$atts
-		);
-		$id = aw_camp_id();
-		if ( $id && ! aw_camp_is_open( $id ) ) {
-			return '';
-		}
-		$to = sanitize_email( $a['to'] );
-		if ( ! $to ) {
-			return '';
-		}
-		$data = array(
-			'to'          => $to,
-			'subject'     => $a['subject'],
-			'ticked'      => array_map( 'intval', array_filter( explode( ',', $a['ticked'] ) ) ),
-			'address'     => $a['address'],
-			'salute'      => $a['salute'],
-			'intro'       => $a['intro'],
-			'closing'     => $a['closing'],
-			'sign'        => $a['sign'],
-			'confirm'     => $id ? rest_url( 'aw/v1/campaign/' . $id . '/sent' ) : '',
-			'letter'      => $id ? rest_url( 'aw/v1/campaign/' . $id . '/letter' ) : '', // anonymous statistics (campaign-letters.php)
-			'optin'       => $id ? rest_url( 'aw/v1/campaign/' . $id . '/optin' ) : '', // the older sign-up, used when the Campaign form is not set up
-			'ff'          => $id && function_exists( 'aw_cf_id' ) ? aw_cf_id() : 0, // the Fluent Forms Campaign form (campaign-form.php)
-			'ajax'        => admin_url( 'admin-ajax.php' ),
-			'campaign_id' => $id,
-			'consent'     => defined( 'AW_CL_CONSENT' ) ? AW_CL_CONSENT : '',
-			'source'      => $a['source'] ? $a['source'] : ( $id ? 'campaign:' . get_post_field( 'post_name', $id ) : '' ),
-		);
-		ob_start();
-		?>
-<form class="aw-letter" data-letter="<?php echo esc_attr( wp_json_encode( $data ) ); ?>" novalidate>
-<?php if ( aw_camp_is_lab_page( $id ) ) : // the Lab rules page keeps its letter tool on one page, as on the morning of 2 Nov 2026 (owner) ?>
-	<?php
-	// Fields in the theme's form markup (kits-core forms.php kits_field()): kit-field, label, kit-field-control with the
-	// field icon and the error line {id}-error. Each placeholder repeats its label in plain words (owner, 2 Nov 2026).
-	?>
-	<div class="aw-letter-inputs">
-		<fieldset class="aw-letter-grounds-pick">
-			<legend><span class="aw-letter-step">1</span>Choose your grounds <span class="aw-letter-picked" aria-live="polite"></span></legend>
-			<div class="aw-letter-ground-list"></div>
-		</fieldset>
-		<div class="aw-letter-sign">
-		<p class="aw-letter-head"><span class="aw-letter-step">2</span>Sign it</p>
-		<div class="kit-field kit-field--text aw-letter-field"><label for="aw-letter-name">Your name <span aria-hidden="true">*</span></label>
-			<div class="kit-field-control"><span class="kit-ico kit-ico--name kit-field-icon" aria-hidden="true"></span><input id="aw-letter-name" aria-describedby="aw-letter-name-error" data-msg-required="Add your name to send your objection." name="name" type="text" autocomplete="name" enterkeyhint="next" required maxlength="80" placeholder="Your name"></div>
-			<span class="kit-field-message kit-field-error" id="aw-letter-name-error" aria-live="polite"></span></div>
-		<div class="kit-field kit-field--text aw-letter-field"><label for="aw-letter-city">Your city <span aria-hidden="true">*</span></label>
-			<div class="kit-field-control"><span class="kit-ico kit-ico--map-pin kit-field-icon" aria-hidden="true"></span><input id="aw-letter-city" aria-describedby="aw-letter-city-error" data-msg-required="Add your city to send your objection." name="city" type="text" autocomplete="address-level2" enterkeyhint="next" required maxlength="60" placeholder="Your city"></div>
-			<span class="kit-field-message kit-field-error" id="aw-letter-city-error" aria-live="polite"></span></div>
-		<div class="kit-field kit-field--email aw-letter-field aw-letter-email"><label for="aw-letter-email">Your email <span aria-hidden="true">*</span></label>
-			<div class="kit-field-control"><span class="kit-ico kit-ico--mail kit-field-icon" aria-hidden="true"></span><input id="aw-letter-email" aria-describedby="aw-letter-email-error" data-msg-required="Add a working email to send your objection." name="email" type="email" inputmode="email" autocomplete="email" enterkeyhint="next" required maxlength="190" placeholder="Your email" data-msg-email="Add a working email to send your objection."></div>
-			<span class="kit-field-message kit-field-error" id="aw-letter-email-error" aria-live="polite"></span></div>
-		<div class="kit-field kit-field--textarea aw-letter-field"><label for="aw-letter-own">Add a line in your own words <span class="kit-optional aw-letter-hint">(optional, up to 300 characters)</span></label>
-			<div class="kit-field-control"><span class="kit-ico kit-ico--file kit-field-icon" aria-hidden="true"></span><textarea id="aw-letter-own" name="own" maxlength="300" rows="3" placeholder="Add a line in your own words"></textarea></div></div>
-		</div>
-	</div>
-	<div class="aw-letter-out">
-		<p class="aw-letter-head"><span class="aw-letter-step">3</span>Check and send</p>
-		<p class="aw-letter-meta"><span class="aw-letter-to"><?php echo kits_icon( 'mail' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- kits_icon() returns a trusted inline SVG icon.
-?><?php echo esc_html( $to ); ?></span><span><strong>Subject:</strong> <?php echo esc_html( $a['subject'] ); ?></span></p>
-		<div class="aw-letter-preview" aria-live="polite" tabindex="0" aria-label="Your letter"></div>
-		<div class="kit-field kit-field--checkbox aw-letter-optin"><label class="kit-checkbox kit-check" for="aw-letter-optin"><input type="checkbox" id="aw-letter-optin" name="optin" value="1" checked> <span><?php echo esc_html( defined( 'AW_CL_OPTIN' ) ? AW_CL_OPTIN : '' ); ?></span></label></div>
-		<div class="kit-field kit-field--tel aw-letter-field"><label for="aw-letter-wa">Mobile <span class="kit-optional aw-letter-hint">(optional)</span></label>
-			<div class="kit-field-control"><span class="kit-ico kit-ico--phone kit-field-icon" aria-hidden="true"></span><input id="aw-letter-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="done" maxlength="16" placeholder="10 digits"></div></div>
-		<div class="kit-field kit-field--checkbox aw-letter-optin"><label class="kit-checkbox kit-check" for="aw-letter-wa-optin"><input type="checkbox" id="aw-letter-wa-optin" name="wa_optin" value="1" checked> <span>On WhatsApp</span></label></div>
-		<p class="kit-form-status aw-letter-error" role="alert" hidden>Add your name, city and email first.</p>
-		<?php echo function_exists( 'kits_altcha_widget' ) ? str_replace( '<div class="kit-captcha', '<div data-placed class="kit-captcha', kits_altcha_widget( 'invisible' ) ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in kits_altcha_widget; the sign-up's bot check (campaign.js) ?>
-		<div class="aw-letter-routes">
-			<button type="button" class="wp-element-button kit-btn" data-route="gmail"><?php echo kits_icon( 'brand-gmail' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- kits_icon() returns a trusted inline SVG icon.
-?>Send with Gmail</button>
-			<button type="button" class="wp-element-button kit-btn kit-btn--secondary aw-letter-alt" data-route="mailto"><?php echo kits_icon( 'mail' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- kits_icon() returns a trusted inline SVG icon.
-?>Email app</button>
-			<button type="button" class="wp-element-button kit-btn kit-btn--secondary aw-letter-alt" data-route="copy"><?php echo kits_icon( 'copy' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- kits_icon() returns a trusted inline SVG icon.
-?>Copy letter</button>
-		</div>
-		<p class="aw-letter-copied" role="status"></p>
-		<div class="aw-letter-confirm" hidden>
-			<p><strong>Did you send it?</strong> Check your sent folder. We count your objection once you say it went.</p>
-			<button type="button" class="wp-element-button kit-btn" data-confirm="yes">Yes, I sent it</button>
-			<button type="button" class="wp-element-button kit-btn kit-btn--secondary aw-letter-alt" data-confirm="no">Not yet</button>
-		</div>
-		<div class="kit-form-done aw-letter-thanks" hidden tabindex="-1">
-			<p class="aw-letter-thanks-head"><?php echo kits_icon( 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- kits_icon() returns a trusted inline SVG icon.
-?><strong>Thank you. Your objection is on its way to CCSEA.</strong></p>
-			<p>Keep the sent email: it is your record. CCSEA may reply to the address you sent from.</p>
-			<p class="aw-letter-ref" hidden>Your reference: <strong></strong></p>
-		</div>
-	</div>
-<?php else : ?>
-<div class="kit-steps aw-letter-steps" data-steps="3">
-	<fieldset class="kit-step aw-letter-grounds-pick" data-step="1">
-		<legend><span class="kit-step-count">Step 1 of 3</span><span class="aw-letter-step" aria-hidden="true">1</span><span class="kit-step-title">Choose your grounds</span> <span class="aw-letter-picked" aria-live="polite"></span></legend>
-		<div class="aw-letter-ground-list"></div>
-		<div class="kit-step-nav"><button type="button" class="kit-btn" data-step-next>Next</button></div>
-	</fieldset>
-	<fieldset class="kit-step aw-letter-sign" data-step="2">
-		<legend class="aw-letter-head"><span class="kit-step-count">Step 2 of 3</span><span class="aw-letter-step" aria-hidden="true">2</span><span class="kit-step-title">Sign it</span></legend>
-		<div class="aw-letter-sign-fields">
-			<p class="aw-letter-field"><label for="aw-letter-name">Your name <span aria-hidden="true">*</span></label>
-				<input id="aw-letter-name" aria-describedby="aw-letter-name-error" data-msg-required="Add your name to send your objection." name="name" type="text" autocomplete="name" enterkeyhint="next" required maxlength="80"><span class="kit-field-message kit-field-error" id="aw-letter-name-error" aria-live="polite"></span></p>
-			<p class="aw-letter-field"><label for="aw-letter-city">Your city <span aria-hidden="true">*</span></label>
-				<input id="aw-letter-city" aria-describedby="aw-letter-city-error" data-msg-required="Add your city to send your objection." name="city" type="text" autocomplete="address-level2" enterkeyhint="next" required maxlength="60"><span class="kit-field-message kit-field-error" id="aw-letter-city-error" aria-live="polite"></span></p>
-			<p class="aw-letter-field aw-letter-email"><label for="aw-letter-email">Your email <span aria-hidden="true">*</span></label>
-				<input id="aw-letter-email" aria-describedby="aw-letter-email-error" data-msg-required="Add a working email to send your objection." name="email" type="email" autocomplete="email" enterkeyhint="next" required maxlength="190"><span class="kit-field-message kit-field-error" id="aw-letter-email-error" aria-live="polite"></span></p>
-			<p class="aw-letter-field"><label for="aw-letter-own">Add a line in your own words <span class="aw-letter-hint">(optional, up to 300 characters)</span></label>
-				<textarea id="aw-letter-own" name="own" maxlength="300" rows="3"></textarea></p>
-		</div>
-		<div class="aw-letter-preview" tabindex="0" aria-label="Your letter"></div>
-		<div class="kit-step-nav"><button type="button" class="kit-btn" data-step-next>Next</button><button type="button" class="kit-btn kit-btn--secondary" data-step-back>Back</button></div>
-	</fieldset>
-	<fieldset class="kit-step aw-letter-out" data-step="3">
-		<legend class="aw-letter-head"><span class="kit-step-count">Step 3 of 3</span><span class="aw-letter-step" aria-hidden="true">3</span><span class="kit-step-title">Check and send</span></legend>
-		<p class="aw-letter-meta"><span class="aw-letter-to"><?php echo kits_icon( 'mail' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- kits_icon() returns a trusted inline SVG icon.
-?><?php echo esc_html( $to ); ?></span><span><strong>Subject:</strong> <?php echo esc_html( $a['subject'] ); ?></span></p>
-		<p class="aw-letter-optin"><input type="checkbox" id="aw-letter-optin" name="optin" value="1" checked> <label for="aw-letter-optin"><?php echo esc_html( defined( 'AW_CL_OPTIN' ) ? AW_CL_OPTIN : '' ); ?></label></p>
-		<p class="aw-letter-field"><label for="aw-letter-wa">Mobile <span class="aw-letter-hint">(optional)</span></label>
-			<input id="aw-letter-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="10 digits"></p>
-		<p class="aw-letter-optin"><input type="checkbox" id="aw-letter-wa-optin" name="wa_optin" value="1" checked> <label for="aw-letter-wa-optin">On WhatsApp</label></p>
-		<p class="aw-letter-error" role="alert" hidden>Add your name, city and email first.</p>
-		<?php echo function_exists( 'kits_altcha_widget' ) ? str_replace( '<div class="kit-captcha', '<div data-placed class="kit-captcha', kits_altcha_widget( 'invisible' ) ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in kits_altcha_widget; the sign-up's bot check (campaign.js) ?>
-		<div class="aw-letter-routes">
-			<button type="button" class="wp-element-button" data-route="gmail"><?php echo kits_icon( 'brand-gmail' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- kits_icon() returns a trusted inline SVG icon.
-?>Send with Gmail</button>
-			<button type="button" class="wp-element-button aw-letter-alt" data-route="mailto"><?php echo kits_icon( 'mail' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- kits_icon() returns a trusted inline SVG icon.
-?>Email app</button>
-			<button type="button" class="wp-element-button aw-letter-alt" data-route="copy"><?php echo kits_icon( 'copy' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- kits_icon() returns a trusted inline SVG icon.
-?>Copy letter</button>
-		</div>
-		<p class="aw-letter-copied" role="status"></p>
-		<div class="aw-letter-confirm" hidden>
-			<p><strong>Did you send it?</strong> Check your sent folder. We count your objection once you say it went.</p>
-			<button type="button" class="wp-element-button" data-confirm="yes">Yes, I sent it</button>
-			<button type="button" class="wp-element-button aw-letter-alt" data-confirm="no">Not yet</button>
-		</div>
-		<div class="aw-letter-thanks" hidden tabindex="-1">
-			<p class="aw-letter-thanks-head"><?php echo kits_icon( 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- kits_icon() returns a trusted inline SVG icon.
-?><strong>Thank you. Your objection is on its way to CCSEA.</strong></p>
-			<p>Keep the sent email: it is your record. CCSEA may reply to the address you sent from.</p>
-			<p class="aw-letter-ref" hidden>Your reference: <strong></strong></p>
-		</div>
-		<div class="kit-step-nav"><button type="button" class="kit-btn kit-btn--secondary" data-step-back>Back</button></div>
-	</fieldset>
-</div>
-<?php endif; ?>
-</form>
-		<?php
-		return (string) ob_get_clean();
-	}
-);
+
 
 /* ---------- Count of letters confirmed (no personal data) ---------- */
 add_action(
@@ -585,22 +392,7 @@ add_action(
 	}
 );
 
-add_shortcode(
-	'aw_campaign_count',
-	function ( $atts ) {
-		$id  = aw_camp_id();
-		$min = $id ? (int) get_post_meta( $id, 'aw_campaign_metric_min', true ) : 0;
-		$a   = shortcode_atts( array( 'min' => $min ? $min : 100, 'label' => 'objections sent' ), $atts );
-		$n   = $id ? (int) get_post_meta( $id, 'aw_campaign_sent', true ) : 0;
-		if ( $n < (int) $a['min'] ) {
-			return '';
-		}
-		$at    = $id ? (int) get_post_meta( $id, 'aw_campaign_sent_at', true ) : 0; // the last "Yes, I sent it"
-		$stale = $id ? (int) get_post_meta( $id, 'aw_campaign_metric_stale', true ) : 0;
-		$asof  = $at && time() - $at > ( $stale ? $stale : 1 ) * DAY_IN_SECONDS ? ' <span class="aw-camp-count-asof">as of ' . kits_date( $at ) . '</span>' : '';
-		return '<p class="aw-camp-count"><strong>' . esc_html( number_format_i18n( $n ) ) . '</strong> ' . esc_html( $a['label'] ) . $asof . '</p>';
-	}
-);
+
 
 /*
  * ---------- Campaign partners ----------
@@ -609,137 +401,20 @@ add_shortcode(
  * older aw_participant rows (aw_campaign_partner_ids(), model.php), as cards linking to their profiles; with no
  * partners it prints nothing, heading included.
  */
-add_shortcode(
-	'aw_campaign_partners',
-	function ( $atts ) {
-		$a   = shortcode_atts( array( 'title' => 'Partners' ), $atts );
-		$id  = aw_camp_id();
-		$ids = $id ? aw_campaign_partner_ids( $id ) : array();
-		$out = '';
-		foreach ( $ids as $pid ) {
-			if ( 'aw_listing' !== get_post_type( $pid ) || 'publish' !== get_post_status( $pid ) ) {
-				continue;
-			}
-			$logo = get_the_post_thumbnail( $pid, 'thumbnail', array( 'alt' => '', 'loading' => 'lazy' ) );
-			$out .= '<li><a href="' . esc_url( get_permalink( $pid ) ) . '">' . ( $logo ? $logo : kits_icon( 'directory' ) ) . '<span>' . esc_html( get_the_title( $pid ) ) . '</span></a></li>';
-		}
-		return $out ? '<div class="aw-camp-partners"><h2>' . esc_html( $a['title'] ) . '</h2><ul>' . $out . '</ul></div>' : '';
-	}
-);
+
 
 /*
  * ---------- Status (hero) ----------
  * The action window is the main label; after closing, the outcome sits beside it as its own label with its "as of"
  * date (Campaign Content Standard A3). The two are never joined into one string.
  */
-add_shortcode(
-	'aw_camp_status',
-	function () {
-		$id = aw_camp_id();
-		if ( ! $id ) {
-			return '';
-		}
-		// No status pills on campaigns, ever (owner, 2 Nov 2026): no Upcoming, Open, Last day or Closed. A closed campaign
-		// keeps its outcome line, as plain text.
-		if ( 'closed' !== aw_camp_window( $id ) ) {
-			return '';
-		}
-		list( , $label, $asof ) = aw_camp_outcome( $id );
-		if ( '' === (string) $label ) {
-			return '';
-		}
-		return '<p class="aw-camp-status">Outcome: ' . esc_html( $label ) . ( $asof ? '. As of ' . kits_date( $asof ) : '' ) . '</p>';
-	}
-);
+
 
 /* ---------- Phone bar ---------- */
-add_shortcode(
-	'aw_sticky_cta',
-	function ( $atts ) {
-		$a  = shortcode_atts( array( 'href' => '#send', 'label' => 'Send your objection', 'days' => '1', 'pre_href' => '#updates', 'pre_label' => '', 'after_label' => '' ), $atts );
-		$id = aw_camp_id();
-		if ( $id && '' !== $a['pre_label'] && 'pre' === aw_camp_shown_state( $id ) ) { // Pre: optional "get notified" bar, no day count (Content Standard E)
-			return '<div class="aw-sticky-cta" data-target="' . esc_attr( $a['pre_href'] ) . '"><a class="wp-element-button" href="' . esc_attr( $a['pre_href'] ) . '">' . esc_html( $a['pre_label'] ) . '</a></div>';
-		}
-		if ( ! $id || ! aw_camp_is_open( $id ) ) {
-			return '';
-		}
-		$d     = aw_camp_days_left( $id );
-		$close = aw_camp_close_ts( $id );
-		if ( '' !== $a['after_label'] && $close && time() >= $close ) { // after the close day: the owner's wording, e.g. "Closed 5 Nov · decision awaited"
-			$note = $a['after_label'];
-		} elseif ( $close && time() >= $close ) { // past its last day and no wording of its own: no day note (it used to say "Last day today" for ever)
-			$note = '';
-		} else {
-			/* translators: %d: the number of days left before the campaign closes. */
-			$note = $d ? sprintf( _n( '%d day to go', '%d days to go', $d, 'kits-by-wugweb' ), $d ) : __( 'Last day today', 'kits-by-wugweb' );
-		}
-		$days = '0' === (string) $a['days'] || '' === $note ? '' : '<span class="aw-sticky-cta-days">' . esc_html( $note ) . '</span>';
-		return '<div class="aw-sticky-cta" data-target="' . esc_attr( $a['href'] ) . '"><a class="wp-element-button" href="' . esc_attr( $a['href'] ) . '">' . esc_html( $a['label'] ) . '</a>' . $days . '</div>';
-	}
-);
+
 
 /* ---------- Home band ---------- */
-add_shortcode(
-	'aw_campaign_band',
-	function ( $atts ) {
-		$a    = shortcode_atts( array( 'campaign' => '', 'title' => '', 'text' => '', 'button' => 'Send your objection', 'link' => 'Read what the rules say', 'theme' => '', 'label' => '', 'art' => '', 'art_phone' => '' ), $atts );
-		$post = $a['campaign'] ? get_page_by_path( sanitize_title( $a['campaign'] ), OBJECT, 'aw_campaign' ) : null;
-		if ( ! $post || 'publish' !== $post->post_status ) {
-			return '';
-		}
-		$url  = get_permalink( $post );
-		$day  = (string) get_post_meta( $post->ID, 'aw_campaign_close', true );
-		$data = ' data-campaign-slug="' . esc_attr( $post->post_name ) . '" data-campaign-title="' . esc_attr( get_the_title( $post ) ) . '"'; // campaign_action promo_click (aw-analytics.js)
-		if ( 'pre' === aw_camp_shown_state( $post->ID ) ) { // not open yet: no band (optional in Pre; not set up)
-			return '';
-		}
-		if ( ! aw_camp_is_open( $post->ID ) ) { // after closing: a quieter "Latest campaign" card in the same place
-			$out  = '<section class="aw-camp aw-camp-band aw-camp-band--closed' . ( $a['theme'] ? ' aw-camp--' . sanitize_html_class( $a['theme'] ) : '' ) . '" aria-labelledby="aw-camp-band-t"' . $data . '>';
-			$out .= '<p class="aw-camp-band-kicker">Latest campaign</p>';
-			$out .= '<h2 id="aw-camp-band-t">' . esc_html( $a['title'] ? $a['title'] : get_the_title( $post ) ) . '</h2>';
-			$out .= '<p>' . ( $day ? 'Objections closed on ' . kits_date( $day ) . '. ' : '' ) . 'See what happens next and read the rules.</p>';
-			$out .= '<p class="aw-camp-band-actions"><a class="wp-element-button" data-track="home_campaign_click" href="' . esc_url( $url . '#next' ) . '">What happens next</a></p>';
-			return $out . '</section>';
-		}
-		aw_use_component_style( 'aw-camp-band-aw' ); // the open band's focus colour
-		aw_camp_cache_until( $post->ID );
-		// The objection window as one mark per day: days gone dimmed, today raised, the days left bright.
-		$open_ts  = aw_camp_open_ts( $post->ID );
-		$close_ts = aw_camp_close_ts( $post->ID );
-		$window   = do_shortcode( '[aw_countdown date="' . esc_attr( $day ) . '" label="Last day"]' );
-		if ( $open_ts && $close_ts > $open_ts ) {
-			$total   = (int) round( ( $close_ts - $open_ts ) / DAY_IN_SECONDS );
-			$today   = (int) floor( ( time() - $open_ts ) / DAY_IN_SECONDS );
-			$window .= '<ol class="aw-camp-band-days" style="--days:' . $total . '" aria-hidden="true">';
-			for ( $i = 0; $i < $total; $i++ ) {
-				$window .= '<li' . ( $i < $today ? ' class="is-past"' : ( $i === $today ? ' class="is-today"' : '' ) ) . '></li>';
-			}
-			$window .= '</ol><p class="aw-camp-band-range kit-meta-row"><span class="kit-meta-item">Opened ' . kits_date( $open_ts ) . '</span><span class="kit-meta-item">Last day ' . kits_date( $day ) . '</span></p>';
-		}
-		// The artwork is the band's background; the text sits on its plain left side (owner, 19 Oct 2026). Phones get
-		// their own crop of it.
-		$art   = (int) $a['art'];
-		$pic   = '';
-		if ( $art && wp_attachment_is_image( $art ) ) {
-			$phone = (int) $a['art_phone'];
-			$pic   = '<picture class="aw-camp-band-art">'
-				. ( $phone ? '<source media="(max-width: 767px)" srcset="' . esc_attr( (string) wp_get_attachment_image_srcset( $phone, 'full' ) ) . '" sizes="100vw" width="' . (int) ( wp_get_attachment_metadata( $phone )['width'] ?? 0 ) . '" height="' . (int) ( wp_get_attachment_metadata( $phone )['height'] ?? 0 ) . '">' : '' ) // its own shape on phones
-				. wp_get_attachment_image( $art, 'full', false, array( 'alt' => '', 'sizes' => '100vw', 'loading' => 'lazy', 'decoding' => 'async' ) )
-				. '</picture>';
-		}
-		$out  = '<section class="aw-camp aw-camp-band' . ( $pic ? ' has-art' : '' ) . ( $a['theme'] ? ' aw-camp--' . sanitize_html_class( $a['theme'] ) : '' ) . '" aria-labelledby="aw-camp-band-t"' . $data . '><div class="aw-camp-band-inner"><div class="aw-camp-band-text">';
-		$out .= $a['label'] ? '<p class="aw-camp-band-pill">' . esc_html( $a['label'] ) . '</p>' : '';
-		$out .= '<h2 id="aw-camp-band-t" class="aw-camp-band-title">' . esc_html( $a['title'] ? $a['title'] : get_the_title( $post ) ) . '</h2>';
-		$out .= $a['text'] ? '<p>' . esc_html( $a['text'] ) . '</p>' : '';
-		$out .= $window;
-		$out .= '<p class="aw-camp-band-actions"><a class="wp-element-button" data-track="home_campaign_click" href="' . esc_url( $url . '#send' ) . '">' . esc_html( $a['button'] ) . '</a> <a class="wp-element-button aw-camp-band-ghost" href="' . esc_url( $url . '#rules' ) . '" data-track="home_campaign_click">' . esc_html( $a['link'] ) . '</a></p>';
-		// The artwork comes after the text: it is pinned to the band's bottom below 1200, so placed first it moved down while the
-		// browser was still reading the text after the first paint (CLS 0.1 at 768, 24 Oct 2026). Same look: z-index orders them.
-		$out .= '</div></div>' . $pic;
-		return $out . '</section>';
-	}
-);
+
 
 /* ---------- Assets, ads ---------- */
 // The one Share section's styles (aw-share.css), on every campaign and Home, after the page's own files.

@@ -373,17 +373,4 @@ function aw_related_group_html( $head, $type, $ids ) {
 
 
 /** [aw_related]: the related groups of the item page. */
-add_shortcode(
-	'aw_related',
-	function () {
-		$id = get_queried_object_id();
-		if ( ! $id || ! is_singular( array_keys( AW_RELATED_COUNT ) ) || 'publish' !== get_post_status( $id ) ) {
-			return '';
-		}
-		$html = '';
-		foreach ( aw_related_groups( $id ) as $g ) {
-			$html .= aw_related_group_html( $g[0], $g[1], $g[2] );
-		}
-		return $html;
-	}
-);
+

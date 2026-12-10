@@ -199,7 +199,7 @@ function aw_section_head_archive() {
 }
 }
 
-add_shortcode( 'aw_section_head', 'aw_section_head_archive' ); // saved content keeps working; templates use the animal-writes/section-head block
+ // saved content keeps working; templates use the animal-writes/section-head block
 
 /**
  * animal-writes/section-head block: the head band of the page it is on. A Page gets its breadcrumb and title (the
@@ -355,70 +355,4 @@ add_action( 'save_post_aw_listing', fn() => delete_transient( 'aw_find_help_type
  * [aw_find_help compact="1"] the home section as one block: its section head (H2 and the live counts), the search bar with
  * Use my location, the six organisation types with the most listings as Quick filters, then Browse all states and Claim.
  */
-add_shortcode(
-	'aw_find_help',
-	function ( $atts ) {
-		aw_use_component_style( 'aw-home' ); // aw-ed-search and the find-help bar, on any page that stores the shortcode.
-		$atts   = shortcode_atts( array( 'compact' => false ), $atts );
-		$total  = aw_listing_public_count();
-		$opts   = '<option value="">All states and UTs</option>';
-		$counts = array();
-		foreach ( (array) aw_place_states() as $st ) {
-			$n = aw_state_count( $st );
-			if ( ! $n ) {
-				continue; // states and UTs with no listings are left out, so the list and the count match (Phase 11 A2)
-			}
-			$counts[] = array( $st, $n );
-			$opts    .= '<option value="' . esc_attr( $st->slug ) . '">' . esc_html( $st->name ) . '</option>';
-		}
-		$with = count( $counts );
-		$dir  = aw_hub_url( 'aw_listing' );
-		$form = '<form class="aw-ed-search" role="search" method="get" action="' . esc_url( $dir ) . '">'
-			. '<input type="hidden" name="aw_filter" value="1">'
-			. '<label class="screen-reader-text" for="aw-ed-q">Organisation name</label><span class="kit-ico kit-ico--search" aria-hidden="true"></span><input id="aw-ed-q" type="search" name="q" placeholder="Search by name">'
-			. '<label class="screen-reader-text" for="aw-ed-state">State or union territory</label><select id="aw-ed-state" name="state">' . $opts . '</select>'
-			. '<button type="submit" class="kit-btn">Search</button>';
-		if ( wp_validate_boolean( $atts['compact'] ) ) {
-			$pills = '';
-			foreach ( aw_find_help_top_types( 6 ) as $t ) {
-				$pills .= '<li><a class="kit-filter-pill" href="' . esc_url( add_query_arg( 'tag', $t[0], $dir ) ) . '">' . esc_html( $t[1] ) . '</a></li>';
-			}
-			$shared = aw_dir_search_controls(
-				array(
-					'prefix'      => 'aw-ed',
-					'cls'         => 'aw-findhelp-',
-					'show_labels' => false,
-					'q_label'     => 'Organisation name',
-					'placeholder' => 'Search by name',
-					'state_label' => 'State or union territory',
-				)
-			);
-			// One system with the Directory search (aw_dir_search_controls, aw-directory.css): the same field, select and
-			// buttons. "Use my location" asks for the location here and opens the Directory's Near me with it (aw.js);
-			// without JavaScript it is a link to Near me. Claim is the block's one accent (owner, 14 Nov 2026).
-			return '<div class="kit-sec-head"><div><h2 class="wp-block-heading" id="aw-find-h">Find help near you</h2>'
-				. '<p><strong>' . esc_html( number_format_i18n( $total ) ) . '</strong> vets, shelters and rescue groups in <strong>' . (int) $with . '</strong> states.</p></div></div>'
-				. '<div class="aw-findhelp-bar"><form class="aw-ed-search aw-findhelp-form" role="search" method="get" action="' . esc_url( $dir ) . '">'
-				. '<input type="hidden" name="aw_filter" value="1">'
-				. $shared['q'] . $shared['state']
-				. '<button type="submit" class="kit-btn kit-btn--ico-search aw-findhelp-go">Search</button>'
-				. '<a class="kit-btn kit-btn--ghost kit-btn--ico-map-pin aw-findhelp-near" href="' . esc_url( $dir ) . '#near-me">Use my location</a>'
-				. '</form><p class="aw-findhelp-status" role="status" aria-live="polite"></p></div>'
-				. ( $pills ? '<div class="aw-findhelp-filters"><p class="aw-findhelp-label" id="aw-findhelp-filters-h">Quick filters</p><ul class="aw-findhelp-types" aria-labelledby="aw-findhelp-filters-h">' . $pills . '</ul></div>' : '' )
-				. '<div class="aw-findhelp-actions"><a class="kit-btn kit-btn--brand aw-findhelp-claim" href="' . esc_url( home_url( '/claim/' ) ) . '">Claim or update your listing</a>'
-				. '<a class="kit-btn kit-btn--secondary aw-findhelp-browse" href="' . esc_url( $dir ) . '#aw-browse-states-h">Browse all states</a></div>';
-		}
-		usort( $counts, fn( $a, $b ) => $b[1] <=> $a[1] );
-		$top = '';
-		foreach ( array_slice( $counts, 0, 12 ) as $c ) {
-			$top .= '<li><a href="' . esc_url( aw_directory_url( $c[0]->slug ) ) . '"><span>' . esc_html( $c[0]->name ) . '</span>' . kits_count( $c[1] ) . '</a></li>';
-		}
-		if ( $top ) {
-			aw_use_component_style( 'aw-single' ); // aw-browse-states
-		}
-		return '<p class="has-large-font-size"><strong>' . esc_html( number_format_i18n( $total ) ) . '</strong> organisations in <strong>' . (int) $with . '</strong> states and union territories</p>'
-			. $form . '</form>'
-			. ( $top ? '<nav class="aw-browse-states" aria-labelledby="aw-top-states-h"><h3 id="aw-top-states-h">States with the most organisations</h3><ul>' . $top . '</ul></nav>'
-				. '<p class="kit-more"><a href="' . esc_url( $dir ) . '#aw-browse-states-h">All ' . (int) $with . ' states and union territories</a></p>' : '' );
-	}
-);
+
