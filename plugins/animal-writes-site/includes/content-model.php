@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return string[]
  */
 function aw_site_content_files() {
-	return array( 'content-types', 'tags', 'meta' );
+	return array( 'content-types', 'tags', 'meta', 'module-types' );
 }
 
 add_action(

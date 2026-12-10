@@ -71,25 +71,6 @@ const AW_CONTACT_PLACEHOLDER = array(
 	'listing' => 'Organisation name, district, services, phone or email',
 );
 
-add_action(
-	'init',
-	function () {
-		register_post_type(
-			'aw_message',
-			array(
-				'labels'          => array( 'name' => 'Messages', 'singular_name' => 'Message', 'menu_name' => 'Messages' ),
-				'public'          => false,
-				'show_ui'         => true,
-				'show_in_rest'    => false,
-				'menu_icon'       => 'dashicons-email',
-				'supports'        => array( 'title', 'editor' ),
-				'capability_type' => array( 'aw_volunteer', 'aw_volunteers' ), // administrators only
-				'map_meta_cap'    => true,
-				'capabilities'    => array( 'create_posts' => 'do_not_allow' ),
-			)
-		);
-	}
-);
 
 /** [aw_contact_form]: the Fluent Forms form. */
 if ( ! function_exists( 'aw_contact_form' ) ) {

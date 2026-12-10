@@ -112,26 +112,6 @@ function aw_press_sideload( $image, $id ) {
 }
 
 
-add_action(
-	'init',
-	function () {
-		if ( post_type_exists( 'aw_press' ) || ( function_exists( 'kits_content_type_is_off' ) && kits_content_type_is_off( 'aw_press' ) ) ) {
-			return; // SCF's Local JSON (post_type_aw_press.json) registered it first, or the type is switched off.
-		}
-		register_post_type(
-			'aw_press',
-			array(
-				'labels'       => array( 'name' => 'Press coverage', 'singular_name' => 'Press item', 'all_items' => 'All coverage', 'add_new' => 'Add coverage', 'add_new_item' => 'Add coverage', 'edit_item' => 'Edit press item', 'menu_name' => 'Press coverage' ),
-				'public'       => false,
-				'show_ui'      => true,
-				'show_in_menu' => true, // its own menu, after Campaigns (admin-ia.php menu order)
-				'menu_icon'    => 'dashicons-megaphone',
-				'supports'     => array( 'title', 'thumbnail' ),
-				'taxonomies'   => array( 'post_tag' ), // campaign tags (campaign-*): which campaign the coverage is about; the Media & PR Campaign filter
-			)
-		);
-	}
-);
 
 /** True when SCF shows the coverage fields (group_aw_press is active): the box then keeps only the preview refresh, and SCF saves the fields. */
 if ( ! function_exists( 'aw_press_scf' ) ) {

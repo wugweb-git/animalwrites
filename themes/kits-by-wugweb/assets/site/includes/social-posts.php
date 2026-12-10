@@ -155,49 +155,6 @@ function aw_modules_body(): void {
 
 /* ---------- Type, campaign links, meta ---------- */
 
-add_action(
-	'init',
-	function () {
-		if ( ! aw_social_on() ) {
-			return;
-		}
-		register_post_type(
-			AW_SOCIAL_TYPE,
-			array(
-				'labels'              => array(
-					'name'               => 'Social posts',
-					'singular_name'      => 'Social post',
-					'menu_name'          => 'Social posts',
-					'all_items'          => 'Social posts',
-					'add_new'            => 'Add social post',
-					'add_new_item'       => 'Add social post',
-					'edit_item'          => 'Edit social post',
-					'new_item'           => 'New social post',
-					'search_items'       => 'Search social posts',
-					'not_found'          => 'No social posts found.',
-					'not_found_in_trash' => 'No social posts in Trash.',
-				),
-				'description'         => 'Other people\'s public posts about a campaign or an item. Shown only inside linked pages.',
-				'public'              => false,
-				'publicly_queryable'  => false,
-				'exclude_from_search' => true,
-				'show_ui'             => true,
-				'show_in_menu'        => 'edit.php?post_type=aw_news', // under News, no new top-level menu
-				'show_in_nav_menus'   => false,
-				'show_in_admin_bar'   => false,
-				'show_in_rest'        => false, // classic edit screen; no public REST listing
-				'has_archive'         => false,
-				'rewrite'             => false,
-				'query_var'           => false,
-				'supports'            => array( 'title' ),
-			)
-		);
-		if ( defined( 'KITS_CAMPAIGN_LINK' ) ) {
-			register_taxonomy_for_object_type( KITS_CAMPAIGN_LINK, AW_SOCIAL_TYPE ); // the same campaign links campaign items use
-		}
-	},
-	11 // after the campaign link taxonomy (5) and the content types (10)
-);
 
 /**
  * Stored keys of a social post: key => [label, kind]. Kinds: url, text, key, date, int, id, ids, longtext.
