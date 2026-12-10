@@ -30,7 +30,10 @@ Pending tasks are strictly partitioned by domain:
 ## Open
 
 ### Session roster (owner, 11 Dec 2026)
-Orchestrator plus four sessions, no more. Each works only in its lane; anything outside goes through the orchestrator. The orchestrator runs every server write (backup and rollback first).
+Orchestrator plus four sessions, no more. Each works only in its lane; anything outside goes through the orchestrator, who follows up with the boys regularly and answers their questions.
+- Boys may use SSH to read only. Only the orchestrator pushes: every server write (backup and rollback first) and every git push.
+- Staging changes: no PR; the orchestrator applies them to staging directly.
+- Changes for production: always a PR into wordpress-dev, then the owner merges and the orchestrator ships.
 - Boy 1, Kits Core: PRs #200 and #201, Core functions, stand-ins, installed checks.
 - Boy 2, sync: production and staging, both directions; compares, plans and dry-runs, then hands write commands to the orchestrator.
 - Boy 3, development: non-Core code outside the front end (site functions, tools and scripts, CI, data tooling), by PR into wordpress-dev. Exact scope to confirm with the owner.
