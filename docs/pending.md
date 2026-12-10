@@ -36,13 +36,18 @@ Orchestrator plus four sessions, no more. Each works only in its lane; anything 
 - Changes for production: always a PR into wordpress-dev, then the owner merges and the orchestrator ships.
 - Boy 1, Kits Core: PRs #200 and #201, Core functions, stand-ins, installed checks.
 - Boy 2, sync: production and staging, both directions; compares, plans and dry-runs, then hands write commands to the orchestrator.
-- Boy 3, development: non-Core code outside the front end (site functions, tools and scripts, CI, data tooling), by PR into wordpress-dev. Exact scope to confirm with the owner.
+- Boy 3, development: non-Core code outside the front end (site functions, tools and scripts, CI, data tooling), by PR into wordpress-dev (owner confirmed 11 Dec).
 - Boy 4, WordPress front end and audits: UI/UX, theme, blocks, patterns, templates (builds by PR into wordpress-dev), plus naming, bug and consistency audits.
+
+### Git cleanup (owner, 11 Dec 2026)
+- Merged branches are deleted, on GitHub and locally (7 remote, 3 local), plus the scf-prod-map worktree; owner: delete merged branches and keep git clean.
+- The main checkout's local wordpress-dev (61 commits not on GitHub, relay notes) is backed up as `backup/local-wordpress-dev-20261211`.
+- Kits Core (owner yes, 11 Dec): Boy 1 fixes the #201 review findings (dropdown script path, Kits_Simple_Table and constant guards, site.php reuses the installed check), brings staging's 18 differing Core functions up to live, and reviews #200.
 
 ### Production to staging sync (11 Dec 2026)
 - Synced to staging from live: `campaign-lab.css` row-header rules and the Home landmark fix (`includes/home.php`, from `94dd9724`/`cd6a9826`); the lab campaign (13848) comparison table row headers; 40 news items and 50 images (7-10 Dec) that staging did not have, with links moved to the staging host. Backup `~/aw-backups/staging-prod-sync-20261210-184715/` (full staging DB dump, the two theme files, 13848 before, id lists).
 - 38 live news items were already on staging under other IDs (earlier sync); a first pass inserted them twice and the copies were removed again (only rows this sync inserted; no files removed). Not synced: live's private duplicate of the cage-free eggs story (39367).
-- 8 news items had different summaries on live and staging; staging's are better in all 8 (two of live's have errors: "nautical forces" for the NSG, "replies from India's News.Net"). Owner: use the best for both. Copying them to live is waiting for the owner's explicit go (the live write was blocked).
+- 8 news items had different summaries on live and staging; staging's are better in all 8 (two of live's have errors: "nautical forces" for the NSG, "replies from India's News.Net"). Owner: use the best for both. Done 11 Dec at the owner's yes: live now has staging's 8 summaries (live's own versions backed up in the sync backup dir, excerpts/). Live shortens "September" to "Sep" on save, so 39212 differs from staging by that word only.
 - Breadcrumb (owner, 11 Dec): the current page is no longer shown in the visible trail on staging (`inc/breadcrumb-fix.php`, staging only, not in git; backup `~/aw-backups/staging-breadcrumb-20261210-190359/`). The search-engine breadcrumb data still lists it. Goes to git and live only when the owner says.
 - Kits Core, live plugin v1.1.0 against staging's theme copy (`inc/core`): 148 functions in both, 130 identical, 18 differ (staging's copy is a trimmed fork, behind live in places, e.g. "Media usage" label); 7 only on staging; 768 only on live. All Kits Core PRs (#200, #201) belong to Boy 1 only (owner, 11 Dec).
 
