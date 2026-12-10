@@ -57,7 +57,7 @@ if ( ! shortcode_exists( 'aw_elsewhere' ) ) {
 				return '';
 			}
 			if ( function_exists( 'aw_use_component_style' ) ) {
-				aw_use_component_style( 'aw-contact' ); // aw-elsewhere
+				aw_use_component_style( 'aw-contact' ); // The aw-elsewhere style.
 			}
 			$html = '<section class="aw-elsewhere"><h2>Elsewhere</h2><ul>';
 			foreach ( $links as $l ) {
