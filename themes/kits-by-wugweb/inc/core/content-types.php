@@ -24,7 +24,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const KITS_CONTENT_TYPES_FLUSH = 'kits_content_types_flush';
+if ( ! defined( 'KITS_CONTENT_TYPES_FLUSH' ) ) {
+	define( 'KITS_CONTENT_TYPES_FLUSH', 'kits_content_types_flush' );
+}
 
 /**
  * The site types that can be switched: post type key => label shown when the type is not registered.

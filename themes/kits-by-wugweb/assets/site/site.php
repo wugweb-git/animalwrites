@@ -17,8 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once __DIR__ . '/includes/law-tiles.php'; // static markup, no Kits Core calls: the Animal law pattern keeps its tiles without Kits Core
 require_once __DIR__ . '/includes/footer-inline.php'; // footer block CSS and copyright year (staging batch 2)
 require_once __DIR__ . '/includes/native-blocks.php'; // Home and sidebar native blocks: button, list icon, image and group label filters (batch 4 item 2)
-// Contact page Elsewhere links and Settings > Contact links without Kits Core (pages.php needs Kits Core, so it is not loaded here). Same installed check as inc/core.php.
-if ( ! ( defined( 'KITS_CORE_LOADED' ) || ( defined( 'WP_PLUGIN_DIR' ) && is_readable( WP_PLUGIN_DIR . '/kits-core/kits-core.php' ) ) ) ) {
+// Contact page Elsewhere links and Settings > Contact links without Kits Core (pages.php needs Kits Core, so it is not loaded here). Same installed check as inc/core.php (aw_kits_core_installed()).
+if ( ! aw_kits_core_installed() ) {
 	require_once __DIR__ . '/content/contact-links.php';
 }
 

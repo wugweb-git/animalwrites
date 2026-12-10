@@ -23,7 +23,9 @@ if ( ! function_exists( 'kits_simple_table' ) ) {
 		if ( ! class_exists( 'WP_List_Table' ) ) {
 			require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
 		}
-		require_once __DIR__ . '/class-kits-simple-table.php';
+		if ( ! class_exists( 'Kits_Simple_Table' ) ) {
+			require_once __DIR__ . '/class-kits-simple-table.php';
+		}
 		$t = new Kits_Simple_Table( $plural, $cols, $rows, $opts );
 		$t->prepare_items();
 		$t->display();

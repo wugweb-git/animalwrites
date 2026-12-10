@@ -50,7 +50,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** The option that holds the switched-on preset ids. */
-const KITS_PRESETS_OPTION = 'kits_presets_enabled';
+if ( ! defined( 'KITS_PRESETS_OPTION' ) ) {
+	define( 'KITS_PRESETS_OPTION', 'kits_presets_enabled' );
+}
 
 /**
  * The built-in preset files: preset id => file under includes/presets/.
@@ -529,7 +531,9 @@ function kits_presets_rewrite_shape( ?array $set = null ): array {
  * default) nothing is written. Deactivating Kits Core forgets the shape (kits-core.php), as the rules may be rebuilt
  * without these types while it is off.
  */
-const KITS_PRESETS_REWRITE_OPTION = 'kits_presets_rewrite';
+if ( ! defined( 'KITS_PRESETS_REWRITE_OPTION' ) ) {
+	define( 'KITS_PRESETS_REWRITE_OPTION', 'kits_presets_rewrite' );
+}
 
 add_action( 'wp_loaded', 'kits_presets_rewrite_check' );
 
@@ -634,7 +638,9 @@ add_filter(
  * a published item is removed (back to pending), and for items published before the rule held for them (the sweep
  * below).
  */
-const KITS_PRESETS_HELD_META = '_kits_preset_held_status';
+if ( ! defined( 'KITS_PRESETS_HELD_META' ) ) {
+	define( 'KITS_PRESETS_HELD_META', '_kits_preset_held_status' );
+}
 
 add_filter( 'wp_insert_post_data', 'kits_presets_hold_unconsented', 99, 2 );
 
@@ -862,7 +868,9 @@ function kits_presets_consent_fields(): array {
  * published or scheduled item of those types without its consent date is sent to pending, once. With every preset
  * off (the default) nothing is written.
  */
-const KITS_PRESETS_CONSENT_OPTION = 'kits_presets_consent';
+if ( ! defined( 'KITS_PRESETS_CONSENT_OPTION' ) ) {
+	define( 'KITS_PRESETS_CONSENT_OPTION', 'kits_presets_consent' );
+}
 
 add_action( 'wp_loaded', 'kits_presets_consent_sweep' );
 
