@@ -39,6 +39,12 @@ Orchestrator plus four sessions, no more. Each works only in its lane; anything 
 - Boy 3, development: non-Core code outside the front end (site functions, tools and scripts, CI, data tooling), by PR into wordpress-dev (owner confirmed 11 Dec).
 - Boy 4, WordPress front end and audits: UI/UX, theme, blocks, patterns, templates (builds by PR into wordpress-dev), plus naming, bug and consistency audits.
 
+### Database-only content (owner, 11 Dec 2026)
+- Kept: AW side default card (39397), the "lab rules comments open again" strip (39095), the 33 imported blocks of 3 Dec (38093-38125) and "test" (37358). Keeping is not a yes to recolouring them; that waits for its own decision.
+- Yes: refresh `tools/blocks-import/manifest.json` from production (git only; Boy 3, by PR).
+- Yes: Boy 1 fixes the three #200 review findings (site.php installed check, try/catch comment, site-shims docblocks).
+- Open: footer rule (git as source, tested on staging first); need-help-now hold; how 39396 and 39397 reached production.
+
 ### Git cleanup (owner, 11 Dec 2026)
 - Merged branches are deleted, on GitHub and locally (7 remote, 3 local), plus the scf-prod-map worktree; owner: delete merged branches and keep git clean.
 - The main checkout's local wordpress-dev (61 commits not on GitHub, relay notes) is backed up as `backup/local-wordpress-dev-20261211`.
