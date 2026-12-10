@@ -117,9 +117,11 @@ So none of the seven is absent. They stay in `aw_site_scf_keys()` so a save of a
 | Call (sponsored-blocks.php) | Defined in | Guard | Prod | Staging |
 |---|---|---|---|---|
 | `kits_badge` (label, in `aw_sponsored_label`, called from the banner only) | Kits Core `includes/primitives.php` | render returns `''` when missing (both blocks) | unchanged | block not registered |
-| `aw_is_sponsored` | theme `content/pages.php` | item render returns `''` when missing | unchanged | not reached |
+| `aw_is_sponsored` | plugin `blocks/sponsored-blocks.php` (moved from theme `content/pages.php`, Codex finding on #203) | item render returns `''` when missing | unchanged | not reached |
 | `aw_use_component_style` (×3) | Kits Core `includes/ops/compat.php` | `function_exists` on each call | unchanged | not reached |
 | `aw_text` | theme `content/systems.php` | already `function_exists` (fallback `get_the_excerpt`) | unchanged | not reached |
+
+The sponsored blocks need Kits Core for the badge (`kits_badge`): without it the item and the banner render nothing. The theme's own callers of `aw_is_sponsored` (the card badge and the `the_content` filter in `pages.php`) use the plugin's copy, which the theme's fallback loads while the plugin is inactive.
 
 `content/block-states.php` (the theme's block preview) already checks `function_exists('aw_block_sponsored_item')` and `_banner` before calling them. Those functions exist only while the gate is on.
 

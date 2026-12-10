@@ -17,6 +17,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/** Whether a Resource is sponsored. */
+if ( ! function_exists( 'aw_is_sponsored' ) ) {
+function aw_is_sponsored( $id ) {
+	return 'post' === get_post_type( $id ) && (bool) get_post_meta( $id, 'aw_sponsored', true );
+}
+}
+
 /** The "Sponsored" label line: badge, and "Sponsored by {name}" when a name is given. */
 if ( ! function_exists( 'aw_sponsored_label' ) ) {
 function aw_sponsored_label( $name ) {
