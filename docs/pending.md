@@ -26,6 +26,9 @@ Pending tasks are strictly partitioned by domain:
 
 ## Open
 
+### Kits Core dependencies (10 Dec 2026)
+- Kits Core stays off on staging (owner). Theme dependencies on Kits Core and the other plugins: `docs/kits-core-dependencies-2026-12-10.md`. Open: bring staging's theme copy `inc/core/` into git; decide where Core's site layer goes (forms, campaign letters and links, retention, pictures, edit fields, aw_ names); Contact page on staging shows raw `[aw_elsewhere]`; social posts not loaded on staging. PR #200 waits until these are settled.
+
 ### Shipped to live, 9 Dec 2026 (owner's go)
 - PRs #197 (blocks import kit), #198 (SCF: campaign 9 fields and legal 7 fields merged, 7 source groups removed, taxonomy map `docs/scf-taxonomy-map-2026-12-09.md`) and #199 (staging theme changes) merged; live at `0d4b2dc` via `tools/kits-ship.sh`. Campaign editor on live shows the one Campaign box with 9 fields.
 - Blocks import on live: 5 list blocks updated, `aw-home-content` and `aw-side-default-card` created. Backup `~/aw-backups/blocks-import-20261209-181805/backup.json`.
