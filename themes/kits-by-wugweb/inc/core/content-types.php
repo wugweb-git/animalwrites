@@ -37,13 +37,13 @@ function kits_content_types_switchable() {
 	return (array) apply_filters(
 		'kits_content_types_switchable',
 		array(
-			'aw_news'              => 'News',
-			'aw_legal'             => 'Library',
-			'aw_campaign'          => 'Campaign Hub',
-			'aw_opportunity'       => 'Opportunities',
-			'aw_press'             => 'Press',
-			'directoryweb_listing' => 'Directory listings',
-			'aw_social'            => 'Social posts',
+			'aw_news'        => 'News',
+			'aw_legal'       => 'Library',
+			'aw_campaign'    => 'Campaign Hub',
+			'aw_opportunity' => 'Opportunities',
+			'aw_press'       => 'Press',
+			'aw_listing'     => 'Directory listings',
+			'aw_social'      => 'Social posts',
 		)
 	);
 }
@@ -341,7 +341,7 @@ function kits_content_types_sync_report() {
 			$notes[] = 'label "' . $obj->labels->name . '", theme expects "' . $plural . '"';
 		}
 		$reg = is_array( $obj->rewrite ) && ! empty( $obj->rewrite['slug'] ) ? trim( (string) $obj->rewrite['slug'], '/' ) : '';
-		if ( '' !== $reg && $reg !== $slug && 'directoryweb_listing' !== $type ) {
+		if ( '' !== $reg && $reg !== $slug && 'aw_listing' !== $type ) {
 			$notes[] = 'address "' . $reg . '", theme expects "' . $slug . '"';
 		}
 		$scf    = kits_content_type_scf_state( $type );
