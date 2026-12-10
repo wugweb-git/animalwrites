@@ -69,6 +69,24 @@ const AW_SCF_GROUPS = array( 'group_aw_opportunity', 'group_aw_news', 'group_aw_
 // The field groups and post type definitions are Local JSON in plugins/animal-writes-site/acf-json/ (that plugin's
 // includes/scf-json.php reads them and saves them back). This folder used to be the theme's acf-json/ and went through
 // Kits Core's kits_scf_json_folder(); the theme no longer has one.
+//
+// TEMPORARY fallback (remove once animal-writes-site is active on both sites): while the plugin is not active, SCF still
+// loads its acf-json/ from the plugin folder, so production keeps its field groups and types between a ship and the
+// activation, and after anyone deactivates the plugin. Load only, never save. Runs under the same gate as this file
+// (Kits Core loaded), so staging, where that gate is off, is unchanged.
+if ( ! defined( 'AW_SITE_DIR' ) ) {
+	add_filter(
+		'acf/settings/load_json',
+		static function ( $paths ) {
+			$paths = (array) $paths;
+			$dir   = WP_PLUGIN_DIR . '/animal-writes-site/acf-json';
+			if ( is_dir( $dir ) ) {
+				$paths[] = $dir;
+			}
+			return $paths;
+		}
+	);
+}
 
 // Our groups first, then what plugins add through the older aw_scf_groups filter (DirectoryWeb), then kits_scf_groups.
 add_filter( 'kits_scf_groups', fn( $groups ) => array_merge( AW_SCF_GROUPS, (array) apply_filters( 'aw_scf_groups', array() ), (array) $groups ), 5 );

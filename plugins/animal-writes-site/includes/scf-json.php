@@ -45,11 +45,24 @@ function aw_site_scf_keys() {
 	);
 }
 
+/**
+ * Whether the site's content model is on. One place to change: today's gate, the same one the theme uses for its
+ * content layer (site.php loads the content files only when Kits Core is loaded). Staging keeps it off until the
+ * owner decides whether staging gets these types; then this function is the only change.
+ *
+ * @return bool
+ */
+function aw_site_content_model_enabled() {
+	return defined( 'KITS_CORE_LOADED' );
+}
+
 add_filter(
 	'acf/settings/load_json',
 	static function ( $paths ) {
-		$paths   = (array) $paths;
-		$paths[] = AW_SITE_DIR . '/acf-json';
+		$paths = (array) $paths;
+		if ( aw_site_content_model_enabled() ) {
+			$paths[] = AW_SITE_DIR . '/acf-json';
+		}
 		return $paths;
 	}
 );
@@ -57,8 +70,8 @@ add_filter(
 foreach ( aw_site_scf_keys() as $aw_site_scf_key ) {
 	add_filter(
 		'acf/settings/save_json/key=' . $aw_site_scf_key,
-		static function () {
-			return AW_SITE_DIR . '/acf-json';
+		static function ( $path ) {
+			return aw_site_content_model_enabled() ? AW_SITE_DIR . '/acf-json' : $path;
 		}
 	);
 }
