@@ -21,6 +21,7 @@ require_once __DIR__ . '/includes/native-blocks.php'; // Home and sidebar native
 
 // This site's campaign pages, Home sections and item heads (moved from Animal Writes Core, 19 Nov 2026; function, block,
 // shortcode, post-type and option names unchanged). The campaign link engine and the letter statistics are Kits Core's; the campaign stylesheets and scripts are in campaign/.
+// Kits Core on disk but not loaded (activation, wp --skip-plugins): neither branch runs, because the Kits Core files need its functions and the stand-ins would be redeclared when it loads.
 if ( defined( 'KITS_CORE_LOADED' ) ) { // these files call Kits Core's functions at load: without Kits Core (deactivated, or not yet active) the site loads without them, and does not fatal
 	// Site modules moved here from Kits Core (19 Nov 2026), in the order Kits Core loaded them: the short links (/lab,
 	// /diwali), press coverage, social posts, the sponsored blocks (dormant) and the Library document viewer.
@@ -32,7 +33,7 @@ if ( defined( 'KITS_CORE_LOADED' ) ) { // these files call Kits Core's functions
 		require_once __DIR__ . '/includes/' . $kits_site_file . '.php';
 	}
 	unset( $kits_site_file );
-} else { // Without Kits Core: the site still loads its card blocks (read-meta, badges, the hub blocks) and the short links, as the staging site does.
+} elseif ( ! aw_kits_core_installed() ) { // Without Kits Core: the site still loads its card blocks (read-meta, badges, the hub blocks) and the short links, as the staging site does.
 	require_once __DIR__ . '/includes/campaign-short.php'; // Calls no Kits Core function at load: /lab and /diwali resolve and the share links keep their short URL.
 	require_once get_template_directory() . '/inc/site-shims.php'; // Stand-ins for the Kits Core names the content files call.
 	foreach ( array( 'systems', 'content-types', 'category-moves', 'tags', 'meta', 'summary-display', 'news-article', 'also-reported', 'display', 'sections', 'hubs', 'hub-blocks', 'term-page', 'faq-data', 'model', 'helpers-public', 'related', 'law-links', 'near-opps', 'entity-links' ) as $kits_site_content_file ) {
@@ -60,6 +61,7 @@ if ( defined( 'KITS_CORE_LOADED' ) ) { // these files call Kits Core's functions
  * lists, the Acts and Rules links and the rest, in the order Animal Writes Core loaded them. Only this site uses them,
  * so they live in the site folder, which the distributed theme leaves out (docs/awcore-retirement.md, section 5).
  */
+// Kits Core on disk but not loaded (activation, wp --skip-plugins): nothing here, because these files call its functions at load.
 if ( defined( 'KITS_CORE_LOADED' ) ) { // these files call Kits Core's functions at load: without Kits Core (deactivated, or not yet active) the site loads without them, and does not fatal
 	foreach ( array( 'systems', 'content-types', 'category-moves', 'tags', 'meta', 'scf', 'summary-display', 'news-article', 'bindings', 'also-reported', 'display', 'sections', 'hubs', 'hub-blocks', 'term-page', 'faq-data', 'model', 'helpers-public', 'pages', 'block-states', 'related', 'law-links', 'near-opps', 'entity-links' ) as $kits_site_content_file ) {
 		require_once __DIR__ . '/content/' . $kits_site_content_file . '.php';
