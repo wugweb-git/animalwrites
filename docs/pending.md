@@ -23,6 +23,8 @@ Pending tasks are strictly partitioned by domain:
 
 ## Open
 
+- **11 Dec 2026, DB-only content vs git (proposal, not applied):** [`docs/db-vs-git-proposal-2026-12-11.md`](db-vs-git-proposal-2026-12-11.md). Production's footer row (post 37336) overrides the git footer and lacks `data-menu="footer"`; the blocks-import manifest's production md5s are stale for the five shipped lists. Owner decisions: footer source of truth, manifest regeneration, need-help-now (12750), aw-side-default-card (39397), strip (39095), and the 33 imported rows (38093 to 38125) plus "test" (37358), listed only.
+
 - **9 Dec 2026, staging mobile fixes (branch `claude/style-token-audit-f0059e`, not applied):** CSS block appended to `assets/site/site.css`, new `includes/mobile-shell.php` (viewport-fit=cover, theme-color, `lang="hi"` on Devanagari), require line in `site.php`. Orchestrator applies with `tools/deploy/mobile-fixes-staging.sh` (check, apply, rollback). Owner decisions (font list, 29 Nov button edit, h1 leading, small-size floor) are in [`docs/style-owner-fixes.md`](style-owner-fixes.md) and not applied.
 
 - **6 Dec 2026 (Cowork session close-out, being archived):** the keyword-brain (InsightWeb Score + Recommended Use + `sourceweb_push_keywords`) shipped (`9cfc8185`); the SourceWeb push minimum was set to **60** on 4 Dec, so the feed is firing (17 keywords reach the queue). **Open:** auto-approve-by-score (80) must drop below the push minimum (60) or it never fires (`plugins/sourceweb/PENDING.md`); InsightWeb has no **Untrack** screen (`plugins/insightweb/PENDING.md`). News article polish + key-facts card + read-more-fold removal are live. Authoritative status = this file + the per-plugin `PENDING.md` files + Notion "8. Status & Pending".
