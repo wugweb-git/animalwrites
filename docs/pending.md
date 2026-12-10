@@ -59,7 +59,7 @@ Orchestrator plus four sessions, no more. Each works only in its lane; anything 
 - Kits Core, live plugin v1.1.0 against staging's theme copy (`inc/core`): 148 functions in both, 130 identical, 18 differ (staging's copy is a trimmed fork, behind live in places, e.g. "Media usage" label); 7 only on staging; 768 only on live. All Kits Core PRs (#200, #201) belong to Boy 1 only (owner, 11 Dec).
 
 ### Kits Core dependencies (10-11 Dec 2026)
-- Kits Core stays off on staging (owner). Theme dependencies on Kits Core and the other plugins: `docs/kits-core-dependencies-2026-12-10.md`.
+- **Kits Core stays deactivated on staging and must never be enabled, at any cost (owner, 11 Dec 2026).** No one activates, installs, symlinks or copies the plugin onto staging. Checked 11 Dec: not in the plugins folder, `KITS_CORE_LOADED` false. Theme dependencies on Kits Core and the other plugins: `docs/kits-core-dependencies-2026-12-10.md`.
 - In progress: bring staging's theme copy `inc/core/` (22 files) into git as a PR, loading only when Kits Core is not installed (Boy 4, owner yes 11 Dec).
 - Note (owner, 11 Dec): Core's Animal Writes add-on (`mu-plugins/animalwrites-kits-core`) does nothing on staging; it waits for Kits Core 1.4.0. Off with it there: forms (report, volunteer, campaign), campaign letters, campaign links on press and social items, opportunity retention, category and card pictures, the campaign Metrics box, the older `aw_` names. Decide per feature later.
 - Social posts stay off, on staging and on live (owner, 11 Dec).
