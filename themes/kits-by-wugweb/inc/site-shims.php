@@ -261,10 +261,10 @@ if ( ! $kits_shim_core_installed ) {
 	}
 }
 
-// Names Kits Core does not declare: no collision possible, so they are stand-ins whenever they are free.
+// Names Kits Core does not declare (checked against plugins/kits-core): no collision possible, so each is defined here whenever it is free.
 if ( ! function_exists( 'aw_datecards' ) ) {
 	/**
-	 * Stand-in for Kits Core's aw_datecards(): returns an empty list without Kits Core.
+	 * Defined here only: Kits Core does not declare aw_datecards(), so nothing else provides it. Returns an empty list without Kits Core.
 	 *
 	 * @return array
 	 */
@@ -274,7 +274,7 @@ if ( ! function_exists( 'aw_datecards' ) ) {
 }
 if ( ! function_exists( 'aw_campaign_partners' ) ) {
 	/**
-	 * Stand-in for Kits Core's aw_campaign_partners(): returns an empty list without Kits Core.
+	 * Defined here only: Kits Core does not declare aw_campaign_partners(), so nothing else provides it. Returns an empty list without Kits Core.
 	 *
 	 * @return array
 	 */
@@ -284,7 +284,7 @@ if ( ! function_exists( 'aw_campaign_partners' ) ) {
 }
 if ( ! function_exists( 'aw_campaign_link' ) ) {
 	/**
-	 * Stand-in for Kits Core's aw_campaign_link(): returns nothing without Kits Core.
+	 * Defined here only: Kits Core does not declare aw_campaign_link(), so nothing else provides it. Returns nothing without Kits Core.
 	 *
 	 * @return null
 	 */
@@ -294,7 +294,7 @@ if ( ! function_exists( 'aw_campaign_link' ) ) {
 }
 if ( ! function_exists( 'aw_campaign_override_note' ) ) {
 	/**
-	 * Stand-in for Kits Core's aw_campaign_override_note(): returns nothing without Kits Core.
+	 * Defined here only: Kits Core does not declare aw_campaign_override_note(), so nothing else provides it. Returns nothing without Kits Core.
 	 *
 	 * @return null
 	 */
@@ -304,7 +304,7 @@ if ( ! function_exists( 'aw_campaign_override_note' ) ) {
 }
 if ( ! function_exists( 'aw_campaign_band' ) ) {
 	/**
-	 * Stand-in for Kits Core's aw_campaign_band(): returns nothing without Kits Core.
+	 * Defined here only: Kits Core does not declare aw_campaign_band(), so nothing else provides it. Returns nothing without Kits Core.
 	 *
 	 * @return null
 	 */
@@ -314,7 +314,7 @@ if ( ! function_exists( 'aw_campaign_band' ) ) {
 }
 if ( ! function_exists( 'aw_camp_dates_state' ) ) {
 	/**
-	 * Stand-in for Kits Core's aw_camp_dates_state(): returns nothing without Kits Core.
+	 * Defined here only: Kits Core does not declare aw_camp_dates_state(), so nothing else provides it. Returns nothing without Kits Core.
 	 *
 	 * @return null
 	 */

@@ -36,9 +36,11 @@ if ( defined( 'KITS_CORE_LOADED' ) ) { // these files call Kits Core's functions
 	require_once __DIR__ . '/includes/campaign-short.php'; // Calls no Kits Core function at load: /lab and /diwali resolve and the share links keep their short URL.
 	require_once get_template_directory() . '/inc/site-shims.php'; // Stand-ins for the Kits Core names the content files call.
 	foreach ( array( 'systems', 'content-types', 'category-moves', 'tags', 'meta', 'summary-display', 'news-article', 'also-reported', 'display', 'sections', 'hubs', 'hub-blocks', 'term-page', 'faq-data', 'model', 'helpers-public', 'related', 'law-links', 'near-opps', 'entity-links' ) as $kits_site_content_file ) {
+		// Catches only an error or exception thrown while the file runs (for example a call to a Kits Core function that is not loaded).
+		// A redeclared function or a missing file is a fatal error and is not caught here.
 		try {
 			require_once __DIR__ . '/content/' . $kits_site_content_file . '.php';
-		} catch ( \Throwable $kits_e ) { // A file that needs Kits Core is left out, not fatal.
+		} catch ( \Throwable $kits_e ) {
 			continue;
 		}
 	}
