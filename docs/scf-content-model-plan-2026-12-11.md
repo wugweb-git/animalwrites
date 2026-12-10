@@ -44,3 +44,32 @@ Differences seen in the baselines:
 - SCF JSON arguments vs the theme fallbacks: not compared.
 - Exact rewrite slugs on prod and staging: the baseline lists them, but they have not been compared with the code (section 3).
 - Front-end output: nothing rendered before or after.
+
+## 11. Decisions from the staging audit (11 Dec, after section 9)
+
+1. **One plugin, not two.** `plugins/animal-writes-site/` holds the moved code and the site blocks. It replaces the mu-plugin and `animal-writes-blocks` from sections 2 and 9. `plugins/*` is linked on production by `kits-ship.sh`, so no ship-tooling change is needed. Patterns come into this plugin later (Boy 4); no `patterns/` folder is created in it, and the theme's `patterns/` is untouched.
+2. **SCF JSON lives in the plugin, not in `site-content/`.** `site-content/` at the repo root would not reach production, because only `plugins/*` is linked. So the JSON is in `plugins/animal-writes-site/acf-json/`. `includes/scf-json.php` loads it through `acf/settings/load_json` and saves 22 keys back to it (the keys the theme's Kits Core bridge saved before).
+3. **Guard rule.** Every call that needs Kits Core, SourceWeb or DirectoryWeb is guarded with `function_exists` (or the plugin's own constant) and made at hook time (init or later), never at file load. No copies of Kits Core code.
+4. **Registry.** No change to `tools/ci/registry_check.py`. The blocks keep their entries in `kits-registry.json`. No new registry work.
+
+### 11a. Commit 1 (`c6f2eb05`, branch `claude/scf-site-plugin`)
+
+- Moved 15 files: the theme's `assets/site/acf-json/` to `plugins/animal-writes-site/acf-json/` (`git mv`, contents unchanged, all parse).
+- Added `plugins/animal-writes-site/animal-writes-site.php` (header, `AW_SITE_DIR`) and `includes/scf-json.php` (load path, 22 save filters, `aw_site_scf_keys()`).
+- Theme `content/scf.php`: removed the `kits_scf_json_folder()` call for the theme folder. The theme has no `acf-json/` now.
+- Checks: `php -l` on the three changed PHP files; `tools/ci/theme_copies.py` passes; `tools/ci/registry_check.py` passes (its unused-class warnings were already there); a stubbed-WordPress harness showed the load path and the group save path resolve to the plugin folder.
+
+**Guarded calls, commit 1.** Only one: `kits_scf_json_folder()` (Kits Core). It is removed, not guarded, because the folder it served no longer exists. Other calls move in later commits and are listed in 11b.
+
+### 11b. Findings that change the plan (commit 1)
+
+- **Deploy order.** If the theme's folder is gone but the plugin is not active, SCF has no field groups and no post types. The plugin must be activated in the same step that ships this commit. Production activation is a yes from the owner.
+- **Staging behaviour changes.** The theme's content layer loads only when `KITS_CORE_LOADED` is defined (`site.php`, the `content/` loop). Today, staging without Kits Core runs none of this code. Once the plugin is active there, SCF registers the 6 post types and the field groups on staging, with Kits Core off. This is a change in what staging shows and must be approved before activation.
+- **Seven group keys have no file in git.** The bridge list (`AW_SCF_GROUPS`) names `group_aw_legal_document`, `group_aw_campaign_dates`, `group_aw_campaign_document`, `group_aw_campaign_orgs`, `group_aw_campaign_outcome`, `group_aw_campaign_share` and `group_aw_campaign_social`, but the theme folder never held them. `data/edit-screen-map.json` says they were in `animal-writes-core/acf-json/`. **Not verified** where they live now. They are kept in `aw_site_scf_keys()` so saves still go to the plugin folder.
+- **Doc strings still name the old folder.** `includes/social-posts.php:1255-1256`, `includes/campaign-tools.php:869`, `content/faq-data.php:42`, `data/edit-screen-map.json` and the `scf.php` header comment say `acf-json/`. They are comments and admin-help text, not code paths. Left as is; to be updated with the blocks commit.
+- **Not run:** PHPCS (not installed locally; the Deploy check's PHPCS step runs it on the PR), SCF's own load on a live WordPress (no staging write allowed), and the URL and md5 comparison (needs a staging activation first).
+
+### 11c. Still to do
+
+- Commit 2: code move from the theme into the plugin, with a guard on each Kits Core, SourceWeb and DirectoryWeb call. The table of guarded calls (prod behaviour, staging behaviour) goes here.
+- Commit 3: site blocks into the plugin.
