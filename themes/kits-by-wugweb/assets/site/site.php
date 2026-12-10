@@ -40,7 +40,18 @@ if ( defined( 'KITS_CORE_LOADED' ) ) { // these files call Kits Core's functions
  * so they live in the site folder, which the distributed theme leaves out (docs/awcore-retirement.md, section 5).
  */
 if ( defined( 'KITS_CORE_LOADED' ) ) { // these files call Kits Core's functions at load: without Kits Core (deactivated, or not yet active) the site loads without them, and does not fatal
-	foreach ( array( 'systems', 'content-types', 'category-moves', 'tags', 'meta', 'scf', 'summary-display', 'news-article', 'bindings', 'also-reported', 'display', 'sections', 'hubs', 'hub-blocks', 'term-page', 'faq-data', 'model', 'helpers-public', 'pages', 'block-states', 'related', 'law-links', 'near-opps', 'entity-links' ) as $kits_site_content_file ) {
+	// TEMPORARY (remove once animal-writes-site is active on both sites): content-types, tags and meta moved to that plugin's
+	// content/. Until it is active, load them from its folder here, in the same order (the plugin loads them on plugins_loaded).
+	if ( ! defined( 'AW_SITE_DIR' ) ) {
+		foreach ( array( 'content-types', 'tags', 'meta' ) as $kits_site_moved ) {
+			$kits_site_path = WP_PLUGIN_DIR . '/animal-writes-site/content/' . $kits_site_moved . '.php';
+			if ( is_file( $kits_site_path ) ) {
+				require_once $kits_site_path;
+			}
+		}
+		unset( $kits_site_moved, $kits_site_path );
+	}
+	foreach ( array( 'systems', 'category-moves', 'scf', 'summary-display', 'news-article', 'bindings', 'also-reported', 'display', 'sections', 'hubs', 'hub-blocks', 'term-page', 'faq-data', 'model', 'helpers-public', 'pages', 'block-states', 'related', 'law-links', 'near-opps', 'entity-links' ) as $kits_site_content_file ) {
 		require_once __DIR__ . '/content/' . $kits_site_content_file . '.php';
 	}
 	unset( $kits_site_content_file );

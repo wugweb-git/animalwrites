@@ -18,3 +18,4 @@ if ( ! defined( 'ABSPATH' ) ) {
 define( 'AW_SITE_DIR', __DIR__ );
 
 require_once __DIR__ . '/includes/scf-json.php';
+require_once __DIR__ . '/includes/content-model.php';
