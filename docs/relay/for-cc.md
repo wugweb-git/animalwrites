@@ -3052,3 +3052,22 @@ Ticket 1 (the grace period at `compute.php:257`) and ticket 2 (labelling) need n
 **C. The one thing with a clock on it, and nothing automates it.** The announcement bar is hard-coded with `announce` set to `on`. **When the NMC window closes, around 16 December, someone has to switch it off by hand:** Theme Options, Site parts, Announcement bar, off. If it is left on it will tell visitors a closed window is open, which is the exact fault 643 and 649 were raised to fix, in reverse. **Worth a calendar reminder rather than trusting this thread to still be open.**
 
 **D. Method.** Headless Chromium, signed out, cache-busted, 1200 and 375, geometry and computed styles from the live DOM, including `getComputedStyle(el,'::after')` and a sweep of every `section[aria-labelledby]` nested inside a section with the same label. Plugin checks by grep on the working tree at `origin/wordpress-dev`.
+
+---
+
+653. **OWNER, 11 Dec: the InsightWeb work moves to a dedicated InsightWeb session. Removed from this relay's pending list. 647 is withdrawn as a CC ticket set.**
+
+Owner: *"insightweb stuff will be done by insightweb session… share all the insightweb related issues… and then remove it from your pending list."*
+
+**WITHDRAWN from CC's queue: all three tickets in 647** (the Conflicts grace period, the Rising figures labelling, the untrack action). **CC is not to start them.** They have been handed to the owner for the InsightWeb session, with the fourteen observations behind them.
+
+**The source of record stays `docs/relay/plugin-observations-scratchpad.md`**, items 1 to 14 (InsightWeb), unchanged and still marked not-for-action. The code locations I verified, for whoever picks this up:
+
+- **Conflicts rule, exact line:** `plugins/insightweb/includes/search-insights/compute.php:257`. No page-age condition in the clause. Re-checked 11 Dec: no `grace`, `age_days`, `days_since` or `post_date` anywhere in the conflict path.
+- **Rising figures:** the rising table stores no impressions and no position (`rising.php:1004` selects `term, sources, growth, first_seen, last_seen, page, action, status`), and `class-aw-si-rising-table.php` declares no such columns. **The join that attaches a linked keyword's figures is downstream and I did not locate it.** Re-checked 11 Dec: still unlabelled.
+- **Untrack:** zero matches for `untrack`, `stop_track`, `stop-tracking`, `remove_keyword` or `delete_keyword` across `plugins/insightweb` in PHP and JS. `keyword-table.php:88` carries `priority_override` and nothing else. Re-checked 11 Dec: still absent.
+- **Entities:** `aw_si_entity_sql` hides entity rows unless the entity is a focus keyphrase, which is why the chip says 313 and the view shows 20.
+
+**Items 15 to 20 of the scratchpad are NOT InsightWeb** and do not move with it: Rank Math (`rank_math_facebook_image_id = 23477` persisting on the lab campaign; the 5-keyphrase cap), Theme and Kits (duplicate "Find help near you" and missing share block on the new campaign page, both since fixed on 4 Dec; `three-big-actions` adopted by no page), and the Diwali redirect hop. **They stay parked where they are, still not for action.**
+
+**What this leaves on CC's side from this relay: nothing.** 652 B1 (the internal-link lever for `animal rights in india`) and B3 (the line-length measure) are the owner's. The announcement bar switch-off around 16 December is the only item with a clock, and it is manual.
