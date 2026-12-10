@@ -27,8 +27,13 @@ Pending tasks are strictly partitioned by domain:
 
 ## Open
 
-### Kits Core dependencies (10 Dec 2026)
-- Kits Core stays off on staging (owner). Theme dependencies on Kits Core and the other plugins: `docs/kits-core-dependencies-2026-12-10.md`. Open: bring staging's theme copy `inc/core/` into git; decide where Core's site layer goes (forms, campaign letters and links, retention, pictures, edit fields, aw_ names); Contact page on staging shows raw `[aw_elsewhere]`; social posts not loaded on staging. PR #200 waits until these are settled.
+### Kits Core dependencies (10-11 Dec 2026)
+- Kits Core stays off on staging (owner). Theme dependencies on Kits Core and the other plugins: `docs/kits-core-dependencies-2026-12-10.md`.
+- In progress: bring staging's theme copy `inc/core/` (22 files) into git as a PR, loading only when Kits Core is not installed (Boy 4, owner yes 11 Dec).
+- Note (owner, 11 Dec): Core's Animal Writes add-on (`mu-plugins/animalwrites-kits-core`) does nothing on staging; it waits for Kits Core 1.4.0. Off with it there: forms (report, volunteer, campaign), campaign letters, campaign links on press and social items, opportunity retention, category and card pictures, the campaign Metrics box, the older `aw_` names. Decide per feature later.
+- Social posts stay off, on staging and on live (owner, 11 Dec).
+- Done on staging, 11 Dec: Contact page showed raw `[aw_elsewhere]` because `content/pages.php` loads only with Kits Core. Added `content/contact-links.php` (shortcode plus Settings > Contact links, no Kits Core), required in site.php's no-Kits-Core branch. Backup `~/aw-backups/staging-contact-links-20261210-183821/`. Goes into git with the `inc/core` PR.
+- Later (owner): the 15 unchecked Kits Core calls that block live running without Kits Core. PR #200 waits until the `inc/core` PR is settled.
 
 ### Shipped to live, 9 Dec 2026 (owner's go)
 - PRs #197 (blocks import kit), #198 (SCF: campaign 9 fields and legal 7 fields merged, 7 source groups removed, taxonomy map `docs/scf-taxonomy-map-2026-12-09.md`) and #199 (staging theme changes) merged; live at `0d4b2dc` via `tools/kits-ship.sh`. Campaign editor on live shows the one Campaign box with 9 fields.
