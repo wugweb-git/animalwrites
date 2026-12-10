@@ -1,6 +1,7 @@
 # OPEN REGISTER — every item, status verified live by Cowork, 3 Dec 2026
 Owner's instruction: take care of all of it, not only the highest-value. **Nothing below is deferred as "bookkeeping". Every line has an owner and a next step.**
 Status marked **VERIFIED DONE** was checked against the live site or the live plugin today — not assumed from a report.
+> **Note added 11 Dec 2026 (Cowork).** This register's statuses were verified on **3 Dec** and most have not been re-checked since. Re-verified live on 11 Dec and now closed: item 10 (the duplicate `Find help near you` on the new campaign page, fixed 4 Dec) and the missing share block. Items 8, 9 and 11 and everything below them were **not** re-checked today: treat their status as 3 Dec, not current. The live record for 7 to 11 Dec is `docs/relay/for-cc.md` items 634 to 653 and the 11 Dec entry in `docs/pending.md`.
 
 ## VERIFIED DONE — no further action
 1. **New page `/campaigns/animal-rights-india/` built.** 200, 3,982 words, correct title (renders 58), correct H1, all specced sections, 19 directory links, 10 December placed ~7,700 chars down with no date chip, **zero unverified claims**.
