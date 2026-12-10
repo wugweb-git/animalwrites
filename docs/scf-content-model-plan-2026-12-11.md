@@ -128,3 +128,17 @@ So none of the seven is absent. They stay in `aw_site_scf_keys()` so a save of a
 - **`kits/hero`** (`inc/blocks.php`, `blocks/hero/block.json`) is the distributed Kits theme's own block, not the site's. Moving it would remove it from every Kits theme. Left in the theme. Section 1 still lists it under the blocks; this note overrides that row.
 
 **Not verified:** the hub blocks' editor script (`kits_site_uri('js/hub-blocks.js')`) still resolves to the theme. Moving that asset is a separate decision.
+
+### 11g. Scope of this PR, and the runtime proof (staging audit, 11 Dec)
+
+**This PR covers, and only covers:** the SCF Local JSON (15 files, 11a); the content types, tags and meta (`content-types.php`, `tags.php`, `meta.php`, 11d); and the sponsored blocks (11f). Everything else stays in the theme, including `hub-blocks.php`, `kits/hero`, the theme's patterns and the other content files.
+
+**Staging gate:** unchanged (`aw_site_content_model_enabled()` returns `defined('KITS_CORE_LOADED')`) until the owner answers. Staging therefore runs none of the moved code.
+
+**Runtime proof, in the Deploy check.** Staging cannot show this (its gate is off), so `tools/ci/smoke.sh` does it on the throwaway WordPress that the Deploy check boots, with Kits Core active (the gate on):
+- SCF 6.9.11 (the production version) is installed from wordpress.org, as on the live site.
+- `animal-writes-site` is activated before the items are created.
+- `tools/ci/aw-site-snapshot.php` prints the post types, taxonomies with their object types and rewrite slugs, the rewrite rules (flushed, hashed), the two sponsored block registrations, the meta key counts of four content types, and the SCF field group keys.
+- The snapshot runs with the plugin active, then with it inactive (the theme's fallback path, which production runs until the plugin is active), and the two outputs must be identical. The check also requires the four content types, `category` and `post_tag`, both sponsored blocks, and at least one SCF field group.
+
+**Not covered by the proof:** the comparison is active against inactive, not against the pre-move commit. Hub blocks, patterns and every other theme file are outside it. Front-end output is checked only by the existing page-load checks.
