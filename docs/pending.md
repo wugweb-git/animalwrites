@@ -27,6 +27,11 @@ Pending tasks are strictly partitioned by domain:
 
 ## Open
 
+### Production to staging sync (11 Dec 2026)
+- Synced to staging from live: `campaign-lab.css` row-header rules and the Home landmark fix (`includes/home.php`, from `94dd9724`/`cd6a9826`); the lab campaign (13848) comparison table row headers; 40 news items and 50 images (7-10 Dec) that staging did not have, with links moved to the staging host. Backup `~/aw-backups/staging-prod-sync-20261210-184715/` (full staging DB dump, the two theme files, 13848 before, id lists).
+- 38 live news items were already on staging under other IDs (earlier sync); a first pass inserted them twice and the copies were removed again (only rows this sync inserted; no files removed). Not synced: live's private duplicate of the cage-free eggs story (39367).
+- Open (owner): 8 news items where live and staging have a different summary for the same article (same modified time on both).
+
 ### Kits Core dependencies (10-11 Dec 2026)
 - Kits Core stays off on staging (owner). Theme dependencies on Kits Core and the other plugins: `docs/kits-core-dependencies-2026-12-10.md`.
 - In progress: bring staging's theme copy `inc/core/` (22 files) into git as a PR, loading only when Kits Core is not installed (Boy 4, owner yes 11 Dec).
