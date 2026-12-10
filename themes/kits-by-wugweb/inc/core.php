@@ -12,8 +12,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Kits Core provides these functions when it is installed (live). Load them here only when it is not. The check is the
-// one inc/site-shims.php uses (on disk, so it holds while the theme loads before the plugin); do not add another.
-if ( defined( 'KITS_CORE_LOADED' ) || ( defined( 'WP_PLUGIN_DIR' ) && is_readable( WP_PLUGIN_DIR . '/kits-core/kits-core.php' ) ) ) {
+// one inc/kits-core-present.php gives (on disk, so it holds while the theme loads before the plugin); do not add another.
+if ( aw_kits_core_installed() ) {
 	return;
 }
 
