@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // kits_icon and kits_badge: inc/core/primitives.php (PR #201) declares them when Kits Core is not installed.
-$kits_card_core_installed = aw_kits_core_installed(); // inc/kits-core-present.php
+$kits_card_core_installed = aw_kits_core_installed(); // Helper in inc/kits-core-present.php.
 
 if ( ! $kits_card_core_installed && ! function_exists( 'aw_favicon_url' ) ) {
 	/**
