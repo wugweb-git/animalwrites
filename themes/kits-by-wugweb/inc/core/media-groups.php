@@ -31,9 +31,11 @@ function kits_media_group_register() {
 		'attachment',
 		array(
 			'labels'                => array(
-				'name'          => 'Media groups',
-				'singular_name' => 'Media group',
+				'name'          => 'Media usage', // owner, 1 Dec 2026: what a file is used for. The key kits_media_group and the REST base media-groups stay.
+				'singular_name' => 'Media usage',
+				'menu_name'     => 'Media usage',
 			),
+			'description'           => 'What a file is used for: a page, a resource, an opportunity, a profile, a share image, a document or a logo.',
 			'public'                => false,
 			'show_ui'               => true,
 			'show_admin_column'     => true,
@@ -57,9 +59,10 @@ add_action( 'init', 'kits_media_group_register' );
  * @param string $file        File name (with or without a path).
  * @param string $mime        MIME type.
  * @param string $parent_type Post type of the parent, or an empty string.
+ * @param bool   $is_profile  The parent is a Resource tagged profile (a person's page).
  * @return string
  */
-function kits_media_group_for( $title, $file, $mime, $parent_type ) {
+function kits_media_group_for( $title, $file, $mime, $parent_type, $is_profile = false ) {
 	$title = trim( (string) $title );
 	$base  = pathinfo( basename( (string) $file ), PATHINFO_FILENAME );
 
@@ -75,25 +78,37 @@ function kits_media_group_for( $title, $file, $mime, $parent_type ) {
 	if ( '-source' === substr( $base, -7 ) ) {
 		return 'News image';
 	}
-	$name = 'Other';
-	if ( 0 === strpos( $base, 'photo-' ) || preg_match( '/^\d\d_/', $base ) ) {
-		$name = 'Stock photo';
-	} elseif ( 'application/pdf' === $mime ) {
-		$name = 'Document';
-	} elseif ( 'post' === $parent_type || 'page' === $parent_type ) {
-		$name = 'Guide image';
+	if ( '-share' === substr( $base, -6 ) || 0 === stripos( $title, 'Share image' ) ) {
+		return 'Share image'; // the picture a page shares (Rank Math / Open Graph), by its name.
 	}
-	/**
-	 * Filters the group of a file that none of the generic rules above claimed first. A site names its own groups here
-	 * (for example by the post type of the parent).
-	 *
-	 * @param string $name        Group name so far ('Stock photo', 'Document', 'Guide image' or 'Other').
-	 * @param string $title       Attachment title.
-	 * @param string $base        File name without extension.
-	 * @param string $mime        MIME type.
-	 * @param string $parent_type Post type of the parent, or an empty string.
-	 */
-	return (string) apply_filters( 'kits_media_group_for', $name, $title, $base, (string) $mime, (string) $parent_type );
+	if ( 'aw_listing' === $parent_type ) {
+		return 'Listing photo';
+	}
+	if ( 'aw_legal' === $parent_type ) {
+		return 'Library document';
+	}
+	if ( 'aw_press' === $parent_type ) {
+		return 'Press image';
+	}
+	if ( 'aw_opportunity' === $parent_type ) {
+		return 'Opportunity image';
+	}
+	if ( preg_match( '/^Animal Writes campaign photo/i', $title ) || 0 === strpos( $base, 'aw1-im' ) ) {
+		return 'Campaign photo';
+	}
+	if ( 0 === strpos( $base, 'photo-' ) || preg_match( '/^\d\d_/', $base ) ) {
+		return 'Stock photo';
+	}
+	if ( 'application/pdf' === $mime ) {
+		return 'Library document'; // the earlier Document group is merged into this one (owner, 1 Dec 2026).
+	}
+	if ( 'post' === $parent_type ) {
+		return $is_profile ? 'Profile photo' : 'Resource image';
+	}
+	if ( 'page' === $parent_type ) {
+		return 'Page image';
+	}
+	return 'Other';
 }
 
 /**
@@ -108,7 +123,8 @@ function kits_media_group_assign( $attachment_id ) {
 	$post   = get_post( $attachment_id );
 	$file   = (string) get_attached_file( $attachment_id );
 	$parent = ( $post && $post->post_parent ) ? (string) get_post_type( $post->post_parent ) : '';
-	$name   = kits_media_group_for( $post ? $post->post_title : '', basename( $file ), $post ? $post->post_mime_type : '', $parent );
+	$is_pro = $post && $post->post_parent && 'post' === $parent && ( function_exists( 'kits_is_profile' ) ? kits_is_profile( $post->post_parent ) : has_term( 'profile', 'post_tag', $post->post_parent ) );
+	$name   = kits_media_group_for( $post ? $post->post_title : '', basename( $file ), $post ? $post->post_mime_type : '', $parent, (bool) $is_pro );
 	wp_set_object_terms( $attachment_id, $name, kits_media_group_taxonomy() );
 }
 add_action( 'add_attachment', 'kits_media_group_assign', 20 );
