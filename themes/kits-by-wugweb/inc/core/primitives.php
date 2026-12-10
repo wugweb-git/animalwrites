@@ -490,14 +490,14 @@ function kits_filter_bar( $groups, $active, $clear, $sort = '', $keep = array() 
 	return $html;
 }
 
-/* ---------- Dropdown on the Interactivity API (kits/dropdown, assets/js/dropdown.js) ---------- */
+/* ---------- Dropdown on the Interactivity API (kits/dropdown, assets/js/core/dropdown.js) ---------- */
 
 add_action(
 	'init',
 	function () {
-		$base = dirname( __DIR__ ) . '/'; // Kits Core's folder (dropdown.js is Kits Core's own since 18 Nov 2026; was the Kits theme's).
-		$f    = $base . 'assets/js/dropdown.js';
-		wp_register_script_module( 'kits-dropdown', plugins_url( 'assets/js/dropdown.js', $base . 'kits-core.php' ), array( '@wordpress/interactivity' ), file_exists( $f ) ? (string) filemtime( $f ) : '1' );
+		$rel = 'assets/js/core/dropdown.js'; // the theme's own copy (the same file Kits Core ships), not the plugin's.
+		$f   = get_theme_file_path( $rel );
+		wp_register_script_module( 'kits-dropdown', get_theme_file_uri( $rel ), array( '@wordpress/interactivity' ), file_exists( $f ) ? (string) filemtime( $f ) : '1' );
 	}
 );
 
