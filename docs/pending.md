@@ -33,8 +33,8 @@ Pending tasks are strictly partitioned by domain:
 Orchestrator plus four sessions, no more. Each works only in its lane; anything outside goes through the orchestrator. The orchestrator runs every server write (backup and rollback first).
 - Boy 1, Kits Core: PRs #200 and #201, Core functions, stand-ins, installed checks.
 - Boy 2, sync: production and staging, both directions; compares, plans and dry-runs, then hands write commands to the orchestrator.
-- Boy 3, development: theme, blocks, templates, patterns, by PR into wordpress-dev.
-- Boy 4, internal audits and UI/UX: naming, bugs, checks, reviews, UI/UX review; reports findings, does not fix.
+- Boy 3, development: non-Core code outside the front end (site functions, tools and scripts, CI, data tooling), by PR into wordpress-dev. Exact scope to confirm with the owner.
+- Boy 4, WordPress front end and audits: UI/UX, theme, blocks, patterns, templates (builds by PR into wordpress-dev), plus naming, bug and consistency audits.
 
 ### Production to staging sync (11 Dec 2026)
 - Synced to staging from live: `campaign-lab.css` row-header rules and the Home landmark fix (`includes/home.php`, from `94dd9724`/`cd6a9826`); the lab campaign (13848) comparison table row headers; 40 news items and 50 images (7-10 Dec) that staging did not have, with links moved to the staging host. Backup `~/aw-backups/staging-prod-sync-20261210-184715/` (full staging DB dump, the two theme files, 13848 before, id lists).
