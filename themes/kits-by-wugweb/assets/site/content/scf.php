@@ -75,17 +75,38 @@ const AW_SCF_GROUPS = array( 'group_aw_opportunity', 'group_aw_news', 'group_aw_
 // activation, and after anyone deactivates the plugin. Load only, never save. Runs under the same gate as this file
 // (Kits Core loaded), so staging, where that gate is off, is unchanged.
 if ( ! defined( 'AW_SITE_DIR' ) ) {
+	$aw_site_plugin_acf = WP_PLUGIN_DIR . '/animal-writes-site/acf-json';
 	add_filter(
 		'acf/settings/load_json',
-		static function ( $paths ) {
+		static function ( $paths ) use ( $aw_site_plugin_acf ) {
 			$paths = (array) $paths;
-			$dir   = WP_PLUGIN_DIR . '/animal-writes-site/acf-json';
-			if ( is_dir( $dir ) ) {
-				$paths[] = $dir;
+			if ( is_dir( $aw_site_plugin_acf ) ) {
+				$paths[] = $aw_site_plugin_acf;
+			} else {
+				aw_site_missing_plugin_file( $aw_site_plugin_acf );
 			}
 			return $paths;
 		}
 	);
+	// Saves while the plugin is inactive go to the same folder the plugin would write to (the 22 keys of its scf-json.php;
+	// its aw_site_scf_keys() is used when it is loaded). No save filters when the plugin is active (AW_SITE_DIR is set).
+	$aw_site_save_keys = function_exists( 'aw_site_scf_keys' ) ? aw_site_scf_keys() : array(
+		'group_aw_opportunity', 'group_aw_news', 'group_aw_legal', 'group_aw_legal_document', 'group_aw_campaign', 'group_aw_campaign_dates', 'group_aw_campaign_document', 'group_aw_campaign_orgs', 'group_aw_campaign_outcome', 'group_aw_campaign_share', 'group_aw_resource', 'group_aw_profile', 'group_aw_social', 'group_aw_campaign_social', 'group_aw_press', 'group_kits_campaign',
+		'post_type_aw_press', 'post_type_aw_social', 'post_type_aw_news', 'post_type_aw_legal', 'post_type_aw_campaign', 'post_type_aw_opportunity',
+	);
+	foreach ( $aw_site_save_keys as $aw_site_save_key ) {
+		add_filter(
+			'acf/settings/save_json/key=' . $aw_site_save_key,
+			static function ( $path ) use ( $aw_site_plugin_acf ) {
+				if ( is_dir( $aw_site_plugin_acf ) ) {
+					return $aw_site_plugin_acf;
+				}
+				aw_site_missing_plugin_file( $aw_site_plugin_acf );
+				return $path;
+			}
+		);
+	}
+	unset( $aw_site_save_key, $aw_site_save_keys );
 }
 
 // Our groups first, then what plugins add through the older aw_scf_groups filter (DirectoryWeb), then kits_scf_groups.

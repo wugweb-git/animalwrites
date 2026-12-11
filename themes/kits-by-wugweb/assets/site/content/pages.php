@@ -296,7 +296,7 @@ add_filter(
 /** The "Sponsored" badge on a Resource card ('' when not sponsored). */
 if ( ! function_exists( 'aw_sponsored_badge' ) ) {
 function aw_sponsored_badge( $id ) {
-	return aw_is_sponsored( $id ) && function_exists( 'kits_badge' ) ? kits_badge( 'Sponsored', 'sponsored' ) : '';
+	return function_exists( 'aw_is_sponsored' ) && aw_is_sponsored( $id ) && function_exists( 'kits_badge' ) ? kits_badge( 'Sponsored', 'sponsored' ) : '';
 }
 }
 
@@ -307,7 +307,7 @@ function aw_sponsored_badge( $id ) {
 add_filter(
 	'the_content',
 	function ( $content ) {
-		if ( ! is_singular( 'post' ) || ! in_the_loop() || ! aw_is_sponsored( get_the_ID() ) || false === stripos( $content, '<a ' ) ) {
+		if ( ! is_singular( 'post' ) || ! in_the_loop() || ! function_exists( 'aw_is_sponsored' ) || ! aw_is_sponsored( get_the_ID() ) || false === stripos( $content, '<a ' ) ) {
 			return $content;
 		}
 		$home = strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) );

@@ -35,7 +35,7 @@ function aw_sponsored_label( $name ) {
 
 if ( ! function_exists( 'aw_block_sponsored_item' ) ) {
 function aw_block_sponsored_item( $a ) {
-	// Needs Kits Core (kits_badge) and the theme's aw_is_sponsored(); without them the block renders nothing (as on staging, where it is not registered).
+	// Needs Kits Core (kits_badge); aw_is_sponsored() is defined in this file. Without kits_badge the block renders nothing (as on staging, where it is not registered).
 	if ( ! function_exists( 'kits_badge' ) || ! function_exists( 'aw_is_sponsored' ) ) {
 		return '';
 	}
