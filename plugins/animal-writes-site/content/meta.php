@@ -126,7 +126,7 @@ function aw_meta_schema() {
  */
 if ( ! function_exists( 'aw_sanitize_meta' ) ) {
 function aw_sanitize_meta( $value, $key ) {
-	if ( function_exists( 'directoryweb_meta_schema' ) && isset( directoryweb_meta_schema()[ $key ] ) ) {
+	if ( function_exists( 'directoryweb_meta_schema' ) && function_exists( 'directoryweb_sanitize_meta' ) && isset( directoryweb_meta_schema()[ $key ] ) ) {
 		return directoryweb_sanitize_meta( $value, $key ); // the Directory's fields: DirectoryWeb's rules
 	}
 	$url_keys  = array( 'aw_source_url', 'aw_website', 'aw_apply_url', 'aw_file_url', 'kits_profile_instagram', 'kits_profile_linkedin', 'kits_profile_facebook', 'kits_profile_youtube', 'kits_profile_x' );

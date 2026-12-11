@@ -3,12 +3,12 @@
 Content, not code. These rows are `wp_block` posts (synced patterns) copied from staging.
 
 ## What ships (manifest.json, ship: true)
-- New on prod: `aw-home-content`, `aw-side-default-card` (not on prod today).
-- Differs from prod (prod md5 checked before any write): `news-list`, `resources-list`, `library-list`, `campaigns-list`, `directory-list`.
+- Already on prod (read 11 Dec 2026, published, IDs 39396 and 39397), but their content differs from the repo files: `aw-home-content`, `aw-side-default-card`.
+- Already on prod with the same content as the repo files (md5 match, 11 Dec 2026): `news-list`, `resources-list`, `library-list`, `campaigns-list`, `directory-list`.
 
 ## What does not ship
 - Same on prod as staging (skipped, reported "same"): opportunities-list, press-list, volunteer-banner, campaign-event-date-strip, event-date-strip.
-- `need-help-now` (ID 12750): held by the owner. Staging holds the expanded Option A markup; prod holds a 54-byte pattern reference. Set `"ship": true` and add the file to ship it.
+- `need-help-now` (ID 12750): held by the owner. Live prod holds 6,908 bytes (publish), not a 54-byte pattern reference. Set `"ship": true` and add the file to ship it.
 - Scratch blocks (test, xff, zd, ...): not shipped. Nothing is deleted on either side. Trashed 12751-12753 untouched.
 
 ## How the rows are written

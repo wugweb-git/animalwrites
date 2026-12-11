@@ -1305,3 +1305,9 @@
 @media (min-width: 768px) {
 	.aw-findhelp-split { grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); }
 }
+
+/* Line length (T1, owner 11 Dec 2026): running text set straight in a campaign section ran the full 1120px column (107 to 137 characters a line on rabies at 1200). Cap it near 75 characters, left-aligned with its heading. The constrained layout centres children with !important margins, hence the !important here. 58ch is about 75 characters of this body face. */
+.aw-camp-section > p.wp-block-paragraph:not(.has-text-align-center) { max-width: 58ch; margin-inline: 0 auto !important; }
+
+/* Lab "are the draft rules final" lede ran about 95 characters a line (T1, 11 Dec 2026); the lede face is larger, so 50ch is about 75 characters. */
+.aw-camp-lede.aw-camp-wait-status { max-width: 50ch; }

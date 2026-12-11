@@ -4,55 +4,96 @@
   "title": "News list",
   "file": "blocks/news-list.html",
   "ship": true,
-  "prod_md5": "c9de26e885d1893305271c4fc87af16f"
+  "prod_id": 8934,
+  "prod_status": "publish",
+  "prod_bytes": 1695,
+  "prod_md5": "9b01e8e9dea93935bfcf89ded88f312a",
+  "prod_md5_before": "c9de26e885d1893305271c4fc87af16f",
+  "read_at": "2026-12-11"
  },
  {
   "slug": "resources-list",
   "title": "Resources list",
   "file": "blocks/resources-list.html",
   "ship": true,
-  "prod_md5": "e1df5b59c6f42afb13c57985041a4577"
+  "prod_id": 8936,
+  "prod_status": "publish",
+  "prod_bytes": 1675,
+  "prod_md5": "b4b3134d2d02dbdfbae6bebd095ac334",
+  "prod_md5_before": "e1df5b59c6f42afb13c57985041a4577",
+  "read_at": "2026-12-11"
  },
  {
   "slug": "library-list",
   "title": "Library list",
   "file": "blocks/library-list.html",
   "ship": true,
-  "prod_md5": "bd7024807922ce2be880a9ab2ed992ae"
+  "prod_id": 8938,
+  "prod_status": "publish",
+  "prod_bytes": 1713,
+  "prod_md5": "03be24acddb52757a1e4a98e3d549707",
+  "prod_md5_before": "bd7024807922ce2be880a9ab2ed992ae",
+  "read_at": "2026-12-11"
  },
  {
   "slug": "campaigns-list",
   "title": "Campaigns list",
   "file": "blocks/campaigns-list.html",
   "ship": true,
-  "prod_md5": "47fcdb1836b4512a987b127b51cac7ff"
+  "prod_id": 8942,
+  "prod_status": "publish",
+  "prod_bytes": 1292,
+  "prod_md5": "cbee54252bd1ac53f54cee78d1e37913",
+  "prod_md5_before": "47fcdb1836b4512a987b127b51cac7ff",
+  "read_at": "2026-12-11"
  },
  {
   "slug": "directory-list",
   "title": "Directory list",
   "file": "blocks/directory-list.html",
   "ship": true,
-  "prod_md5": "85d3ce1903f4a6beaea2c51577814b56"
+  "prod_id": 8944,
+  "prod_status": "publish",
+  "prod_bytes": 1819,
+  "prod_md5": "9a2cbbda61a595587a81c92c21487cf2",
+  "prod_md5_before": "85d3ce1903f4a6beaea2c51577814b56",
+  "read_at": "2026-12-11"
  },
  {
   "slug": "aw-home-content",
   "title": "AW home content",
   "file": "blocks/aw-home-content.html",
   "ship": true,
-  "prod_md5": null
+  "prod_id": 39396,
+  "prod_status": "publish",
+  "prod_bytes": 2346,
+  "prod_md5": "e39996ec07716f43810b785f72bbe8f1",
+  "prod_md5_before": null,
+  "read_at": "2026-12-11"
  },
  {
   "slug": "aw-side-default-card",
   "title": "AW side default card",
   "file": "blocks/aw-side-default-card.html",
   "ship": true,
-  "prod_md5": null
+  "prod_id": 39397,
+  "prod_status": "publish",
+  "prod_bytes": 1574,
+  "prod_md5": "df416aeec2c85b00880a490c2db115c3",
+  "prod_md5_before": null,
+  "read_at": "2026-12-11"
  },
  {
   "slug": "opportunities-list",
   "title": "Opportunities list",
   "file": "blocks/opportunities-list.html",
   "ship": false,
+  "prod_id": 8940,
+  "prod_status": "publish",
+  "prod_bytes": 1626,
+  "prod_md5": "5362f2df742c329f6df195ac1b3c63bf",
+  "prod_md5_before": null,
+  "read_at": "2026-12-11",
   "reason": "same as staging (md5 5362f2df)"
  },
  {
@@ -60,6 +101,12 @@
   "title": "Press list",
   "file": "blocks/press-list.html",
   "ship": false,
+  "prod_id": 8946,
+  "prod_status": "publish",
+  "prod_bytes": 1513,
+  "prod_md5": "5475a9d09d46619c4b3e1a1a5fa52f74",
+  "prod_md5_before": null,
+  "read_at": "2026-12-11",
   "reason": "same as staging (md5 5475a9d0)"
  },
  {
@@ -67,6 +114,12 @@
   "title": "Volunteer banner",
   "file": "blocks/volunteer-banner.html",
   "ship": false,
+  "prod_id": 12749,
+  "prod_status": "publish",
+  "prod_bytes": 62,
+  "prod_md5": "d3f3a91f188ba46f0d0dfb79b4fc4d42",
+  "prod_md5_before": null,
+  "read_at": "2026-12-11",
   "reason": "same as staging (md5 d3f3a91f)"
  },
  {
@@ -74,6 +127,12 @@
   "title": "Campaign event date strip",
   "file": "blocks/campaign-event-date-strip.html",
   "ship": false,
+  "prod_id": 39095,
+  "prod_status": "publish",
+  "prod_bytes": 516,
+  "prod_md5": "34f0c37b726f2c35359d71796908724c",
+  "prod_md5_before": null,
+  "read_at": "2026-12-11",
   "reason": "same as staging (md5 34f0c37b)"
  },
  {
@@ -81,6 +140,12 @@
   "title": "Event date strip",
   "file": "blocks/event-date-strip.html",
   "ship": false,
+  "prod_id": 38115,
+  "prod_status": "publish",
+  "prod_bytes": 7165,
+  "prod_md5": "eb661d86418199e076db897d20224fc2",
+  "prod_md5_before": null,
+  "read_at": "2026-12-11",
   "reason": "same as staging (md5 eb661d86)"
  },
  {
@@ -88,6 +153,12 @@
   "title": "Need help now",
   "file": "blocks/need-help-now.html",
   "ship": false,
-  "reason": "held by owner: staging is the expanded Option A markup, prod is a 54-byte pattern reference. Shipping would change prod Help/Home. Set ship true to include."
+  "prod_id": 12750,
+  "prod_status": "publish",
+  "prod_bytes": 6908,
+  "prod_md5": "0617022af070a89e9e82ac3a1fdbb08d",
+  "prod_md5_before": null,
+  "read_at": "2026-12-11",
+  "reason": "held by owner: live prod (ID 12750, publish) is 6,908 bytes, not a 54-byte pattern reference. Shipping would change prod Help/Home. Set ship true to include."
  }
 ]

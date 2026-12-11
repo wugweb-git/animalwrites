@@ -36,6 +36,16 @@ wp plugin activate mailweb --quiet
 # InsightWeb and SourceWeb: active on the live site; animal-writes-core used to load them from their folders (retired 19 Nov 2026).
 wp plugin activate insightweb --quiet
 wp plugin activate sourceweb --quiet
+# animal-writes-site (the site's content model, SCF field groups from its acf-json/): SCF 6.9.11 as on the live site. The
+# same snapshot must come out with the plugin inactive (the theme's fallback, which production runs until it is active)
+# and active; any difference fails the check. The plugin stays active for the rest of the run.
+wp plugin install secure-custom-fields --version=6.9.11 --activate --quiet
+SNAP="$REPO/tools/ci/aw-site-snapshot.php"
+wp plugin deactivate animal-writes-site --quiet
+wp eval-file "$SNAP" > /tmp/aw-snapshot-inactive.txt
+wp plugin activate animal-writes-site --quiet
+wp eval-file "$SNAP" > /tmp/aw-snapshot-active.txt
+if diff /tmp/aw-snapshot-inactive.txt /tmp/aw-snapshot-active.txt; then echo "ok   animal-writes-site: same post types, taxonomies, rewrite rules and SCF field groups with the plugin inactive and active"; else echo "FAIL animal-writes-site: registrations differ with the plugin active"; exit 1; fi
 # One item of each kind.
 wp post create --post_type=page --post_title="Contact us" --post_name=contact --post_status=publish --quiet
 wp post create --post_type=page --post_title="Home" --post_name=home --post_status=publish --quiet

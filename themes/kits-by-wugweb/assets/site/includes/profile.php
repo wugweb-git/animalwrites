@@ -9,7 +9,7 @@
  *                     and the related campaign
  *   Sources block     the approval line ("Checked with them on ..." or "Based on public reporting"), see item-head.php
  *
- * Fields are post meta registered in content/meta.php (SCF group_aw_profile: Person, Approval, Evidence). The evidence
+ * Fields are post meta registered in animal-writes-site's content/meta.php (SCF group_aw_profile: Person, Approval, Evidence). The evidence
  * rows are an SCF repeater, read here from its stored meta so the page does not depend on the field plugin being active.
  * Only the city and state are ever printed: no street address, phone or exact location (owner, 27 Nov 2026).
  *

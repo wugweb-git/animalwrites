@@ -17,6 +17,7 @@ require_once get_template_directory() . '/inc/kits-core-present.php';
 require_once get_template_directory() . '/inc/site-layer.php';
 
 // The theme's code, by purpose (inc/), in the order it runs.
+require_once get_template_directory() . '/inc/core.php'; // loads only without Kits Core installed (see the file).
 require_once get_template_directory() . '/inc/store.php';
 require_once get_template_directory() . '/inc/assets.php';
 require_once get_template_directory() . '/inc/blocks.php';

@@ -17,6 +17,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/** Whether a Resource is sponsored. */
+if ( ! function_exists( 'aw_is_sponsored' ) ) {
+function aw_is_sponsored( $id ) {
+	return 'post' === get_post_type( $id ) && (bool) get_post_meta( $id, 'aw_sponsored', true );
+}
+}
+
 /** The "Sponsored" label line: badge, and "Sponsored by {name}" when a name is given. */
 if ( ! function_exists( 'aw_sponsored_label' ) ) {
 function aw_sponsored_label( $name ) {
@@ -28,14 +35,20 @@ function aw_sponsored_label( $name ) {
 
 if ( ! function_exists( 'aw_block_sponsored_item' ) ) {
 function aw_block_sponsored_item( $a ) {
+	// Needs Kits Core (kits_badge); aw_is_sponsored() is defined in this file. Without kits_badge the block renders nothing (as on staging, where it is not registered).
+	if ( ! function_exists( 'kits_badge' ) || ! function_exists( 'aw_is_sponsored' ) ) {
+		return '';
+	}
 	$id = (int) ( $a['postId'] ?? 0 );
 	if ( ! $id || 'publish' !== get_post_status( $id ) || ! aw_is_sponsored( $id ) ) {
 		return '';
 	}
-	aw_use_component_style( 'aw-lists' ); // aw-sponsored-item, aw-sponsored-label
+	if ( function_exists( 'aw_use_component_style' ) ) {
+		aw_use_component_style( 'aw-lists' ); // aw-sponsored-item, aw-sponsored-label
+	}
 	$url   = get_permalink( $id );
 	$thumb = get_the_post_thumbnail( $id, 'medium_large', array( 'alt' => '', 'loading' => 'lazy' ) );
-	if ( $thumb ) {
+	if ( $thumb && function_exists( 'aw_use_component_style' ) ) {
 		aw_use_component_style( 'aw-hubs' ); // aw-sponsored-item-media
 	}
 	$text  = function_exists( 'aw_text' ) ? aw_text( $id, 26 ) : get_the_excerpt( $id );
@@ -51,6 +64,9 @@ function aw_block_sponsored_item( $a ) {
 
 if ( ! function_exists( 'aw_block_sponsored_banner' ) ) {
 function aw_block_sponsored_banner( $a ) {
+	if ( ! function_exists( 'kits_badge' ) ) { // needs Kits Core (the label): renders nothing without it
+		return '';
+	}
 	$url     = esc_url( (string) ( $a['url'] ?? '' ) );
 	$heading = trim( (string) ( $a['heading'] ?? '' ) );
 	$text    = trim( (string) ( $a['text'] ?? '' ) );
@@ -59,7 +75,9 @@ function aw_block_sponsored_banner( $a ) {
 	if ( '' === $heading && '' === $text && '' === $img ) {
 		return '';
 	}
-	aw_use_component_style( 'aw-lists' ); // aw-sponsored-banner, aw-sponsored-label
+	if ( function_exists( 'aw_use_component_style' ) ) {
+		aw_use_component_style( 'aw-lists' ); // aw-sponsored-banner, aw-sponsored-label
+	}
 	$h = '' !== $heading ? ( $url && '' === $link ? '<a href="' . $url . '" rel="sponsored noopener">' . esc_html( $heading ) . '</a>' : esc_html( $heading ) ) : '';
 	$sponsor = trim( (string) ( $a['sponsor'] ?? '' ) );
 	return '<aside class="aw-sponsored-banner" aria-label="Sponsored" data-sponsored-type="banner" data-sponsor="' . esc_attr( '' !== $sponsor ? $sponsor : 'sponsored' ) . '" data-sponsored-item="' . esc_attr( '' !== $heading ? $heading : $text ) . '">'
