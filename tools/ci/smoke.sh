@@ -125,7 +125,7 @@ if [ "$(wp eval 'global $wpdb; echo (int) $wpdb->get_var( "SELECT COUNT(*) FROM 
 # write are left out: aw_cron_runs, aw_publishers, aw_seo_cache_gen, aw_error_pages).
 echo "-- kits menu (administrator)"
 has() { if grep -qF -- "$3" "$2"; then echo "ok   $1"; else echo "FAIL $1"; FAIL=1; fi; }
-opts() { wp eval 'global $wpdb; foreach ( $wpdb->get_results( "SELECT option_name, option_value FROM {$wpdb->options} WHERE option_name NOT LIKE \"%transient%\" AND option_name NOT IN (\"cron\",\"recently_activated\",\"aw_cron_runs\",\"aw_publishers\",\"aw_seo_cache_gen\",\"aw_error_pages\") ORDER BY option_name" ) as $r ) { echo $r->option_name, " ", md5( $r->option_value ), "\n"; }'; }
+opts() { wp eval 'global $wpdb; foreach ( $wpdb->get_results( "SELECT option_name, option_value FROM {$wpdb->options} WHERE option_name NOT LIKE \"%transient%\" AND option_name NOT LIKE \"action_scheduler_lock_%\" AND option_name NOT IN (\"cron\",\"recently_activated\",\"aw_cron_runs\",\"kits_cron_runs\",\"aw_publishers\",\"aw_seo_cache_gen\",\"aw_error_pages\") ORDER BY option_name" ) as $r ) { echo $r->option_name, " ", md5( $r->option_value ), "\n"; }'; }
 JAR=/tmp/ci-cookies.txt; rm -f "$JAR"
 curl -s -o /dev/null -c "$JAR" http://127.0.0.1:8080/wp-login.php
 curl -s -o /dev/null -b "$JAR" -c "$JAR" --data-urlencode log=ci --data-urlencode pwd=ci-only --data-urlencode testcookie=1 --data-urlencode redirect_to=http://127.0.0.1:8080/wp-admin/ http://127.0.0.1:8080/wp-login.php
