@@ -235,7 +235,7 @@ function aw_service_type_note( $q ) {
 		return '';
 	}
 	$type = get_term_by( 'slug', AW_SERVICE_TYPE[ $q->slug ], 'post_tag' );
-	if ( ! $type || (int) $type->count < 1 ) {
+	if ( ! $type || (int) $type->count < 1 || ! function_exists( 'kits_term_url' ) ) { // no Kits Core: no link, so no note
 		return '';
 	}
 	return '<p class="kit-note"><a href="' . esc_url( kits_term_url( $type ) ) . '">' . aw_tag_icon( $type->slug ) . esc_html( 'See all ' . html_entity_decode( $type->name, ENT_QUOTES ) ) . '</a> (' . esc_html( number_format_i18n( (int) $type->count ) ) . ')</p>';

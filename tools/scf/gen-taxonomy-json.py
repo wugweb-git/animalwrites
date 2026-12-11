@@ -118,7 +118,7 @@ PT = [
           'edit.php?post_type=aw_news', False, active=False,
           given={'all_items': 'Social posts', 'add_new': 'Add social post', 'add_new_item': 'Add social post', 'not_found': 'No social posts found.'}),
 ]
-d = 'themes/kits-by-wugweb/assets/site/acf-json'
+d = 'plugins/animal-writes-site/acf-json'
 os.makedirs(d, exist_ok=True)
 for t in PT:
     with open(os.path.join(d, 'post_type_%s.json' % t['post_type']), 'w') as f:
@@ -152,7 +152,7 @@ for t in PRESETS:
     print('plugins/kits-core/acf-json', t['post_type'], 'inactive')
 
 # ---- the content post types, written from the live register_post_type() arguments (aw_content_type_args() and
-# aw_content_type_labels() in the theme's content/content-types.php), not exported from a build. Labels the code does not set are
+# aw_content_type_labels() in animal-writes-site's content/content-types.php), not exported from a build. Labels the code does not set are
 # left empty so WordPress keeps its own default, as it does now. has_archive is the code's value; the hubs filter (priority 20)
 # still turns it off, exactly as it does for a type registered in code. ----
 def live_type(key, s, p, slug, supports, icon, rewrite_slug=None):
@@ -172,10 +172,10 @@ def live_type(key, s, p, slug, supports, icon, rewrite_slug=None):
     return t
 
 LIVE = [
- ('themes/kits-by-wugweb/assets/site/acf-json', live_type('aw_news', 'News item', 'News', 'news', ['title', 'excerpt', 'thumbnail', 'custom-fields', 'revisions'], 'dashicons-media-text')),
- ('themes/kits-by-wugweb/assets/site/acf-json', live_type('aw_legal', 'Library item', 'Library', 'library', ['title', 'editor', 'excerpt', 'custom-fields', 'revisions'], 'dashicons-bank')),
- ('themes/kits-by-wugweb/assets/site/acf-json', live_type('aw_campaign', 'Campaign', 'Campaign Hub', 'campaigns', ['title', 'editor', 'excerpt', 'thumbnail', 'custom-fields', 'revisions'], 'dashicons-flag')),
- ('themes/kits-by-wugweb/assets/site/acf-json', live_type('aw_opportunity', 'Opportunity', 'Opportunities', 'opportunities', ['title', 'editor', 'excerpt', 'custom-fields', 'revisions'], 'dashicons-businessperson')),
+ ('plugins/animal-writes-site/acf-json', live_type('aw_news', 'News item', 'News', 'news', ['title', 'excerpt', 'thumbnail', 'custom-fields', 'revisions'], 'dashicons-media-text')),
+ ('plugins/animal-writes-site/acf-json', live_type('aw_legal', 'Library item', 'Library', 'library', ['title', 'editor', 'excerpt', 'custom-fields', 'revisions'], 'dashicons-bank')),
+ ('plugins/animal-writes-site/acf-json', live_type('aw_campaign', 'Campaign', 'Campaign Hub', 'campaigns', ['title', 'editor', 'excerpt', 'thumbnail', 'custom-fields', 'revisions'], 'dashicons-flag')),
+ ('plugins/animal-writes-site/acf-json', live_type('aw_opportunity', 'Opportunity', 'Opportunities', 'opportunities', ['title', 'editor', 'excerpt', 'custom-fields', 'revisions'], 'dashicons-businessperson')),
  ('plugins/directoryweb/acf-json', live_type('aw_listing', 'Listing', 'Directory', 'directory', ['title', 'editor', 'excerpt', 'thumbnail', 'custom-fields', 'revisions'], 'dashicons-location', rewrite_slug='directory/org')),
 ]
 for d, t in LIVE:
@@ -189,6 +189,6 @@ def only_labels(path, keep):
     t['labels'] = {k: (t['labels'].get(k, '') if k in keep else '') for k in t['labels']}
     json.dump(t, open(path, 'w'), indent=4, ensure_ascii=False); open(path, 'a').write('\n')
 
-only_labels('themes/kits-by-wugweb/assets/site/acf-json/post_type_aw_press.json',
+only_labels('plugins/animal-writes-site/acf-json/post_type_aw_press.json',
             {'name', 'singular_name', 'all_items', 'add_new', 'add_new_item', 'edit_item', 'menu_name'})
 only_labels('plugins/planweb/acf-json/post_type_planweb_entry.json', {'name', 'singular_name'})

@@ -20,10 +20,40 @@ require_once __DIR__ . '/includes/native-blocks.php'; // Home and sidebar native
 
 // This site's campaign pages, Home sections and item heads (moved from Animal Writes Core, 19 Nov 2026; function, block,
 // shortcode, post-type and option names unchanged). The campaign link engine and the letter statistics are Kits Core's; the campaign stylesheets and scripts are in campaign/.
+/**
+ * Records a plugin file the theme's fallback expects but cannot find. The site runs without it; one error_log line per
+ * request, at shutdown, names every path recorded (no admin notice, no fatal). Used by this file and scf.php.
+ */
+if ( ! function_exists( 'aw_site_missing_plugin_file' ) ) {
+function aw_site_missing_plugin_file( $path ) {
+	static $missing = array();
+	if ( ! $missing ) {
+		add_action(
+			'shutdown',
+			static function () use ( &$missing ) {
+				error_log( 'Animal Writes: animal-writes-site plugin files missing; the theme fallback skipped them: ' . implode( ', ', array_keys( $missing ) ) );
+			}
+		);
+	}
+	$missing[ $path ] = true;
+}
+}
+
 if ( defined( 'KITS_CORE_LOADED' ) ) { // these files call Kits Core's functions at load: without Kits Core (deactivated, or not yet active) the site loads without them, and does not fatal
 	// Site modules moved here from Kits Core (19 Nov 2026), in the order Kits Core loaded them: the short links (/lab,
 	// /diwali), press coverage, social posts, the sponsored blocks (dormant) and the Library document viewer.
-	foreach ( array( 'campaign-short', 'press', 'social-posts', 'sponsored-blocks', 'library-documents' ) as $kits_site_module ) {
+	// TEMPORARY (remove once animal-writes-site is active on both sites): sponsored-blocks moved to that plugin's blocks/.
+	// Until it is active, load it from there, in the same place in the order.
+	if ( ! defined( 'AW_SITE_DIR' ) ) {
+		$kits_site_path = WP_PLUGIN_DIR . '/animal-writes-site/blocks/sponsored-blocks.php';
+		if ( is_file( $kits_site_path ) ) {
+			require_once $kits_site_path;
+		} else {
+			aw_site_missing_plugin_file( $kits_site_path );
+		}
+		unset( $kits_site_path );
+	}
+	foreach ( array( 'campaign-short', 'press', 'social-posts', 'library-documents' ) as $kits_site_module ) {
 		require_once __DIR__ . '/includes/' . $kits_site_module . '.php';
 	}
 	unset( $kits_site_module );
@@ -40,7 +70,20 @@ if ( defined( 'KITS_CORE_LOADED' ) ) { // these files call Kits Core's functions
  * so they live in the site folder, which the distributed theme leaves out (docs/awcore-retirement.md, section 5).
  */
 if ( defined( 'KITS_CORE_LOADED' ) ) { // these files call Kits Core's functions at load: without Kits Core (deactivated, or not yet active) the site loads without them, and does not fatal
-	foreach ( array( 'systems', 'content-types', 'category-moves', 'tags', 'meta', 'scf', 'summary-display', 'news-article', 'bindings', 'also-reported', 'display', 'sections', 'hubs', 'hub-blocks', 'term-page', 'faq-data', 'model', 'helpers-public', 'pages', 'block-states', 'related', 'law-links', 'near-opps', 'entity-links' ) as $kits_site_content_file ) {
+	// TEMPORARY (remove once animal-writes-site is active on both sites): content-types, tags and meta moved to that plugin's
+	// content/. Until it is active, load them from its folder here, in the same order (the plugin loads them on plugins_loaded).
+	if ( ! defined( 'AW_SITE_DIR' ) ) {
+		foreach ( array( 'content-types', 'tags', 'meta' ) as $kits_site_moved ) {
+			$kits_site_path = WP_PLUGIN_DIR . '/animal-writes-site/content/' . $kits_site_moved . '.php';
+			if ( is_file( $kits_site_path ) ) {
+				require_once $kits_site_path;
+			} else {
+				aw_site_missing_plugin_file( $kits_site_path );
+			}
+		}
+		unset( $kits_site_moved, $kits_site_path );
+	}
+	foreach ( array( 'systems', 'category-moves', 'scf', 'summary-display', 'news-article', 'bindings', 'also-reported', 'display', 'sections', 'hubs', 'hub-blocks', 'term-page', 'faq-data', 'model', 'helpers-public', 'pages', 'block-states', 'related', 'law-links', 'near-opps', 'entity-links' ) as $kits_site_content_file ) {
 		require_once __DIR__ . '/content/' . $kits_site_content_file . '.php';
 	}
 	unset( $kits_site_content_file );
