@@ -15,6 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once __DIR__ . '/includes/law-tiles.php'; // static markup, no Kits Core calls: the Animal law pattern keeps its tiles without Kits Core
+require_once __DIR__ . '/includes/card-helpers.php'; // The card icon, badge and source helpers, guarded: they work without Kits Core, and Kits Core's own copies win when it is active.
 require_once __DIR__ . '/includes/footer-inline.php'; // footer block CSS and copyright year (staging batch 2)
 require_once __DIR__ . '/includes/native-blocks.php'; // Home and sidebar native blocks: button, list icon, image and group label filters (batch 4 item 2)
 // Contact page Elsewhere links and Settings > Contact links without Kits Core (pages.php needs Kits Core, so it is not loaded here). Same installed check as inc/core.php (aw_kits_core_installed()).
@@ -43,6 +44,7 @@ function aw_site_missing_plugin_file( $path ) {
 }
 }
 
+// Kits Core on disk but not loaded (activation, wp --skip-plugins): neither branch runs, because the Kits Core files need its functions and the stand-ins would be redeclared when it loads.
 if ( defined( 'KITS_CORE_LOADED' ) ) { // these files call Kits Core's functions at load: without Kits Core (deactivated, or not yet active) the site loads without them, and does not fatal
 	// Site modules moved here from Kits Core (19 Nov 2026), in the order Kits Core loaded them: the short links (/lab,
 	// /diwali), press coverage, social posts, the sponsored blocks (dormant) and the Library document viewer.
@@ -65,6 +67,26 @@ if ( defined( 'KITS_CORE_LOADED' ) ) { // these files call Kits Core's functions
 		require_once __DIR__ . '/includes/' . $kits_site_file . '.php';
 	}
 	unset( $kits_site_file );
+} elseif ( ! aw_kits_core_installed() ) { // Without Kits Core: the site still loads its card blocks (read-meta, badges, the hub blocks) and the short links, as the staging site does.
+	require_once __DIR__ . '/includes/campaign-short.php'; // Calls no Kits Core function at load: /lab and /diwali resolve and the share links keep their short URL.
+	require_once get_template_directory() . '/inc/site-shims.php'; // Stand-ins for the Kits Core names the content files call.
+	foreach ( array( 'systems', 'content-types', 'category-moves', 'tags', 'meta', 'summary-display', 'news-article', 'also-reported', 'display', 'sections', 'hubs', 'hub-blocks', 'term-page', 'faq-data', 'model', 'helpers-public', 'related', 'law-links', 'near-opps', 'entity-links' ) as $kits_site_content_file ) {
+		// Catches only an error or exception thrown while the file runs (for example a call to a Kits Core function that is not loaded).
+		// A redeclared function or a missing file is a fatal error and is not caught here.
+		try {
+			require_once __DIR__ . '/content/' . $kits_site_content_file . '.php';
+		} catch ( \Throwable $kits_e ) {
+			continue;
+		}
+	}
+	foreach ( array( 'press', 'item-head' ) as $kits_site_file ) { // The press and item helpers the cards read.
+		try {
+			require_once __DIR__ . '/includes/' . $kits_site_file . '.php';
+		} catch ( \Throwable $kits_e ) {
+			continue;
+		}
+	}
+	unset( $kits_site_content_file, $kits_site_file, $kits_e );
 }
 
 /**
@@ -73,6 +95,7 @@ if ( defined( 'KITS_CORE_LOADED' ) ) { // these files call Kits Core's functions
  * lists, the Acts and Rules links and the rest, in the order Animal Writes Core loaded them. Only this site uses them,
  * so they live in the site folder, which the distributed theme leaves out (docs/awcore-retirement.md, section 5).
  */
+// Kits Core on disk but not loaded (activation, wp --skip-plugins): nothing here, because these files call its functions at load.
 if ( defined( 'KITS_CORE_LOADED' ) ) { // these files call Kits Core's functions at load: without Kits Core (deactivated, or not yet active) the site loads without them, and does not fatal
 	// TEMPORARY (remove once animal-writes-site is active on both sites): content-types, tags and meta moved to that plugin's
 	// content/. Until it is active, load them from its folder here, in the same order (the plugin loads them on plugins_loaded).

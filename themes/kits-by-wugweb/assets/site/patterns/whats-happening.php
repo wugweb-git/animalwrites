@@ -2,7 +2,7 @@
 /**
  * Title: What's happening
  * Slug: animal-writes/whats-happening
- * Categories: animal-writes
+ * Categories: aw-home
  * Description: The three newest news stories as a mosaic of News cards: one large card on the left with its summary, two rows beside it (phones: three rows with their thumbnails), with a link to all news.
  * Inserter: yes
  * Keywords: news, latest, stories

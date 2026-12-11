@@ -2,7 +2,7 @@
 /**
  * Title: People (About)
  * Slug: animal-writes/people-about
- * Categories: animal-writes
+ * Categories: aw-home
  * Description: About us band: the newest profile as a card (up to three cards in a row once more profiles exist) and See all profiles. Prints nothing until a profile is published. Placed between What we do and Why we do it (tools/content/about-page.php).
  * Inserter: no
  *

@@ -2,7 +2,7 @@
 /**
  * Title: Card: rabies
  * Slug: animal-writes/rabies-card
- * Categories: animal-writes
+ * Categories: aw-campaign
  * Description: The rabies card on Home, in the slot the Diwali card (pattern festive) held: the festive card's layout (core Cover, kit-photo-card aw-festive) on the vaccine cool box photo (Media 23370), an H2, one line and one Kits button (one button per card) to the rabies after a bite guide. The words sit on the Kits action-card ink band (--kit-action-scrim-mix, as on the Animal Writes card), so they keep 4.5:1 over the bright window. No campaign colour, so the button is the site's Brand button. A card in the Home campaign row (aw-pair), not a section.
  * Inserter: yes
  * Keywords: rabies, bite, vaccine, card

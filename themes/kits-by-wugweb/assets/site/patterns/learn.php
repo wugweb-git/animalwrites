@@ -2,7 +2,7 @@
 /**
  * Title: Guides
  * Slug: animal-writes/learn
- * Categories: animal-writes
+ * Categories: aw-home
  * Description: The three newest guides from Resources (at most one state cruelty-complaint guide; home.php) as three equal Resources cards, with a link to all guides.
  * Inserter: yes
  * Keywords: guides, resources, how to
