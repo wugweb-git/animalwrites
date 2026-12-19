@@ -88,7 +88,7 @@ wugweb/ (https://github.com/wugweb-git/kits)
 │   ├── rankweb-shell/
 │   ├── sourceweb-shell/
 │   ├── insightweb-shell/
-│   ├── mailweb-shell/
+│   ├── ~~mailweb-shell/~~ (superseded: MailWeb stands alone, owner 29 Nov 2026; the folder holds only a README, 19 Dec 2026)
 │   ├── planweb-shell/
 │   └── automation-contracts/
 │
@@ -163,7 +163,7 @@ wugweb/ (https://github.com/wugweb-git/kits)
 ## 2.2 Important Package & Bundling Rules
 1. **Bundled-Code Model**: Shared code is bundled directly into each public plugin edition at build time. A public plugin must **never** depend at runtime on another Wugweb plugin simply because both live in the same monorepo.
 2. **Namespaced Shell Per Plugin**:
-   * `rankweb-shell`, `planweb-shell`, `sourceweb-shell`, `insightweb-shell`, `mailweb-shell`.
+   * `rankweb-shell`, `planweb-shell`, `sourceweb-shell`, `insightweb-shell`, ~~`mailweb-shell`~~ (superseded for MailWeb: it stands alone with its own screens, owner 29 Nov 2026, 19 Dec 2026).
    * **Rule**: Do not use a global `kits-shell` handle across independently installed plugins. Each plugin bundles its own namespaced copy, injecting plugin-specific branding, endpoints, and navigation via configuration.
 3. **`rankweb-core`**: Contains the 9 core SEO engine classes: Linker, Anchor, Silo, Link Audit, Video, Schema, Bulk, Redirects, Agent. Collision guards ensure multiple bundled copies coexist safely.
 4. **External Services Registry**: Outbound network requests are centralized through `register_external_service(id, args)` and `remote_request(url, args, method)` using `wp_safe_remote_*`. All hosts must be disclosed in `== External services ==` in `readme.txt`.
@@ -246,7 +246,7 @@ Every public plugin edition follows the official WordPress Plugin Developer Hand
 |---|---|---|
 | **Native WordPress (FSE)** | Visual styling, layout, content editing | Site Editor, Global Styles, Theme variations, Templates, Template Parts, Patterns, Typography/Palette presets. |
 | **Kits Core** | Branded management & companion tools | Theme Hub, Page Options, Design-system index, Settings transfer (JSON export/import), Minimal Admin Shell, shared plugin navigation. |
-| **Companion Plugins** | Domain-specific application logic | DirectoryWeb (Listings), RankWeb (SEO), MailWeb (Hostinger SDK & email), SourceWeb (Feeds), InsightWeb (Analytics), PlanWeb (Calendar). |
+| **Companion Plugins** | Domain-specific application logic | DirectoryWeb (Listings), RankWeb (SEO), MailWeb (email: Hostinger Mail API or generic IMAP, "not tied to Hostinger", 28 Nov 2026), SourceWeb (Feeds), InsightWeb (Analytics), PlanWeb (Calendar). |
 
 ---
 

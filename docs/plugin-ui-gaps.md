@@ -55,7 +55,7 @@ The new screens cover only a few pages of each plugin. The other pages still dra
 | FAQ | the whole tab | (a) DataList; (b) `GET faq`, `POST faq/approve`, `POST faq/recount` |
 | Settings | nothing missing | — |
 
-## MailWeb
+## ~~MailWeb~~ (superseded: this section is about the Kits shell screens, removed from MailWeb on 29 Nov 2026; open MailWeb items are in Kits plugins/mailweb/PENDING.md, 19 Dec 2026)
 
 | Page | Missing on new | How to add |
 |---|---|---|
