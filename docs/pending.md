@@ -21,7 +21,7 @@ Pending tasks are strictly partitioned by domain:
    - **Kits Core**: [`plugins/kits-core/PENDING.md`](../plugins/kits-core/PENDING.md)
    - **DirectoryWeb**: [`plugins/directoryweb/PENDING.md`](../plugins/directoryweb/PENDING.md)
    - **RankWeb**: [`plugins/rankweb/PENDING.md`](../plugins/rankweb/PENDING.md)
-   - **MailWeb**: [`plugins/mailweb/PENDING.md`](../plugins/mailweb/PENDING.md)
+   - **MailWeb**: [`plugins/mailweb/PENDING.md` in Kits](https://github.com/wugweb-git/Kits/blob/main/plugins/mailweb/PENDING.md) (the canonical list; the copy here was removed 19 Dec 2026)
    - **SourceWeb**: [`plugins/sourceweb/PENDING.md`](../plugins/sourceweb/PENDING.md)
    - **InsightWeb**: [`plugins/insightweb/PENDING.md`](../plugins/insightweb/PENDING.md)
    - **PlanWeb**: [`plugins/planweb/PENDING.md`](../plugins/planweb/PENDING.md)

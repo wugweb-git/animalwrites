@@ -223,6 +223,8 @@ Moved out of animal-writes-core and Kits Core on 24 Oct 2026 with no change in b
 
 ## mailweb (MailWeb)
 
+(Note, 19 Dec 2026: the file table below is the old flat layout still bundled in this repo. The maintained plugin is in Kits `plugins/mailweb` (`admin/`, `includes/core`, `includes/modules`, `includes/integrations`); `includes/kits-hub.php` was deleted there on 29 Nov 2026, and the Inbox, Dashboard, Email Logs and Settings are its screens.)
+
 A standalone product since 20 Oct 2026 (was `aw-mail`): nothing Animal Writes-only inside; Animal Writes' parts are in `animal-writes-core/includes/mailweb-aw.php`. Prefix `mailweb_`, text domain `mailweb`, webhook `POST /wp-json/mailweb/v1/mail-in` (the old `/wp-json/aw/v1/mail-in` still answers, from core).
 
 | File | What it does |
@@ -398,7 +400,7 @@ Kits Core and SourceWeb are not in the list: animal-writes-core loads them from 
 |---|---|---|
 | Animal Writes Core (`animal-writes-core`) | Content types, Directory, ingest; loads Kits Core and SourceWeb (sections above). | active |
 | RankWeb (`aw-seo-extras`; was AW SEO Plus until 10 Nov 2026, and "Animal Writes – SEO extras for Rank Math" until 25 Oct 2026; its own RankWeb menu holds FAQ and Search Insights) | What Rank Math free cannot do: list-page titles and canonicals, JSON-LD nodes, the Directory sitemap, noindex rules, Search Insights (section above). | active |
-| MailWeb (`mailweb`) | Hostinger Mail inside WordPress: read, reply, send from support@; SMTP with a daily limit (section above). | active |
+| MailWeb (`mailweb`) | Hostinger Mail inside WordPress: read, reply, send from support@; SMTP with a daily limit (section above). Since 28 Nov 2026 the provider is Hostinger Mail API or generic IMAP ("not tied to Hostinger"). | active |
 | Rank Math SEO (`seo-by-rank-math`) | The SEO system: titles, schema graph, sitemaps (`/sitemap_index.xml`), redirects, IndexNow. | active |
 | Site Kit by Google (`google-site-kit`) | Search Console and GA4 connection; Search Insights reads Search Console through it. | active |
 | Fluent Forms (`fluentform`) | Form entries store (free); the site's forms are code (`how-to-change-a-form.md`). | active |

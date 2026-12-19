@@ -57,7 +57,7 @@ The central insight unifying the entire Wugweb ecosystem is the strict separatio
 * **Zero Runtime Inter-Dependencies**: A public plugin edition must **never** require another Wugweb plugin at runtime simply because both live in the same monorepo.
 * **Namespaced Admin Shells**: Reusable admin chrome is extracted as a headless package (`packages/admin-shell`) and bundled into each plugin under a strict namespaced handle:
   * `rankweb-shell`
-  * `mailweb-shell`
+  * ~~`mailweb-shell`~~ (superseded: MailWeb stands alone with its own plain screens and UI wrappers inside the plugin, owner 29 Nov 2026 "strip it, keep plain screens"; `packages/mailweb-shell` holds only a README, 19 Dec 2026)
   * `planweb-shell`, etc.
   * *Rule:* Never register a global `kits-shell` handle that could collide when multiple Wugweb plugins are installed on the same WordPress site.
 * **`rankweb-core` Package**: The shared SEO engine containing 9 isolated PHP classes (Linker, Anchor, Silo, Link Audit, Video, Schema, Bulk, Redirects, Agent). Equipped with class collision guards (`if (!class_exists(...))`) allowing multiple bundled versions to coexist peacefully.
@@ -214,7 +214,7 @@ To prevent privilege escalation and ensure that activating or deactivating one p
 | **SourceWeb** | `manage_sourceweb` | `SOURCEWEB_CAP` | Sourcing Dashboard, Feed Review, Enrichment | Administrator, `edit_others_posts` |
 | **RankWeb** | `manage_rankweb` | `RANKWEB_CAP` | SEO Overview, Schemas, Silos, Redirects | Administrator, `manage_categories` |
 | **InsightWeb** | `manage_insightweb` | `INSIGHTWEB_CAP` | Search Insights, Query Tables, GSC Sync | Administrator, `manage_options` |
-| **MailWeb** | `manage_mailweb` | `MAILWEB_CAP` | Mailboxes, Outbox, SMTP/DKIM Settings | Administrator, `edit_others_posts` |
+| **MailWeb** | `manage_mailweb` | `MAILWEB_CAP` | Mailboxes, ~~Outbox~~ (no Outbox screen; the screens are Inbox, Dashboard, Email Logs, Settings, 19 Dec 2026), SMTP/DKIM Settings | Administrator, `edit_others_posts` |
 | **PlanWeb** | `edit_planweb_entries`<br>`planweb_approve` | `PLANWEB_CAP` | Editorial Calendar entries<br>Publishing approvals | Editor, Administrator<br>Administrator only |
 
 ---
