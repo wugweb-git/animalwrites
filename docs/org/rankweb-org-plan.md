@@ -1,3 +1,5 @@
+> **Checked against Kits main, 19 Dec 2026.** The open items in this checklist (Update URI header, remote-loading review, Plugin Check and PHPCS, Tested up to, Contributors) are listed in `plugins/rankweb/PENDING.md` on Kits under "Needs a live check or owner step" and the WordPress.org submission section. This file is a record; its checkboxes are not re-ticked here.
+
 # RankWeb on the Kits plugin standard (plan)
 
 **Status (Updated 22 Nov 2026):** Shipped and live on production (`origin/wordpress` at `d51da157`). Standalone plugin operational in `plugins/rankweb/`. Admin UI phase completed (Dashboard with MiniCharts, internal links DataList, Images, SEO CSV, Redirect tools, Silos, and Editor Sidebar). Standalone test harness passing 94/94 checks.
