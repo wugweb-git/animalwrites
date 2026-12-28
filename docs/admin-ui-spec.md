@@ -51,7 +51,7 @@ Live had no saved menu or part choices, so the front end does not change. Sectio
 - **Addresses do not change.** Every screen keeps its `admin.php?page=` address, its hook name and its screen id: the screens stay registered under the product's menu slug, which WordPress no longer lists (Kits Core `includes/admin-fold.php`, `kits_admin_fold_menu()` and `kits_admin_fold_tabs()`). No redirect is needed.
 - **Access does not change.** Each screen keeps its capability. WordPress shows Plugins to a user who may open one of its items, so an editor sees Plugins with RankWeb, SourceWeb, MailWeb and PlanWeb and nothing else; the Deploy check proves it as an administrator and as an editor (`tools/ci/smoke.sh`).
 - **Lit item.** On every screen of a product, Appearance or Plugins is open and the product's item is lit.
-- **Menu order.** Kits, SourceWeb, MailWeb, RankWeb, InsightWeb and PlanWeb have no top-level position any more; the rest of the site's order (content menus, Media, Appearance, Plugins, Users, Tools, Settings) is as before.
+- **Menu order.** Kits, SourceWeb, MailWeb, RankWeb, InsightWeb and PlanWeb have no top-level position any more (MailWeb: ~~no top-level position~~ superseded, it is a top-level menu at 58.6, plugins/mailweb/admin/menu.php, 19 Dec 2026); the rest of the site's order (content menus, Media, Appearance, Plugins, Users, Tools, Settings) is as before.
 - Without Kits Core a plugin keeps a menu of its own, as before.
 
 | Screen | Old menu path | New path | Address (`admin.php?page=`) | Who can open it |
@@ -72,9 +72,9 @@ Live had no saved menu or part choices, so the front end does not change. Sectio
 | To review | SourceWeb → To review | Plugins → SourceWeb → To review tab | `aw-review` | editors and administrators (`edit_others_posts`) |
 | Enrichment review | SourceWeb → Enrichment review | Plugins → SourceWeb → Enrichment review tab | `aw-enrich-review` | editors and administrators (`edit_others_posts`) |
 | Sources, Keywords, Rules, AI models, Workers, Rejected, Relay log, Change log, Settings | SourceWeb → (each) | Plugins → SourceWeb → (each) tab | `aw-sourcing`, `aw-sourcing&tab=…` | administrators (`manage_options`) |
-| MailWeb Inbox | MailWeb → Inbox | Plugins → MailWeb | `mailweb` | editors and administrators (`edit_others_posts`) |
-| MailWeb Overview | MailWeb → Overview | Plugins → MailWeb → Overview tab | `mailweb-overview` | editors and administrators (`edit_others_posts`) |
-| MailWeb Settings | MailWeb → Settings | Plugins → MailWeb → Settings tab | `mailweb-settings` | administrators (`manage_options`) |
+| MailWeb Inbox | MailWeb → Inbox | ~~Plugins → MailWeb~~ (superseded: the Wugweb menu block, MailWeb is a top-level menu at 58.6, plugins/mailweb/admin/menu.php, 19 Dec 2026) | `mailweb` | editors and administrators (`edit_others_posts`) |
+| MailWeb Overview | MailWeb → Overview | ~~Plugins → MailWeb → Overview tab~~ (superseded: MailWeb → Delivery, the Dashboard tab; top-level menu, plugins/mailweb/admin/menu.php, 19 Dec 2026) | `mailweb-overview` | editors and administrators (`edit_others_posts`) |
+| MailWeb Settings | MailWeb → Settings | ~~Plugins → MailWeb → Settings tab~~ (superseded: MailWeb → Settings, top-level menu, plugins/mailweb/admin/menu.php, 19 Dec 2026) | `mailweb-settings` | administrators (`manage_options`) |
 | PlanWeb Calendar | PlanWeb → Calendar | Plugins → PlanWeb (while PlanWeb is on) | `planweb` | editors and administrators (`edit_planweb_entries`) |
 | Animal Writes Overview (without Kits Core only) | Animal Writes → Overview | Plugins → Animal Writes | `animal-writes` | users with `edit_posts` |
 
@@ -149,7 +149,7 @@ Export, check a file (dry run that lists what would change), import, restore def
 | Check site: backup | Kits → Check site | Kits **Home → Backup** | |
 | Check site: joined files | Kits → Check site | Kits **Home → Joined files** | |
 | Check site: CDN cache times | Kits → Check site | Kits **Settings → Performance** | `aw_cdn_ttl`, `aw_cdn_ttl_long` |
-| Check site: email | Kits → Check site | **MailWeb → Dashboard** | `mailweb_pause`, `mailweb_last_error` |
+| Check site: email | Kits → Check site | ~~**MailWeb → Dashboard**~~ (done, plugins/mailweb/admin/pages/dashboard.php reads `mailweb_pause` and `mailweb_last_error`, checked 19 Dec 2026) | `mailweb_pause`, `mailweb_last_error` |
 | Check site: thumbnails | Kits → Check site | **SourceWeb → Dashboard** | `aw_thumb_map` |
 | Check site: pictures (CC0) | Kits → Check site | **SourceWeb → Dashboard** | `aw_ov_quota`, `aw_cc0_log` |
 | Check site: theme switch log | Kits → Check site | Kits **Home → Versions and limits** (last switch row, log behind a link) | capability `switch_themes` |

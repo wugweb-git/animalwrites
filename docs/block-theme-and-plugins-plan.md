@@ -38,7 +38,7 @@ A live DOM and template inspection of every key page type was conducted to asses
 
 ### 3.1 Legacy Shortcodes Embedded in Block Templates
 In a pure Block Theme, templates (`.html`) and template parts must not rely on `<!-- wp:shortcode -->` or raw shortcode strings:
-1. `newsletter.html`: Outputs `<div class="kit-nl-band-form kit-ico--mail">[aw_newsletter]</div>` instead of native `<!-- wp:mailweb/newsletter /-->`.
+1. ~~`newsletter.html`: Outputs `<div class="kit-nl-band-form kit-ico--mail">[aw_newsletter]</div>` instead of native `<!-- wp:mailweb/newsletter /-->`.~~ (superseded for MailWeb: the plugin is standalone and no longer ships the newsletter block or shortcode, it moved to the Animal Writes site layer in 3.5.0, plugins/mailweb/PENDING.md; newsletter.html still holds the shortcode on origin/wordpress, 19 Dec 2026)
 2. `find-help.php` (Home Pattern): Embeds `[aw_find_help compact="1"]` inside `wp:shortcode`.
 3. `single-aw_listing.html`: Embeds `[aw_org_people]` inside `wp:shortcode`.
 4. `category.html`: Embeds `[aw_category_hub]` inside `wp:shortcode`.
@@ -90,7 +90,7 @@ graph TD
 ```
 
 ### 4.1 Phase 1: Shortcode Elimination & Native Block Conversion
-1. **Convert `[aw_newsletter]`:** Update `themes/kits-by-wugweb/assets/site/parts/newsletter.html` to output native `<!-- wp:mailweb/newsletter {"layout":"card"} /-->`.
+1. ~~**Convert `[aw_newsletter]`:** Update `themes/kits-by-wugweb/assets/site/parts/newsletter.html` to output native `<!-- wp:mailweb/newsletter {"layout":"card"} /-->`.~~ (superseded for MailWeb: the plugin is standalone and no longer ships the newsletter block or shortcode, it moved to the Animal Writes site layer in 3.5.0, plugins/mailweb/PENDING.md; newsletter.html still holds the shortcode on origin/wordpress, 19 Dec 2026)
 2. **Convert `[aw_find_help]`:** Register native Gutenberg block `directoryweb/search` with interactive attributes (`compact`, `showLocation`, `stateFilter`) and update `find-help.php`.
 3. **Convert `[aw_countdown]`:** Register native block `kits/countdown` or provide block variation.
 4. **Convert `[aw_org_people]`:** Register native block `directoryweb/team` or convert to Block Bindings repeater.

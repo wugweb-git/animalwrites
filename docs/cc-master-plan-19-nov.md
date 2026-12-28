@@ -107,8 +107,8 @@ A separate screen opened by an emailed link. Only empty fields are expanded. Eac
 ### C1. Remove the old `aw/v1/mail-in` webhook route
 - On 18 Nov the Hostinger webhook for support@animalwrites.in was re-pointed (same secret) to `https://animalwrites.in/wp-json/mailweb/v1/mail-in`. Test delivery returned 200.
 - Before removing: read option `aw_mail_in_old_seen` on live. It must show no delivery after 18 Nov about 09:44 UTC. If a mailbox other than support@ is still listed, stop and report.
-- Remove the `aw/v1/mail-in` POST and GET routes in `plugins/animal-writes-core/includes/mailweb-aw.php` (about lines 320 to 355) and the header comment at line 10. Keep `mailweb/v1/mail-in`. `aw_mail_in_old_seen` stays in `uninstall.php` for one release, then goes.
-- Proof: `/wp-json/aw/v1/mail-in` answers 404; `/wp-json/mailweb/v1/mail-in` GET answers `{"status":"ready"}`; send one test mail and see MailWeb's unread count move.
+- ~~Remove the `aw/v1/mail-in` POST and GET routes in `plugins/animal-writes-core/includes/mailweb-aw.php` (about lines 320 to 355) and the header comment at line 10. Keep `mailweb/v1/mail-in`. `aw_mail_in_old_seen` stays in `uninstall.php` for one release, then goes.~~ (superseded: the route was removed and then restored on purpose as a back-compat alias, `b7b61d32`; the smoke test checks both endpoints; the file `mailweb-aw.php` no longer exists, the route is in plugins/mailweb/includes/website-forms.php, 19 Dec 2026)
+- ~~Proof: `/wp-json/aw/v1/mail-in` answers 404; `/wp-json/mailweb/v1/mail-in` GET answers `{"status":"ready"}`; send one test mail and see MailWeb's unread count move.~~ (superseded with the line above: `aw/v1/mail-in` is meant to answer 200 now, `b7b61d32`, 19 Dec 2026)
 
 ### C2. Press items cannot clear a focus keyphrase
 - `aw_press` has no Rank Math box, and `POST /wp-json/aw/v1/seo-focus` (`plugins/aw-seo-extras/includes/focus-keywords.php`) refuses it (403). Item 21230 ("Lab animal rules need fixing") still holds the keyphrase "lab animal rules", which conflicts with the Lab page.
