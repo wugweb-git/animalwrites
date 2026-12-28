@@ -12,7 +12,7 @@ define( 'ABSPATH', __DIR__ . '/' );
 $workers_reg = dirname( __DIR__, 2 ) . '/plugins/sourceweb/includes/workers-registry.php';
 require $workers_reg;
 
-$src  = $argv[1] ?? 'https://raw.githubusercontent.com/wugweb-git/animal-writes-workers/main/docs/workers.json';
+$src  = $argv[1] ?? 'https://raw.githubusercontent.com/wugweb-git/sourceweb-workers/main/docs/workers.json';
 $raw  = false;
 for ( $i = 0; $i < 3 && false === $raw; $i++ ) { // raw.githubusercontent.com: retry a blip before failing the deploy
 	$raw = @file_get_contents( $src );
@@ -52,7 +52,7 @@ foreach ( array_unique( array_merge( array_keys( $want ), array_keys( $have ) ) 
 	}
 }
 if ( $diff ) {
-	echo "The site's workers registry differs from docs/workers.json in animal-writes-workers. Copy it across (plugins/aw-sourcing/includes/workers-registry.php):\n- " . implode( "\n- ", $diff ) . "\n";
+	echo "The site's workers registry differs from docs/workers.json in sourceweb-workers. Copy it across (plugins/sourceweb/includes/workers-registry.php):\n- " . implode( "\n- ", $diff ) . "\n";
 	exit( 1 );
 }
-echo 'Workers registry: ' . count( $have ) . " workflows, same as animal-writes-workers docs/workers.json\n";
+echo 'Workers registry: ' . count( $have ) . " workflows, same as sourceweb-workers docs/workers.json\n";

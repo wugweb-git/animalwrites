@@ -106,7 +106,7 @@ add_filter( 'kits_not_found_links', fn() => array( '/directory/' => array( 'Dire
 /* ---------- Scheduled tasks ---------- */
 
 // The repository whose workflows "Run now" and the server's workers tick start (the token is AW_GITHUB_DISPATCH_TOKEN in wp-config.php).
-add_filter( 'kits_dispatch_repo', fn() => 'wugweb-git/animal-writes-workers' );
+add_filter( 'kits_dispatch_repo', fn() => 'wugweb-git/sourceweb-workers' );
 
 /**
  * LiteSpeed cache warmer: only between 02:00 and 05:00 India time (owner, 17 Oct 2026). Outside that window its

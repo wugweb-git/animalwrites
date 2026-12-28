@@ -108,6 +108,9 @@ function aw_find_by_title( array $types, $title, $day, $date_key = 'aw_source_da
 function aw_relevance_categories() {
 	$out = array();
 	foreach ( get_terms( array( 'taxonomy' => 'category', 'hide_empty' => false ) ) as $t ) {
+		if ( 'uncategorized' === $t->slug ) {
+			continue;
+		}
 		$out[ $t->slug ] = html_entity_decode( $t->name );
 	}
 	return $out;
@@ -511,7 +514,7 @@ function aw_ingest_watchdog() {
 		return; // the same problems were emailed in the last 12 hours
 	}
 	$hb   = (array) get_option( 'aw_ingest_heartbeat', array() );
-	$body = "Animal Writes ingestion needs attention:\n\n- " . implode( "\n- ", $problems ) . "\n\n" . ( ! empty( $hb['last_link'] ) ? 'Last run: ' . $hb['last_link'] . "\n" : '' ) . "Runs: https://github.com/wugweb-git/animal-writes-workers/actions\n";
+	$body = "Animal Writes ingestion needs attention:\n\n- " . implode( "\n- ", $problems ) . "\n\n" . ( ! empty( $hb['last_link'] ) ? 'Last run: ' . $hb['last_link'] . "\n" : '' ) . "Runs: https://github.com/wugweb-git/sourceweb-workers/actions\n";
 	if ( wp_mail( get_option( 'admin_email' ), 'Animal Writes: ingestion problem — ' . reset( $problems ), $body ) ) {
 		set_transient( 'aw_ingest_alert_mailed', $kinds, 12 * HOUR_IN_SECONDS );
 	}

@@ -210,7 +210,7 @@ function aw_workers_watchdog() {
 	if ( $sent && ! array_diff( array_keys( $problems ), explode( ',', $sent ) ) ) {
 		return; // the same problems were emailed in the last 12 hours
 	}
-	$body = "Animal Writes workers need attention:\n\n- " . implode( "\n- ", $problems ) . "\n\nWorkers: " . admin_url( 'admin.php?page=aw-sourcing&tab=workers' ) . "\nRuns: https://github.com/wugweb-git/animal-writes-workers/actions\n";
+	$body = "Animal Writes workers need attention:\n\n- " . implode( "\n- ", $problems ) . "\n\nWorkers: " . admin_url( 'admin.php?page=aw-sourcing&tab=workers' ) . "\nRuns: https://github.com/wugweb-git/sourceweb-workers/actions\n";
 	if ( wp_mail( get_option( 'admin_email' ), 'Animal Writes: worker problem — ' . reset( $problems ), $body ) ) {
 		set_transient( 'aw_workers_alert_mailed', implode( ',', array_keys( $problems ) ), 12 * HOUR_IN_SECONDS );
 	}

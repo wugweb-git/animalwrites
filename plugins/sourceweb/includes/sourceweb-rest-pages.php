@@ -426,7 +426,7 @@ function sourceweb_worker_row( array $r ): array {
 		'group'       => $r['group'],
 		'groupLabel'  => (string) ( $groups[ $r['group'] ][0] ?? $r['group'] ),
 		'file'        => $r['file'],
-		'fileUrl'     => $r['planned'] ? '' : 'https://github.com/wugweb-git/animal-writes-workers/blob/main/.github/workflows/' . rawurlencode( $r['file'] ),
+		'fileUrl'     => $r['planned'] ? '' : 'https://github.com/wugweb-git/sourceweb-workers/blob/main/.github/workflows/' . rawurlencode( $r['file'] ),
 		'planned'     => (bool) $r['planned'],
 		'schedule'    => $r['planned'] ? ( '' !== $r['schedule'] ? 'Wanted: ' . $r['schedule'] : '' ) : aw_workers_schedule( $r['registry'] + array( 'file' => $r['file'] ) ),
 		'late'        => $r['planned'] ? '' : aw_workers_late_words( $r ),
@@ -541,7 +541,7 @@ function sourceweb_rest_worker( WP_REST_Request $request ) {
 				'late'     => null === $reg['late_after_h'] ? 'never' : $reg['late_after_h'] . ' h',
 				'schedule' => aw_workers_schedule( $reg + array( 'file' => $w['file'] ) ),
 				'file'     => $w['file'],
-				'fileUrl'  => 'https://github.com/wugweb-git/animal-writes-workers/blob/main/.github/workflows/' . rawurlencode( $w['file'] ),
+				'fileUrl'  => 'https://github.com/wugweb-git/sourceweb-workers/blob/main/.github/workflows/' . rawurlencode( $w['file'] ),
 			) : null,
 			'groups'   => sourceweb_worker_groups(),
 			'keys'     => $keys,
@@ -583,7 +583,7 @@ function sourceweb_rest_worker_runs( WP_REST_Request $request ) {
 			'event'   => (string) ( $ev[ $r['event'] ?? '' ] ?? ( $r['event'] ?? '' ) ),
 			'counts'  => $t['counts'],
 			'commit'  => '' !== $sha ? substr( $sha, 0, 7 ) : '',
-			'commitUrl' => '' !== $sha ? 'https://github.com/wugweb-git/animal-writes-workers/commit/' . rawurlencode( $sha ) : '',
+			'commitUrl' => '' !== $sha ? 'https://github.com/wugweb-git/sourceweb-workers/commit/' . rawurlencode( $sha ) : '',
 		);
 	}
 	return rest_ensure_response(
@@ -592,7 +592,7 @@ function sourceweb_rest_worker_runs( WP_REST_Request $request ) {
 			'name'      => $w['name'],
 			'planned'   => (bool) $w['planned'],
 			'keep'      => (int) AW_WORKERS_KEEP,
-			'githubUrl' => $w['planned'] ? '' : 'https://github.com/wugweb-git/animal-writes-workers/actions/workflows/' . rawurlencode( $w['file'] ),
+			'githubUrl' => $w['planned'] ? '' : 'https://github.com/wugweb-git/sourceweb-workers/actions/workflows/' . rawurlencode( $w['file'] ),
 			'rows'      => $rows,
 		)
 	);
